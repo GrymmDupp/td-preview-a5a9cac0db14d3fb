@@ -687,6 +687,19 @@ document.querySelectorAll('.chip').forEach((b) => {
   const k = b.dataset.k; b.classList.toggle('on', !!S.show[k]); b.setAttribute('aria-pressed', !!S.show[k]);
   b.onclick = () => { S.show[k] = !S.show[k]; saveS(); b.classList.toggle('on', S.show[k]); b.setAttribute('aria-pressed', S.show[k]); if (k === 'hmark' || k === 'cem') { lyrRefresh(); lyrAttr(); refreshNearby(); toast((k === 'hmark' ? 'Historical markers' : 'Cemeteries') + (S.show[k] ? ' on' : ' off'), 1500); } else drawPins(); if (k === 'archive') window.dispatchEvent(new Event('td-arch-toggle')); checkAlerts(); };
 });
+(function () {
+  const bar = document.querySelector('.lyrbar'), row = document.querySelector('#chips');
+  if (!bar || !row) return;
+  const paint = () => {
+    const max = row.scrollWidth - row.clientWidth - 2;
+    bar.classList.toggle('fade-l', row.scrollLeft > 2);
+    bar.classList.toggle('fade-r', max > 2 && row.scrollLeft < max);
+  };
+  row.addEventListener('scroll', paint, { passive: true });
+  try { new ResizeObserver(paint).observe(row); } catch (e) { /* */ }
+  try { new MutationObserver(paint).observe(row, { childList: true }); } catch (e) { /* */ }
+  paint();
+})();
 $('#speak') && ($('#speak').onclick = () => {
   S.speak = !S.speak; saveS(); paintSpeak();
   try { if (canSpeak) { speechSynthesis.cancel(); if (S.speak) speechSynthesis.speak(new SpeechSynthesisUtterance('Alerts will be spoken.')); } } catch (e) { /* ignore */ }
@@ -907,7 +920,7 @@ window.__tdLiveDriveApi = { get pins() { return PINS; }, get lyr() { return LYR.
   get running() { return running; }, get showing() { return showing; }, get queue() { return queue.slice(); }, get alerted() { return alerted; }, get show() { return S.show; }, get radius() { return S.radius; },
   invalidate() { map.invalidateSize(); if (me) map.panTo(me); },
   CATS, LTYPE, LSAY, hav, bearing, lyrDist, sayDist, sayDir, dirUrl, findAny, inactive, start, stop, toast, gpsTap, gpsMsg, get gpsErr() { return gpsErr; }, skip() { nextAlert(); },
-  setLayer(k, on) { const b = document.querySelector('#lyrs [data-k="' + k + '"]'); if (b && !!S.show[k] !== !!on) b.click(); return !!S.show[k]; } };
+  setLayer(k, on) { const b = document.querySelector('#chips [data-k="' + k + '"], #lyrs [data-k="' + k + '"]'); if (b && !!S.show[k] !== !!on) b.click(); return !!S.show[k]; } };
 
 // ---------- boot
 paintLeads();

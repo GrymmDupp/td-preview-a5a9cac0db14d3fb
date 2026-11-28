@@ -21,7 +21,7 @@ function applyChips() {
 
 function moreButton() {
   if ($('#prefs-live-more') || !hasSoftFilter()) return;
-  const row = $('#lyrs') || $('#chips'); if (!row) return;
+  const row = $('#chips') || $('#lyrs'); if (!row) return;
   const b = document.createElement('button');
   b.id = 'prefs-live-more';
   b.className = 'prefs-live-more' + (showMoreCats() || showMoreArea() ? ' on' : '');
@@ -43,7 +43,7 @@ function moreButton() {
     if (api && api.toast) api.toast(on ? 'Showing the rest of the map and its alerts.' : 'Back to your usual picks.', 3000);
     api && api.redraw();
   };
-  row.parentNode.insertBefore(b, row.nextSibling);
+  row.appendChild(b);
 }
 
 function maybeCenter() {

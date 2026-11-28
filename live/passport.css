@@ -7,7 +7,7 @@
 .lyr.unstamped{opacity:.6}
 .pin.archive{background:#2c3033;border-color:#9aa3ab;color:#eef1f3;font-family:var(--display)}
 .tag.archive{background:#2c3033;border:1px solid #9aa3ab}
-.lyrs .pchip svg{opacity:.45;filter:grayscale(1)}.lyrs .pchip.on svg{opacity:1;filter:none}
+#tdp-chip.on::before{border-color:#b33a32}
 .tdp-mode{position:absolute;z-index:890;left:10px;bottom:14px;font-size:.8rem;font-weight:800;border-radius:20px;padding:8px 12px;background:#3a2a10;color:#ffd48a;border:1px solid #8a6a31;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.6)}
 .tdp-mode[hidden]{display:none}
 #tdp-pop{position:absolute;z-index:1060;left:8px;right:8px;top:8px;background:radial-gradient(ellipse at 30% 20%,#f4ead0,#e2d3ad);color:#2a1c10;border:3px solid #8a6a31;border-radius:16px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.7)}

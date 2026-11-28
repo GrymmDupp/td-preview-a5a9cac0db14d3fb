@@ -104,7 +104,7 @@ function stamp(i) {
   setTimeout(() => api.toast('✓ Family stamp: ' + pl.lb.split(', ').slice(0, 2).join(', '), 4000), 9500);
 }
 function chip() {
-  const row = $('#lyrs'); if (!row || $('#anc-chip')) return;
+  const row = $('#chips') || $('#lyrs'); if (!row || $('#anc-chip')) return;
   const b = document.createElement('button'); b.id = 'anc-chip'; b.className = 'chip lchip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Your Ancestors Trail');
   b.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 18V9M10 9 5 4M10 9l5-5M10 13l-4-3M10 13l4-3" stroke="#c9a227" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="5" cy="4" r="2" fill="#c9a227"/><circle cx="15" cy="4" r="2" fill="#c9a227"/></svg><span>Family</span>';
   b.onclick = () => { on = !on; try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); draw(); api.toast(on ? 'Your family’s places are on the map' : 'Family places hidden', 1800); };
