@@ -33,6 +33,7 @@ const S = Object.assign({ radius: RAD_MIN, chime: false, speak: false, show: { .
 S.show = Object.assign({}, (savedS && typeof savedS === 'object') ? SHOW_LEGACY : SHOW_OFF, (savedS && savedS.show && typeof savedS.show === 'object') ? savedS.show : {});
 S.radius = clampRad(S.radius);
 const saveS = () => store.set('td-live-settings', S);
+const tripSet = new Set();   // ids on a planned trip (live/trip-live.js): shown and alerted even when their chip is off
 if (savedS && typeof savedS === 'object' && Number(savedS.radius) !== S.radius) saveS();
 
 // ---------- geometry
@@ -123,7 +124,7 @@ async function loadPins() {
   return src;
 }
 function prefAreaOk(p) { const P = window.TDPrefs; if (!P || P.showMoreArea()) return true; return P.inArea(p.lat, p.lon, P.placeState(p)); }
-function visible(p) { return !!S.show[p.cat] && prefAreaOk(p); }
+function visible(p) { return (!!S.show[p.cat] || tripSet.has(p.id)) && prefAreaOk(p); }
 const isLyr = (id) => typeof id === 'string' && id.startsWith('L:');
 function findAny(id) { return isLyr(id) ? LYR.items.get(id) : PINS.find((x) => x.id === id); }
 function alertable(p) { return visible(p) && !inactive(p) && (!p.approx || isPriv(p)); }
@@ -241,7 +242,7 @@ async function lyrLoad(s, w, n, e) {
   if (jobs.length) { await Promise.all(jobs); lyrEvict(); lyrDraw(); }
 }
 function lyrNear(pt) { const d = 0.05; return lyrLoad(pt[0] - d, pt[1] - d * 1.4, pt[0] + d, pt[1] + d * 1.4).catch(() => {}); }
-function lyrOn(x) { return !!S.show[x.kind] && prefAreaOk(x); }
+function lyrOn(x) { return (!!S.show[x.kind] || tripSet.has(x.id)) && prefAreaOk(x); }
 function lyrIcon(x) {
   const big = x.r >= 2, tp = TDP(), sh = tp && tp.pinHtml(x);
   if (sh) return L.divIcon({ className: '', html: sh, iconSize: [30, 30], iconAnchor: [15, 15] });
@@ -321,7 +322,7 @@ function lyrAround(lat, lon, mi) {
 let lyrLast = sess.get('td-live-lyr-last', null), lyrSpoke = 0;
 function lyrCap(x) { return x.t === 'C' ? (x.r >= 2 ? 0.5 : 0.2) : (LPRI[x.t] === 0 ? 0.5 : 0.25); }
 function lyrCheck() {
-  if (!me || (meAcc && meAcc > 500) || !(S.show.hmark || S.show.cem)) return;
+  if (!me || (meAcc && meAcc > 500) || !(S.show.hmark || S.show.cem || tripSet.size)) return;
   if (queue.length || showing) return;     // something more important (or another marker) is on screen
   const now = Date.now();
   if (lyrLast) { const gap = now - lyrLast.ts, moved = hav(me[0], me[1], lyrLast.lat, lyrLast.lon); if (gap < 45000 || (moved < 0.3 && gap < 180000)) return; }
@@ -935,7 +936,10 @@ function setShowChip(k, on) {
 }
 window.__tdLiveApi = { map, get pins() { return PINS; }, get lyr() { return LYR.items; }, get me() { return me; }, get meAcc() { return meAcc; }, get running() { return running; },
   get show() { return S.show; }, isPriv, inPrivArea, locLabel, radMi,
-  redraw() { drawPins(); lyrDraw(); }, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace };
+  redraw() { drawPins(); lyrDraw(); }, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace,
+  // Plan a Trip (live/trip-live.js)
+  LTYPE, lyrLoad, showLyr, start, esc, getJson, get items() { return LYR.items; }, get tripSize() { return tripSet.size; },
+  setTrip(ids) { tripSet.clear(); (ids || []).forEach((i) => tripSet.add(i)); drawPins(); lyrDraw(); checkAlerts(); window.dispatchEvent(new Event('td-trip')); } };
 window.dispatchEvent(new Event('td-live-api'));
 window.__tdLiveDebug = { center: () => { const c = map.getCenter(); return [+c.lat.toFixed(4), +c.lng.toFixed(4)]; }, find: (q) => findPlace(q).then((r) => { if (r && !r.none && !r.err) findGo(r); return r; }), lyrStats: () => ({ items: LYR.items.size, tiles: LYR.tiles.size, blocks: LYR.blk.size, drawn: lyrLayer.getLayers().length, zoom: map.getZoom() }),  view: (la, lo, z) => map.setView([la, lo], z), lyr: () => [...LYR.items.values()], get state() { return { running, me, alerted: [...alerted], queue: [...queue], showing, lyrItems: LYR.items.size, lyrTiles: [...LYR.tiles.keys()], lyrLast }; } };
 })();

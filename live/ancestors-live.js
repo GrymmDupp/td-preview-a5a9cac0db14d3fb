@@ -112,7 +112,8 @@ function chip() {
 }
 async function boot() {
   api = window.__tdLiveApi;
-  window.TDAncestors = { onFix, onStop() { last = null; } };
+  window.TDAncestors = { onFix, onStop() { last = null; },
+    tripItems() { if (A.state.status !== 'ready') return []; const T = A.state.tree; return A.mappedPlaces().filter((i) => T.places[i].q === 'exact' || T.places[i].q === 'cemetery').map((i) => ({ id: 'F:' + i, name: T.places[i].lb, lat: T.places[i].la, lon: T.places[i].lo, open() { sheet(i); } })); } };
   await A.init();
   if (A.state.status !== 'ready') return;
   if (!document.querySelector('style#anc-css')) { const s = document.createElement('style'); s.id = 'anc-css'; s.textContent = '.anc-l{list-style:none;padding:0;margin:8px 0}.anc-l li{padding:6px 0;border-bottom:1px solid #2a2122}.anc-l a{color:#e6c352;text-decoration:none}.anc-l small{color:#a3967f}'; document.head.appendChild(s); }
