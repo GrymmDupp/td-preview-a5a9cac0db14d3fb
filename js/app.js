@@ -137,7 +137,7 @@ function renderChrome(path) {
        <a class="me" href="#/account" title="Your account"><span class="avatar" aria-hidden="true">☺</span><span class="me-name">${esc(readerLabel(ctx.me))}</span></a>
        <button class="link small" data-signout>Sign out</button>`
     : `<button class="btn sm" data-signin>Sign in</button>`);
-  const vb = $('#visitor-banner'); if (vb) vb.hidden = !ctx.visitor;
+  const vb = $('#visitor-banner'); if (vb) { vb.hidden = !ctx.visitor; const vr = vb.querySelector('[data-reset-preview]'); if (vr) vr.hidden = !(ctx.be && ctx.be.isPreview); }
   const tabs = [['#/', 'Feed', '⌂', /^\/?$/], ['#/browse', 'Browse', '☰', /^\/browse/], ['#/map', 'Map', '◎', /^\/map/], ['live/', 'Live', '◉', /^$/], ['#/board', 'Board', '✉', /^\/board/], ['#/account', 'Account', '☺', /^\/account/]];
   $('#tabbar').innerHTML = tabs.map(([h, t, i, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}"><span>${i}</span>${t}</a>`).join('')
     + (ctx.canMod ? `<a href="#/moderate" class="tab-mod ${/^\/moderate/.test(path) ? 'on' : ''}" aria-label="Moderate"><span>⚖<b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></span>Moderate</a>` : '');
@@ -327,8 +327,12 @@ document.addEventListener('submit', async (e) => {
     else if ('newBoard' in ds) { e.preventDefault(); if (!needMe()) return; const d = data(); await ctx.be.createBoardPost({ title: d.title, body: d.body }); toast('Post sent for review. Only you can see it until it’s approved.'); route(); }
     else if (ds.boardReply) { e.preventDefault(); if (!needMe()) return; await ctx.be.createBoardPost({ parent_id: ds.boardReply, body: data().body }); toast('Reply sent for review.'); route(); }
     else if ('research' in ds) { e.preventDefault(); if (!needMe()) return; const d = data();
-      const tierTag = d.tier === 'pack_dossier' ? 'Dossier' : 'Record';
-      const r = await ctx.be.requestResearch({ address: d.address, purpose: `[Pack: ${tierTag}${d.rush ? ' + Rush' : ''}] ${d.purpose || ''}`.trim().slice(0, 1000), ack: !!d.ack });
+      // The request_research RPC takes (address, purpose, ack). The new intake fields are folded into those two
+      // text columns so the existing table, RPC and Keeper's Desk list keep working unchanged.
+      const t = (k, n) => String(d[k] || '').replace(/\s+/g, ' ').trim().slice(0, n);
+      const address = [t('address', 120), t('city', 50), t('county', 50) && `${t('county', 50)} County`, t('state', 25)].filter(Boolean).join(', ');
+      const purpose = [`[Reason: ${t('reason', 40)}]`, t('bname', 100) && `[Building: ${t('bname', 100)}]`, `[Deliver to: ${t('email', 120)}]`, t('purpose', 600)].filter(Boolean).join(' ').slice(0, 1000);
+      const r = await ctx.be.requestResearch({ address, purpose, ack: !!d.ack });
       toast(`Request ${r?.reference || ''} received. We’ll email you to confirm price and turnaround.`); route(); }
     else if ('correction' in ds) { e.preventDefault(); const d = data(); if (d.website) { toast('Thank you. Your note has been sent to the curator.'); f.reset(); return; }   // honeypot
       const hit = ctx.feed.catalog.find((x) => x.name === d.page);

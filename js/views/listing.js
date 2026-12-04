@@ -120,14 +120,12 @@ function missingFilePanel(l) {
 }
 
 function lockedPanel(ctx, l, counts, signedIn) {
-  const n = Object.values(counts).reduce((a, b) => a + b, 0);
-  const inc = [['Full story, history and timeline'], ['Citations and sources'], ['Full lore'], l.hasStoryFields && ['Ownership chain and Strong Story notes'],
-    [`Community archive: ${n ? [counts.photo && plural(counts.photo, 'photo'), counts.lore && plural(counts.lore, 'lore story', 'lore stories'), counts.info && plural(counts.info, 'added fact'), counts.link && plural(counts.link, 'link')].filter(Boolean).join(', ') : 'all approved photos, docs and stories'}`],
-    l.dossier && ['The dossier']].filter(Boolean);
   return html`<section class="locked" id="file"><div class="lock-fade" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <div class="lock-card"><div class="lock-ic" aria-hidden="true">🔒</div><h2>Unlock the full file</h2>
-    <p class="price-line">One time · yours permanently on this account, on every device</p>
-    <ul class="incl">${inc.map(([t]) => html`<li>${t}</li>`)}</ul>
+  <div class="lock-card dossier-lock"><div class="lock-ic" aria-hidden="true">🔒</div><h2>Full Dossier Locked · Members Only</h2>
+    <p class="price-line">What the full file holds:</p>
+    <ul class="incl">${['Complete deed & ownership thread', 'Documented incidents & local lore notes', 'Dark-history grading breakdown', 'Verified public source citations'].map((t) => html`<li>${t}</li>`)}</ul>
+    <p>${signedIn ? html`<a class="btn big" href="#/patronage">Sign In or Join Patronage to Read Full File</a>` : html`<button class="btn big" type="button" data-signin>Sign In or Join Patronage to Read Full File</button>`}</p>
+    <p class="small muted">Or unlock just this file, one time:</p>
     ${pendingReq(ctx, l) || html`<div class="unlock-cta"><a class="btn big" href="#/unlock/${encodeURIComponent(l.id)}" data-unlock-link>Unlock this file · ${unlockPrice(ctx)}</a>${trialNote()}</div>`}
     ${ctx.membership && !isTrial() ? html`<p class="small muted member-line">${TIER_LABEL[viewerTier(ctx.membership)]}.</p>`
       : html`<p class="small muted member-line">${membersLine(l.id)}</p>`}

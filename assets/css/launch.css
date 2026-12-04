@@ -62,3 +62,33 @@
 .an-tbl td:not(:first-child),.an-tbl th:not(:first-child){text-align:right}
 .an-chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid var(--line2);border-radius:3px;font-size:.85rem}
 .an-chip b{color:#ecdcb6}
+
+/* ---------- Visitor preview banner, dossier-locked callout, commission form (t349u) ---------- */
+.visitor-banner{background:#121211;border-bottom:1px solid #8d2012;color:#e8e2d6;font-family:var(--sans)}
+.vb-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;padding:10px 14px 8px;max-width:1100px;margin:0 auto;text-align:left}
+.vb-copy{flex:1 1 360px;min-width:0}
+.vb-title{display:block;font:400 1rem var(--th-display);letter-spacing:.05em;color:#fff}
+.vb-body{display:block;font-size:.85rem;line-height:1.45;color:#d9d5cc;margin-top:2px}
+.vb-cta{flex:0 0 auto;white-space:nowrap}
+.vb-admin{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px;padding:4px 14px 6px;border-top:1px dashed #3a3836;max-width:1100px;margin:0 auto;font-size:.72rem}
+.vb-admin-label{font:400 .66rem var(--th-sc);letter-spacing:.14em;text-transform:uppercase;color:#8a867e;margin-right:auto}
+.vb-ctl{font:inherit;font-size:.72rem;color:#b9b5ac;background:transparent;border:1px solid #4a4743;border-radius:3px;padding:2px 9px;cursor:pointer;min-height:26px}
+.vb-ctl:hover,.vb-ctl:focus-visible{color:#fff;border-color:#d9d5cc}
+.vb-ctl[hidden]{display:none}
+.preview-banner .link[data-reset-preview]{font-size:.72rem;border:1px solid #4a4743;border-radius:3px;padding:1px 8px;text-decoration:none}
+@media (max-width:959.98px){.vb-ctl{min-height:44px;padding:4px 12px}.vb-cta{min-height:44px}.vb-admin{justify-content:flex-start}.preview-banner .link[data-reset-preview]{min-height:44px}}
+.dossier-lock .incl{display:block;list-style:none;padding:0;margin:8px auto 14px;max-width:34em;text-align:left}
+.dossier-lock .incl li{position:relative;padding-left:1.4em;margin:6px 0}
+.dossier-lock .incl li::before{content:"✦";position:absolute;left:0;color:#8f6a33;font-size:.75rem;top:.2em}
+.dossier-lock>p>.btn.big{white-space:normal}
+.rf-row{display:grid;gap:10px;grid-template-columns:1.2fr 1fr .7fr}
+@media (max-width:560px){.rf-row{grid-template-columns:1fr}}
+.rf-form .req{color:#e2414c}
+.rf-included{list-style:none;margin:0 0 12px;padding:0}
+.rf-included li{margin:0 0 10px;padding-left:1.3em;position:relative;color:var(--parch)}
+.rf-included li::before{content:"✦";position:absolute;left:0;color:#8f6a33;font-size:.75rem;top:.25em}
+.rf-included li b{display:block;font-family:var(--th-sc);font-weight:400;color:#fff}
+.rf-included li span{display:block}
+.rf-scope{border-left:3px solid #8d2012;padding:2px 0 2px 10px;margin:0 0 18px;color:var(--parch)}
+.rf-policy a{text-decoration:underline}
+.pt-scope{font-style:italic}
