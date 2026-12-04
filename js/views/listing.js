@@ -7,6 +7,7 @@ import { isPrivateHome, publicAreaLabel } from '../privacy.js';
 import { isSaved } from '../reveals.js';
 import { isUnwritten, unwrittenCard } from '../unwritten.js';
 import { loadDossierIndex, dossierEntry } from '../dossiers.js';
+import { loadAlbums, albumForDossier } from '../albums.js';
 import { loadVisited, visitFor } from '../visited.js';
 import { bookShell, bookCover, pageHead, folio, rule, wordmark, statusSeal, scrollShell } from '../tome.js';
 import { staffScrollButton, staffScrollEntry } from './scroll-edit.js';
@@ -305,7 +306,7 @@ export async function listing(ctx, q, id) {
   const mapLink = l.lat != null ? `#/map?focus=${enc}` : '';
   const orig = publicUrl(l.url);
   const onShelf = isArchiveShelf(l);
-  await Promise.all([loadDossierIndex(), loadVisited()]);
+  await Promise.all([loadDossierIndex(), loadVisited(), loadAlbums()]);
   const dz = dossierEntry(l.id);
   const vis = visitFor(l.id);
   const fileBtn = (full || (vis && canOpen)) ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
@@ -329,6 +330,7 @@ export async function listing(ctx, q, id) {
   <div class="book-quick">
     <button class="btn" type="button" data-capture-place="${enc}">Add photo or info</button>
     ${dz ? html`<a class="btn" href="#/dossier/${enc}">Research dossier</a>` : ''}
+    ${dz && !isPrivateHome(l) && albumForDossier(l.id) ? html`<a class="btn" href="#/album/${albumForDossier(l.id).slug}">Photo album</a>` : ''}
     ${full || vis ? html`<a class="btn" href="#/l/${enc}?at=file">${full ? (unlocked ? 'Your full file' : 'Full file (moderator)') : 'The sealed scroll'} ↓</a>` : isArchiveShelf(l) ? '' : canOpen ? html`<a class="btn" href="#/l/${enc}?at=file">Your full file ↓</a>` : html`<a class="btn" href="#/unlock/${enc}" data-unlock-link>Unlock full file · ${unlockPrice(ctx)}</a>`}
     ${isArchiveShelf(l) ? '' : html`<a class="btn ghost" href="${findListingUrl(l)}" target="_blank" rel="noopener">Find listing</a>`}
     ${orig ? html`<a class="btn ghost" href="${orig}" target="_blank" rel="noopener nofollow">Original listing ↗</a>` : ''}
