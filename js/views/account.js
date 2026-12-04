@@ -14,7 +14,7 @@ import { modDeskCard, unlockPrice, standardPrice, monthlyUnlockPrice, lifetimeUn
 // Plan shown as a plain fact. The "Lifetime" badge appears HERE ONLY (the member's own
 // account page), never next to comments, board posts or listings.
 function planBlock(ctx) {
-  if (ctx.adminBypass) return html`<p><b>Full access.</b> Every scroll, book and dossier opens on this account, with no checkout.</p>`;
+  if (ctx.adminBypass) return html`<p><b>Full access.</b> Every scroll, book and dossier opens on this account, with no checkout. <a href="#/staff-scroll">Add to a Scroll</a></p>`;
   const m = ctx.membership, mock = m?.mock ? ' (example checkout, no real payment)' : '';
   if (m?.plan === 'lifetime') return html`<p><span class="plan-badge">Lifetime</span> since ${fmtDate(m.purchased_at)}</p>
     <p class="small muted">Paid ${money(m.amount)} one time${mock} · ${m.payment_ref}. It never expires.</p>`;

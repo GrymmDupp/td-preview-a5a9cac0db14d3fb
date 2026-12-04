@@ -1,0 +1,39 @@
+/* Staff Scroll editor + type-to-search place picker (t391u). Staff-only entry
+   points are hidden from the public UI; the picker also replaces the long
+   native <select> on Submit forms so Archive places can be found by name. */
+
+/* ---- type-to-search ---- */
+.td-pp{position:relative}
+.td-pp-locked{background:var(--panel2);border:1px solid var(--gold);border-radius:var(--r);padding:12px 14px;margin:0 0 14px}
+.td-pp-locked p{margin:0 0 .35em}
+.td-pp-locked p:last-child{margin:0}
+.td-pp-chosen{margin:.45em 0 0;color:var(--parch);font-size:.9rem}
+.td-pp-list{position:absolute;left:0;right:0;z-index:8;margin:4px 0 0;max-height:min(60vh,420px);overflow:auto;background:#120e0f;border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 12px 30px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch}
+.td-pp-head,.td-pp-empty{margin:0;padding:10px 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.td-pp-empty{text-transform:none;letter-spacing:0;font-size:.88rem}
+.td-pp-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--bone);text-align:left;padding:12px 14px;min-height:44px;cursor:pointer;border-radius:0;font:inherit}
+.td-pp-item:last-child{border-bottom:0}
+.td-pp-item:hover,.td-pp-item.on{background:var(--panel2)}
+.td-pp-name{font-family:var(--serif);font-size:1.05rem}
+.td-pp-sub{color:var(--muted);font-size:.82rem}
+.td-pp-tag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+
+/* ---- staff editor page ---- */
+.se-page{max-width:760px;margin:0 auto;padding:8px 0 40px}
+.se-head .se-kicker{font-family:var(--display);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 .4em}
+.se-walked{color:var(--gold);font-family:var(--serif)}
+.se-form textarea{min-height:5.5em;line-height:1.5}
+.se-more{margin:8px 0 16px;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;background:var(--panel)}
+.se-more summary{cursor:pointer;font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--parch);padding:6px 0;list-style:none}
+.se-more summary::-webkit-details-marker{display:none}
+.se-more[open] summary{margin-bottom:8px;color:var(--gold)}
+.se-saved{background:#1a2a14;border:1px solid #4e7a3d;color:#cfe3c4;border-radius:var(--r);padding:10px 12px}
+.se-note{background:var(--panel2);border:1px solid var(--gold);color:var(--parch);border-radius:var(--r);padding:10px 12px}
+.se-actions{margin-top:8px}
+.se-status{color:var(--warn)}
+
+/* staff entry on a listing: obvious, but only rendered for staff */
+.staff-scroll-entry{margin:10px 0 14px;padding:12px 14px;background:linear-gradient(180deg,rgba(201,162,39,.12),rgba(18,14,15,.2));border:1px solid var(--gold);border-radius:var(--r)}
+.staff-scroll-entry .btn{margin:0 8px 6px 0}
+.staff-scroll-entry .muted{display:block}
+.sc-btns .bk-btn.staff{border-color:var(--gold);color:var(--gold);background:rgba(201,162,39,.12)}

@@ -19,6 +19,7 @@ import { initAnalytics, track, routeName, analyticsOn, analyticsBlocked, setAnal
 import { syncStart } from './sync.js';
 import { account } from './views/account.js';
 import { contribute } from './views/contribute.js';
+import { scrollEdit, wireScrollEdit } from './views/scroll-edit.js';
 import { moderation, modBadgeTotal } from './views/moderation.js';
 import { exportSuggestions } from './views/admin_panels.js';
 import { rules, about, DISCLAIMER } from './views/pages.js';
@@ -35,6 +36,7 @@ import { bootCapture, startCaptureForPlace, flushQueue } from './capture.js';
 import { setFieldCovers } from './field-covers.js';
 import { isPrivateHome } from './privacy.js';
 import { initCommunityPhotos } from './community-photos.js';
+import { wirePlacePickers, rememberViewed } from './places.js';
 import * as Passport from './passport.js';
 import { bootPrefs, maybeOpenWelcome, bindPrefsForm, readPrefsForm, savePrefs, onPrefsChange } from './prefs.js';
 
@@ -45,7 +47,7 @@ const ROUTES = [
   [/^\/?$/, home, 'Listings'], [/^\/browse$/, browse, 'Browse'], [/^\/l\/(.+)$/, listing, null], [/^\/map$/, mapView, 'Map'],
   [/^\/board$/, board, 'Community board'], [/^\/unlock\/(.+)$/, unlock, 'Unlock the full file'], [/^\/patronage$/, patronage, 'Patronage'], [/^\/membership$/, patronage, 'Patronage'], [/^\/lifetime$/, patronage, 'Patronage'],
   [/^\/terms$/, terms, 'Terms of Service'], [/^\/privacy$/, privacy, 'Privacy Policy'], [/^\/refunds$/, refunds, 'Refund Policy'], [/^\/stories$/, stories, 'Stories & Corrections'], [/^\/account$/, account, 'Account'],
-  [/^\/contribute$/, contribute, 'Submit'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/moderate$/, moderation, 'Moderation'],
+  [/^\/contribute$/, contribute, 'Submit'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/staff-scroll$/, scrollEdit, 'Add to a Scroll'], [/^\/staff-scroll\/(.+)$/, scrollEdit, 'Add to this Scroll'], [/^\/moderate$/, moderation, 'Moderation'],
   [/^\/packs$/, packs, 'Dossier Packs'], [/^\/archive$/, archive, 'The Archive'],
   [/^\/heritage$/, heritage, 'Heritage Homes'],
   [/^\/research$/, research, 'Commission a Research File'],
@@ -177,7 +179,9 @@ async function route() {
       let paid = false; try { paid = !!l && sessionStorage.getItem('td-paid') === l.id; if (paid) sessionStorage.removeItem('td-paid'); } catch { /* ignore */ }
       mountTomes(main, { openScroll: !!(q.get('unlocked') || q.get('at') === 'file'), paid });
       afterRender(main, { path }); syncRm(); syncFx(); syncSound(); syncRadio(); syncHaptics(); wirePrefs(main);
-      if (l) keepBook(l);
+      wirePlacePickers(main, ctx);
+      wireScrollEdit(main, ctx, { toast, route });
+      if (l) { keepBook(l); rememberViewed(l.id); }
       track('view', routeName(path)); if (l) track('listing_open', l.id); if (view === patronage) track('pricing_view', 'patronage'); if (view === unlock) track('pricing_view', 'unlock-page');
       window.TD_ATMO_SYNC?.();
       if (view === moderation) { const h = document.querySelector('.site-head'); if (h) document.documentElement.style.setProperty('--head-h', Math.round(h.getBoundingClientRect().height) + 'px'); main.querySelector('.mod-tab.on')?.scrollIntoView({ inline: 'center', block: 'nearest' }); }

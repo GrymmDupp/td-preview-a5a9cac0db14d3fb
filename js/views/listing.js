@@ -9,6 +9,7 @@ import { isUnwritten, unwrittenCard } from '../unwritten.js';
 import { loadDossierIndex, dossierEntry } from '../dossiers.js';
 import { loadVisited, visitFor } from '../visited.js';
 import { bookShell, bookCover, pageHead, folio, rule, wordmark, statusSeal, scrollShell } from '../tome.js';
+import { staffScrollButton, staffScrollEntry } from './scroll-edit.js';
 import { fieldReportsHtml } from '../field-covers.js';
 import { communityGalleryHtml } from '../community-photos.js';
 
@@ -68,7 +69,7 @@ function scrollItem(s) {
   if (s.kind === 'link') { const u = publicUrl(P.url); return `<div class="line sc-item"><b>Link:</b> ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(P.label || host(u))}</a>` : esc(P.label || 'link (listing portal page, not linked)')}${P.why ? ` · ${esc(P.why)}` : ''}<br>${by}</div>`; }
   return '';
 }
-function fullFileContent(l, f, unlocked, vis) {
+function fullFileContent(l, f, unlocked, vis, staff) {
   const sf = Object.entries(f.storyFields || {}).filter(([, v]) => v);
   const src = sourceLinks(l, f);
   const story = String(f.story || '').split(/\n{2,}|\n/).filter(Boolean);
@@ -93,7 +94,7 @@ function fullFileContent(l, f, unlocked, vis) {
     <h3 class="line">Community archive</h3>${(f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).length ? (f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).map(scrollItem).join('') : '<p class="line sc-empty">No approved submissions yet.</p>'}
     <h3 class="line">Dossier</h3>${typeof f.dossier === 'string' && f.dossier ? lines(f.dossier) + (dossierEntry(l.id) ? `<p class="line"><a href="#/dossier/${encodeURIComponent(l.id)}">Open the research dossier</a></p>` : '') : f.dossier ? '<p class="line">A research dossier exists for this file.</p><p class="line sc-small">The dossier text is being prepared for members. Internal scoring and listing numbers are never included.</p>' : '<p class="line sc-empty">No dossier for this file yet.</p>'}
     <p class="line sc-note">View from public ground only. Many of these places are occupied homes; never trespass or contact the owners or occupants.</p>
-    <div class="line sc-btns"><a class="bk-btn gold" href="#/contribute?listing=${encodeURIComponent(l.id)}">Add to this file</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div>
+    <div class="line sc-btns">${staff ? staffScrollButton(l.id, { className: 'bk-btn gold staff', label: 'Add to this Scroll' }) : ''}<a class="bk-btn gold" href="#/contribute?listing=${encodeURIComponent(l.id)}">Add to this file</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div>
     <div class="line sc-sign">${sealFor(l, 96)}</div>
   </div>`;
 }
@@ -132,10 +133,11 @@ function fileIntro(unlocked, vis) {
   const how = vis ? 'A seal from our own steps. Break it to unroll the file.' : 'It comes sealed. Break the seal to unroll it.';
   return `<div class="scroll-intro"><h2>The full file</h2>${note}<p class="paid-note">${paid}</p><p class="small">${how}</p></div>`;
 }
-function fullFile(l, f, unlocked, vis) {
+function fullFile(l, f, unlocked, vis, staff) {
   return html`<section class="full-file full-file-wrap${vis ? ' is-visited' : ''}" id="file">
     ${raw(fileIntro(unlocked, vis))}
-    ${raw(scrollShell({ id: l.id, kind: 'file', name: l.name, content: fullFileContent(l, f, unlocked, vis), hint: vis ? 'Tap the seal to unroll' : 'Tap the seal to open your file', visited: vis || undefined }))}
+    ${staff ? raw(staffScrollEntry(l.id)) : ''}
+    ${raw(scrollShell({ id: l.id, kind: 'file', name: l.name, content: fullFileContent(l, f, unlocked, vis, staff), hint: vis ? 'Tap the seal to unroll' : 'Tap the seal to open your file', visited: vis || undefined }))}
   </section>`;
 }
 function visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) {
@@ -145,6 +147,7 @@ function visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) {
     : `<div class="scroll-intro"><h2>The full file</h2><p class="walked-note">${walkedLine(vis)}</p><p class="small">It comes sealed.</p></div>`;
   return html`<section class="full-file full-file-wrap is-visited" id="file">
     ${raw(intro)}
+    ${ctx.canMod ? raw(staffScrollEntry(l.id)) : ''}
     ${raw(scrollShell({ id: l.id, kind: 'file', name: l.name, content, locked: !canOpen, lockedNote: 'Still sealed', hint: canOpen ? 'Tap the seal to unroll' : 'Sealed', visited: vis }))}
   </section>${canOpen ? '' : lockedPanel(ctx, l, counts, signedIn)}`;
 }
@@ -162,10 +165,11 @@ function pendingReq(ctx, l) {
   return null;
 }
 
-function missingFilePanel(l) {
+function missingFilePanel(l, staff) {
   return html`<section class="locked" id="file"><div class="lock-card"><h2>The full file couldn’t be opened</h2>
     <p>This file should be open on your account, but it didn’t load. Close and reopen the app so it picks up the latest version, then try again.</p>
-    <p><a class="btn" href="#/l/${encodeURIComponent(l.id)}">Try again</a></p></div></section>`;
+    <p><a class="btn" href="#/l/${encodeURIComponent(l.id)}">Try again</a></p>
+    ${staff ? raw(staffScrollEntry(l.id)) : ''}</div></section>`;
 }
 
 function lockedPanel(ctx, l, counts, signedIn) {
@@ -350,7 +354,7 @@ export async function listing(ctx, q, id) {
 
   <div class="with-side detail">
   <div class="detail-main">
-    ${full ? fullFile(l, full, unlocked, vis) : vis ? visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) : isArchiveShelf(l) ? '' : canOpen ? missingFilePanel(l) : lockedPanel(ctx, l, counts, signedIn)}
+    ${full ? fullFile(l, full, unlocked, vis, ctx.canMod) : vis ? visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) : isArchiveShelf(l) ? '' : canOpen ? missingFilePanel(l, ctx.canMod) : lockedPanel(ctx, l, counts, signedIn)}
 
     ${reports?.length && !isPrivateHome(l) ? raw(fieldReportsHtml(reports)) : (reports?.length ? html`<section class="td-fr" id="field-reports"><h2>Field reports</h2><p class="muted small">Field notes for this private home are in the full file, so the house is not shown on the public card.</p></section>` : '')}
 
@@ -368,6 +372,7 @@ export async function listing(ctx, q, id) {
   </div>
   <aside class="sidebar">
     <section class="box warn"><h4>Before you visit</h4>${isArchiveShelf(l) ? html`<p>This place is <b>not for sale</b>, and it may be someone’s home. ${l.roadOnly ? 'View it from the public road only. ' : 'View from public ground only. '}Never trespass, and don’t contact owners or occupants about the history. We are a public-interest archive, not a broker.</p>` : html`<p>This is a public-interest archive, not a real-estate broker. Many of these places are <b>occupied homes</b>. View from public ground only, never trespass, and don’t contact owners or occupants about the history. To ask about buying, <a href="${findListingUrl(l)}" target="_blank" rel="noopener">find the current listing</a>${orig ? html` or open the <a href="${orig}" target="_blank" rel="noopener nofollow">original listing</a>` : ''}.</p>`}</section>
+    ${ctx.canMod ? raw(staffScrollEntry(l.id)) : ''}
     <section class="box"><h4>Submit to this file</h4>
       <p><button class="btn" type="button" data-capture-place="${l.id}">Add photo or info</button></p>
       <p class="small muted">One photo or a short note, sent for review. Or use the longer forms below.</p>

@@ -125,7 +125,7 @@ export async function moderation(ctx, q) {
     ${counts.payments || counts.notes ? html`<p class="small muted">${[counts.payments ? `${counts.payments} payment ${counts.payments === 1 ? 'request' : 'requests'} to match` : '', counts.notes ? `${counts.notes} on the desk-notes tab` : ''].filter(Boolean).join(' · ')}</p>` : ''}
     <p class="muted small">Nothing is public until it’s approved here. Check each item against the <a href="#/rules">community rules</a>: public record or first-hand, no living private people, no trespass, rights confirmed for photos.</p>
     ${ctx.be.isPreview ? html`<button class="btn sm ghost" data-preview-mod="0">Stop acting as moderator</button>` : ''}
-    <p class="small mod-links"><a href="#/account">Account</a>${MASTER_SHEET_STAGING_URL ? html` · <a href="${MASTER_SHEET_STAGING_URL}" target="_blank" rel="noopener">Scout Staging sheet ↗</a>` : ''}</p></div>
+    <p class="small mod-links"><a href="#/account">Account</a> · <a href="#/staff-scroll">Add to a Scroll</a>${MASTER_SHEET_STAGING_URL ? html` · <a href="${MASTER_SHEET_STAGING_URL}" target="_blank" rel="noopener">Scout Staging sheet ↗</a>` : ''}</p></div>
   <nav class="mod-tabs" aria-label="Moderation sections">${visible.map(([k, t]) => html`<a class="mod-tab ${k === tab ? 'on' : ''} ${counts[k] ? 'has' : ''}" href="#/moderate?tab=${k}" ${k === tab ? 'aria-current="page"' : ''}>${t}${k !== 'stats' ? html` <span class="mod-n">${counts[k] || 0}</span>` : ''}</a>`)}</nav>
   <section class="mod-pane" aria-live="polite"><h2 class="mod-h">${visible.find(([k]) => k === tab)[1]}${tab !== 'stats' ? html` <small>${counts[tab] || 0}</small>` : ''}</h2>${body}</section>
   </div>`;

@@ -54,6 +54,7 @@ export function fullFromRow(row, listing) {
     storyFields: { architecturalNotes: sf.architectural_notes, vacancyYears: sf.vacancy_years, failureReason: sf.failure_reason, significanceNote: sf.significance },
     sources: Array.isArray(row.sources) ? row.sources : [], references: [],
     dossier: row.dossier_md || !!listing?.dossier,
+    dossier_md: row.dossier_md || '',
   };
 }
 

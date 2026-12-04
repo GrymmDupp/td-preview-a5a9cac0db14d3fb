@@ -281,6 +281,24 @@ export class SupabaseBackend {
       .eq('listing_id', listingId).eq('status', 'approved').order('created_at', { ascending: false })));
     return { ...fullFromRow(f, feed.byId.get(listingId)), community };
   }
+  // Staff only (RPC enforces is_admin() or is_moderator()). Upserts listing_full, including Archive ids.
+  async saveFullFile(listingId, fields) {
+    this.need();
+    const f = this.ok(await this.sb.rpc('staff_upsert_listing_full', {
+      p_listing_id: listingId,
+      p_story: fields.story ?? '',
+      p_history: fields.history ?? '',
+      p_timeline: fields.timeline ?? [],
+      p_lore: fields.lore ?? '',
+      p_citations: fields.citations ?? '',
+      p_sources: fields.sources ?? [],
+      p_ownership_chain: fields.ownership_chain ?? '',
+      p_story_fields: fields.story_fields ?? {},
+      p_dossier_md: fields.dossier_md ?? '',
+    }));
+    if (!f) throw new Error('The Scroll was not saved.');
+    return fullFromRow(f, feed.byId.get(listingId));
+  }
   async fileCounts(listingId) { return this.ok(await this.sb.rpc('file_counts', { lid: listingId })); }
   async samplePhotos(listingId) {
     return this._withUrls(await this._okAuthor(() => this.sb.from('submissions').select(`*, ${this._author('submissions')}`)

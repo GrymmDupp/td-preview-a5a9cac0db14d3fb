@@ -142,8 +142,37 @@ export class LocalBackend {
   approvedFor(listingId) { return this.db.submissions.filter((s) => s.listing_id === listingId && s.status === 'approved'); }
   async getFullFile(listingId) {
     if (!(await this.hasUnlock(listingId)) && !this.isMod()) return null;
-    const f = feed.fullLocal.get(listingId); if (!f) return null;
+    let f = feed.fullLocal.get(listingId);
+    if (!f && this.db.fullFiles?.[listingId]) {
+      const { fullFromRow } = await import('../feed.js');
+      f = fullFromRow(this.db.fullFiles[listingId], feed.byId.get(listingId));
+      feed.fullLocal.set(listingId, f);
+    }
+    if (!f) return null;
     return { ...f, community: this.approvedFor(listingId).map((s) => this.withAuthor(s)).sort((a, b) => b.created_at.localeCompare(a.created_at)) };
+  }
+  async saveFullFile(listingId, fields) {
+    if (!this.isMod()) throw new Error('Staff only');
+    if (!listingId) throw new Error('Choose a place');
+    const row = {
+      listing_id: listingId,
+      story: fields.story ?? '',
+      history: fields.history ?? '',
+      timeline: fields.timeline ?? [],
+      lore: fields.lore ?? '',
+      citations: fields.citations ?? '',
+      sources: fields.sources ?? [],
+      ownership_chain: fields.ownership_chain ?? '',
+      story_fields: fields.story_fields ?? {},
+      dossier_md: fields.dossier_md ?? '',
+    };
+    const { fullFromRow } = await import('../feed.js');
+    const f = fullFromRow(row, feed.byId.get(listingId));
+    feed.fullLocal.set(listingId, f);
+    this.db.fullFiles = this.db.fullFiles || {};
+    this.db.fullFiles[listingId] = row;
+    this.save();
+    return f;
   }
   async fileCounts(listingId) {
     const c = { photo: 0, lore: 0, info: 0, link: 0 }; for (const s of this.approvedFor(listingId)) c[s.kind] = (c[s.kind] || 0) + 1; return c;
