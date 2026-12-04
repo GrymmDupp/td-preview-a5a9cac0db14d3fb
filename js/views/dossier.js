@@ -6,6 +6,7 @@ import { html, raw, esc, safeUrl, fmtDate } from '../util.js';
 import { loadDossierIndex, dossierEntry } from '../dossiers.js';
 import { fieldReportsHtml } from '../field-covers.js';
 import { loadAlbums, albumForDossier } from '../albums.js';
+import { communityGalleryHtml } from '../community-photos.js';
 
 const ext = (u, t) => { const s = safeUrl(u || ''); return s ? html`<a href="${s}" target="_blank" rel="noopener nofollow">${t}</a>` : t; };
 const credit = (g) => html`${g.author ? html`${g.author} · ` : ''}${ext(g.license_url, g.license)} · ${ext(g.source_url, g.origin || 'source')}`;
@@ -52,6 +53,7 @@ export async function dossier(ctx, q, id) {
   let d = null, err = '';
   if (ctx.me && ctx.be.getDossier) { try { d = await ctx.be.getDossier(id); } catch (x) { err = x.message; } }
   const reports = d && ctx.be.listFieldReports ? await ctx.be.listFieldReports(id).catch(() => []) : [];
+  const cph = l && ctx.be.listCommunityPhotos ? await ctx.be.listCommunityPhotos(id).catch(() => null) : null;
   document.title = `${e.name} · Dossier · ${ctx.config.siteName}`;
   return html`<nav class="crumbs"><a href="#/archive">The Archive</a> › ${l ? html`<a href="#/l/${encodeURIComponent(id)}">${l.name}</a> › ` : ''}Dossier</nav>
   <article class="dossier">
@@ -60,6 +62,7 @@ export async function dossier(ctx, q, id) {
     ${alb ? html`<p class="small"><a href="#/album/${alb.slug}">More photos from ${alb.name} →</a></p>` : ''}
     ${d ? body(d) : gate(ctx, e)}
     ${d && reports.length ? raw(fieldReportsHtml(reports)) : ''}
+    ${l && ctx.be.listCommunityPhotos ? raw(communityGalleryHtml(l, cph)) : ''}
     ${err ? html`<p class="small muted">Couldn't load the dossier: ${err}</p>` : ''}
   </article>`;
 }

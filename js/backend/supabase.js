@@ -353,6 +353,43 @@ export class SupabaseBackend {
     return this.ok(await this.sb.from('submissions').select('*').eq('author_id', this.uid).order('created_at', { ascending: false }));
   }
 
+  // ---- Community photos (kind 'community_photo'): public once approved, no unlock needed, never a location.
+  async _signPaths(rows) {
+    const paths = rows.map((r) => r.storage_path).filter(Boolean);
+    if (!paths.length) return rows;
+    const { data } = await this.sb.storage.from(BUCKET).createSignedUrls(paths, 3600);
+    const m = new Map((data || []).map((x) => [x.path, x.signedUrl]));
+    return rows.map((r) => ({ ...r, src: m.get(r.storage_path) || '' }));
+  }
+  async listCommunityPhotos(lid) {
+    if (!lid) return { approved: [], mine: [] };
+    const r = await this.sb.rpc('community_photos', { lid });
+    const approved = r.error ? [] : await this._signPaths(r.data || []);
+    let mine = [];
+    if (this.uid) {
+      const q = await this.sb.from('submissions').select('id, payload, storage_path, status, mod_note, created_at')
+        .eq('author_id', this.uid).eq('kind', 'community_photo').eq('listing_id', lid).in('status', ['pending', 'rejected']).order('created_at', { ascending: false });
+      if (!q.error) mine = await this._signPaths((q.data || []).map((x) => ({ ...x, caption: x.payload?.caption, year_visited: x.payload?.year_visited, credit: 'you' })));
+    }
+    return { approved, mine };
+  }
+  async communityPhotoCounts() {
+    const r = await this.sb.rpc('community_photo_counts');
+    if (r.error) return new Map();
+    return new Map((r.data || []).map((x) => [x.listing_id, Number(x.n) || 0]));
+  }
+  async createCommunityPhoto({ listing_id, file, caption, year_visited }) {
+    this.need();
+    if (!listing_id || !file) throw new Error('Missing photo or place');
+    const path = `${this.uid}/community/${crypto.randomUUID()}.jpg`;
+    this.ok(await this.sb.storage.from(BUCKET).upload(path, file, { contentType: 'image/jpeg', upsert: false }));
+    const payload = { caption: String(caption || '').trim().slice(0, 500) };
+    if (year_visited) payload.year_visited = String(year_visited);
+    const r = await this.sb.from('submissions').insert({ kind: 'community_photo', listing_id, author_id: this.uid, payload, rights_confirmed: true, storage_path: path }).select('id').single();
+    if (r.error) { await this.sb.storage.from(BUCKET).remove([path]).catch(() => {}); throw new Error(r.error.message); }
+    return r.data;
+  }
+
   // ---- SOCIAL (a): comments. RLS: approved, or your own, or moderator.
   async listComments(listingId) {
     const rows = await this._okAuthor(() => this.sb.from('comments').select(`*, ${this._author('comments')}`).eq('listing_id', listingId)

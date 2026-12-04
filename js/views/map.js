@@ -7,6 +7,7 @@ import { applyFilters } from './browse.js';
 import { isPrivateHome, isAreaOnly, outlineRing, publicAreaLabel, radiusM as privacyRadiusM, TOWN_RADIUS_M } from '../privacy.js';
 import { mountCaptureFab } from '../capture.js';
 import { loadAlbums } from '../albums.js';
+import { communityCounts, fillMapCard } from '../community-photos.js';
 import { hasSoftFilter, listingWanted, showMoreCats, setShowMoreCats, setShowMoreArea, prefsSummary, current as prefsCurrent } from '../prefs.js';
 
 let maplibreP;
@@ -24,7 +25,7 @@ export async function mapView(ctx, q) {
     <div class="map-bar">
       <div class="chips-row tight" data-map-chips>${layers.map((k) => { const i = layerInfo(k); const n = L.filter((l) => l.layer === k && l.lat != null).length;
         return html`<button class="chip on ${n ? '' : 'dim'}" data-layer="${k}" aria-pressed="true" style="--c:${i.color}"><span class="dot"></span>${i.label}<small>${n}</small></button>`; })}</div>
-      <div class="map-tools">${hasSoftFilter() ? html`<button class="chip" data-prefs-map-more aria-pressed="false">Show more</button>` : ''}<button class="chip arch-chip ${nArch ? '' : 'dim'}" data-archive aria-pressed="${showArch ? 'true' : 'false'}" title="Places with a verified dark history that are not for sale">The Archive <small>${nArch}</small></button><button class="chip" data-albums aria-pressed="false" title="Cities with photo albums from Grymm and Gussy">Photo albums</button><button class="chip" data-tier="1" aria-pressed="false">Twisted Deeds only</button><button class="chip" data-fly="mi">Michigan</button><button class="chip" data-fly="all">All US</button></div>
+      <div class="map-tools">${hasSoftFilter() ? html`<button class="chip" data-prefs-map-more aria-pressed="false">Show more</button>` : ''}<button class="chip arch-chip ${nArch ? '' : 'dim'}" data-archive aria-pressed="${showArch ? 'true' : 'false'}" title="Places with a verified dark history that are not for sale">The Archive <small>${nArch}</small></button><button class="chip" data-albums aria-pressed="false" title="Cities with photo albums from Grymm and Gussy">Photo albums</button><button class="chip" data-tier="1" aria-pressed="false">Twisted Deeds only</button><button class="chip" data-cph-toggle aria-pressed="false" title="Only places with approved community photos">📷 Community photos</button><button class="chip" data-fly="mi">Michigan</button><button class="chip" data-fly="all">All US</button></div>
     </div>
     <div id="map" aria-label="Map of listings"></div>
     <div class="map-card" data-map-card hidden></div>
@@ -62,16 +63,19 @@ export async function mountMap(ctx, q, root) {
   let includeMore = showMoreCats() || !hasSoftFilter();
   const wanted = (l) => includeMore || listingWanted(l) || (q.get('focus') === l.id);
   const base = allBase.filter(wanted);
+  // Community photos: a small badge on pins that have approved ones. Private homes never get one (no pin).
+  const cphN = await communityCounts(ctx).catch(() => new Map());
+  const cphOf = (l) => (cphN.get(l.id) && !isPrivateHome(l) ? 1 : 0);
   // Spread pins that share coordinates so each stays tappable.
   const seen = {};
   const feats = base.map((l) => {
     const k = l.lat.toFixed(4) + ',' + l.lon.toFixed(4); const n = seen[k] = (seen[k] || 0) + 1;
     const a = n * 2.4, r = n > 1 ? 0.0009 * Math.sqrt(n) : 0;
     return { type: 'Feature', geometry: { type: 'Point', coordinates: [l.lon + r * Math.cos(a), l.lat + r * Math.sin(a)] },
-      properties: { id: l.id, layer: l.layer, color: l.layerI.color, tier: l.tier, sov: l.grade === 'sovereign' ? 1 : 0, approx: l.geo_precision === 'town' ? 1 : 0 } };
+      properties: { id: l.id, layer: l.layer, color: l.layerI.color, tier: l.tier, sov: l.grade === 'sovereign' ? 1 : 0, approx: l.geo_precision === 'town' ? 1 : 0, cph: cphOf(l) } };
   });
-  const state = { layers: new Set(feats.map((f) => f.properties.layer)), tier1: false };
-  const data = () => ({ type: 'FeatureCollection', features: feats.filter((f) => state.layers.has(f.properties.layer) && (!state.tier1 || f.properties.tier === 1)) });
+  const state = { layers: new Set(feats.map((f) => f.properties.layer)), tier1: false, cph: false };
+  const data = () => ({ type: 'FeatureCollection', features: feats.filter((f) => state.layers.has(f.properties.layer) && (!state.tier1 || f.properties.tier === 1) && (!state.cph || f.properties.cph === 1)) });
   const saved = JSON.parse(sessionStorage.getItem('td-map-view') || 'null');
   const fallbackStyle = { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { esri: { type: 'raster', tiles: [CONFIG.map.fallbackTiles], tileSize: 256, attribution: CONFIG.map.fallbackAttribution } }, layers: [{ id: 'esri', type: 'raster', source: 'esri' }] };
   let usedFallback = false;
@@ -93,6 +97,7 @@ export async function mountMap(ctx, q, root) {
       layout: { 'icon-image': sealId, 'icon-size': ['case', ['==', ['get', 'sov'], 1], 1.12, 0.95], 'icon-allow-overlap': true, 'icon-ignore-placement': true },
       paint: { 'icon-opacity': drop ? 0 : 1, 'icon-translate': drop ? [0, -34] : [0, 0], 'icon-opacity-transition': { duration: 450, delay: 0 }, 'icon-translate-transition': { duration: 700, delay: 0 } } });
     // wax seals drop in
+    map.addLayer({ id: 'cph-b', type: 'circle', source: 'l', filter: ['all', ['!', ['has', 'point_count']], ['==', ['get', 'cph'], 1]], paint: { 'circle-color': '#e8dcc4', 'circle-radius': 4.5, 'circle-stroke-color': '#1f1819', 'circle-stroke-width': 1.5, 'circle-translate': [10, -10] } });
     if (drop) setTimeout(() => { if (!map.getLayer('pt')) return; map.setPaintProperty('pt', 'icon-translate', [0, 0]); map.setPaintProperty('pt', 'icon-opacity', 1); }, 160);
     addArchiveLayers();
     if (!saved && !q.get('focus')) map.fitBounds([[-125, 24], [-66, 49.5]], { padding: 20, duration: 0 });
@@ -107,15 +112,16 @@ export async function mountMap(ctx, q, root) {
   const isArea = (l) => isAreaOnly(l);
   const areaKm = (l) => (privacyRadiusM(l) || TOWN_RADIUS_M) / 1000;
   const archData = (kind) => ({ type: 'FeatureCollection', features: arch.filter((l) => isArea(l) === (kind === 'area')).map((l) => ({ type: 'Feature', id: undefined,
-    geometry: kind === 'area' ? (outlineRing(l) ? { type: 'Polygon', coordinates: [outlineRing(l)] } : circle(l.lat, l.lon, areaKm(l))) : { type: 'Point', coordinates: [l.lon, l.lat] }, properties: { id: l.id, color: '#cfc8b8', approx: 0, tier: 0 } })) });
+    geometry: kind === 'area' ? (outlineRing(l) ? { type: 'Polygon', coordinates: [outlineRing(l)] } : circle(l.lat, l.lon, areaKm(l))) : { type: 'Point', coordinates: [l.lon, l.lat] }, properties: { id: l.id, color: '#cfc8b8', approx: 0, tier: 0, cph: isArea(l) ? 0 : cphOf(l) } })) });
   let archOn = showArch;
-  const archVis = () => { for (const id of ['arc-fill', 'arc-line', 'arc-pt']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', archOn ? 'visible' : 'none'); };
+  const archVis = () => { for (const id of ['arc-fill', 'arc-line', 'arc-pt', 'arc-cph']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', archOn ? 'visible' : 'none'); };
   const addArchiveLayers = () => {
     if (map.getSource('arc-a')) return;
     map.addSource('arc-a', { type: 'geojson', data: archData('area') }); map.addSource('arc-p', { type: 'geojson', data: archData('pin') });
     map.addLayer({ id: 'arc-fill', type: 'fill', source: 'arc-a', paint: { 'fill-color': '#cfc8b8', 'fill-opacity': 0.14 } });
     map.addLayer({ id: 'arc-line', type: 'line', source: 'arc-a', paint: { 'line-color': '#e8e2d6', 'line-width': 1.6, 'line-dasharray': [2, 2], 'line-opacity': 0.9 } });
     map.addLayer({ id: 'arc-pt', type: 'symbol', source: 'arc-p', layout: { 'icon-image': sealId, 'icon-size': 0.95, 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+    map.addLayer({ id: 'arc-cph', type: 'circle', source: 'arc-p', filter: ['==', ['get', 'cph'], 1], paint: { 'circle-color': '#e8dcc4', 'circle-radius': 4.5, 'circle-stroke-color': '#1f1819', 'circle-stroke-width': 1.5, 'circle-translate': [10, -10] } });
     archVis();
   };
   map.on('styleimagemissing', (e) => { const id = e.id || ''; if (map.hasImage(id)) return; if (!id.startsWith('seal|')) { map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) }); return; } const [, color, approx, tier] = id.split('|'); map.addImage(id, sealImage(color, approx === '1', tier === '1'), { pixelRatio: 2 }); });
@@ -137,7 +143,8 @@ export async function mountMap(ctx, q, root) {
     card.hidden = false;
     card.innerHTML = `<button class="x" aria-label="Close">×</button><div class="mc-badges">${l.shelf === 'archive' ? '<span class="badge story">From the Archive</span>' : l.tier === 1 ? '<span class="badge ddd" style="--c:#c41e32"><b>Twisted Deed</b></span>' : `<span class="badge story">Strong Story${storyLabel(l) ? `<i>${esc(storyLabel(l))}</i>` : ''}</span>`} <span class="layer" style="--c:${l.layerI.color}"><span class="dot"></span>${esc(l.layerI.label)}</span></div>
       ${(() => { const i = displayableImages(l)[0]; return i ? `<div class="mc-photo" data-ph><img src="${esc(i.src || i.url)}" alt="${esc((i.image_type === 'illustration' ? 'Illustration, not a photo: ' : '') + (i.caption || l.name))}" referrerpolicy="no-referrer" data-ph-img>${i.image_type === 'illustration' ? '<span class="ph-note mc-note"><span class="ph-type illus">Illustration, not a photo</span></span>' : ''}</div>` : ''; })()}
-      <h3>${esc(l.name)}</h3><div class="muted">${esc(l.place)}</div><div class="card-price">${l.shelf === 'archive' ? (l.status === 'Sold' ? 'Sold · in the Archive' : 'Not for sale · in the Archive') : esc(l.price) + ' · ' + esc(l.status)}</div>${isPrivateHome(l) ? '<div class="small muted">A private home: shown as ' + esc(publicAreaLabel(l) || 'an area of town') + ', not a pin.</div>' : isAreaOnly(l) && l.geo_precision === 'township' ? '<div class="small muted">Shown as the whole township, not a pin: the exact site is unknown.</div>' : ''}<p class="clamp2">${esc(truncate(l.preview?.summary || "", 180))}</p><div class="row-btns"><a class="btn sm" href="#/l/${encodeURIComponent(l.id)}">Open</a><button class="btn sm" type="button" data-capture-place="${esc(l.id)}">Add photo or info</button></div>`;
+      <h3>${esc(l.name)}</h3><div class="muted">${esc(l.place)}</div><div class="card-price">${l.shelf === 'archive' ? (l.status === 'Sold' ? 'Sold · in the Archive' : 'Not for sale · in the Archive') : esc(l.price) + ' · ' + esc(l.status)}</div>${isPrivateHome(l) ? '<div class="small muted">A private home: shown as ' + esc(publicAreaLabel(l) || 'an area of town') + ', not a pin.</div>' : isAreaOnly(l) && l.geo_precision === 'township' ? '<div class="small muted">Shown as the whole township, not a pin: the exact site is unknown.</div>' : ''}<p class="clamp2">${esc(truncate(l.preview?.summary || "", 180))}</p><div class="mc-cph" data-mc-cph></div><div class="row-btns"><a class="btn sm" href="#/l/${encodeURIComponent(l.id)}">Open</a><button class="btn sm" type="button" data-cphoto="${esc(l.id)}">Add photos</button><button class="btn sm" type="button" data-capture-place="${esc(l.id)}">Add photo or info</button></div>`;
+    fillMapCard(ctx, l, card.querySelector('[data-mc-cph]')).catch(() => {});
     root.classList.add('has-card');
     card.querySelector('.x').onclick = () => { card.hidden = true; root.classList.remove('has-card'); lantern(''); };
     lantern(l.id);
@@ -178,6 +185,13 @@ export async function mountMap(ctx, q, root) {
   const refresh = () => map.getSource('l')?.setData(data());
   root.querySelectorAll('[data-layer]').forEach((b) => b.onclick = () => { const k = b.dataset.layer; state.layers.has(k) ? state.layers.delete(k) : state.layers.add(k); b.classList.toggle('on'); b.setAttribute('aria-pressed', state.layers.has(k)); refresh(); });
   root.querySelector('[data-tier]').onclick = (e) => { state.tier1 = !state.tier1; e.currentTarget.classList.toggle('on', state.tier1); e.currentTarget.setAttribute('aria-pressed', state.tier1); refresh(); };
+  const cphBtn = root.querySelector('[data-cph-toggle]');
+  if (cphBtn) cphBtn.onclick = () => {
+    if (!cphN.size) { toast('No community photos have been approved yet. Be the first to bring one back.'); return; }
+    state.cph = !state.cph; cphBtn.classList.toggle('on', state.cph); cphBtn.setAttribute('aria-pressed', state.cph); refresh();
+    const f = state.cph ? ['==', ['get', 'cph'], 1] : null;
+    for (const id of ['arc-pt', 'arc-fill', 'arc-line']) if (map.getLayer(id)) map.setFilter(id, f);
+  };
   root.querySelector('[data-fly="mi"]').onclick = () => map.fitBounds([[-90.5, 41.6], [-82.1, 47.5]], { padding: 20 });
   root.querySelector('[data-fly="all"]').onclick = () => map.fitBounds([[-125, 24], [-66, 49.5]], { padding: 20 });
   const moreBtn = root.querySelector('[data-prefs-map-more]');
@@ -193,7 +207,7 @@ export async function mountMap(ctx, q, root) {
       const k = l.lat.toFixed(4) + ',' + l.lon.toFixed(4); const n = seen2[k] = (seen2[k] || 0) + 1;
       const a = n * 2.4, r = n > 1 ? 0.0009 * Math.sqrt(n) : 0;
       feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [l.lon + r * Math.cos(a), l.lat + r * Math.sin(a)] },
-        properties: { id: l.id, layer: l.layer, color: l.layerI.color, tier: l.tier, sov: l.grade === 'sovereign' ? 1 : 0, approx: l.geo_precision === 'town' ? 1 : 0 } });
+        properties: { id: l.id, layer: l.layer, color: l.layerI.color, tier: l.tier, sov: l.grade === 'sovereign' ? 1 : 0, approx: l.geo_precision === 'town' ? 1 : 0, cph: cphOf(l) } });
     }
     arch.length = 0; arch.push(...archAll.filter((l) => includeMore || listingWanted(l) || (q.get('focus') === l.id)));
     if (map.getSource('arc-a')) { map.getSource('arc-a').setData(archData('area')); map.getSource('arc-p').setData(archData('pin')); }

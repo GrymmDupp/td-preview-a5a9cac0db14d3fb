@@ -9,6 +9,7 @@ import { isUnwritten, unwrittenCard } from '../unwritten.js';
 import { loadDossierIndex, dossierEntry } from '../dossiers.js';
 import { bookShell, bookCover, pageHead, folio, rule, wordmark, statusSeal, scrollShell } from '../tome.js';
 import { fieldReportsHtml } from '../field-covers.js';
+import { communityGalleryHtml } from '../community-photos.js';
 
 const SIG = { landmark: 'National Historic Landmark', register: 'National Register of Historic Places', district: 'Historic district', local: 'Local record' };
 const LANE = { institution: 'Closed institution', inn: 'Inn or theater', death: 'Ordinary death', attraction: 'Failed attraction', disaster: 'Disaster', bundle: 'Business included' };
@@ -231,12 +232,13 @@ function bookFor(ctx, l, imgs, finis) {
 export async function listing(ctx, q, id) {
   const l = ctx.feed.byId.get(id);
   if (!l) return html`<div class="empty-state"><h1>Not in the archive</h1><p>This listing isn’t in the current feed. It may have sold and been retired. <a href="#/browse">Browse the listings</a> or <a href="#/archive">visit the Archive</a>.</p></div>`;
-  const [comments, samples, fullRaw, counts, reports] = await Promise.all([
+  const [comments, samples, fullRaw, counts, reports, cph] = await Promise.all([
     ctx.be.listComments(l.id).catch(() => []),
     ctx.be.samplePhotos(l.id).catch(() => []),
     ctx.be.getFullFile(l.id).catch(() => null),
     ctx.be.fileCounts(l.id).catch(() => ({ photo: 0, lore: 0, info: 0, link: 0 })),
     ctx.be.listFieldReports ? ctx.be.listFieldReports(l.id).catch(() => []) : Promise.resolve([]),
+    ctx.be.listCommunityPhotos ? ctx.be.listCommunityPhotos(l.id).catch(() => null) : Promise.resolve(null),
   ]);
   const full = ctx.visitor && !ctx.unlocks.includes(l.id) ? null : fullRaw;   // View as visitor: no staff access to sealed files
   const top = comments.filter((c) => !c.parent_id), kids = (c) => comments.filter((r) => r.parent_id === c.id);
@@ -302,6 +304,8 @@ export async function listing(ctx, q, id) {
     ${isArchiveShelf(l) ? '' : full ? fullFile(l, full, unlocked) : canOpen ? missingFilePanel(l) : lockedPanel(ctx, l, counts, signedIn)}
 
     ${reports?.length && !isPrivateHome(l) ? raw(fieldReportsHtml(reports)) : (reports?.length ? html`<section class="td-fr" id="field-reports"><h2>Field reports</h2><p class="muted small">Field notes for this private home are in the full file, so the house is not shown on the public card.</p></section>` : '')}
+
+    ${ctx.be.listCommunityPhotos ? raw(communityGalleryHtml(l, cph)) : ''}
 
     <section class="block comments" id="comments"><h2>Comments <small class="muted">${comments.length}</small></h2>
       <p class="muted small">Public discussion about this listing. Separate from submissions: to add facts, photos, lore or links to the file, use <a href="#/contribute?listing=${l.id}">Submit</a>.</p>

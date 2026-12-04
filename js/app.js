@@ -34,6 +34,7 @@ import { mountTomes, setReduceMotion } from './tome.js';
 import { bootCapture, startCaptureForPlace, flushQueue } from './capture.js';
 import { setFieldCovers } from './field-covers.js';
 import { isPrivateHome } from './privacy.js';
+import { initCommunityPhotos } from './community-photos.js';
 import * as Passport from './passport.js';
 import { bootPrefs, maybeOpenWelcome, bindPrefsForm, readPrefsForm, savePrefs, onPrefsChange } from './prefs.js';
 
@@ -409,6 +410,7 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   initRadio({ soundOn }); initWorld();
   fetch('s/ids.json').then((r) => r.ok ? r.json() : []).then((a) => { shareIds = new Set(a); }).catch(() => {});
   initReveals({ toast, refresh: async () => { await refreshCtx(); await route(); } });
+  initCommunityPhotos({ getCtx: () => ctx, rerender: () => route(), toast });
   $('#disclaimer').textContent = DISCLAIMER;
   try { await loadFeed(); } catch (e) { $('#main').innerHTML = torn({ detail: `Listings unavailable: ${esc(e.message)}`, back: '#/', backText: 'Try again' }); return; }
   ctx.be = await getBackend();

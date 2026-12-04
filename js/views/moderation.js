@@ -1,5 +1,6 @@
 import { html, ago, esc } from '../util.js';
 import { authorName } from '../components.js';
+import { isPrivateHome } from '../privacy.js';
 import { researchModSection } from './research.js';
 import { MASTER_SHEET_STAGING_URL } from '../config.js';
 import { analyticsPanel, correctionsPanel, suggestionsPanel, prefsDemandPanel } from './admin_panels.js';
@@ -80,9 +81,10 @@ export async function moderation(ctx, q) {
     ${table === 'submissions' && (row.field_capture || row.payload?.capture) ? html`<input type="hidden" name="field_capture" value="1">${row.payload?.priv ? html`<input type="hidden" name="field_priv" value="1">` : ''}` : ''}
     ${table === 'submissions' && row.kind === 'photo' ? html`<label class="check small"><input type="checkbox" name="is_sample" ${((row.field_capture || row.payload?.capture) && !row.payload?.priv) ? 'checked' : ''}> <span>Also show as a free-preview sample photo</span></label>` : ''}
     <button class="btn ok mod-big" name="d" value="approved">Approve</button><button class="btn ghost mod-big mod-no" name="d" value="rejected">Reject</button></form>`;
-  const subCard = (s) => html`<div class="mod-item"><div class="post-meta"><span class="kind">${isField(s) ? 'field ' + s.kind : s.kind}</span> ${authorName(s.author)} · ${s.listing_id ? lk(s.listing_id) : (s.payload?.new_place || s.payload?.newPlace || s.payload?.place_name ? html`<span>New place: ${s.payload?.place_name || 'unnamed'}</span>` : html`<span class="muted">No listing</span>`)} · ${ago(s.created_at)}</div>
+  const subCard = (s) => html`<div class="mod-item"><div class="post-meta"><span class="kind">${isField(s) ? 'field ' + s.kind : s.kind.replace('_', ' ')}</span> ${authorName(s.author)} · ${s.listing_id ? lk(s.listing_id) : (s.payload?.new_place || s.payload?.newPlace || s.payload?.place_name ? html`<span>New place: ${s.payload?.place_name || 'unnamed'}</span>` : html`<span class="muted">No listing</span>`)} · ${ago(s.created_at)}</div>
     ${s.payload?.data_url ? html`<a class="mod-img-link" href="${s.payload.data_url}" target="_blank" rel="noopener"><img class="mod-img" src="${s.payload.data_url}" alt="Submitted photo (tap to enlarge)"></a>` : ''}
     ${isField(s) ? captureFacts(s) : html`<dl class="facts small">${Object.entries(s.payload || {}).filter(([k, v]) => k !== 'data_url' && v !== '' && v != null).map(([k, v]) => html`<dt>${k}</dt><dd>${String(v)}</dd>`)}${s.kind === 'photo' ? html`<dt>rights</dt><dd>${s.rights_confirmed ? '✔ confirmed by submitter' : '✘ not confirmed'}</dd>` : ''}</dl>`}
+    ${s.kind === 'community_photo' ? html`<p class="small muted">Community photo. Approve only a public-vantage shot with no strangers’ faces, plates or occupants. Once approved it shows to everyone on the listing gallery and map card, credited to the submitter’s display name${L(s.listing_id) && isPrivateHome(L(s.listing_id)) ? html`. <b>Private home:</b> gallery only, never on the map` : ''}.</p>` : ''}
     ${isNewProp(s) ? html`<p class="small muted">New-property suggestion. Approving marks it accepted; add it to the Master Sheet yourself. The site never edits the feed.</p>` : ''}
     ${actions('submissions', s)}</div>`;
   const list = (rows, render, tabKey) => rows.length ? rows.map(render) : allClear(tabKey);
