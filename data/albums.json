@@ -564,6 +564,315 @@
     "2016",
     "2019"
    ]
+  },
+  {
+   "slug": "cemeteries-visited",
+   "city": "Cemeteries",
+   "state": "",
+   "name": "Cemeteries we've visited",
+   "lat": 39.5,
+   "lon": -98.0,
+   "blurb": "Cemeteries Grymm and Gussy have walked, from Hood Canal firs to a Kentucky national cemetery. Each group is named only where a sign, plaque or marker in the photos names the place; wide shots and old stones only.",
+   "dossiers": [],
+   "groups": [
+    {
+     "id": "union-pioneer",
+     "name": "Union Pioneer Cemetery",
+     "place": "Union, Washington",
+     "lat": 47.36,
+     "lon": -123.1,
+     "pin": true,
+     "blurb": "A small pioneer burying ground in the firs above Hood Canal, kept by the Masonic lodge; a Masonic memorial stands among stones from the 1800s.",
+     "count": 5,
+     "year": "2018"
+    },
+    {
+     "id": "laurel-grove",
+     "name": "Laurel Grove Cemetery",
+     "place": "Port Townsend, Washington",
+     "lat": 48.12,
+     "lon": -122.79,
+     "pin": true,
+     "blurb": "Port Townsend's town cemetery, with a Civil War section and the 1895 'Our Country's Defenders' memorial raised by the Farragut Corps No. 38, Woman's Relief Corps.",
+     "count": 1,
+     "year": "2018"
+    },
+    {
+     "id": "astoria-pioneer",
+     "name": "Astoria Pioneer Cemetery",
+     "place": "Astoria, Oregon",
+     "lat": 46.18,
+     "lon": -123.83,
+     "pin": true,
+     "blurb": "Deeded to Astoria in 1865 and used until about 1900. Bodies from abandoned cemeteries were moved here, and many markers were later removed by families.",
+     "count": 1,
+     "year": "2021"
+    },
+    {
+     "id": "greenwood-astoria",
+     "name": "Greenwood Cemetery",
+     "place": "Astoria, Oregon",
+     "lat": 46.12,
+     "lon": -123.78,
+     "pin": true,
+     "blurb": "A country cemetery on Highway 202 south of Astoria, near the Walluski River.",
+     "count": 2,
+     "year": "2021"
+    },
+    {
+     "id": "astoria-area",
+     "name": "Astoria area, stones from the same 2021 day",
+     "place": "Astoria, Oregon",
+     "pin": false,
+     "blurb": "Wide shots of old stones from the same afternoon as the two Astoria cemeteries above. Nothing in these frames names which of the two they were taken in, so they are not pinned or sealed.",
+     "count": 8,
+     "year": "2021"
+    },
+    {
+     "id": "mount-evergreen",
+     "name": "Soldier's Cemetery, Mount Evergreen Cemetery",
+     "place": "Jackson, Michigan",
+     "lat": 42.24,
+     "lon": -84.41,
+     "pin": true,
+     "blurb": "A section of Mount Evergreen Cemetery for Civil War soldiers, most of whom died at Camp Blair in 1864 and 1865. Austin Blair Camp No. 7, Sons of Union Veterans, restored the graves.",
+     "count": 2,
+     "year": "2021"
+    },
+    {
+     "id": "riverside-clinton",
+     "name": "Riverside Cemetery",
+     "place": "Clinton, Michigan",
+     "lat": 42.07,
+     "lon": -83.97,
+     "pin": true,
+     "blurb": "Home of the Riverside Mortuary Chapel, finished in 1913 and designed by Clinton-born architect Wirt Rowland.",
+     "count": 1,
+     "year": "2022"
+    },
+    {
+     "id": "oak-hill-battle-creek",
+     "name": "Oak Hill Cemetery",
+     "place": "Battle Creek, Michigan",
+     "lat": 42.31,
+     "lon": -85.18,
+     "pin": true,
+     "blurb": "The burial place of Sojourner Truth, who died in Battle Creek in 1883.",
+     "count": 1,
+     "year": "2022"
+    },
+    {
+     "id": "cave-hill-national",
+     "name": "Cave Hill National Cemetery",
+     "place": "Louisville, Kentucky",
+     "lat": 38.24,
+     "lon": -85.72,
+     "pin": true,
+     "blurb": "A national cemetery on the slopes beside Cave Hill Cemetery in Louisville, with Civil War and later military burials.",
+     "count": 3,
+     "year": "2022"
+    }
+   ],
+   "photos": [
+    {
+     "src": "assets/album/cemeteries-visited/01.webp",
+     "w": 1100,
+     "h": 660,
+     "year": "2018",
+     "caption": "The top of a memorial stone at Union Pioneer Cemetery, 'Memorial, Union Pioneer Cemetery', placed by the Masonic lodge that keeps it.",
+     "g": "union-pioneer"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/02.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2018",
+     "caption": "Old stones among Douglas firs at Union Pioneer Cemetery.",
+     "g": "union-pioneer"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/03.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2018",
+     "caption": "A weathered 1800s headstone, moss at its base.",
+     "g": "union-pioneer"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/04.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2018",
+     "caption": "An arched 1800s headstone with a worn carved panel.",
+     "g": "union-pioneer"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/05.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2018",
+     "caption": "A pointed pioneer marker in front of a big fir.",
+     "g": "union-pioneer"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/06.webp",
+     "w": 660,
+     "h": 1100,
+     "year": "2018",
+     "caption": "The 'Our Country's Defenders, 1861-1865' Civil War memorial, erected by the Farragut Corps No. 38, W.R.C., 1895.",
+     "g": "laurel-grove"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/07.webp",
+     "w": 1080,
+     "h": 918,
+     "year": "2021",
+     "caption": "The Astoria Pioneer Cemetery plaque: deeded by James Welch to Astoria on April 22, 1865; 498 burials recorded by 1891; use discontinued around 1900.",
+     "g": "astoria-pioneer"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/08.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "The Greenwood Cemetery entrance sign, Astoria, Oregon.",
+     "g": "greenwood-astoria"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/09.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A statue on a tall granite monument at Greenwood Cemetery.",
+     "g": "greenwood-astoria"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/10.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A diamond-shaped 1800s marker on dry grass.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/11.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A tall marker behind a twisted cypress trunk.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/12.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A carved urn-topped marker beside the same tree.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/13.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A small marker with the river and far shore behind it.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/14.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A trefoil-topped stone cross.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/15.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2021",
+     "caption": "Rows of markers above a wide stretch of water.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/16.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A dark granite obelisk with the water behind it.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/17.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A tall Victorian obelisk against blue sky.",
+     "g": "astoria-area"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/18.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "The 'Soldier's Cemetery' boulder marker at Mount Evergreen Cemetery.",
+     "g": "mount-evergreen"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/19.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2021",
+     "caption": "Rows of white soldiers' markers on a hillside, with a flag at the front.",
+     "g": "mount-evergreen"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/20.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2022",
+     "caption": "The Riverside Mortuary Chapel historical marker at Riverside Cemetery.",
+     "g": "riverside-clinton"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/21.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2022",
+     "caption": "The memorial stone for Sojourner Truth, 'born a slave in Ulster Co. N.Y.', died in Battle Creek, Nov. 26, 1883.",
+     "g": "oak-hill-battle-creek"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/22.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2022",
+     "caption": "Curving rows of white markers on the slope of Cave Hill National Cemetery.",
+     "g": "cave-hill-national"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/23.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2022",
+     "caption": "A drive winding between rows of markers under old trees.",
+     "g": "cave-hill-national"
+    },
+    {
+     "src": "assets/album/cemeteries-visited/24.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2022",
+     "caption": "An interpretive sign at Cave Hill National Cemetery about a conserved monument.",
+     "g": "cave-hill-national"
+    }
+   ],
+   "count": 24,
+   "years": [
+    "2018",
+    "2021",
+    "2022"
+   ]
   }
  ]
 }

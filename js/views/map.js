@@ -167,16 +167,18 @@ export async function mountMap(ctx, q, root) {
     albBtn.classList.toggle('on', on); albBtn.setAttribute('aria-pressed', on);
     if (!on) { (albMarkers || []).forEach((m) => m.remove()); albMarkers = null; return; }
     if (albMarkers) return;
-    const J = await loadAlbums(); albMarkers = [];
-    for (const a of J.albums || []) {
+    const J = await loadAlbums(); albMarkers = []; let focusPinned = false;
+    // An album with groups (cemeteries) gets one camera pin per located group; the rest get one pin each.
+    const pins = (J.albums || []).flatMap((al) => al.groups ? al.groups.filter((g) => g.pin && g.lat != null).map((g) => ({ ...g, slug: al.slug, group: true, years: [g.year], blurb: g.blurb })) : [al]);
+    for (const a of pins) {
       const el = document.createElement('button'); el.type = 'button'; el.className = 'alb-pin'; el.textContent = '\u{1F4F7}'; el.setAttribute('aria-label', 'Photo album: ' + a.name);
       el.onclick = (ev) => { ev.stopPropagation(); card.hidden = false; root.classList.add('has-card');
-        card.innerHTML = `<button class="x" aria-label="Close">×</button><div class="mc-badges"><span class="badge story">Photo album</span></div><h3>${esc(a.name)}</h3><div class="muted">${a.count} photos · ${esc(a.years.join(', '))}</div><p class="clamp2">${esc(truncate(a.blurb, 180))}</p><div class="row-btns"><a class="btn sm" href="#/album/${encodeURIComponent(a.slug)}">Open album</a></div>`;
+        card.innerHTML = `<button class="x" aria-label="Close">×</button><div class="mc-badges"><span class="badge story">${a.group ? 'Cemetery photos' : 'Photo album'}</span></div><h3>${esc(a.name)}</h3><div class="muted">${a.group ? esc(a.place) + ' · ' : ''}${a.count} photo${a.count === 1 ? '' : 's'} · ${esc(a.years.join(', '))}</div><p class="clamp2">${esc(truncate(a.blurb, 180))}</p><div class="row-btns"><a class="btn sm" href="#/album/${encodeURIComponent(a.slug)}">Open album</a></div>`;
         card.querySelector('.x').onclick = () => { card.hidden = true; root.classList.remove('has-card'); }; };
       albMarkers.push(new maplibregl.Marker({ element: el }).setLngLat([a.lon, a.lat]).addTo(map));
-      if (focusSlug === a.slug) { map.jumpTo({ center: [a.lon, a.lat], zoom: 10 }); el.click(); }
+      if (focusSlug === a.slug && !(a.group && focusPinned)) { focusPinned = a.group; map.jumpTo({ center: [a.lon, a.lat], zoom: a.group ? 6 : 10 }); el.click(); }
     }
-    if (!focusSlug && albMarkers.length) { const b = new maplibregl.LngLatBounds(); (J.albums || []).forEach((a) => b.extend([a.lon, a.lat])); map.fitBounds(b, { padding: 60, maxZoom: 5 }); }
+    if (!focusSlug && albMarkers.length) { const b = new maplibregl.LngLatBounds(); pins.forEach((a) => b.extend([a.lon, a.lat])); map.fitBounds(b, { padding: 60, maxZoom: 5 }); }
   };
   albBtn.onclick = () => albToggle(!albMarkers);
   if (q.get('albums')) map.once('load', () => albToggle(true, q.get('focusAlbum') || ''));
