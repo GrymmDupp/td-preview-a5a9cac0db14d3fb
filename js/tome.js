@@ -25,13 +25,25 @@ export function statusSeal({ top, bottom, mid = 'TD', era = '', label = '' }, si
     ${era ? `<text x="60" y="74" text-anchor="middle" font-size="7" letter-spacing="1.5" font-family="Cinzel,serif" fill="currentColor">${esc(String(era).replace(/\s/g, '').slice(0, 14))}</text>` : ''}
   </svg>`;
 }
-const waxSeal = () => `<svg viewBox="0 0 120 120" aria-hidden="true">
+// logoHref: optional crest for a visited-place seal (default path lives in data/visited.json).
+// Ordinary scrolls keep the TH letters. The image can be swapped without touching this markup.
+const waxSeal = (logoHref) => {
+  const crest = logoHref
+    ? `<image href="${esc(logoHref)}" x="31" y="29" width="58" height="60" preserveAspectRatio="xMidYMid meet" opacity=".96"/>`
+    : `<image href="assets/th/th-letters.png" x="28" y="28.2" width="66" height="66" filter="url(#th-dark)" opacity=".85"/>
+  <image href="assets/th/th-letters.png" x="27" y="27" width="66" height="66" opacity=".5"/>`;
+  const ring = logoHref
+    ? `<circle cx="60" cy="60" r="53" fill="none" stroke="#e6c352" stroke-width="2.2" opacity=".9"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#8c611b" stroke-width="1.1"/>
+  <circle cx="60" cy="60" r="34" fill="none" stroke="#f0d27a" stroke-opacity=".55" stroke-width="1.2"/>`
+    : `<circle cx="60" cy="60" r="34" fill="none" stroke="#c9584a" stroke-opacity=".45" stroke-width="1.4"/>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">
   <g filter="url(#wax-edge)"><circle cx="60" cy="60" r="51" fill="url(#wax-th)"/></g>
   <circle cx="60" cy="60" r="38" fill="url(#wax-th-in)" stroke="#2a0603" stroke-width="2"/>
-  <circle cx="60" cy="60" r="34" fill="none" stroke="#c9584a" stroke-opacity=".45" stroke-width="1.4"/>
-  <image href="assets/th/th-letters.png" x="28" y="28.2" width="66" height="66" filter="url(#th-dark)" opacity=".85"/>
-  <image href="assets/th/th-letters.png" x="27" y="27" width="66" height="66" opacity=".5"/>
+  ${ring}
+  ${crest}
   <ellipse cx="43" cy="37" rx="13" ry="5.5" fill="#fff" opacity=".14" transform="rotate(-30 43 37)"/></svg>`;
+};
 
 /* ---------------- markup ---------------- */
 // B = { id, name, kicker, place, city, state, era, sealHTML, pages: [plate, title, facts, timeline, sources, finis] (HTML strings) }
@@ -73,21 +85,30 @@ const endpaper = () => `<div class="endpaper">
     <img class="ep-vine" src="assets/th/vine-edge.png" alt="" aria-hidden="true" draggable="false">
     <div class="ep-in"><img src="assets/logo-shield-144.png" alt="" width="72" height="74"><span>Twisted Deeds</span><small>A record of houses with a past</small><em class="ep-tag">where the past has a presence</em><small class="ep-credit">a Twisted History Tours production</small></div>${web('tr', 'ep-web')}${nyx('endpaper', 'nyx-ep')}</div>`;
 
-// S = { id, name, content (HTML; mark reveal lines with class "line"), hint, locked, lockedNote, kind }
+// S = { id, name, content (HTML; mark reveal lines with class "line"), hint, locked, lockedNote, kind, visited: { years, sealLogo } }
 export function scrollShell(S) {
-  return `<section class="tome th tome-scroll${S.locked ? ' is-locked' : ''}" data-scroll="${esc(S.id)}" data-kind="${esc(S.kind || '')}" aria-label="${esc(S.label || S.name + ': the scroll')}">
+  const vis = S.visited;
+  const logo = vis ? (vis.sealLogo || S.sealLogo || 'assets/logo-shield.png') : '';
+  const year = vis && vis.years ? String(vis.years) : '';
+  const walked = vis ? `Walked by Gussy & Grymm${year ? ' · ' + year : ''}` : '';
+  const seal = waxSeal(logo || null);
+  const motes = vis ? '<div class="sc-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : '';
+  const mark = vis ? `<div class="sc-walked"><span class="sc-walked-mark">Walked by Gussy &amp; Grymm</span>${year ? `<span class="sc-walked-year">${esc(year)}</span>` : ''}</div>` : '';
+  return `<section class="tome th tome-scroll${S.locked ? ' is-locked' : ''}${vis ? ' is-visited' : ''}" data-scroll="${esc(S.id)}" data-kind="${esc(S.kind || '')}"${vis ? ' data-visited="1"' : ''}${logo ? ` data-seal-logo="${esc(logo)}"` : ''} aria-label="${esc(S.label || (walked ? S.name + ': the scroll. ' + walked : S.name + ': the scroll'))}">
     <div class="scroll-stage"><div class="scroll" data-state="sealed">
       <div class="rod top"><i class="knob l"></i><i class="knob r"></i></div>
-      <div class="sheet"><div class="sheet-content">${S.content || ''}</div><i class="curl"></i></div>
+      <div class="sheet"><div class="sheet-content">${S.content || ''}</div>${vis ? '<i class="nyx-walked" aria-hidden="true"></i>' : ''}<i class="curl"></i></div>
       <div class="roll"><i class="knob l"></i><i class="knob r"></i>
         <div class="tribbon"></div><i class="bow" aria-hidden="true"><b></b><b></b><i></i></i>
         ${nyx('scroll', 'nyx-scroll')}
-        <button class="seal" ${S.locked ? 'disabled aria-disabled="true"' : ''} aria-label="${S.locked ? esc(S.lockedNote || 'Still sealed') : 'Break the seal to unroll'}">
-          <span class="half a">${waxSeal()}</span><span class="half b">${waxSeal()}</span>
+        <button class="seal" ${S.locked ? 'disabled aria-disabled="true"' : ''} aria-label="${S.locked ? esc(S.lockedNote || 'Still sealed') : (vis ? 'Break the seal to unroll this walked scroll' : 'Break the seal to unroll')}">
+          <span class="half a">${seal}</span><span class="half b">${seal}</span>
         </button>
         <div class="sc-brandroll">Twisted <span>Deeds</span></div><div class="sc-name">${esc(S.name)}</div>
       </div>
+      ${mark}
       <div class="sc-hint">${esc(S.hint || (S.locked ? 'Sealed' : 'Tap the seal'))}</div>
+      ${motes}
     </div></div>
     <div class="ctl">${S.locked ? `<span class="ctl-l sealed-note">${esc(S.lockedNote || 'Still sealed')}</span>` : '<button class="ctl-w" data-roll>Break the seal</button>'}</div>
   </section>`;
@@ -276,14 +297,20 @@ function mountScroll(root, { autoOpen = false, paid = false } = {}) {
     if (btn) { btn.textContent = s === 'open' ? 'Roll it back up' : s === 'sealed' ? 'Break the seal' : '…'; btn.disabled = !(s === 'open' || s === 'sealed'); }
     const open = s === 'open' || s === 'opening'; content.inert = !open; content.setAttribute('aria-hidden', String(!open));
   }
+  const visited = root.classList.contains('is-visited');
   function open() {
     if (st !== 'sealed' || locked || tying) return;
     clear(); tying = true;
-    // the ribbon unties first (reveal), then the seal breaks
-    const untie = !reduced() && !calm();
+    // the ribbon unties first (reveal), then the seal breaks.
+    // Visited scrolls skip the long untie so the crack, unroll and motes finish within 1.5s.
+    const untie = !visited && !reduced() && !calm();
     if (untie) { sc.classList.add('untie'); setTimeout(() => sc.classList.remove('untie'), 1600); }
     timers.push(setTimeout(() => {
     tying = false; setState('breaking'); buzz('seal');
+    if (visited && !reduced() && !calm()) {
+      sc.classList.remove('flourish'); void sc.offsetWidth; sc.classList.add('flourish');
+      later(() => sc.classList.remove('flourish'), 1500);
+    }
     root.dispatchEvent(new CustomEvent('tome-open', { bubbles: true }));
     later(() => {
       setState('opening');
@@ -309,7 +336,7 @@ function mountScroll(root, { autoOpen = false, paid = false } = {}) {
         requestAnimationFrame(follow);
       }
       later(() => { setState('open'); sheet.style.height = 'auto'; }, dur + 80);
-    }, 900);
+    }, visited && !reduced() ? 420 : 900);
     }, untie ? 560 : 0));
   }
   function close() {

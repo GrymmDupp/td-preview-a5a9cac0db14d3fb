@@ -2,7 +2,7 @@
  * Scope is the folder this file is served from ('./'), so it works on a GitHub Pages subpath.
  * Bump VERSION on every deploy (the preview deploy script stamps it automatically); the old
  * caches are deleted when the new worker activates. See _build/PWA_NOTES.md. */
-const VERSION = 'td-pwa-20261204-1612-wax-ring';
+const VERSION = 'td-pwa-20261204-1630-visited-scroll';
 const SHELL = `${VERSION}-shell`;      // precached app shell
 const RUNTIME = `${VERSION}-runtime`;  // static assets + data seen while browsing
 const OFFLINE = 'offline.html';
@@ -14,12 +14,12 @@ const BOOKS_CAP = 48;   // images; oldest dropped first
 const PRECACHE = [
   './', 'index.html', OFFLINE, 'manifest.webmanifest',
   'assets/css/site.css', 'assets/fonts/fonts.css',
-  'assets/css/tome.css', 'assets/css/shadow.css', 'assets/fonts/shadow-fonts.css',
+  'assets/css/tome.css', 'assets/css/visited-scroll.css', 'assets/css/shadow.css', 'assets/fonts/shadow-fonts.css',
   'assets/fonts/IMFellEnglish.woff2', 'assets/fonts/IMFellEnglish-i.woff2', 'assets/fonts/IMFellEnglishSC.woff2',
   'assets/fonts/IMFellDoublePicaSC.woff2', 'assets/fonts/Sacramento.woff2', 'assets/fonts/SpecialElite.woff2',
   'assets/th/fog.webp', 'assets/th/gentleman.webp', 'assets/th/gentleman-glow.webp', 'assets/th/nyx.svg', 'assets/th/grain.png', 'assets/th/ink-mask.png', 'assets/th/rose.webp',
   'assets/th/th-letters.png', 'assets/th/th-seal.png', 'assets/th/vine-corner.png', 'assets/th/vine-edge.png',
-  'js/tome.js', 'js/atmo.js', 'js/effects.js', 'js/reveals.js', 'js/world.js', 'assets/css/effects.css', 'assets/css/reveals.css', 'assets/css/world.css', 'assets/css/archive.css',
+  'js/tome.js', 'js/visited.js', 'js/atmo.js', 'js/effects.js', 'js/reveals.js', 'js/world.js', 'assets/css/effects.css', 'assets/css/reveals.css', 'assets/css/world.css', 'assets/css/archive.css',
   'assets/fonts/Cinzel-500.woff2', 'assets/fonts/Cinzel-700.woff2', 'assets/fonts/CormorantGaramond-500.woff2',
   'assets/fonts/CormorantGaramond-500i.woff2', 'assets/fonts/CormorantGaramond-600.woff2',
   'assets/fonts/Inter-400.woff2', 'assets/fonts/Inter-600.woff2',
@@ -29,7 +29,7 @@ const PRECACHE = [
   'js/views/membership.js', 'js/views/account.js', 'js/views/contribute.js', 'js/views/moderation.js', 'js/views/pages.js',
   'js/views/packs.js', 'js/views/archive.js', 'js/views/heritage.js', 'js/views/research.js', 'js/views/dossier.js', 'js/dossiers.js', 'js/views/album.js', 'js/albums.js',
   'js/pricing.js', 'js/analytics.js', 'js/sync.js', 'js/views/patronage.js', 'js/views/legal.js', 'js/views/admin_panels.js', 'assets/css/launch.css',
-  'data/listings.snapshot.json', 'data/packs.json',
+  'data/listings.snapshot.json', 'data/packs.json', 'data/visited.json', 'assets/logo-shield.png',
   'jackson/', 'jackson/index.html',
   'live/', 'live/index.html', 'live/live.js', 'live/live.css', 'live/drive.js', 'live/drive.css', 'live/jackson_pins.json', 'live/layers/index.json', 'live/vendor/leaflet.js', 'live/vendor/leaflet.css',
   'js/passport.js', 'js/unwritten.js', 'js/capture.js', 'js/field-covers.js', 'js/community-photos.js', 'js/prefs.js', 'assets/css/capture.css', 'assets/css/prefs.css', 'assets/css/moddash.css', 'live/passport-live.js', 'live/trip-live.js', 'live/passport.css', 'live/capture-live.js', 'live/prefs-live.js', 'passport/', 'passport/index.html', 'passport/book.js', 'passport/passport.css',

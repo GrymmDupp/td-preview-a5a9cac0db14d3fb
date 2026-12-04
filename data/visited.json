@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "updated": "2026-12-04",
+  "seal_logo": "assets/logo-shield.png",
+  "note": "Places Gussy & Grymm have walked, from their own photos and wax photo seals. Visit years only. seal_logo is the crest pressed into the visited wax seal and can be swapped when the final mark is chosen.",
+  "places": {
+    "moon-river-brewing-company": {
+      "years": "2022"
+    },
+    "palace-hotel-port-townsend": {
+      "years": "2013–2021"
+    },
+    "waverly-hills-sanatorium": {
+      "years": "2022"
+    },
+    "hotel-elliott-astoria": {
+      "years": "2013–2021"
+    },
+    "old-clatsop-county-jail-astoria": {
+      "years": "2013–2021"
+    },
+    "flavel-house-museum-astoria": {
+      "years": "2013–2021"
+    },
+    "clatsop-county-courthouse-astoria": {
+      "years": "2013–2021"
+    },
+    "astoria-column": {
+      "years": "2013–2021"
+    },
+    "goonies-house-astoria": {
+      "years": "2013–2021"
+    },
+    "the-hotel-sturgis": {
+      "years": "2019"
+    },
+    "knuckle-saloon-sturgis": {
+      "years": "2019"
+    },
+    "stinger-saloon-sturgis": {
+      "years": "2019"
+    },
+    "garnet-ghost-town": {
+      "years": "2016"
+    },
+    "saloon-no-10-original-site-deadwood": {
+      "years": "2016–2019"
+    },
+    "bullock-hotel-deadwood": {
+      "years": "2016–2019"
+    },
+    "sheridan-sd-drowned-town": {
+      "years": "2016–2019"
+    },
+    "badlands-national-park": {
+      "years": "2016–2019"
+    },
+    "mount-rushmore-national-memorial": {
+      "years": "2016–2019"
+    },
+    "trail:darksyde-acres": {
+      "years": "2025"
+    },
+    "cemetery:union-pioneer": {
+      "years": "2018"
+    },
+    "cemetery:laurel-grove": {
+      "years": "2018"
+    },
+    "cemetery:astoria-pioneer": {
+      "years": "2021"
+    },
+    "cemetery:greenwood-astoria": {
+      "years": "2021"
+    },
+    "cemetery:mount-evergreen-soldiers": {
+      "years": "2021"
+    },
+    "cemetery:riverside-clinton": {
+      "years": "2022"
+    },
+    "cemetery:oak-hill-battle-creek": {
+      "years": "2022"
+    },
+    "cemetery:cave-hill-national": {
+      "years": "2022"
+    }
+  }
+}
