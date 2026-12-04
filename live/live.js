@@ -56,6 +56,7 @@ function sanitizePrivacy(p) {
   p.approx = true; p.find = false; p.addr = '';
   p.area = p.area || p.areaLabel || 'an area of town';
   p.radiusM = Number(p.radiusM) || 201.17;
+  p.photo = ''; p.photo_cap = '';
   return p;
 }
 
@@ -92,6 +93,17 @@ function pinIcon(p) {
   return L.divIcon({ className: '', html: '<div class="' + cls + '">' + LETTER[p.cat] + '</div>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
 }
 const DEED_GRADES = ['sovereign', 'death', 'diseased', 'split'];
+const PHOTO_RIGHTS = { permission: 1, cleared: 1, hotlink: 1, 'public-domain': 1, cc: 1, illustration: 1 };
+function firstFeedPhoto(l) {
+  for (const i of (Array.isArray(l.images) ? l.images : [])) {
+    const url = i && (i.url || i.src);
+    if (!url || !PHOTO_RIGHTS[i.rights] || !/^https?:/.test(url)) continue;
+    const illus = i.image_type === 'illustration' || i.rights === 'illustration';
+    const cap = illus ? (i.caption || i.credit || 'Illustration, not a photo') : ([i.caption, i.credit].filter(Boolean).join(' · ') || 'Photo');
+    return { photo: url, photo_cap: cap };
+  }
+  return {};
+}
 function feedToPins(data) {
   const out = [];
   for (const l of (Array.isArray(data && data.listings) ? data.listings : [])) {
@@ -103,7 +115,7 @@ function feedToPins(data) {
     const st = l.status || 'Active';
     out.push({ id: l.id, cat, label: CATS[cat], name: l.name, addr: l.address || l.place || '', lat, lon, status: st, price: l.price || '',
       hook: l.summary || l.loreTeaser || '', src: [], app: true, approx: l.geo_precision && l.geo_precision !== 'address',
-      off: !(st === 'Active' || st === 'Pending') });
+      ...firstFeedPhoto(l), off: !(st === 'Active' || st === 'Pending') });
   }
   return out;
 }
@@ -740,7 +752,7 @@ function showDetails(id) {
   if (p.price) h += '<p><b>' + esc(p.price) + '</b></p>';
   h += '<p class="muted">Status: ' + esc(p.status) + '</p>';
   if (p.hook) h += '<p>' + esc(p.hook) + '</p>';
-  if (p.photo) h += '<a href="' + esc(p.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.photo_cap || 'Field photo') + '" loading="lazy"></a><p class="note">' + esc(p.photo_cap || 'Field photo') + '</p>';
+  if (p.photo) h += '<div><a href="' + esc(p.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(p.photo_cap || 'Photo') + '</p></div>';
   if (p.field) h += '<div class="fact"><b>Field note:</b> ' + esc(p.field) + '</div>';
   if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twisted Deed or Strong Story.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
   if (p.cat === 'context') h += '<p class="note">Context only: not for sale and not part of the archive.</p>';
