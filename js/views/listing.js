@@ -212,7 +212,7 @@ function previewTimeline(l) {
 }
 export const sealFor = (l, size) => statusSeal({ top: isArchiveShelf(l) ? 'From the Archive' : l.collection === 'heritage' ? 'Heritage Home' : l.tier === 1 ? 'Twisted Deed' : 'Strong Story',
   bottom: `${isArchiveShelf(l) ? 'Not for sale' : l.status} · checked ${fmtDate(l.lastChecked) || 'n/a'}`, mid: 'TD', era: previewTimeline(l).era, label: `${ratingLabel(l)}, ${l.status}${l.lastChecked ? ', last checked ' + fmtDate(l.lastChecked) : ''}` }, size);
-const credText = (i) => String(photoCredit(i)).replace(/<[^>]+>/g, '');
+const credText = (i) => String(photoCredit(i)).replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function plateHTML(l, i) {
   if (!i) return `<figure class="tplate empty"><div class="tplate-frame"><div class="tplate-none"><svg viewBox="0 0 60 60" width="60"><use href="#fleuron"/></svg><span>No photo on file</span></div></div><figcaption>Plate I</figcaption></figure>`;
   const illus = imageType(i) === 'illustration';
