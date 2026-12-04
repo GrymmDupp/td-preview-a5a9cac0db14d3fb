@@ -400,7 +400,7 @@ export async function sync() {
     for (const s of b.stamps) {
       if (s.tier === 'wax' && !s.sealSynced && s.u === u) { try { await syncSeal(s); } catch { /* retry next time */ } }
     }
-    let mine = await sb.from('passport_stamps').select('place_id,place_name,town,layer,rare,stamped_at,tier,sealed_at,seal_how,seal_photo_path').limit(5000);
+    let mine = await sb.from('passport_stamps').select('place_id,place_name,town,layer,rare,stamped_at,tier,sealed_at,seal_how,seal_photo_path,private_home').limit(5000);
     if (mine.error && /column|schema cache|tier|seal_/i.test(mine.error.message)) {
       mine = await sb.from('passport_stamps').select('place_id,place_name,town,layer,rare,stamped_at').limit(5000);
     }
@@ -413,11 +413,11 @@ export async function sync() {
         if (data?.signedUrl) sealPhoto = data.signedUrl;
       }
       if (have) {
-        have.u = u; have.synced = true;
+        have.u = u; have.synced = true; if (r.private_home === true) have.priv = true;
         if (wax) { have.tier = 'wax'; have.sealedAt = r.sealed_at || have.sealedAt; have.sealHow = r.seal_how || have.sealHow; have.sealPhotoPath = r.seal_photo_path || have.sealPhotoPath; have.sealSynced = true; if (sealPhoto) have.sealPhoto = sealPhoto; }
         continue;
       }
-      b.stamps.push({ id: r.place_id, name: r.place_name || '', town: r.town || '', county: '', state: '', layer: r.layer, theme: '', crew: false, priv: r.layer === 'listing' || r.layer === 'lead' || r.layer === 'place',
+      b.stamps.push({ id: r.place_id, name: r.place_name || '', town: r.town || '', county: '', state: '', layer: r.layer, theme: '', crew: false, priv: r.private_home === true || r.layer === 'listing' || r.layer === 'lead' || r.layer === 'place',
         firstOk: false, at: r.stamped_at, rare: r.rare || [], u, synced: true, tier: r.tier || 'ink', sealedAt: r.sealed_at || null, sealHow: r.seal_how || null, sealPhotoPath: r.seal_photo_path || null, sealPhoto, sealSynced: true });
     }
     const fs = await sb.from('passport_firsts').select('place_id');

@@ -2,7 +2,8 @@ import { calm } from '../reveals.js';
 import { html, esc, truncate, toast } from '../util.js';
 import { CONFIG } from '../config.js';
 import { LAYERS, layerInfo, storyLabel } from '../taxonomy.js';
-import { displayableImages } from '../feed.js';
+import { displayableImages, mapCardImage } from '../feed.js';
+import { loadDossierIndex, dossierEntry } from '../dossiers.js';
 import { applyFilters } from './browse.js';
 import { isPrivateHome, isAreaOnly, outlineRing, publicAreaLabel, radiusM as privacyRadiusM, TOWN_RADIUS_M } from '../privacy.js';
 import { mountCaptureFab } from '../capture.js';
@@ -55,6 +56,7 @@ export function sealImage(color, approx, tier1) {
 const sealId = ['concat', 'seal|', ['get', 'color'], '|', ['to-string', ['get', 'approx']], '|', ['to-string', ['get', 'tier']]];
 
 export async function mountMap(ctx, q, root) {
+  await loadDossierIndex();
   const el = root.querySelector('#map');
   const showArch = q.get('shelf') === 'archive';
   let maplibregl;
@@ -142,8 +144,8 @@ export async function mountMap(ctx, q, root) {
   const showCard = (l) => {
     card.hidden = false;
     card.innerHTML = `<button class="x" aria-label="Close">×</button><div class="mc-badges">${l.shelf === 'archive' ? '<span class="badge story">From the Archive</span>' : l.tier === 1 ? '<span class="badge ddd" style="--c:#c41e32"><b>Twisted Deed</b></span>' : `<span class="badge story">Strong Story${storyLabel(l) ? `<i>${esc(storyLabel(l))}</i>` : ''}</span>`} <span class="layer" style="--c:${l.layerI.color}"><span class="dot"></span>${esc(l.layerI.label)}</span></div>
-      ${(() => { const i = displayableImages(l)[0]; return i ? `<div class="mc-photo" data-ph><img src="${esc(i.src || i.url)}" alt="${esc((i.image_type === 'illustration' ? 'Illustration, not a photo: ' : '') + (i.caption || l.name))}" referrerpolicy="no-referrer" data-ph-img>${i.image_type === 'illustration' ? '<span class="ph-note mc-note"><span class="ph-type illus">Illustration, not a photo</span></span>' : ''}</div>` : ''; })()}
-      <h3>${esc(l.name)}</h3><div class="muted">${esc(l.place)}</div><div class="card-price">${l.shelf === 'archive' ? (l.status === 'Sold' ? 'Sold · in the Archive' : 'Not for sale · in the Archive') : esc(l.price) + ' · ' + esc(l.status)}</div>${isPrivateHome(l) ? '<div class="small muted">A private home: shown as ' + esc(publicAreaLabel(l) || 'an area of town') + ', not a pin.</div>' : isAreaOnly(l) && l.geo_precision === 'township' ? '<div class="small muted">Shown as the whole township, not a pin: the exact site is unknown.</div>' : ''}<p class="clamp2">${esc(truncate(l.preview?.summary || "", 180))}</p><div class="mc-cph" data-mc-cph></div><div class="row-btns"><a class="btn sm" href="#/l/${encodeURIComponent(l.id)}">Open</a><button class="btn sm" type="button" data-cphoto="${esc(l.id)}">Add photos</button><button class="btn sm" type="button" data-capture-place="${esc(l.id)}">Add photo or info</button></div>`;
+      ${(() => { const i = mapCardImage(l, dossierEntry(l.id)); return i ? `<div class="mc-photo" data-ph><img src="${esc(i.src || i.url)}" alt="${esc((i.image_type === 'illustration' ? 'Illustration, not a photo: ' : '') + (i.caption || l.name))}" referrerpolicy="no-referrer" data-ph-img>${i.image_type === 'illustration' ? '<span class="ph-note mc-note"><span class="ph-type illus">Illustration, not a photo</span></span>' : ''}</div>` : ''; })()}
+      <h3>${esc(l.name)}</h3><div class="muted">${esc(l.place)}</div><div class="card-price">${l.shelf === 'archive' ? (l.status === 'Sold' ? 'Sold · in the Archive' : 'Not for sale · in the Archive') : esc(l.price) + ' · ' + esc(l.status)}</div>${isPrivateHome(l) ? '<div class="small muted">A private home: shown as ' + esc(publicAreaLabel(l) || 'an area of town') + ', not a pin.</div>' : isAreaOnly(l) && l.geo_precision === 'township' ? '<div class="small muted">Shown as the whole township, not a pin: the exact site is unknown.</div>' : ''}<p class="clamp2">${esc(truncate(l.preview?.summary || "", 180))}</p><div class="mc-cph" data-mc-cph></div><div class="row-btns"><a class="btn sm" href="#/l/${encodeURIComponent(l.id)}">Open</a>${!isPrivateHome(l) && dossierEntry(l.id) ? `<a class="btn sm" href="#/dossier/${encodeURIComponent(l.id)}">Dossier</a>` : ''}<button class="btn sm" type="button" data-cphoto="${esc(l.id)}">Add photos</button><button class="btn sm" type="button" data-capture-place="${esc(l.id)}">Add photo or info</button></div>`;
     fillMapCard(ctx, l, card.querySelector('[data-mc-cph]')).catch(() => {});
     root.classList.add('has-card');
     card.querySelector('.x').onclick = () => { card.hidden = true; root.classList.remove('has-card'); lantern(''); };

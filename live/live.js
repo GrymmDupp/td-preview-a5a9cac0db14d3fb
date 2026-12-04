@@ -5,9 +5,11 @@
 'use strict';
 const FEED_URL = 'https://grymmdupp.github.io/twisted-deeds-feed/feed/listings.json';
 const FEED_FALLBACK = '../data/listings.snapshot.json';
+const ARCH_URL = 'https://grymmdupp.github.io/twisted-deeds-feed/feed/archive.json';
+const DOSSIER_INDEX = '../data/dossiers.json';
 const JX = [42.2459, -84.4013];
-const CATS = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified', context: 'Context' };
-const LETTER = { deed: 'D', story: 'S', lead: 'L', unverified: '?', context: 'C' };
+const CATS = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified', context: 'Context', archive: 'The Archive' };
+const LETTER = { deed: 'D', story: 'S', lead: 'L', unverified: '?', context: 'C', archive: 'A' };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
@@ -104,6 +106,31 @@ function firstFeedPhoto(l) {
   }
   return {};
 }
+// Archive shelf (feed/archive.json). Not in listings.json, so feedToPins never saw these photos.
+// Private homes keep no photo. Public rows with an empty images[] fall back to the dossier hero.
+function isPrivListing(l) { return !!(l && (l.privateHome === true || l.private_home === true)); }
+function dossierHeroPhoto(e) {
+  if (!e || !e.hero || !e.hero.src) return {};
+  const src = e.hero.src;
+  const url = /^https?:/.test(src) ? src : ('../' + src.replace(/^\/+/, ''));
+  const cap = [e.hero.author, e.hero.license].filter(Boolean).join(' · ') || 'Photo';
+  return { photo: url, photo_cap: cap };
+}
+function archiveToPins(data, heroes) {
+  const out = [];
+  for (const l of (Array.isArray(data && data.listings) ? data.listings : [])) {
+    const lat = Number(l.lat), lon = Number(l.lon);
+    if (!l.id || !isFinite(lat) || !isFinite(lon) || l.lat === null || l.lon === null) continue;
+    const priv = isPrivListing(l);
+    const photo = priv ? {} : (firstFeedPhoto(l).photo ? firstFeedPhoto(l) : dossierHeroPhoto(heroes && heroes.get(l.id)));
+    const gp = l.geo_precision || 'address';
+    out.push({ id: l.id, cat: 'archive', label: CATS.archive, name: l.name, addr: priv ? '' : (l.address || l.place || ''), lat, lon,
+      status: l.status || 'Archive', price: l.price || 'Not for sale', hook: l.summary || l.loreTeaser || '', src: [], app: true,
+      approx: gp !== 'address', privateHome: priv, area: l.area || l.areaLabel || '', radiusM: Number(l.radiusM) || 0, circle_mi: l.circle_mi,
+      ...photo, off: false });
+  }
+  return out;
+}
 function feedToPins(data) {
   const out = [];
   for (const l of (Array.isArray(data && data.listings) ? data.listings : [])) {
@@ -125,14 +152,24 @@ async function getJson(url, ms) {
   finally { clearTimeout(t); }
 }
 async function loadPins() {
-  let feed = [], src = 'live feed';
-  try { feed = feedToPins(await getJson(FEED_URL, 8000)); }
-  catch (e) { try { feed = feedToPins(await getJson(FEED_FALLBACK, 8000)); src = 'saved copy of the feed'; } catch (e2) { src = 'no app feed'; } }
+  let feed = [], src = 'live feed', listings = null;
+  try { listings = await getJson(FEED_URL, 8000); feed = feedToPins(listings); }
+  catch (e) { try { listings = await getJson(FEED_FALLBACK, 8000); feed = feedToPins(listings); src = 'saved copy of the feed'; } catch (e2) { src = 'no app feed'; } }
+  let heroes = new Map();
+  try {
+    const dj = await getJson(DOSSIER_INDEX, 8000);
+    for (const e of (dj && dj.dossiers) || []) if (e && e.id) heroes.set(e.id, e);
+  } catch (e) { /* dossier index optional */ }
+  try {
+    const arch = await getJson((listings && listings.archive && listings.archive.url) || ARCH_URL, 8000);
+    const seen = new Set(feed.map((p) => p.id));
+    for (const p of archiveToPins(arch, heroes)) if (!seen.has(p.id)) { feed.push(p); seen.add(p.id); }
+  } catch (e) { /* Archive shelf offline */ }
   let jx = [];
   try { jx = (await getJson('jackson_pins.json')).map((p) => Object.assign({}, p, { off: p.cat === 'deed' || p.cat === 'story' ? !/^active|^pending/i.test(p.status) : false })); } catch (e) { /* ignore */ }
   const byId = new Map(feed.map((p) => [p.id, p]));
-  for (const p of jx) { const f = byId.get(p.id); byId.set(p.id, Object.assign({}, f || {}, p, f ? { app: true, approx: f.approx } : {})); }
-  PINS = [...byId.values()].map((p) => sanitizePrivacy(Object.assign({ src: [], hook: '', price: '', addr: '' }, p, { label: CATS[p.cat] })));
+  for (const p of jx) { const f = byId.get(p.id); byId.set(p.id, Object.assign({}, f || {}, p, f ? { app: true, approx: f.approx, photo: f.photo || p.photo, photo_cap: f.photo_cap || p.photo_cap } : {})); }
+  PINS = [...byId.values()].map((p) => sanitizePrivacy(Object.assign({ src: [], hook: '', price: '', addr: '' }, p, { label: CATS[p.cat] || p.label || '' })));
   return src;
 }
 function prefAreaOk(p) { const P = window.TDPrefs; if (!P || P.showMoreArea()) return true; return P.inArea(p.lat, p.lon, P.placeState(p)); }
@@ -758,7 +795,7 @@ function showDetails(id) {
   if (p.cat === 'context') h += '<p class="note">Context only: not for sale and not part of the archive.</p>';
   if (p.asof) h += '<p class="note">Checked ' + esc(p.asof) + '.</p>';
   h += '<div class="row">' + dirBtn(p);
-  if (p.app) h += '<a class="btn g" href="../#/l/' + encodeURIComponent(p.id) + '">Open in app</a>';
+  if (p.app) h += '<a class="btn g" href="../#/l/' + encodeURIComponent(p.id) + '">Open in app</a>' + (p.cat === 'archive' && !isPriv(p) ? '<a class="btn g" href="../#/dossier/' + encodeURIComponent(p.id) + '">Research dossier</a>' : '');
   h += '</div><div class="row">';
   if (p.find && !isPriv(p) && p.addr) h += '<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=' + encodeURIComponent(p.addr + ' for sale') + '">Find listing</a>';
   (p.src || []).slice(0, 3).forEach((s, i) => { h += '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(s) + '">Source ' + (i + 1) + '</a>'; });
@@ -938,7 +975,7 @@ window.__tdLiveDriveApi = { get pins() { return PINS; }, get lyr() { return LYR.
 // ---------- boot
 paintLeads();
 map.fire('moveend');
-loadPins().then((src) => { drawPins(); window.__tdLive = { pins: PINS.length, src }; document.documentElement.dataset.ready = '1'; });
+loadPins().then((src) => { drawPins(); window.dispatchEvent(new Event('td-arch-toggle')); window.__tdLive = { pins: PINS.length, src }; document.documentElement.dataset.ready = '1'; });
 // For live/passport-live.js (Twisted Passport): read-only views of the map state plus the sheet/toast helpers.
 function setShowChip(k, on) {
   const b = document.querySelector('#chips [data-k="' + k + '"], #lyrs [data-k="' + k + '"]');

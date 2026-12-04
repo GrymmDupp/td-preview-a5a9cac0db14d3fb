@@ -117,6 +117,10 @@ function wireTaps(root) {
 }
 const LAYER_NAME = { listing: 'For sale now', archive: 'From the Archive', marker: 'Historical marker', cemetery: 'Cemetery', lead: 'Twisted place', place: 'Twisted place', scout: 'Scout stamp', trail: 'Twisted Trails · Curiosity stamp' };
 const unwritten = (r) => !!r && [r.story_status, r.storyStatus].some((v) => String(v || '').toLowerCase() === 'unwritten');
+let dossierIds = null;
+function hasDossier(id) { return !!(dossierIds && dossierIds.has(id)); }
+fetch('../data/dossiers.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : { dossiers: [] }).then((j) => { dossierIds = new Set((j.dossiers || []).map((d) => d.id)); }).catch(() => { dossierIds = new Set(); });
+
 function openCard(id) {
   const s = list().find((x) => x.id === id); if (!s) return;
   const r = P.RAW.get(id) || null, priv = !!(s.priv || r?.privateHome || r?.townOnly);
@@ -144,7 +148,7 @@ function openCard(id) {
   }
     if (priv) h += '<p class="pp-warn">This is a private home with people living in it. Only its area is shown. Stay on the public road: don’t stop, park, knock or go onto the property.</p>';
   h += '<p class="pp-card-count muted small" id="pp-card-count"></p><p class="row">'
-    + (inApp ? '<a class="btn p" href="../#/l/' + encodeURIComponent(id) + '">' + (s.layer === 'archive' ? 'Read its story' : 'Open its page') + '</a>' : '')
+    + (inApp ? '<a class="btn p" href="../#/l/' + encodeURIComponent(id) + '">' + (s.layer === 'archive' ? 'Read its story' : 'Open its page') + '</a>' : '') + (hasDossier(id) && !priv ? '<a class="btn p" href="../#/dossier/' + encodeURIComponent(id) + '">Research dossier</a>' : '')
     + (!priv && isFinite(s.lat) && isFinite(s.lon) ? '<a class="btn" href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon + '#map=17/' + s.lat + '/' + s.lon + '" target="_blank" rel="noopener">Where it is ↗</a>' : '')
     + '<a class="btn" href="../live/">Live map</a><button class="btn ghost" id="pp-card-x">Close</button></p>';
   const d = $('#pp-card'); $('#pp-card-in').innerHTML = h; $('#pp-card-x').onclick = () => d.close();

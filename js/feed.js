@@ -363,4 +363,16 @@ export const updateLine = (u) => {
   const parts = k.map((x) => KIND_PHRASE[x].replace('community ', ''));
   return 'New community ' + (parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1)) + ' added';
 };
-export const displayableImages = (l) => l.images.filter((i) => CONFIG.displayableRights.includes(i.rights) && /^https?:/.test(i.src || i.url || ''));
+export const displayableImages = (l) => (l.images || []).filter((i) => i && CONFIG.displayableRights.includes(i.rights) && /^https?:/.test(i.src || i.url || ''));
+// Map-card image: feed photos first; if a public Archive row has none (e.g. Stinger Saloon),
+// fall back to the dossier hero. Private homes never get a map photo.
+export function mapCardImage(l, dossier) {
+  if (!l || l.privateHome || l.private_home) return null;
+  const i = displayableImages(l)[0];
+  if (i) return i;
+  const hero = dossier && dossier.hero;
+  if (!hero || !hero.src) return null;
+  const src = hero.src;
+  return { src, url: src, caption: hero.caption || l.name, author: hero.author, license: hero.license, license_url: hero.license_url, source_url: hero.source_url, rights: 'permission', origin: hero.origin };
+}
+
