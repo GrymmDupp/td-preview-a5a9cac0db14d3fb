@@ -232,6 +232,75 @@
     "timeline": 5
    },
    "privateHome": true
+  },
+  {
+   "id": "the-hotel-sturgis",
+   "name": "The Hotel Sturgis (Benevolent Hall)",
+   "place": "Sturgis, Meade County, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/the-hotel-sturgis/hotel-sturgis-2022.webp",
+    "w": 1100,
+    "h": 749,
+    "author": "Tony Webster",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Hotel_Sturgis_-_Sturgis_-_South_Dakota.jpg"
+   },
+   "counts": {
+    "words": 445,
+    "images": 3,
+    "news": 0,
+    "documents": 2,
+    "timeline": 7
+   }
+  },
+  {
+   "id": "knuckle-saloon-sturgis",
+   "name": "The Knuckle Saloon",
+   "place": "Sturgis, Meade County, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/knuckle-saloon-sturgis/knuckle-saloon-2022.webp",
+    "w": 1100,
+    "h": 733,
+    "author": "Tony Webster",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Knuckle_Saloon_-_Bar_in_Sturgis_-_South_Dakota_-_Budweiser_(52202526062).jpg"
+   },
+   "counts": {
+    "words": 566,
+    "images": 4,
+    "news": 1,
+    "documents": 1,
+    "timeline": 8
+   }
+  },
+  {
+   "id": "stinger-saloon-sturgis",
+   "name": "Stinger Saloon",
+   "place": "Sturgis, Meade County, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/stinger-saloon-sturgis/grymm-gussy-stinger-saloon-front.webp",
+    "w": 1100,
+    "h": 660,
+    "author": "Photo: Grymm & Gussy / Twisted History Tours",
+    "license": "Photo © Twisted History Tours, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 382,
+    "images": 2,
+    "news": 0,
+    "documents": 2,
+    "timeline": 4
+   }
   }
  ]
 }
