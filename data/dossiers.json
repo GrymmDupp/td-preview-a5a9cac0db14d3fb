@@ -32,13 +32,13 @@
    "status": "complete",
    "updated": "2026-12-04",
    "hero": {
-    "src": "assets/dossier/palace-hotel-port-townsend/port-townsend-captain-tibbals-building-01.webp",
-    "w": 1100,
-    "h": 730,
-    "author": "Joe Mabel",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Port_Townsend_-_Captain_Tibbals_Building_01.jpg"
+    "src": "assets/dossier/palace-hotel-port-townsend/grymm-gussy-palace-entrance.webp",
+    "w": 1400,
+    "h": 1050,
+    "author": "Photo: Gussy & Grymm / Twisted History Tours",
+    "license": "Photo © Twisted History Tours, used with permission",
+    "license_url": "",
+    "source_url": ""
    },
    "counts": {
     "words": 319,

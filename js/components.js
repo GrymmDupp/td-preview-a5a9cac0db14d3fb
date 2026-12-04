@@ -120,7 +120,7 @@ export const soonButton = (label) => html`<button class="btn sm ghost soon-btn" 
 export const membersLine = () => raw(`Or become a patron: <a href="#/patronage">see membership and research files</a>.`);
 
 // Photo label per image_type. Listing photos are hotlinked from the source page, never rehosted.
-export const IMAGE_TYPE_LABEL = { listing: 'Listing photo', 'alt-listing': 'Photo from another listing', 'public-domain': 'Public domain', cc: 'Creative Commons', illustration: 'Illustration, not a photo' };
+export const IMAGE_TYPE_LABEL = { listing: 'Listing photo', 'alt-listing': 'Photo from another listing', 'public-domain': 'Public domain', cc: 'Creative Commons', illustration: 'Illustration, not a photo', own: 'Our photo' };
 export const imageType = (i) => i.image_type || (i.rights === 'illustration' ? 'illustration' : '');
 // Credit line + link back to the source page.
 export function photoCredit(i) {
@@ -128,7 +128,7 @@ export function photoCredit(i) {
   if (t === 'illustration') return html`<span class="ph-type illus">Illustration, not a photo</span>${i.credit ? html` · ${i.credit}` : ''}`;
   const lic = (t === 'cc' || (t === 'public-domain' && !/^public[\s-]*domain$/i.test(String(i.license || '').trim()))) ? html`${i.license ? html` · ${safeUrl(i.license_url) ? html`<a href="${safeUrl(i.license_url)}" target="_blank" rel="noopener nofollow license">${i.license}</a>` : i.license}` : ''}` : '';
   const free = t === 'cc' || t === 'public-domain';
-  const via = t === 'listing' ? 'via listing' : t === 'alt-listing' ? 'via another listing' : free ? `via ${host(src) === 'commons.wikimedia.org' ? 'Wikimedia Commons' : host(src) || 'source'}` : 'via source';
+  const via = t === 'own' ? 'our own photo' : t === 'listing' ? 'via listing' : t === 'alt-listing' ? 'via another listing' : free ? `via ${host(src) === 'commons.wikimedia.org' ? 'Wikimedia Commons' : host(src) || 'source'}` : 'via source';
   const who = String((free && i.author) || i.credit || host(src) || host(safeUrl(i.source || i.page || '')) || 'source not recorded').replace(/[\s,;]+$/, '');
   return html`<span class="ph-type">${IMAGE_TYPE_LABEL[t] || 'Photo'}</span> · ${src ? html`<a href="${src}" target="_blank" rel="noopener nofollow">Photo: ${who}, ${via}</a>` : html`Photo: ${who}`}${lic}`;
 }
