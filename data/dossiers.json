@@ -185,6 +185,53 @@
     "documents": 1,
     "timeline": 11
    }
+  },
+  {
+   "id": "astoria-column",
+   "name": "Astoria Column",
+   "place": "Astoria, Clatsop County, OR",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/astoria-column/astoria-column-2011.webp",
+    "w": 1100,
+    "h": 1650,
+    "author": "Visitor7",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Astoria_Column_1_(Astoria,_Oregon).jpg"
+   },
+   "counts": {
+    "words": 754,
+    "images": 5,
+    "news": 0,
+    "documents": 1,
+    "timeline": 15
+   }
+  },
+  {
+   "id": "goonies-house-astoria",
+   "name": "The Goonies House (Walsh family house)",
+   "place": "Astoria, Clatsop County, OR",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/goonies-house-astoria/grymm-gussy-goonies-house-hillside.webp",
+    "w": 1000,
+    "h": 1334,
+    "author": "Photo: Grymm & Gussy / Twisted History Tours",
+    "license": "Photo © Twisted History Tours, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 461,
+    "images": 1,
+    "news": 3,
+    "documents": 0,
+    "timeline": 5
+   },
+   "privateHome": true
   }
  ]
 }
