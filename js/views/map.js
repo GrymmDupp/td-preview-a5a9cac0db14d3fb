@@ -6,6 +6,7 @@ import { displayableImages } from '../feed.js';
 import { applyFilters } from './browse.js';
 import { isPrivateHome, isAreaOnly, outlineRing, publicAreaLabel, radiusM as privacyRadiusM, TOWN_RADIUS_M } from '../privacy.js';
 import { mountCaptureFab } from '../capture.js';
+import { loadAlbums } from '../albums.js';
 import { hasSoftFilter, listingWanted, showMoreCats, setShowMoreCats, setShowMoreArea, prefsSummary, current as prefsCurrent } from '../prefs.js';
 
 let maplibreP;
@@ -23,7 +24,7 @@ export async function mapView(ctx, q) {
     <div class="map-bar">
       <div class="chips-row tight" data-map-chips>${layers.map((k) => { const i = layerInfo(k); const n = L.filter((l) => l.layer === k && l.lat != null).length;
         return html`<button class="chip on ${n ? '' : 'dim'}" data-layer="${k}" aria-pressed="true" style="--c:${i.color}"><span class="dot"></span>${i.label}<small>${n}</small></button>`; })}</div>
-      <div class="map-tools">${hasSoftFilter() ? html`<button class="chip" data-prefs-map-more aria-pressed="false">Show more</button>` : ''}<button class="chip arch-chip ${nArch ? '' : 'dim'}" data-archive aria-pressed="${showArch ? 'true' : 'false'}" title="Places with a verified dark history that are not for sale">The Archive <small>${nArch}</small></button><button class="chip" data-tier="1" aria-pressed="false">Twisted Deeds only</button><button class="chip" data-fly="mi">Michigan</button><button class="chip" data-fly="all">All US</button></div>
+      <div class="map-tools">${hasSoftFilter() ? html`<button class="chip" data-prefs-map-more aria-pressed="false">Show more</button>` : ''}<button class="chip arch-chip ${nArch ? '' : 'dim'}" data-archive aria-pressed="${showArch ? 'true' : 'false'}" title="Places with a verified dark history that are not for sale">The Archive <small>${nArch}</small></button><button class="chip" data-albums aria-pressed="false" title="Cities with photo albums from Grymm and Gussy">Photo albums</button><button class="chip" data-tier="1" aria-pressed="false">Twisted Deeds only</button><button class="chip" data-fly="mi">Michigan</button><button class="chip" data-fly="all">All US</button></div>
     </div>
     <div id="map" aria-label="Map of listings"></div>
     <div class="map-card" data-map-card hidden></div>
@@ -150,6 +151,26 @@ export async function mountMap(ctx, q, root) {
     if (archOn) { const b = new maplibregl.LngLatBounds(); arch.forEach((l) => b.extend([l.lon, l.lat])); map.fitBounds(b, { padding: 60, maxZoom: 9 }); }
   };
   if (showArch && arch.length) archBtn.classList.add('on');
+  // City photo albums (t369u): one camera marker per city album; opens the shared album page. No private homes or exact sites.
+  const albBtn = root.querySelector('[data-albums]');
+  let albMarkers = null;
+  const albToggle = async (on, focusSlug) => {
+    albBtn.classList.toggle('on', on); albBtn.setAttribute('aria-pressed', on);
+    if (!on) { (albMarkers || []).forEach((m) => m.remove()); albMarkers = null; return; }
+    if (albMarkers) return;
+    const J = await loadAlbums(); albMarkers = [];
+    for (const a of J.albums || []) {
+      const el = document.createElement('button'); el.type = 'button'; el.className = 'alb-pin'; el.textContent = '\u{1F4F7}'; el.setAttribute('aria-label', 'Photo album: ' + a.name);
+      el.onclick = (ev) => { ev.stopPropagation(); card.hidden = false; root.classList.add('has-card');
+        card.innerHTML = `<button class="x" aria-label="Close">×</button><div class="mc-badges"><span class="badge story">Photo album</span></div><h3>${esc(a.name)}</h3><div class="muted">${a.count} photos · ${esc(a.years.join(', '))}</div><p class="clamp2">${esc(truncate(a.blurb, 180))}</p><div class="row-btns"><a class="btn sm" href="#/album/${encodeURIComponent(a.slug)}">Open album</a></div>`;
+        card.querySelector('.x').onclick = () => { card.hidden = true; root.classList.remove('has-card'); }; };
+      albMarkers.push(new maplibregl.Marker({ element: el }).setLngLat([a.lon, a.lat]).addTo(map));
+      if (focusSlug === a.slug) { map.jumpTo({ center: [a.lon, a.lat], zoom: 10 }); el.click(); }
+    }
+    if (!focusSlug && albMarkers.length) { const b = new maplibregl.LngLatBounds(); (J.albums || []).forEach((a) => b.extend([a.lon, a.lat])); map.fitBounds(b, { padding: 60, maxZoom: 5 }); }
+  };
+  albBtn.onclick = () => albToggle(!albMarkers);
+  if (q.get('albums')) map.once('load', () => albToggle(true, q.get('focusAlbum') || ''));
   // #/map?focus=<id>: fly to one listing (from its book) and open its card.
   const focus = q.get('focus') && ctx.feed.byId.get(q.get('focus'));
   if (focus && focus.lat != null) { if (focus.shelf === 'archive') { archOn = true; archBtn.classList.add('on'); archBtn.setAttribute('aria-pressed', 'true'); archVis(); } map.jumpTo({ center: [focus.lon, focus.lat], zoom: focus.areaPrecision === 'neighborhood' || focus.geo_precision === 'neighborhood' ? 14 : (isPrivateHome(focus) || focus.geo_precision === 'town' ? 10.5 : 14) }); showCard(focus); map.once('idle', () => lantern(focus.id)); }

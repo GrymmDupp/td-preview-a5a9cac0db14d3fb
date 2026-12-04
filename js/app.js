@@ -27,6 +27,7 @@ import { archive } from './views/archive.js';
 import { heritage } from './views/heritage.js';
 import { research } from './views/research.js';
 import { dossier } from './views/dossier.js';
+import { album } from './views/album.js';
 import { initPwa, showFirstRun } from './install.js';
 import { standardPrice, readerLabel } from './components.js';
 import { mountTomes, setReduceMotion } from './tome.js';
@@ -48,6 +49,7 @@ const ROUTES = [
   [/^\/heritage$/, heritage, 'Heritage Homes'],
   [/^\/research$/, research, 'Commission a Research File'],
   [/^\/dossier\/(.+)$/, dossier, null],
+  [/^\/album\/(.+)$/, album, null],
   [/^\/rules$/, rules, 'Community rules'], [/^\/about$/, about, 'About'],
 ];
 

@@ -1,0 +1,214 @@
+{
+ "updated": "2026-12-04",
+ "credit": "Photo: Grymm & Gussy / Twisted History Tours",
+ "license": "Photo © Twisted History Tours, used with permission",
+ "albums": [
+  {
+   "slug": "astoria-or",
+   "city": "Astoria",
+   "state": "OR",
+   "name": "Astoria, Oregon",
+   "lat": 46.1879,
+   "lon": -123.8313,
+   "blurb": "Scenes from Grymm and Gussy's walks around Astoria: the river, its old pilings, sea lions, sidewalk mosaics and downtown buildings.",
+   "dossiers": [
+    "astoria-column",
+    "hotel-elliott-astoria",
+    "old-clatsop-county-jail-astoria",
+    "flavel-house-museum-astoria",
+    "clatsop-county-courthouse-astoria",
+    "goonies-house-astoria"
+   ],
+   "photos": [
+    {
+     "src": "assets/album/astoria-or/01.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2017",
+     "caption": "Old pilings standing in the Columbia River off Astoria's waterfront."
+    },
+    {
+     "src": "assets/album/astoria-or/02.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2017",
+     "caption": "Sea lions hauled out on a dock."
+    },
+    {
+     "src": "assets/album/astoria-or/03.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2017",
+     "caption": "A harbor seal in the water."
+    },
+    {
+     "src": "assets/album/astoria-or/04.webp",
+     "w": 619,
+     "h": 1100,
+     "year": "2017",
+     "caption": "A sidewalk tile mosaic in downtown Astoria."
+    },
+    {
+     "src": "assets/album/astoria-or/05.webp",
+     "w": 959,
+     "h": 1100,
+     "year": "2021",
+     "caption": "Another sidewalk mosaic, cropped to the tiles."
+    },
+    {
+     "src": "assets/album/astoria-or/06.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A blue-trimmed two-story commercial building downtown."
+    },
+    {
+     "src": "assets/album/astoria-or/07.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A tall white terra-cotta building in downtown Astoria."
+    },
+    {
+     "src": "assets/album/astoria-or/08.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "The same tall building, upper floors."
+    },
+    {
+     "src": "assets/album/astoria-or/09.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "Grey and white architectural details on a downtown facade."
+    }
+   ],
+   "count": 9,
+   "years": [
+    "2017",
+    "2021"
+   ]
+  },
+  {
+   "slug": "sturgis-sd",
+   "city": "Sturgis",
+   "state": "SD",
+   "name": "Sturgis, South Dakota",
+   "lat": 44.4097,
+   "lon": -103.5091,
+   "blurb": "Main Street in Sturgis, the Black Hills town that began as Scooptown beside Fort Meade and now fills with riders every August.",
+   "dossiers": [
+    "the-hotel-sturgis",
+    "knuckle-saloon-sturgis",
+    "stinger-saloon-sturgis"
+   ],
+   "photos": [
+    {
+     "src": "assets/album/sturgis-sd/01.webp",
+     "w": 1500,
+     "h": 153,
+     "year": "2019",
+     "caption": "Main Street, Sturgis, in a wide panorama."
+    },
+    {
+     "src": "assets/album/sturgis-sd/02.webp",
+     "w": 1088,
+     "h": 878,
+     "year": "2019",
+     "caption": "Weimer's Diner & Donuts and its neighbors on Main Street."
+    },
+    {
+     "src": "assets/album/sturgis-sd/03.webp",
+     "w": 1100,
+     "h": 478,
+     "year": "2019",
+     "caption": "Tom's T's and the Sturgis Wine Company, under green awnings on a brick block."
+    },
+    {
+     "src": "assets/album/sturgis-sd/04.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A metal skull in a war bonnet lettered STURGIS 2019 on a brick wall, a piece of rally art."
+    },
+    {
+     "src": "assets/album/sturgis-sd/05.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A sticker-covered skeleton figure by a shop door."
+    },
+    {
+     "src": "assets/album/sturgis-sd/06.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A metal buffalo-skull plaque lettered STURGIS 2019."
+    },
+    {
+     "src": "assets/album/sturgis-sd/07.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Knuckle Saloon's Budweiser billboard signs."
+    }
+   ],
+   "count": 7,
+   "years": [
+    "2019"
+   ]
+  },
+  {
+   "slug": "sheridan-wy",
+   "city": "Sheridan",
+   "state": "WY",
+   "name": "Sheridan, Wyoming",
+   "lat": 44.7972,
+   "lon": -106.9562,
+   "blurb": "A few stops in Sheridan, Wyoming: the Sheridan Inn, built in 1893, and a museum of Western saddles, wagons and sleighs.",
+   "dossiers": [],
+   "photos": [
+    {
+     "src": "assets/album/sheridan-wy/01.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Sheridan Inn's long dormered front."
+    },
+    {
+     "src": "assets/album/sheridan-wy/02.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A mounted calf in a Western museum."
+    },
+    {
+     "src": "assets/album/sheridan-wy/03.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A sheepherder's wagon with a bunk, lamps and clothing inside."
+    },
+    {
+     "src": "assets/album/sheridan-wy/04.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "Antlers, tack and saddles crowding a museum room."
+    },
+    {
+     "src": "assets/album/sheridan-wy/05.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "A horse-drawn sleigh among saddles and old photographs."
+    }
+   ],
+   "count": 5,
+   "years": [
+    "2019"
+   ]
+  }
+ ]
+}

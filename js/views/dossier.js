@@ -5,6 +5,7 @@
 import { html, raw, esc, safeUrl, fmtDate } from '../util.js';
 import { loadDossierIndex, dossierEntry } from '../dossiers.js';
 import { fieldReportsHtml } from '../field-covers.js';
+import { loadAlbums, albumForDossier } from '../albums.js';
 
 const ext = (u, t) => { const s = safeUrl(u || ''); return s ? html`<a href="${s}" target="_blank" rel="noopener nofollow">${t}</a>` : t; };
 const credit = (g) => html`${g.author ? html`${g.author} · ` : ''}${ext(g.license_url, g.license)} · ${ext(g.source_url, g.origin || 'source')}`;
@@ -45,7 +46,7 @@ function body(d) {
 
 export async function dossier(ctx, q, id) {
   id = decodeURIComponent(id || '');
-  await loadDossierIndex();
+  await loadDossierIndex(); await loadAlbums(); const alb = albumForDossier(id);
   const e = dossierEntry(id), l = ctx.feed.byId.get(id) || (ctx.feed.theArchive || []).find((x) => x.id === id);
   if (!e) return html`<div class="empty-state"><h1>No dossier yet</h1><p>We haven't finished a research dossier for this place.</p><p><a class="btn" href="#/archive">The Archive</a></p></div>`;
   let d = null, err = '';
@@ -56,6 +57,7 @@ export async function dossier(ctx, q, id) {
   <article class="dossier">
     <header class="dz-head"><p class="dz-kicker">Twisted Deeds research dossier</p><h1>${e.name}</h1><p class="muted">${e.place}</p></header>
     ${e.hero ? fig({ ...e.hero, origin: 'Wikimedia Commons' }, 'dz-hero') : ''}
+    ${alb ? html`<p class="small"><a href="#/album/${alb.slug}">More photos from ${alb.name} →</a></p>` : ''}
     ${d ? body(d) : gate(ctx, e)}
     ${d && reports.length ? raw(fieldReportsHtml(reports)) : ''}
     ${err ? html`<p class="small muted">Couldn't load the dossier: ${err}</p>` : ''}
