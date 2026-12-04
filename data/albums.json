@@ -1,213 +1,409 @@
 {
-  "updated": "2026-12-04",
-  "credit": "Photo: Grymm & Gussy / Twisted History Tours",
-  "license": "Photo © Twisted History Tours, used with permission",
-  "albums": [
+ "updated": "2026-12-04",
+ "credit": "Photo: Grymm & Gussy / Twisted History Tours",
+ "license": "Photo © Twisted History Tours, used with permission",
+ "albums": [
+  {
+   "slug": "astoria-or",
+   "city": "Astoria",
+   "state": "OR",
+   "name": "Astoria, Oregon",
+   "lat": 46.1879,
+   "lon": -123.8313,
+   "blurb": "Scenes from Grymm and Gussy's walks around Astoria: the river, its old pilings, sea lions, sidewalk mosaics and downtown buildings.",
+   "dossiers": [
+    "astoria-column",
+    "hotel-elliott-astoria",
+    "old-clatsop-county-jail-astoria",
+    "flavel-house-museum-astoria",
+    "clatsop-county-courthouse-astoria",
+    "goonies-house-astoria"
+   ],
+   "photos": [
     {
-      "slug": "astoria-or",
-      "city": "Astoria",
-      "state": "OR",
-      "name": "Astoria, Oregon",
-      "lat": 46.1879,
-      "lon": -123.8313,
-      "blurb": "Scenes from Grymm and Gussy's walks around Astoria: the river, its old pilings, sea lions, sidewalk mosaics and downtown buildings.",
-      "dossiers": [
-        "astoria-column",
-        "hotel-elliott-astoria",
-        "old-clatsop-county-jail-astoria",
-        "flavel-house-museum-astoria",
-        "clatsop-county-courthouse-astoria",
-        "goonies-house-astoria"
-      ],
-      "photos": [
-        {
-          "src": "assets/album/astoria-or/01.webp",
-          "w": 1100,
-          "h": 825,
-          "year": "2017",
-          "caption": "Old pilings standing in the Columbia River off Astoria's waterfront."
-        },
-        {
-          "src": "assets/album/astoria-or/02.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2017",
-          "caption": "Sea lions hauled out on a dock."
-        },
-        {
-          "src": "assets/album/astoria-or/03.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2017",
-          "caption": "A harbor seal in the water."
-        },
-        {
-          "src": "assets/album/astoria-or/04.webp",
-          "w": 619,
-          "h": 1100,
-          "year": "2017",
-          "caption": "A sidewalk tile mosaic in downtown Astoria."
-        },
-        {
-          "src": "assets/album/astoria-or/05.webp",
-          "w": 959,
-          "h": 1100,
-          "year": "2021",
-          "caption": "Another sidewalk mosaic, cropped to the tiles."
-        },
-        {
-          "src": "assets/album/astoria-or/06.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2021",
-          "caption": "A blue-trimmed two-story commercial building downtown."
-        },
-        {
-          "src": "assets/album/astoria-or/07.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2021",
-          "caption": "A tall white terra-cotta building in downtown Astoria."
-        },
-        {
-          "src": "assets/album/astoria-or/08.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2021",
-          "caption": "The same tall building, upper floors."
-        },
-        {
-          "src": "assets/album/astoria-or/09.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2021",
-          "caption": "Grey and white architectural details on a downtown facade."
-        }
-      ],
-      "count": 9,
-      "years": [
-        "2013–2021"
-      ]
+     "src": "assets/album/astoria-or/01.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2017",
+     "caption": "Old pilings standing in the Columbia River off Astoria's waterfront."
     },
     {
-      "slug": "sturgis-sd",
-      "city": "Sturgis",
-      "state": "SD",
-      "name": "Sturgis, South Dakota",
-      "lat": 44.4097,
-      "lon": -103.5091,
-      "blurb": "Main Street in Sturgis, the Black Hills town that began as Scooptown beside Fort Meade and now fills with riders every August.",
-      "dossiers": [
-        "the-hotel-sturgis",
-        "knuckle-saloon-sturgis",
-        "stinger-saloon-sturgis"
-      ],
-      "photos": [
-        {
-          "src": "assets/album/sturgis-sd/01.webp",
-          "w": 1500,
-          "h": 153,
-          "year": "2019",
-          "caption": "Main Street, Sturgis, in a wide panorama."
-        },
-        {
-          "src": "assets/album/sturgis-sd/02.webp",
-          "w": 1088,
-          "h": 878,
-          "year": "2019",
-          "caption": "Weimer's Diner & Donuts and its neighbors on Main Street."
-        },
-        {
-          "src": "assets/album/sturgis-sd/03.webp",
-          "w": 1100,
-          "h": 478,
-          "year": "2019",
-          "caption": "Tom's T's and the Sturgis Wine Company, under green awnings on a brick block."
-        },
-        {
-          "src": "assets/album/sturgis-sd/04.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2019",
-          "caption": "A metal skull in a war bonnet lettered STURGIS 2019 on a brick wall, a piece of rally art."
-        },
-        {
-          "src": "assets/album/sturgis-sd/05.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2019",
-          "caption": "A sticker-covered skeleton figure by a shop door."
-        },
-        {
-          "src": "assets/album/sturgis-sd/06.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2019",
-          "caption": "A metal buffalo-skull plaque lettered STURGIS 2019."
-        },
-        {
-          "src": "assets/album/sturgis-sd/07.webp",
-          "w": 1100,
-          "h": 825,
-          "year": "2019",
-          "caption": "The Knuckle Saloon's Budweiser billboard signs."
-        }
-      ],
-      "count": 7,
-      "years": [
-        "2019"
-      ]
+     "src": "assets/album/astoria-or/02.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2017",
+     "caption": "Sea lions hauled out on a dock."
     },
     {
-      "slug": "sheridan-wy",
-      "city": "Sheridan",
-      "state": "WY",
-      "name": "Sheridan, Wyoming",
-      "lat": 44.7972,
-      "lon": -106.9562,
-      "blurb": "A few stops in Sheridan, Wyoming: the Sheridan Inn, built in 1893, and a museum of Western saddles, wagons and sleighs.",
-      "dossiers": [],
-      "photos": [
-        {
-          "src": "assets/album/sheridan-wy/01.webp",
-          "w": 1100,
-          "h": 825,
-          "year": "2019",
-          "caption": "The Sheridan Inn's long dormered front."
-        },
-        {
-          "src": "assets/album/sheridan-wy/02.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2019",
-          "caption": "A mounted calf in a Western museum."
-        },
-        {
-          "src": "assets/album/sheridan-wy/03.webp",
-          "w": 825,
-          "h": 1100,
-          "year": "2019",
-          "caption": "A sheepherder's wagon with a bunk, lamps and clothing inside."
-        },
-        {
-          "src": "assets/album/sheridan-wy/04.webp",
-          "w": 1100,
-          "h": 825,
-          "year": "2019",
-          "caption": "Antlers, tack and saddles crowding a museum room."
-        },
-        {
-          "src": "assets/album/sheridan-wy/05.webp",
-          "w": 1100,
-          "h": 825,
-          "year": "2019",
-          "caption": "A horse-drawn sleigh among saddles and old photographs."
-        }
-      ],
-      "count": 5,
-      "years": [
-        "2019"
-      ]
+     "src": "assets/album/astoria-or/03.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2017",
+     "caption": "A harbor seal in the water."
+    },
+    {
+     "src": "assets/album/astoria-or/04.webp",
+     "w": 619,
+     "h": 1100,
+     "year": "2017",
+     "caption": "A sidewalk tile mosaic in downtown Astoria."
+    },
+    {
+     "src": "assets/album/astoria-or/05.webp",
+     "w": 959,
+     "h": 1100,
+     "year": "2021",
+     "caption": "Another sidewalk mosaic, cropped to the tiles."
+    },
+    {
+     "src": "assets/album/astoria-or/06.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "A blue-trimmed commercial building on Commercial Street, Astoria (No. 1133 shows on the door)."
+    },
+    {
+     "src": "assets/album/astoria-or/07.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "The John Jacob Astor Hotel, built in 1922–23 as the Hotel Astoria; at eight stories it is one of the tallest buildings on the Oregon coast."
+    },
+    {
+     "src": "assets/album/astoria-or/08.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "The John Jacob Astor Hotel, upper floors, with their Gothic-style terra-cotta ornament."
+    },
+    {
+     "src": "assets/album/astoria-or/09.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2021",
+     "caption": "The John Jacob Astor Hotel, the ornamented balcony and window bays above the street."
+    },
+    {
+     "src": "assets/album/astoria-or/10.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2021",
+     "caption": "The terra-cotta doorway of the Hotel Norblad on Duane Street (1389), with festoons and rosettes; it was built in 1923 for the Bank of Commerce."
     }
-  ]
+   ],
+   "count": 10,
+   "years": [
+    "2013–2021"
+   ]
+  },
+  {
+   "slug": "sturgis-sd",
+   "city": "Sturgis",
+   "state": "SD",
+   "name": "Sturgis, South Dakota",
+   "lat": 44.4097,
+   "lon": -103.5091,
+   "blurb": "Main Street in Sturgis, the Black Hills town that began as Scooptown beside Fort Meade and now fills with riders every August.",
+   "dossiers": [
+    "the-hotel-sturgis",
+    "knuckle-saloon-sturgis",
+    "stinger-saloon-sturgis"
+   ],
+   "photos": [
+    {
+     "src": "assets/album/sturgis-sd/01.webp",
+     "w": 1500,
+     "h": 153,
+     "year": "2019",
+     "caption": "Main Street, Sturgis, in a wide panorama."
+    },
+    {
+     "src": "assets/album/sturgis-sd/02.webp",
+     "w": 1088,
+     "h": 878,
+     "year": "2019",
+     "caption": "Weimer's Diner & Donuts and its neighbors on Main Street."
+    },
+    {
+     "src": "assets/album/sturgis-sd/03.webp",
+     "w": 1100,
+     "h": 478,
+     "year": "2019",
+     "caption": "Tom's T's and the Sturgis Wine Company, under green awnings on a brick block."
+    },
+    {
+     "src": "assets/album/sturgis-sd/04.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A metal skull in a war bonnet lettered STURGIS 2019 on a brick wall, a piece of rally art."
+    },
+    {
+     "src": "assets/album/sturgis-sd/05.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A sticker-covered skeleton figure by a shop door."
+    },
+    {
+     "src": "assets/album/sturgis-sd/06.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A metal buffalo-skull plaque lettered STURGIS 2019."
+    },
+    {
+     "src": "assets/album/sturgis-sd/07.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Knuckle Saloon's Budweiser billboard signs."
+    }
+   ],
+   "count": 7,
+   "years": [
+    "2019"
+   ]
+  },
+  {
+   "slug": "sheridan-wy",
+   "city": "Sheridan",
+   "state": "WY",
+   "name": "Sheridan, Wyoming",
+   "lat": 44.7972,
+   "lon": -106.9562,
+   "blurb": "A few stops in Sheridan, Wyoming: the Sheridan Inn, built in 1893; the 1910 Federal Building; and a museum of Western saddles, wagons and sleighs.",
+   "dossiers": [],
+   "photos": [
+    {
+     "src": "assets/album/sheridan-wy/01.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Sheridan Inn's long dormered front."
+    },
+    {
+     "src": "assets/album/sheridan-wy/02.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A mounted calf in a Western museum."
+    },
+    {
+     "src": "assets/album/sheridan-wy/03.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A sheepherder's wagon with a bunk, lamps and clothing inside."
+    },
+    {
+     "src": "assets/album/sheridan-wy/04.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "Antlers, tack and saddles crowding a museum room."
+    },
+    {
+     "src": "assets/album/sheridan-wy/05.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "A horse-drawn sleigh among saddles and old photographs."
+    },
+    {
+     "src": "assets/album/sheridan-wy/06.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2021",
+     "caption": "The former Federal Building at 45 E. Loucks Street, built in 1910 as the post office and federal courthouse."
+    }
+   ],
+   "count": 6,
+   "years": [
+    "2019",
+    "2021"
+   ]
+  },
+  {
+   "slug": "billings-mt",
+   "city": "Billings",
+   "state": "MT",
+   "name": "Billings, Montana",
+   "lat": 45.7833,
+   "lon": -108.5007,
+   "blurb": "Old Town Billings on a July afternoon: the Old Chamber of Commerce (once the Elks Lodge), the Dude Rancher Lodge and the brick warehouses of the old rail district.",
+   "dossiers": [],
+   "photos": [
+    {
+     "src": "assets/album/billings-mt/01.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Old Chamber of Commerce Building on North 27th Street, built in 1909 as the Elks Lodge."
+    },
+    {
+     "src": "assets/album/billings-mt/02.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "National Register plaque for the Dude Rancher Lodge, Billings."
+    },
+    {
+     "src": "assets/album/billings-mt/03.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The lobby of the Dude Rancher Lodge, with its beams and stone fireplace."
+    },
+    {
+     "src": "assets/album/billings-mt/04.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The L&L Building, 2624 Montana Avenue, in the Billings Old Town historic district."
+    },
+    {
+     "src": "assets/album/billings-mt/05.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Swift Building Lofts, once the Swift and Company meatpacking building."
+    },
+    {
+     "src": "assets/album/billings-mt/06.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "National Register plaque for Price Motor Sales, Billings Old Town."
+    }
+   ],
+   "count": 6,
+   "years": [
+    "2019"
+   ]
+  },
+  {
+   "slug": "butte-mt",
+   "city": "Butte",
+   "state": "MT",
+   "name": "Butte, Montana",
+   "lat": 46.0038,
+   "lon": -112.5348,
+   "blurb": "Uptown Butte, the Richest Hill on Earth: bank towers, music halls, brick blocks and ghost signs from the copper boom.",
+   "dossiers": [],
+   "photos": [
+    {
+     "src": "assets/album/butte-mt/01.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "The Metals Bank & Trust building, a Butte landmark above the Uptown street."
+    },
+    {
+     "src": "assets/album/butte-mt/02.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "National Register plaque for the Curtis Music Hall, Butte."
+    },
+    {
+     "src": "assets/album/butte-mt/03.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Curtis Music Hall, built in 1892, with its turret and the Gamer's Fine Food sign below."
+    },
+    {
+     "src": "assets/album/butte-mt/04.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "The faded Creamery Cafe ghost sign, 'Booths for Ladies', on an Uptown brick wall."
+    },
+    {
+     "src": "assets/album/butte-mt/05.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "National Register plaque for the First National Bank, Butte."
+    },
+    {
+     "src": "assets/album/butte-mt/06.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "The Leggat Hotel sign above the Bronx Lounge, Supper Club, Italian Cuisine."
+    },
+    {
+     "src": "assets/album/butte-mt/07.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "Broadway Antiques and the tall brick building beside it, West Broadway."
+    },
+    {
+     "src": "assets/album/butte-mt/08.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The name 'Louis S. Cohn 1898' on a brick cornice."
+    },
+    {
+     "src": "assets/album/butte-mt/09.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The name 'Louis S. Cohn 1901' on the cornice of the same block."
+    },
+    {
+     "src": "assets/album/butte-mt/10.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "National Register plaque for the Morier Block, Butte."
+    }
+   ],
+   "count": 10,
+   "years": [
+    "2019"
+   ]
+  },
+  {
+   "slug": "missoula-mt",
+   "city": "Missoula",
+   "state": "MT",
+   "name": "Missoula, Montana",
+   "lat": 46.8721,
+   "lon": -113.994,
+   "blurb": "A downtown Missoula landmark: the Higgins Block, a gray-granite corner building with a copper dome.",
+   "dossiers": [],
+   "photos": [
+    {
+     "src": "assets/album/missoula-mt/01.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Higgins Block, Main Street and Higgins Avenue, Missoula, with its copper-domed corner tower."
+    },
+    {
+     "src": "assets/album/missoula-mt/02.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Higgins Block, upper-floor brick and stone bands."
+    },
+    {
+     "src": "assets/album/missoula-mt/03.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A balcony and gable on the Higgins Block."
+    }
+   ],
+   "count": 3,
+   "years": [
+    "2019"
+   ]
+  }
+ ]
 }
