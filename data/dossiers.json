@@ -439,6 +439,29 @@
     "documents": 2,
     "timeline": 12
    }
+  },
+  {
+   "id": "manresa-castle-port-townsend",
+   "name": "Manresa Castle (Eisenbeis Castle), Port Townsend",
+   "place": "651 Cleveland Street, Port Townsend, WA 98368",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/manresa-castle-port-townsend/grymm-gussy-manresa-castle.webp",
+    "w": 1400,
+    "h": 1050,
+    "author": "Photo: Gussy & Grymm / Twisted History Tours",
+    "license": "Photo © Twisted History Tours, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 550,
+    "images": 3,
+    "news": 2,
+    "documents": 2,
+    "timeline": 11
+   }
   }
  ]
 }
