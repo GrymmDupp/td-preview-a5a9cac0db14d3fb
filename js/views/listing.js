@@ -88,7 +88,7 @@ function fullFileContent(l, f, unlocked) {
     <ul class="sc-src">${src.map(([u, label]) => `<li class="line"><a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(label)}</a> <span class="sc-host">${esc(host(u))}</span></li>`).join('')}<li class="line"><a href="${esc(findListingUrl(l))}" target="_blank" rel="noopener">Find the current listing</a> <span class="sc-host">address search</span></li></ul>
     <h3 class="line">Field reports</h3>${(f.community || []).filter((s) => s.field_capture || s.payload?.capture).length ? (f.community || []).filter((s) => s.field_capture || s.payload?.capture).map(scrollItem).join('') : '<p class="line sc-empty">No approved field reports yet.</p>'}
     <h3 class="line">Community archive</h3>${(f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).length ? (f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).map(scrollItem).join('') : '<p class="line sc-empty">No approved submissions yet.</p>'}
-    <h3 class="line">Dossier</h3>${typeof f.dossier === 'string' && f.dossier ? lines(f.dossier) : f.dossier ? '<p class="line">A research dossier exists for this file.</p><p class="line sc-small">The dossier text is being prepared for members. Internal scoring and listing numbers are never included.</p>' : '<p class="line sc-empty">No dossier for this file yet.</p>'}
+    <h3 class="line">Dossier</h3>${typeof f.dossier === 'string' && f.dossier ? lines(f.dossier) + (dossierEntry(l.id) ? `<p class="line"><a href="#/dossier/${encodeURIComponent(l.id)}">Open the research dossier</a></p>` : '') : f.dossier ? '<p class="line">A research dossier exists for this file.</p><p class="line sc-small">The dossier text is being prepared for members. Internal scoring and listing numbers are never included.</p>' : '<p class="line sc-empty">No dossier for this file yet.</p>'}
     <p class="line sc-note">View from public ground only. Many of these places are occupied homes; never trespass or contact the owners or occupants.</p>
     <div class="line sc-btns"><a class="bk-btn gold" href="#/contribute?listing=${encodeURIComponent(l.id)}">Add to this file</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div>
     <div class="line sc-sign">${sealFor(l, 96)}</div>
@@ -255,8 +255,8 @@ export async function listing(ctx, q, id) {
   const onShelf = isArchiveShelf(l);
   await loadDossierIndex();
   const dz = dossierEntry(l.id);
-  const fileBtn = onShelf ? '' : full ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
-    : canOpen ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
+  const fileBtn = full ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
+    : onShelf ? '' : canOpen ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
     : `<a class="ink bk-btn gold" href="#/unlock/${enc}" data-unlock-link>Unlock the full file · ${esc(unlockPrice(ctx))}</a>`;
   const finis = `${fileBtn}
     ${onShelf ? '<p class="ink fin-arch">Not for sale. Kept in the Archive for its story.</p>' : `<a class="ink bk-btn" href="${esc(findListingUrl(l))}" target="_blank" rel="noopener">Find listing</a>`}
@@ -276,7 +276,7 @@ export async function listing(ctx, q, id) {
   <div class="book-quick">
     <button class="btn" type="button" data-capture-place="${enc}">Add photo or info</button>
     ${dz ? html`<a class="btn" href="#/dossier/${enc}">Research dossier</a>` : ''}
-    ${isArchiveShelf(l) ? '' : full ? html`<a class="btn" href="#/l/${enc}?at=file">${unlocked ? 'Your full file' : 'Full file (moderator)'} ↓</a>` : canOpen ? html`<a class="btn" href="#/l/${enc}?at=file">Your full file ↓</a>` : html`<a class="btn" href="#/unlock/${enc}" data-unlock-link>Unlock full file · ${unlockPrice(ctx)}</a>`}
+    ${full ? html`<a class="btn" href="#/l/${enc}?at=file">${unlocked ? 'Your full file' : 'Full file (moderator)'} ↓</a>` : isArchiveShelf(l) ? '' : canOpen ? html`<a class="btn" href="#/l/${enc}?at=file">Your full file ↓</a>` : html`<a class="btn" href="#/unlock/${enc}" data-unlock-link>Unlock full file · ${unlockPrice(ctx)}</a>`}
     ${isArchiveShelf(l) ? '' : html`<a class="btn ghost" href="${findListingUrl(l)}" target="_blank" rel="noopener">Find listing</a>`}
     ${orig ? html`<a class="btn ghost" href="${orig}" target="_blank" rel="noopener nofollow">Original listing ↗</a>` : ''}
     ${mapLink ? html`<a class="btn ghost" href="${mapLink}">Map</a>` : ''}
@@ -301,7 +301,7 @@ export async function listing(ctx, q, id) {
 
   <div class="with-side detail">
   <div class="detail-main">
-    ${isArchiveShelf(l) ? '' : full ? fullFile(l, full, unlocked) : canOpen ? missingFilePanel(l) : lockedPanel(ctx, l, counts, signedIn)}
+    ${full ? fullFile(l, full, unlocked) : isArchiveShelf(l) ? '' : canOpen ? missingFilePanel(l) : lockedPanel(ctx, l, counts, signedIn)}
 
     ${reports?.length && !isPrivateHome(l) ? raw(fieldReportsHtml(reports)) : (reports?.length ? html`<section class="td-fr" id="field-reports"><h2>Field reports</h2><p class="muted small">Field notes for this private home are in the full file, so the house is not shown on the public card.</p></section>` : '')}
 
