@@ -404,6 +404,166 @@
    "years": [
     "2019"
    ]
+  },
+  {
+   "slug": "deadwood-sd",
+   "city": "Deadwood",
+   "state": "SD",
+   "name": "Deadwood, South Dakota",
+   "lat": 44.3869,
+   "lon": -103.7208,
+   "blurb": "Deadwood, the 1876 gold-rush town where Wild Bill Hickok was shot: Main Street's brick fronts, the original Saloon No. 10 site, the Bullock Hotel and the markers on the town's past.",
+   "dossiers": [
+    "saloon-no-10-original-site-deadwood",
+    "bullock-hotel-deadwood"
+   ],
+   "photos": [
+    {
+     "src": "assets/album/deadwood-sd/01.webp",
+     "w": 619,
+     "h": 1100,
+     "year": "2016",
+     "caption": "A covered wagon lettered Deadwood, Historic Preservation, on Main Street."
+    },
+    {
+     "src": "assets/album/deadwood-sd/02.webp",
+     "w": 1100,
+     "h": 618,
+     "year": "2016",
+     "caption": "Brick storefronts on Deadwood's Main Street."
+    },
+    {
+     "src": "assets/album/deadwood-sd/03.webp",
+     "w": 1100,
+     "h": 997,
+     "year": "2016",
+     "caption": "A brick storefront with a hanging eagle sign on Main Street."
+    },
+    {
+     "src": "assets/album/deadwood-sd/04.webp",
+     "w": 619,
+     "h": 1100,
+     "year": "2016",
+     "caption": "A brick corner building with a round turret and conical roof."
+    },
+    {
+     "src": "assets/album/deadwood-sd/05.webp",
+     "w": 836,
+     "h": 1100,
+     "year": "2016",
+     "caption": "The 'Original Location, Saloon 10' sign and Wild Bill Bar neon where Wild Bill Hickok was shot in 1876."
+    },
+    {
+     "src": "assets/album/deadwood-sd/06.webp",
+     "w": 619,
+     "h": 1100,
+     "year": "2016",
+     "caption": "A poster for Oyster Bay, 'The Legend Lives On,' Deadwood, 1877 Dakota Territory."
+    },
+    {
+     "src": "assets/album/deadwood-sd/07.webp",
+     "w": 1100,
+     "h": 618,
+     "year": "2016",
+     "caption": "The Bullock Hotel, built 1894 to 1896 by Seth Bullock and Sol Star."
+    },
+    {
+     "src": "assets/album/deadwood-sd/08.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A History Link marker, 'Deadwood 1876,' on the Trail to Deadwood's Past."
+    },
+    {
+     "src": "assets/album/deadwood-sd/09.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "A History Link marker on the Badlands, the red-light district on lower Main Street."
+    },
+    {
+     "src": "assets/album/deadwood-sd/10.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "A Black Hills National Forest sign, 'The Cowboy and the Conservationist': Seth Bullock and Theodore Roosevelt."
+    },
+    {
+     "src": "assets/album/deadwood-sd/11.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "A Black Hills National Forest sign for Mount Roosevelt, the Friendship Tower."
+    }
+   ],
+   "count": 11,
+   "years": [
+    "2016",
+    "2019"
+   ]
+  },
+  {
+   "slug": "black-hills-sd",
+   "city": "Black Hills",
+   "state": "SD",
+   "name": "The Black Hills, South Dakota",
+   "lat": 43.9,
+   "lon": -103.55,
+   "blurb": "Scenes from two trips to the Black Hills: Mount Rushmore, the Avenue of Flags, and the Indian Museum of North America at Crazy Horse Memorial.",
+   "dossiers": [
+    "mount-rushmore-national-memorial",
+    "badlands-national-park",
+    "sheridan-sd-drowned-town"
+   ],
+   "photos": [
+    {
+     "src": "assets/album/black-hills-sd/01.webp",
+     "w": 1100,
+     "h": 618,
+     "year": "2016",
+     "caption": "The four presidents of Mount Rushmore under a blue sky."
+    },
+    {
+     "src": "assets/album/black-hills-sd/02.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "The Avenue of Flags at Mount Rushmore, with state banners on granite pillars."
+    },
+    {
+     "src": "assets/album/black-hills-sd/03.webp",
+     "w": 720,
+     "h": 960,
+     "year": "2019",
+     "caption": "A rainbow after rain in the Black Hills."
+    },
+    {
+     "src": "assets/album/black-hills-sd/04.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A Lakota beaded display with pipes and moccasins at the Indian Museum of North America, Crazy Horse Memorial."
+    },
+    {
+     "src": "assets/album/black-hills-sd/05.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "A museum label for a Lakota chief's pipe bag, circa 1880, from the Reynolds Collection at Crazy Horse Memorial."
+    },
+    {
+     "src": "assets/album/black-hills-sd/06.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "A painting of an eagle over the prairie with two figures, at the Indian Museum of North America."
+    }
+   ],
+   "count": 6,
+   "years": [
+    "2016",
+    "2019"
+   ]
   }
  ]
 }

@@ -324,6 +324,121 @@
     "documents": 2,
     "timeline": 17
    }
+  },
+  {
+   "id": "saloon-no-10-original-site-deadwood",
+   "name": "Original Site of Saloon No. 10 (Wild Bill's Murder), Deadwood",
+   "place": "624 Main Street, Deadwood, Lawrence County, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/saloon-no-10-original-site-deadwood/original-site-commons.webp",
+    "w": 1050,
+    "h": 1400,
+    "author": "CyArk",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cyark_Deadwood_Hickock.jpg"
+   },
+   "counts": {
+    "words": 610,
+    "images": 2,
+    "news": 0,
+    "documents": 2,
+    "timeline": 9
+   }
+  },
+  {
+   "id": "bullock-hotel-deadwood",
+   "name": "Historic Bullock Hotel, Deadwood",
+   "place": "633 Main Street, Deadwood, Lawrence County, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/bullock-hotel-deadwood/bullock-hotel-commons.webp",
+    "w": 997,
+    "h": 1400,
+    "author": "DXR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bullock_Hotel,_Deadwood_SD,_North_view_20110821_1.jpg"
+   },
+   "counts": {
+    "words": 264,
+    "images": 2,
+    "news": 0,
+    "documents": 0,
+    "timeline": 9
+   }
+  },
+  {
+   "id": "sheridan-sd-drowned-town",
+   "name": "Sheridan (Golden City): The Town Under Sheridan Lake",
+   "place": "Sheridan Lake, Pennington County, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/sheridan-sd-drowned-town/sheridan-lake-commons.webp",
+    "w": 1400,
+    "h": 933,
+    "author": "Rolf Blauert Dk4hb",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sd_pennington_sheridanlake.jpg"
+   },
+   "counts": {
+    "words": 418,
+    "images": 3,
+    "news": 0,
+    "documents": 2,
+    "timeline": 10
+   }
+  },
+  {
+   "id": "badlands-national-park",
+   "name": "Badlands National Park and the Stronghold",
+   "place": "Interior, Jackson and Pennington Counties, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/badlands-national-park/badlands-nps.webp",
+    "w": 1351,
+    "h": 912,
+    "author": "National Park Service Digital Image Archives",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Badlands_National_Park_BADL3683.jpg"
+   },
+   "counts": {
+    "words": 534,
+    "images": 5,
+    "news": 0,
+    "documents": 1,
+    "timeline": 11
+   }
+  },
+  {
+   "id": "mount-rushmore-national-memorial",
+   "name": "Mount Rushmore and the Black Hills Claim",
+   "place": "Keystone, Pennington County, SD",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/mount-rushmore-national-memorial/rushmore-commons.webp",
+    "w": 1400,
+    "h": 933,
+    "author": "Dean Franklin",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dean_Franklin_-_06.04.03_Mount_Rushmore_Monument_(by-sa).jpg"
+   },
+   "counts": {
+    "words": 546,
+    "images": 4,
+    "news": 0,
+    "documents": 2,
+    "timeline": 12
+   }
   }
  ]
 }
