@@ -32,7 +32,7 @@ export async function patronage(ctx) {
   </section>
 
   <section class="pt-sec"><h2>Patronage tiers</h2>
-    <p class="muted">Ongoing archival research, live-listing verification and field investigations by Grymm &amp; Gussy of Twisted History Tours.</p>
+    <p class="muted">Ongoing archival research, live-listing verification and field investigations by Gussy &amp; Grymm of Twisted History Tours.</p>
     <div class="pt-grid">
       <article class="pt-card lead" data-tier="archive_reader">
         <h3>Archive Reader ($5/mo)</h3>
@@ -41,7 +41,7 @@ export async function patronage(ctx) {
       </article>
       <article class="pt-card" data-tier="field_backer">
         <h3>Field Backer</h3>
-        <p class="small">Everything in Archive Reader, plus early access to newly logged properties, behind-the-scenes research notes from Grymm &amp; Gussy, and priority weight on community archive requests.</p>
+        <p class="small">Everything in Archive Reader, plus early access to newly logged properties, behind-the-scenes research notes from Gussy &amp; Grymm, and priority weight on community archive requests.</p>
         <p class="pt-soon"><span class="soon">Opening soon</span></p>
       </article>
     </div>

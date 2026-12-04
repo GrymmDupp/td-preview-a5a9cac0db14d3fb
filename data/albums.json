@@ -873,6 +873,135 @@
     "2021",
     "2022"
    ]
+  },
+  {
+   "slug": "darksyde-acres",
+   "city": "Jonesville",
+   "state": "MI",
+   "name": "Darksyde Acres, Jonesville, Michigan",
+   "lat": 41.98,
+   "lon": -84.66,
+   "credit": "Photo: Gussy & Grymm / Twisted Midway Productions",
+   "blurb": "A Hillsdale County farm turned scare complex, open since 2008. Twisted Midway Productions (Gussy & Grymm) provides the midway entertainment. These are our own photos from the 2025 season: the fortune teller's wooden shack, its candles, skulls and crystal ball, and the costumed creatures on its stairs.",
+   "dossiers": [],
+   "photos": [
+    {
+     "src": "assets/album/darksyde-acres/01.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A weathered wooden wagon-shack in the field at Darksyde Acres."
+    },
+    {
+     "src": "assets/album/darksyde-acres/02.webp",
+     "w": 619,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A selfie in a green witch hat, taken in the shack."
+    },
+    {
+     "src": "assets/album/darksyde-acres/03.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2025",
+     "caption": "Inside the fortune teller's shack: gold tablecloth, bottles, mirror and hanging charms."
+    },
+    {
+     "src": "assets/album/darksyde-acres/04.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "The wooden shack at dusk, its window glowing."
+    },
+    {
+     "src": "assets/album/darksyde-acres/05.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A costumed creature perched on the shack stairs."
+    },
+    {
+     "src": "assets/album/darksyde-acres/06.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "The same costumed creature on the stairs, from another angle."
+    },
+    {
+     "src": "assets/album/darksyde-acres/07.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A shelf of skulls, candles and a lace-covered lamp inside the shack."
+    },
+    {
+     "src": "assets/album/darksyde-acres/08.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "Candle, skull and dried flowers on the fortune teller's table."
+    },
+    {
+     "src": "assets/album/darksyde-acres/09.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A hanging gilly-suit of moss-green strands among the costumes."
+    },
+    {
+     "src": "assets/album/darksyde-acres/10.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "The fortune teller seated behind her crystal ball and potion bottles."
+    },
+    {
+     "src": "assets/album/darksyde-acres/11.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A red light show swirling over a crystal ball."
+    },
+    {
+     "src": "assets/album/darksyde-acres/12.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A clock, flowers and a skull in amber light."
+    },
+    {
+     "src": "assets/album/darksyde-acres/13.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A witch's hat and glasses in cool blue light."
+    },
+    {
+     "src": "assets/album/darksyde-acres/14.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "Candle, crystal ball and cards on the table."
+    },
+    {
+     "src": "assets/album/darksyde-acres/15.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "A selfie in witch hats at Darksyde Acres."
+    },
+    {
+     "src": "assets/album/darksyde-acres/16.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2025",
+     "caption": "The same selfie, a second take."
+    }
+   ],
+   "count": 16,
+   "years": [
+    "2025"
+   ]
   }
  ]
 }
