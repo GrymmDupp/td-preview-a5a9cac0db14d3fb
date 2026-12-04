@@ -1002,6 +1002,75 @@
    "years": [
     "2025"
    ]
+  },
+  {
+   "slug": "port-townsend-wa",
+   "city": "Port Townsend",
+   "state": "WA",
+   "name": "Port Townsend, Washington",
+   "lat": 48.117,
+   "lon": -122.76,
+   "blurb": "Port Townsend's Water Street and the Palace Hotel (the 1889 Captain Tibbals building), photographed over several visits, plus the flyer for our 2018 'Twisted Takeover' investigation there.",
+   "dossiers": [
+    "palace-hotel-port-townsend"
+   ],
+   "photos": [
+    {
+     "src": "assets/album/port-townsend-wa/01.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The Palace Hotel entrance on Water Street, with hanging flower baskets and the 'Palace Hotel Lobby' door sign."
+    },
+    {
+     "src": "assets/album/port-townsend-wa/02.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The red-and-white striped awning lettered Palace Hotel, with a lit sign beneath it."
+    },
+    {
+     "src": "assets/album/port-townsend-wa/03.webp",
+     "w": 1100,
+     "h": 733,
+     "year": "2017",
+     "caption": "The Palace Hotel sign and striped awning at night."
+    },
+    {
+     "src": "assets/album/port-townsend-wa/04.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "A pink-walled sitting room inside the Palace Hotel: cream sofa and armchairs, stained-glass windows and brown doors."
+    },
+    {
+     "src": "assets/album/port-townsend-wa/05.webp",
+     "w": 1100,
+     "h": 825,
+     "year": "2019",
+     "caption": "The same sitting room from the other side, with a vase of red flowers."
+    },
+    {
+     "src": "assets/album/port-townsend-wa/06.webp",
+     "w": 825,
+     "h": 1100,
+     "year": "2019",
+     "caption": "The Palace Hotel lobby, with a tiled floor, a red-carpeted staircase and brass pendant lights."
+    },
+    {
+     "src": "assets/album/port-townsend-wa/07.webp",
+     "w": 720,
+     "h": 405,
+     "year": "2018",
+     "caption": "A flyer for 'Twisted Takeover of the Palace Hotel', a two-day paranormal investigation experience on October 24 and 25, 2018."
+    }
+   ],
+   "count": 7,
+   "years": [
+    "2017",
+    "2018",
+    "2019"
+   ]
   }
  ]
 }
