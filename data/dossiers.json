@@ -93,6 +93,98 @@
     "documents": 1,
     "timeline": 20
    }
+  },
+  {
+   "id": "hotel-elliott-astoria",
+   "name": "Hotel Elliott",
+   "place": "Astoria, Clatsop County, OR",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/hotel-elliott-astoria/hotel-elliott-astoria-oregon-2011.webp",
+    "w": 1100,
+    "h": 825,
+    "author": "Another Believer",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hotel_Elliott,_Astoria,_Oregon.JPG"
+   },
+   "counts": {
+    "words": 622,
+    "images": 4,
+    "news": 3,
+    "documents": 1,
+    "timeline": 11
+   }
+  },
+  {
+   "id": "old-clatsop-county-jail-astoria",
+   "name": "Old Clatsop County Jail (Oregon Film Museum)",
+   "place": "Astoria, Clatsop County, OR",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/old-clatsop-county-jail-astoria/old-clatsop-county-jail-2010.webp",
+    "w": 1100,
+    "h": 825,
+    "author": "Ian Poellet",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Old_Clatsop_County_jail_-_Astoria_Oregon.jpg"
+   },
+   "counts": {
+    "words": 572,
+    "images": 3,
+    "news": 2,
+    "documents": 1,
+    "timeline": 11
+   }
+  },
+  {
+   "id": "flavel-house-museum-astoria",
+   "name": "Flavel House Museum (Captain George Flavel House)",
+   "place": "Astoria, Clatsop County, OR",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/flavel-house-museum-astoria/flavel-house-2011.webp",
+    "w": 1100,
+    "h": 785,
+    "author": "Visitor7",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flavel_House_(Astoria,_Oregon).jpg"
+   },
+   "counts": {
+    "words": 405,
+    "images": 6,
+    "news": 2,
+    "documents": 1,
+    "timeline": 12
+   }
+  },
+  {
+   "id": "clatsop-county-courthouse-astoria",
+   "name": "Clatsop County Courthouse",
+   "place": "Astoria, Clatsop County, OR",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/clatsop-county-courthouse-astoria/clatsop-county-courthouse-2011.webp",
+    "w": 1100,
+    "h": 733,
+    "author": "Visitor7",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Clatsop_County_Courthouse_1_(Astoria,_Oregon).jpg"
+   },
+   "counts": {
+    "words": 426,
+    "images": 5,
+    "news": 3,
+    "documents": 1,
+    "timeline": 11
+   }
   }
  ]
 }
