@@ -301,6 +301,29 @@
     "documents": 2,
     "timeline": 4
    }
+  },
+  {
+   "id": "garnet-ghost-town",
+   "name": "Garnet Ghost Town",
+   "place": "Garnet, Granite County, MT",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/garnet-ghost-town/wells-hotel-commons.webp",
+    "w": 1050,
+    "h": 1400,
+    "author": "John Manard",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wells_Hotel,_Garnet_Ghost_Town,_Montana.jpg"
+   },
+   "counts": {
+    "words": 742,
+    "images": 8,
+    "news": 1,
+    "documents": 2,
+    "timeline": 17
+   }
   }
  ]
 }
