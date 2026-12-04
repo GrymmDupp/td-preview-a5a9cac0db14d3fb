@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-23",
+ "generated": "2026-12-04",
  "dossiers": [
   {
    "id": "moon-river-brewing-company",
@@ -69,6 +69,29 @@
     "news": 2,
     "documents": 1,
     "timeline": 12
+   }
+  },
+  {
+   "id": "waverly-hills-sanatorium",
+   "name": "Waverly Hills Sanatorium",
+   "place": "Louisville, Jefferson County, KY",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/waverly-hills-sanatorium/waverly-hills-sanatorium-2018.webp",
+    "w": 1100,
+    "h": 729,
+    "author": "Royasfoto73",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Waverly_Hills_Sanatorium_2018.jpg"
+   },
+   "counts": {
+    "words": 892,
+    "images": 10,
+    "news": 2,
+    "documents": 1,
+    "timeline": 20
    }
   }
  ]
