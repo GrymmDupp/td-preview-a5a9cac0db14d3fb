@@ -31,7 +31,7 @@ const LABELS = [
 ];
 
 function requestForm(ctx) {
-  if (!ctx.me) return html`<div class="rf-signin"><p>Sign in to commission a file. Your requests stay private to your account.</p>
+  if (!ctx.me) return html`<div class="rf-signin"><p>Sign in to ${freeMode() ? 'request' : 'commission'} a file. Your requests stay private to your account.</p>
     <button class="btn" data-signin>Sign in</button></div>`;
   return html`<form class="form rf-form" data-research>
     <label>Property street address <span class="req" aria-hidden="true">*</span><input name="address" required minlength="3" maxlength="150" autocomplete="street-address"
@@ -48,8 +48,8 @@ function requestForm(ctx) {
     <label>Specific questions, dates, or rumors you want checked <span class="muted">(optional)</span><textarea name="purpose" rows="4" maxlength="600"></textarea></label>
     <label>Email address for file delivery <span class="req" aria-hidden="true">*</span><input name="email" type="email" required maxlength="120" autocomplete="email" value="${ctx.me?.email || ''}"></label>
     <label class="check"><input type="checkbox" name="ack" required> <span>I have read the research terms below. This file is about a <b>property</b>, not a person; it is not a consumer report, and I will not use it for tenant, employment, credit or insurance screening.</span></label>
-    <p class="small muted rf-policy">Archival depth varies by county, era, and surviving records. We report what the documentation supports without embellishment. By submitting, you acknowledge our <a href="#/terms">Terms</a> and <a href="#/refunds">Refunds</a> policies.</p>
-    <p class="small muted">No payment is taken now. We will email you to confirm the price and turnaround, and send the payment link, before any work begins.${ctx.be.isPreview ? ' Preview: requests are stored only in this browser.' : ''}</p>
+    <p class="small muted rf-policy">Archival depth varies by county, era, and surviving records. We report what the documentation supports without embellishment. By submitting, you acknowledge our <a href="#/terms">Terms</a>${freeMode() ? '' : html` and <a href="#/refunds">Refunds</a> policies`}.</p>
+    <p class="small muted">${freeMode() ? 'We will email you to confirm the turnaround before any work begins.' : 'No payment is taken now. We will email you to confirm the price and turnaround, and send the payment link, before any work begins.'}${ctx.be.isPreview ? ' Preview: requests are stored only in this browser.' : ''}</p>
     <button class="btn">Send the request</button></form>`;
 }
 
@@ -101,13 +101,13 @@ function myRequests(rows, signedIn) {
 export async function research(ctx) {
   const mine = ctx.me && ctx.be.myResearchRequests ? await ctx.be.myResearchRequests().catch(() => []) : [];
   return html`<section class="hero research-hero">
-    <div><p class="research-kicker">A private commission</p>
-    <h1>Commission a <em>TwistedDeeds Research File</em></h1>
+    <div><p class="research-kicker">${freeMode() ? 'A private request' : 'A private commission'}</p>
+    <h1>${freeMode() ? 'Request' : 'Commission'} a <em>TwistedDeeds Research File</em></h1>
     <div class="hero-intro">
       <p>Have us dig into the documented history of a specific house, building, or active listing. We pull available public records, historical press mentions, and ownership threads into a structured TwistedDeeds dossier.</p>
       <p>Quiet work, done from the archive. We never knock on the door, never call the owner or the neighbors, and never go looking for the people who live there.</p>
     </div>
-    <div class="hero-stats">${freeMode() ? html`<span><b>Open now</b> while we test</span><span><b>Staff review</b> each request first</span><span><b>No deposit</b> or payment step</span><span><b>Delivered as</b> a standalone PDF</span>` : html`<span><b>Record</b> ${money(product('pack_record').price)} · ${product('pack_record').days} business days</span><span><b>Dossier</b> ${money(product('pack_dossier').price)} · ${product('pack_dossier').days} business days</span><span><b>Rush</b> +${money(product('rush').price)} · 72 hours</span><span><b>Delivered as</b> a standalone PDF</span>`}</div></div>
+    <div class="hero-stats">${freeMode() ? html`<span><b>Open now</b> while we test</span><span><b>Staff review</b> each request first</span><span><b>Private</b> to your account</span><span><b>Delivered as</b> a standalone PDF</span>` : html`<span><b>Record</b> ${money(product('pack_record').price)} · ${product('pack_record').days} business days</span><span><b>Dossier</b> ${money(product('pack_dossier').price)} · ${product('pack_dossier').days} business days</span><span><b>Rush</b> +${money(product('rush').price)} · 72 hours</span><span><b>Delivered as</b> a standalone PDF</span>`}</div></div>
   </section>
   <div class="rf-grid">
     <section class="rf-col"><h2>What’s Included</h2>
@@ -120,7 +120,7 @@ export async function research(ctx) {
       <ul class="rf-labels">${LABELS.map(([k, t, d]) => html`<li><span class="rf-tag rf-${k}">${t}</span><span>${d}</span></li>`)}</ul>
     </section>
     <section class="rf-col"><h2>Request a file</h2>
-      ${freeMode() ? html`<p class="small muted">Requests still need a staff review before work begins. There is no deposit or payment step while we test.</p>` : html`<p class="small muted">Pack prices and the optional rush are on <a href="#/patronage">Patronage</a>.</p>`}
+      ${freeMode() ? html`<p class="small muted">Requests still need a staff review before work begins.</p>` : html`<p class="small muted">Pack prices and the optional rush are on <a href="#/patronage">Patronage</a>.</p>`}
       ${requestForm(ctx)}
       ${myRequests(mine, !!ctx.me)}
     </section>

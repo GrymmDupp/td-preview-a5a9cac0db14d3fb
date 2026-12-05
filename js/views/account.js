@@ -16,7 +16,7 @@ import { modDeskCard, unlockPrice, standardPrice, monthlyUnlockPrice, lifetimeUn
 // account page), never next to comments, board posts or listings.
 function planBlock(ctx) {
   if (ctx.adminBypass) return html`<p><b>Full access.</b> Every scroll, book and dossier opens on this account. <a href="#/staff-scroll">Edit a Scroll</a></p>`;
-  if (freeMode()) return html`<p>Every Scroll, dossier and research file is open while we test the archive and take community contributions. No payment is taken.</p>`;
+  if (freeMode()) return html`<p>Every Scroll, dossier and research file is open while we test the archive and take community contributions.</p>`;
   const m = ctx.membership, mock = m?.mock ? ' (example checkout, no real payment)' : '';
   if (m?.plan === 'lifetime') return html`<p><span class="plan-badge">Lifetime</span> since ${fmtDate(m.purchased_at)}</p>
     <p class="small muted">Paid ${money(m.amount)} one time${mock} · ${m.payment_ref}. It never expires.</p>`;
@@ -74,7 +74,7 @@ function invitation() {
   return html`<section class="lib-card invite" aria-label="An invitation">${raw(nyx('card', 'nyx-peek'))}
     <div class="lc-top"><span>Twisted Deeds Reading Room</span><span class="lc-no">By invitation</span></div>
     <p class="inv-h">You are cordially invited<br>to take a reader’s card.</p>
-    <p class="inv-b">${freeMode() ? 'A card lets you add to the record and remembers you here, on every device you sign in on. Free to hold.' : 'A card keeps the files you unlock on every device, lets you add to the record, and remembers you here. Free to hold.'}</p>
+    <p class="inv-b">${freeMode() ? 'A card lets you add to the record and remembers you here, on every device you sign in on.' : 'A card keeps the files you unlock on every device, lets you add to the record, and remembers you here. Free to hold.'}</p>
     <p><button class="btn" data-signin>Sign in or take a card</button></p></section>`;
 }
 // Seals: real criteria, tracked in this browser (plus your account’s own unlocks / requests).
@@ -88,7 +88,7 @@ function seals(ctx, { unlocks = [], rf = [], subs = [] } = {}) {
     ['ribbon', 'Ribbon Keeper', saved >= 5, `Save five listings (${Math.min(saved, 5)}/5)`],
     ['field', 'Field Hand', leads > 0, 'Save a field lead in the Live navigator'],
     ['quill', 'Contributor', subs.some((x) => x.status === 'approved'), 'Have a submission approved'],
-    ['commission', 'Commissioner', rf.length > 0, 'Commission a research file'],
+    ['commission', freeMode() ? 'Researcher' : 'Commissioner', rf.length > 0, freeMode() ? 'Request a research file' : 'Commission a research file'],
   ];
   const got = S.filter((x) => x[2]).length;
   return html`<section class="block seals-cab"><h2>Cabinet of seals <small class="muted">${got} of ${S.length}</small></h2>
@@ -142,7 +142,7 @@ function writingDesk(ctx) {
         ${sw('data-analytics', analyticsOn(), 'Anonymous counting', analyticsBlocked() ? 'Off: your browser sends Do Not Track' : 'Tallies of visits. No cookies, no tracking')}
         ${ctx.staff ? sw('data-visitor', ctx.visitor, 'View as visitor', ctx.visitor ? 'On: staff tools hidden on this device' : 'Hide staff tools on this device') : ''}
       </div></div>
-    <p class="small muted desk-fine">The fine print: <a href="#/terms">Terms of Service</a> · <a href="#/privacy">Privacy Policy</a> · <a href="#/refunds">Refund Policy</a> · <a href="#/stories">Stories &amp; Corrections</a></p></section>`;
+    <p class="small muted desk-fine">The fine print: <a href="#/terms">Terms of Service</a> · <a href="#/privacy">Privacy Policy</a> · ${freeMode() ? '' : html`<a href="#/refunds">Refund Policy</a> · `}<a href="#/stories">Stories &amp; Corrections</a></p></section>`;
 }
 
 const KIND = { info: 'Info / correction', photo: 'Photo or document', lore: 'Lore or story', link: 'Link' };
@@ -174,19 +174,20 @@ function accountManage(ctx) {
 }
 
 export async function account(ctx) {
-  if (!ctx.me) return html`<div class="page-head"><h1>Account</h1></div><div class="acct-world acct-out">${invitation()}${prefsBlock(false)}
+  if (!ctx.me) return html`<div class="page-head"><h1>Account</h1></div><a class="study-door" href="study/"><span class="sd-k">Your study</span><b>Enter your study</b><span class="sd-s">Sign in and your rank, points, passport and souvenirs gather there.</span><span class="sd-a" aria-hidden="true">→</span></a><div class="acct-world acct-out">${invitation()}${prefsBlock(false)}
     <p class="small muted install-inline" data-install-entry>Want it on your home screen? <a href="#" data-install-app>Install the app</a></p>
     ${savedShelf(ctx)}${readingLog(ctx)}${seals(ctx)}${writingDesk(ctx)}</div>`;
   const [unlocks, subs, rf] = await Promise.all([ctx.be.listUnlocks(), ctx.be.listMySubmissions(), ctx.be.myResearchRequests ? ctx.be.myResearchRequests().catch(() => []) : []]);
   const L = (id) => ctx.feed.byId.get(id);
   return html`<div class="page-head"><h1>Account</h1><p class="muted">Signed in as <b>${readerLabel(ctx.me)}</b>. Only you see this page.</p>
     ${ctx.be.isPreview ? html`<p class="small muted">Preview: this is a test account in this browser. In live mode your account is your email sign-in, so unlocks follow you to every device.</p>` : ''}</div>
+  <a class="study-door" href="study/"><span class="sd-k">Your study</span><b>Enter your study</b><span class="sd-s">Rank, title, points, passport and souvenirs live there.</span><span class="sd-a" aria-hidden="true">→</span></a>
   ${modDeskCard(ctx, 'account')}
   <div class="with-side acct-world"><div>
     ${accountManage(ctx)}
     ${prefsBlock(true)}
     ${libraryCard(ctx)}
-    <section class="block"><h2>Plan</h2>${planBlock(ctx)}</section>
+    <section class="block"><h2>${freeMode() ? 'Access' : 'Plan'}</h2>${planBlock(ctx)}</section>
     <section class="block"><h2>${freeMode() ? 'Your files' : 'Unlocked files'} <small class="muted">${unlocks.length}</small></h2>
       ${freeMode() ? html`<p class="muted">Every full file is open during this testing period. ${unlocks.length ? html`Files you opened earlier are still listed below.` : html`Open any listing to read its Scroll.`}</p>${unlocks.length ? cubbies(ctx, unlocks) : ''}`
         : unlocks.length ? html`${cubbies(ctx, unlocks)}<details class="receipts"><summary>Receipts</summary><table class="tbl"><thead><tr><th>Property</th><th>Unlocked</th><th>Price paid</th><th>Payment</th></tr></thead><tbody>
@@ -200,7 +201,7 @@ export async function account(ctx) {
     ${journal()}
     ${placesMap()}
     <section class="block"><h2>Research files <small class="muted">${rf.length}</small></h2>
-      <p class="small muted">Commissioned Research Files are a separate, private service. Each one arrives here as a sealed scroll. <a href="#/research">Commission a file</a>.</p>
+      <p class="small muted">${freeMode() ? html`Research Files are a separate, private request. Each one arrives here as a sealed scroll. <a href="#/research">Request a file</a>.` : html`Commissioned Research Files are a separate, private service. Each one arrives here as a sealed scroll. <a href="#/research">Commission a file</a>.`}</p>
       ${researchScrolls(rf)}</section>
     <section class="block"><h2>Your submissions <small class="muted">${subs.length}</small></h2>
       ${subs.length ? html`<table class="tbl"><thead><tr><th>Type</th><th>Listing</th><th>What</th><th>Sent</th><th>Status</th></tr></thead><tbody>
@@ -221,7 +222,7 @@ export async function account(ctx) {
       <label class="check"><input type="checkbox" data-notify-pref ${ctx.notifyPref?.opted_in ? 'checked' : ''}> <span>Get notified about new Twisted Deeds</span></label>
       <p class="small muted">At most one short email a day, only when a new Twisted Deed is added, with a one-click unsubscribe. Nothing is sent yet; ${ctx.be.mode === 'local' ? 'this choice is saved in this browser only' : 'this choice is saved to your account'}.</p></section>` : ''}
     <section class="box sync-box"><h4>Saved with your account</h4><p class="small">${ctx.be.mode === 'supabase' ? html`Your saves, reading log and the spiders you have found follow you to every device you sign in on. ${syncLine()}` : 'Preview mode: kept in this browser only.'}</p></section>
-    ${freeMode() ? '' : pendingBox(ctx)}${freeMode() ? html`<section class="box"><h4>The files</h4><p class="small">Every Scroll and dossier is open while we test the archive and take community contributions. No payment is taken.</p></section>` : html`<section class="box"><h4>How unlocks work</h4><p class="small">Each listing’s full file is a one-time unlock: ${standardPrice()}${trialNote()}. Unlocked files never expire and open on every device you sign in on. <a href="#/patronage">Membership and research packs</a>.</p></section>`}
+    ${freeMode() ? '' : pendingBox(ctx)}${freeMode() ? html`<section class="box"><h4>The files</h4><p class="small">Every Scroll and dossier is open while we test the archive and take community contributions.</p></section>` : html`<section class="box"><h4>How unlocks work</h4><p class="small">Each listing’s full file is a one-time unlock: ${standardPrice()}${trialNote()}. Unlocked files never expire and open on every device you sign in on. <a href="#/patronage">Membership and research packs</a>.</p></section>`}
     ${ctx.be.isPreview && !ctx.visitor ? html`<section class="box"><h4>Preview tools</h4><p class="small">Try the moderation queue with this test account.</p>
       ${['moderator', 'admin'].includes(ctx.me.role) ? html`<button class="btn sm ghost" data-preview-mod="0">Stop acting as moderator</button>` : html`<button class="btn sm ghost" data-preview-mod="1">Act as moderator (preview)</button>`}</section>` : ''}
   </aside></div>`;

@@ -672,3 +672,12 @@ body.pwa-standalone [data-install-entry],body.pwa-installed [data-install-entry]
 .rf-ready{border:1px solid #6b8f5a;border-radius:8px;padding:8px 10px;margin:6px 0}
 .rf-hit{margin:10px 0;padding:10px 12px;border:1px solid var(--line,#444);border-radius:8px}.so-note{border-color:#8a6d2a}
 .rf-pay-form select{min-width:104px}
+/* Account -> Study door (t467u): one quiet, elegant link; the account page itself stays plain */
+.study-door{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin:0 0 18px;padding:14px 18px;border-radius:6px;text-decoration:none;color:var(--text,#efe6d2);
+  background:linear-gradient(90deg,rgba(12,9,8,.92),rgba(12,9,8,.55)),url(../../study/img/overview-960.webp) center 40%/cover;border:1px solid color-mix(in srgb,var(--gold,#c9a227) 55%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.study-door .sd-k{grid-column:1;font:600 .68rem/1 var(--sans,system-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#c9a227)}
+.study-door b{grid-column:1;font:400 1.35rem/1.15 var(--display,Georgia,serif);color:#f4ead4}
+.study-door .sd-s{grid-column:1;font-size:.9rem;color:#cdbf9f}
+.study-door .sd-a{grid-column:2;grid-row:1/4;font-size:1.6rem;color:var(--gold2,#e6c352);transition:transform .25s}
+.study-door:hover .sd-a,.study-door:focus-visible .sd-a{transform:translateX(4px)}
+.study-door:focus-visible{outline:2px solid var(--gold2,#e6c352);outline-offset:2px}

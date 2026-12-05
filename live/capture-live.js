@@ -102,6 +102,7 @@ async function boot() {
   api = window.__tdLiveApi;
   if (!api) return;
   mountCaptureFab(document.getElementById('stage'), { pre: () => ({ fix: fixNow() }) });
+  liftFab();
   bootCapture({
     assetBase: '../',
     signInHref: '../#/account',
@@ -126,3 +127,31 @@ async function boot() {
 
 if (window.__tdLiveApi) boot();
 else window.addEventListener('td-live-api', boot, { once: true });
+
+// Keep the Add button clear of whatever sits at the bottom of the map (this week's pick, an On your way card, the
+// place sheet): it rides just above the lowest card on its side, and steps aside when there is no room.
+function liftFab() {
+  const st = document.getElementById('stage'); if (!st) return;
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    const fab = st.querySelector(':scope > .td-cap-fab'); if (!fab) return;
+    const sr = st.getBoundingClientRect(); fab.style.bottom = ''; fab.style.visibility = '';
+    const fr = fab.getBoundingClientRect();
+    let top = Infinity;
+    for (const el of st.children) {
+      if (el === fab || el.id === 'map' || el.hidden || el.id === 'toast' || el.id === 'find' || el.id === 'alert') continue;
+      const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || !/absolute|fixed/.test(cs.position)) continue;
+      const r = el.getBoundingClientRect(); if (!r.height || !r.width) continue;
+      if (r.bottom < sr.bottom - 90 || r.left > fr.right || r.right < fr.left) continue;   // only cards anchored low on the Add button's side
+      if (r.top < fr.bottom + 4) top = Math.min(top, r.top);
+    }
+    if (!Number.isFinite(top)) return;
+    const lift = Math.round(sr.bottom - top + 10);
+    if (top - sr.top < fr.height + 70) { fab.style.visibility = 'hidden'; return; }   // a tall sheet is open: step aside
+    fab.style.bottom = lift + 'px';
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(run); };
+  new MutationObserver((recs) => { if (recs.some((r) => !(r.target.classList && r.target.classList.contains('td-cap-fab')) && !r.target.closest?.('.td-cap-fab'))) q(); }).observe(st, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+  addEventListener('resize', q); q(); setTimeout(q, 1500);
+}

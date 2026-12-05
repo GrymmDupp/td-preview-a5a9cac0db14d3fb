@@ -9,7 +9,7 @@ const LABEL = { checkin: ['Check-in', 'Stop within about 500 ft of a public plac
   seal: ['Wax seal', 'Stay about 3 minutes at walking pace on public ground within about 200 ft. Added to the check-in.'],
   first: ['First to find', 'Be the first traveler to check in at a public place. Never for a view-from-the-road place.'],
   trail: ['Finish a trail', 'Check in at every stop of a town, county or Twisted Trails trail.'],
-  featured: ['Bounty', 'Featured places pay extra on the check-in. Staff bounties can run for a limited time.'] };
+  featured: ['Bounty', 'Featured places earn extra on the check-in. Staff bounties can run for a limited time.'] };
 
 function values() {
   const v = R && R.values; if (!v) return '<p class="tdpt-empty">The rules could not be loaded. Try again in a moment.</p>';
@@ -59,7 +59,7 @@ function nameForm() {
 async function spend() {
   const v = (R && R.values) || {}, bal = M ? M.balance : 0;
   const cabinet = `<div class="tdpt-card"><h3>The Curio Cabinet</h3><div class="cost">${M ? bal.toLocaleString() + ' points to spend' : 'Color themes · map styles · card backs · covers · inks · titles · radio'}</div>`
-    + `<p style="margin:6px 0">Spend points on finishes for the app: color themes, map styles, card backs, passport covers, inks, titles and radio stations. Some are kept for Seekers, Keepers and Grave Wardens. Spending never lowers your lifetime points or your rank.</p>`
+    + `<p style="margin:6px 0">Trade points for finishes that change the whole app: color themes, map styles, card backs, passport covers, inks, titles and radio stations. Some are kept for Seekers, Keepers and Grave Wardens. Spending never lowers your lifetime points or your rank.</p>`
     + `<div class="tdpt-row"><a class="tdpt-btn" href="../study/#cabinet">Open the Curio Cabinet</a><a class="tdpt-btn" href="../study/" style="background:#160f0e;color:#e6c352">Visit your study</a></div></div>`
     + `<div class="tdpt-card tdpt-soon"><h3>Twisted Midway merch</h3><div class="cost">Coming soon</div><p style="margin:6px 0">Something to hold in your hands, from the midway. Not redeemable yet.</p></div>`;
   if (await T.freeMode()) { $('#tp-spend').innerHTML = cabinet; return; }

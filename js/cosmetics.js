@@ -18,13 +18,27 @@ export const SLOTS = [
 ];
 export const RANK_NAME = { seeker: 'Seeker', keeper: 'Keeper', warden: 'Grave Warden' };
 
+// Each theme re-dresses the whole app: page, headers, cards, buttons, map chrome, the study's walls, wood and light.
+// k: keys the app's own CSS reads (--bg, --gold ...); room: the study's wallpaper, wood and candlelight.
+export const ROOM_DEFAULT = { wall: '#2b1416', wall2: '#140909', pat: '#55302a', wood: '#3d2416', wood2: '#1d1009', trim: '#c9a227', light: '#ffc46a', glass: '#0b1020' };
 export const THEMES = {
-  'theme-gaslight': { bg: '#0f0c08', bg2: '#0a0806', panel: '#1c160e', panel2: '#261d12', line: '#4a3a22', gold: '#c9a24a', gold2: '#e8c877', crimson: '#8a2a14', ember: '#e07a3a', bronze: '#8a6a2c' },
-  'theme-verdigris': { bg: '#070d0b', bg2: '#050908', panel: '#0f1a16', panel2: '#16241f', line: '#2d4a40', gold: '#5fa58c', gold2: '#8fd0b4', crimson: '#6b2a22', ember: '#c9554a', bronze: '#3f7a64' },
-  'theme-mourning': { bg: '#0d0a10', bg2: '#09070b', panel: '#18121e', panel2: '#221a2a', line: '#42324f', gold: '#b9a1d1', gold2: '#d8c6ec', crimson: '#6a2a5a', ember: '#c06aa8', bronze: '#7a5a96' },
-  'theme-bone': { bg: '#12110f', bg2: '#0c0b0a', panel: '#1d1b18', panel2: '#2a2723', line: '#4d4840', gold: '#d8cfbc', gold2: '#f0e8d6', crimson: '#6e3b2e', ember: '#b8786a', bronze: '#8f8572' },
-  'theme-bloodmoon': { bg: '#0e0505', bg2: '#090303', panel: '#1c0909', panel2: '#270d0d', line: '#4f1a1a', gold: '#d0543c', gold2: '#f08a62', crimson: '#9c1010', ember: '#ff4a3a', bronze: '#8a2a1a' },
+  'theme-gaslight': { bg: '#120c05', bg2: '#0b0703', panel: '#22180b', panel2: '#30220f', line: '#6a5226', gold: '#e0b354', gold2: '#ffd98a', crimson: '#8a3a10', ember: '#ff9a3a', bronze: '#a07a32', text: '#f5e6c4', muted: '#bca67c',
+    btn: ['#f0c35a', '#a8741e'], btnText: '#1a1000', glow: 'rgba(255,170,60,.22)',
+    room: { wall: '#3a2410', wall2: '#1c1006', pat: '#7a5622', wood: '#55331a', wood2: '#2a170a', trim: '#f0c35a', light: '#ffb54a', glass: '#141020' } },
+  'theme-verdigris': { bg: '#04100c', bg2: '#020a07', panel: '#0d221b', panel2: '#133226', line: '#2f6e58', gold: '#5fd0a8', gold2: '#a8f5d6', crimson: '#7a2a22', ember: '#3fe0a6', bronze: '#3f8a70', text: '#e2f4eb', muted: '#8fb8a7',
+    btn: ['#6ee0b6', '#1f7a5e'], btnText: '#03140d', glow: 'rgba(70,230,170,.2)',
+    room: { wall: '#123a30', wall2: '#071c17', pat: '#2f6e5a', wood: '#2a3b31', wood2: '#121e18', trim: '#7fe8c0', light: '#c6ffe6', glass: '#06141a' } },
+  'theme-mourning': { bg: '#0d0814', bg2: '#08050c', panel: '#1e142b', panel2: '#2a1c3c', line: '#5e4480', gold: '#c7a8f0', gold2: '#ecdcff', crimson: '#6a2a5a', ember: '#e07ad8', bronze: '#7e5aa6', text: '#f0e7fb', muted: '#ab9dc2',
+    btn: ['#c29cf0', '#6a46a4'], btnText: '#12081e', glow: 'rgba(190,140,255,.22)',
+    room: { wall: '#2e1c44', wall2: '#140c20', pat: '#5a3e80', wood: '#2c1e33', wood2: '#150d1a', trim: '#d6bcff', light: '#e6c4ff', glass: '#0e0a1c' } },
+  'theme-bone': { bg: '#171510', bg2: '#0e0d0a', panel: '#272319', panel2: '#343024', line: '#7a7260', gold: '#ece2cc', gold2: '#fffaf0', crimson: '#6e3b2e', ember: '#d8c39a', bronze: '#9a8f76', text: '#f7f2e7', muted: '#b9b09d',
+    btn: ['#f3ead6', '#a89c82'], btnText: '#17140f', glow: 'rgba(255,245,220,.16)',
+    room: { wall: '#4e483c', wall2: '#2a261f', pat: '#857c68', wood: '#3e372d', wood2: '#221e18', trim: '#f3ead6', light: '#fff2d2', glass: '#14161a' } },
+  'theme-bloodmoon': { bg: '#120303', bg2: '#0a0101', panel: '#280808', panel2: '#360c0c', line: '#86201c', gold: '#ff6a48', gold2: '#ffa284', crimson: '#c01414', ember: '#ff2a2a', bronze: '#a0301c', text: '#ffe8de', muted: '#d49a8a',
+    btn: ['#ff5436', '#900e0e'], btnText: '#fff4ef', glow: 'rgba(255,40,30,.26)',
+    room: { wall: '#470c0c', wall2: '#220404', pat: '#7e1e16', wood: '#3e130c', wood2: '#1e0704', trim: '#ff7a56', light: '#ff7040', glass: '#1a0606' } },
 };
+export const roomPalette = (id) => (THEMES[id] && THEMES[id].room) || ROOM_DEFAULT;
 export const MAPS = {
   'map-sepia': 'sepia(.75) contrast(1.05) brightness(.85) saturate(.8)',
   'map-moonlit': 'grayscale(.6) brightness(.72) sepia(.3) hue-rotate(180deg) saturate(1.4)',
@@ -61,13 +75,34 @@ export const ownedStations = () => (state.stations || []).slice();
 export const stationUnlocked = (id) => (state.stations || []).includes(id);
 
 let styleEl = null;
+function themeCss(id, t) {
+  const R = `:root[data-td-theme="${id}"]`, rm = t.room;
+  const head = `linear-gradient(180deg,${t.panel2},${t.bg})`;
+  return `${R}{--bg:${t.bg};--bg2:${t.bg2};--panel:${t.panel};--panel2:${t.panel2};--line:${t.line};--line2:${t.line};--gold:${t.gold};--gold2:${t.gold2};--crimson:${t.crimson};--ember:${t.ember};--bronze:${t.bronze};--bone:${t.text};--parch:${t.text};--muted:${t.muted};--red:${t.ember};--rose:${t.ember};--amber:${t.gold};--ox:${t.crimson};--ox2:${t.crimson};--ox-grad:linear-gradient(180deg,${t.btn[0]},${t.btn[1]});--gilt:linear-gradient(180deg,${t.gold2},${t.gold} 50%,${t.bronze});--td-accent:${t.gold2};--td-glow:${t.glow};`
+    + `--rm-wall:${rm.wall};--rm-wall2:${rm.wall2};--rm-pat:${rm.pat};--rm-wood:${rm.wood};--rm-wood2:${rm.wood2};--rm-trim:${rm.trim};--rm-light:${rm.light};--rm-glass:${rm.glass}}`
+    + `${R} body{background:radial-gradient(1100px 520px at 50% -8%,${t.glow},transparent 70%) fixed,${t.bg}!important;color:${t.text}}`
+    + `${R} .site-head,${R} #top,${R} .pp-top,${R} .tdpt-top,${R} .st-top,${R} .lyrbar{background:${head}!important;border-bottom:2px solid ${t.gold}!important;box-shadow:0 6px 22px ${t.glow}!important}`
+    + `${R} #dock,${R} .tabbar{background:linear-gradient(0deg,${t.bg2},${t.panel2})!important;border-top:2px solid ${t.gold}!important}`
+    + `${R} .card,${R} .box,${R} .tdpt-card,${R} #sheet,${R} .lyr-sheet,${R} .tdwk,${R} #tdn,${R} .dv-box,${R} .pp-stats>*,${R} .st-panel{background:linear-gradient(180deg,${t.panel2},${t.panel})!important;border-color:${t.line}!important}`
+    + `${R} .card h3,${R} .card h3 a,${R} .box h4,${R} .tdpt-card h3,${R} .block h2,${R} .tdpt-wrap h2,${R} .brand b,${R} .brand .b1{color:${t.gold2}!important}`
+    + `${R} .btn:not(.ghost),${R} .tdpt-btn,${R} #dock .big.here,${R} .st-btn.p,${R} #find .btn.p{background:linear-gradient(180deg,${t.btn[0]},${t.btn[1]})!important;color:${t.btnText}!important;border-color:${t.gold}!important;box-shadow:0 0 16px ${t.glow}!important}`
+    + `${R} .btn.ghost,${R} .st-btn:not(.p){color:${t.gold2}!important;border-color:${t.line}!important}`
+    + `${R} #dock .mini button,${R} .lyrbar button,${R} #gps,${R} #findbtn,${R} .leaflet-bar a,${R} .leaflet-control-zoom a,${R} .tt-b,${R} .tdpt-tabs button,${R} .pp-tabs button{background:${t.panel2}!important;color:${t.gold2}!important;border-color:${t.line}!important}`
+    + `${R} .tabbar a.on,${R} .tabbar a.on span{color:${t.gold2}!important;text-shadow:0 0 8px ${t.glow}!important}`
+    + `${R} .td-cap-fab{border-color:${t.gold}!important;background:radial-gradient(circle at 35% 30%,${t.crimson},${t.bg} 75%)!important;color:${t.gold2}!important}`
+    + `${R} main a:not(.btn):not([class*="card"]),${R} .tdpt-wrap a:not(.tdpt-btn){color:${t.gold2}}`;
+}
 function css() {
-  return Object.entries(THEMES).map(([id, t]) => `:root[data-td-theme="${id}"]{--bg:${t.bg};--bg2:${t.bg2};--panel:${t.panel};--panel2:${t.panel2};--line:${t.line};--gold:${t.gold};--gold2:${t.gold2};--crimson:${t.crimson};--ember:${t.ember};--bronze:${t.bronze};--td-accent:${t.gold2}}`
-    + `:root[data-td-theme="${id}"] body{background-color:${t.bg}}`).join('')
+  return Object.entries(THEMES).map(([id, t]) => themeCss(id, t)).join('')
     + Object.entries(MAPS).map(([id, f]) => `:root[data-td-map="${id}"] .leaflet-tile-pane{filter:${f}!important}`).join('')
     + Object.keys(BACKS).map((id) => `:root[data-td-back="${id}"] .trl-tarot-deck,:root[data-td-back="${id}"] .trl-tarot-deck::before,:root[data-td-back="${id}"] .td-cardback{background:${backUrl(id)} center/100% 100% no-repeat,#120d0b!important}`).join('')
     + Object.entries(COVERS).map(([id, bg]) => `:root[data-td-cover="${id}"] .pp-book,:root[data-td-cover="${id}"] .td-cover{background:${bg}!important}`).join('');
 }
+let previewing = null;
+// Instant preview: dress the page in a loadout without saving it. endPreview() puts the real loadout back.
+export function preview(over) { previewing = { ...(state.loadout || {}), ...over }; apply({ loadout: previewing }); }
+export function endPreview() { if (previewing) { previewing = null; apply(); } }
+export const isPreviewing = () => !!previewing;
 export function apply(s = state) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement, l = s.loadout || {};

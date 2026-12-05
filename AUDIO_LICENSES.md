@@ -88,3 +88,8 @@ Files are 105-second loudness-normalised mono excerpts, played through Web Audio
 
 **Stations** (`radio_stations`): *Twisted Tales Radio* (free default, 18 tracks across every flavor, follows the road and, via `js/radio.js playlist()`, the calendar), *Midnight Parlor* (Curio Cabinet, 350 points), *Crossroads Blues* (Curio Cabinet, 450 points, Seeker rank), *Speakeasy Static*, *The Vestry* and *The Hollow Hour* (built, not yet in the Cabinet: one `cosmetic_items` row each opens them).
 
+
+## The Study (study/ambient.js)
+Every sound in the study (fire, rain, wind, clock, thunder, footsteps, floor creaks, the raven, the unlock chime) is
+synthesized live in the browser with the Web Audio API from noise and oscillators. No recordings, samples or third-party
+audio are used, so there is nothing to license. Records on the gramophone are the Twisted Tales radio tracks listed above.

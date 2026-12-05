@@ -10,7 +10,7 @@ export function rules() {
   <ol class="rules">
     <li><b>Public record and first-hand only.</b> Share what the record shows (with a source) or what you saw yourself. Label legend as legend.</li>
     <li><b>No doxxing.</b> Don’t name, describe or locate living private people: owners, occupants, neighbours, sellers, relatives. Historic figures and public officials acting in public roles are fine.</li>
-    <li><b>No harassment.</b> Don’t contact owners, occupants or agents about a property’s history, and don’t organise anyone else to. Buying questions go to the original listing.</li>
+    <li><b>No harassment.</b> Don’t contact owners, occupants or agents about a property’s history, and don’t organise anyone else to. Questions about a sale go to the original listing.</li>
     <li><b>No trespassing.</b> Photos from public ground only. No drones over occupied homes, no shots into windows, no visits to closed sites.</li>
     <li><b>Respect the dead and their families.</b> No gore, no mocking victims, no speculation about named private people’s causes of death.</li>
     <li><b>Rights matter.</b> Only upload images you took, that are public domain, or that you have permission to share. Listing and news photos stay on their original pages.</li>

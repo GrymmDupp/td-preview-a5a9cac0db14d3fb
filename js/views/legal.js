@@ -12,7 +12,7 @@ const shell = (title, kicker, body) => html`<article class="legal prose">
   <p class="research-kicker">${kicker}</p><h1>${title}</h1>
   <p class="small muted">Twisted Deeds, a Twisted History Tours production · Horton, Michigan · Last updated ${UPDATED}</p>
   ${raw(rule('pt-rule'))}${body}${raw(rule('pt-rule'))}
-  <p class="small lg-links"><a href="#/terms">Terms of Service</a> · <a href="#/privacy">Privacy Policy</a> · <a href="#/refunds">Refund Policy</a> · <a href="#/stories">Stories &amp; Corrections</a></p>
+  <p class="small lg-links"><a href="#/terms">Terms of Service</a> · <a href="#/privacy">Privacy Policy</a> · ${freeMode() ? '' : html`<a href="#/refunds">Refund Policy</a> · `}<a href="#/stories">Stories &amp; Corrections</a></p>
   ${draftLine()}</article>`;
 
 const termsPaid = () => shell('Terms of Service', 'The fine print', html`
@@ -86,7 +86,7 @@ const termsFree = () => shell('Terms of Service', 'The fine print', html`
 <h2>What you may not do</h2>
 <ul><li>Visit, photograph or disturb any property in a way that trespasses or bothers the people who live there. Many of these homes are occupied. View from public ground only.</li><li>Contact, follow or harass owners, residents, sellers or neighbours, or use anything here to find or approach them.</li><li>Use a Research File or any full file to screen tenants, employees, borrowers or insurance applicants, or as a consumer report of any kind.</li><li>Copy, scrape or resell the full files or Research Files, or share access in a way that republishes them.</li><li>Try to break, overload or get around the app’s security.</li></ul>
 <h2>The archive during testing</h2>
-<p>While this testing period is on, Scrolls, dossiers and research files are open at no charge. Community contributions are welcome. Commissioned research still needs a staff review before work begins; there is no deposit or checkout step. Asking prices shown on listings are the real-estate asking prices from the public listing, not a charge from us.</p>
+<p>While this testing period is on, Scrolls, dossiers and research files are open to every reader. Community contributions are welcome. Research requests still need a staff review before work begins. Dollar figures on listings are the real-estate asking prices from the public listing, nothing more. Points earned in the app are a game: they can be traded only for cosmetic finishes in the Curio Cabinet and have no cash value.</p>
 <h2>Content you submit</h2>
 <p>You keep ownership of what you submit. You give us a non-exclusive, free licence to show it in the app, including in a listing’s full file, and to edit or remove it. Everything is moderated, and we may remove anything for any reason. You promise you have the right to submit it.</p>
 <h2>Our content</h2>
@@ -144,7 +144,7 @@ export async function stories(ctx, q) {
   <h2 id="correction">Ask for a correction or a removal</h2>
   <p>If something is wrong, out of date, or you would like a place or a detail taken down, tell us here. A person reviews every request. We aim to answer within a few days, and we remove a private home’s details promptly when the request is reasonable. If you want a reply, leave an email address; otherwise we will act on it without one.</p>
   ${ctx.be.mode === 'supabase' && !ctx.be.features?.corrections ? html`<p class="lg-form soon-block" role="status"><span class="soon">Opening soon</span><br>The corrections inbox is being set up. Please check back in a little while.</p>` : html`<form class="form lg-form" data-correction>
-    <label>What is this about?<select name="kind">${OPTION('correction', 'A correction', 'correction')}${OPTION('removal', 'Remove a place or detail', '')}${OPTION('other', 'Something else (refunds, account help, data requests)', '')}</select></label>
+    <label>What is this about?<select name="kind">${OPTION('correction', 'A correction', 'correction')}${OPTION('removal', 'Remove a place or detail', '')}${OPTION('other', freeMode() ? 'Something else (account help, data requests)' : 'Something else (refunds, account help, data requests)', '')}</select></label>
     <label>Which listing or page? <span class="muted">(optional)</span><input name="page" list="lg-listings" maxlength="200" value="${l ? l.name : ''}" placeholder="Start typing a listing name"><datalist id="lg-listings">${[...ctx.feed.catalog].slice(0, 400).map((x) => html`<option value="${x.name}"></option>`)}</datalist></label>
     <label>I am… <span class="muted">(optional)</span><input name="relation" maxlength="80" placeholder="for example: the owner, a neighbour, a researcher, a reader"></label>
     <label>What should we know?<textarea name="message" rows="6" required minlength="10" maxlength="3000" placeholder="What is wrong or should be removed, and a link or source if you have one"></textarea></label>
@@ -154,6 +154,6 @@ export async function stories(ctx, q) {
     <p class="small muted">Your message is stored privately and read only by the site’s administrators. No account is needed.</p>
   </form>`}
   ${raw(rule('pt-rule'))}
-  <p class="small lg-links"><a href="#/terms">Terms of Service</a> · <a href="#/privacy">Privacy Policy</a> · <a href="#/refunds">Refund Policy</a></p>
+  <p class="small lg-links"><a href="#/terms">Terms of Service</a> · <a href="#/privacy">Privacy Policy</a>${freeMode() ? '' : html` · <a href="#/refunds">Refund Policy</a>`}</p>
   ${draftLine()}</article>`;
 }

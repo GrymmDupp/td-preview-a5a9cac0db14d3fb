@@ -55,7 +55,7 @@ const ROUTES = [
   [/^\/contribute$/, contribute, 'Submit'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/staff-scroll$/, scrollEdit, 'Edit a Scroll'], [/^\/staff-scroll\/(.+)$/, scrollEdit, 'Edit this Scroll'], [/^\/moderate$/, moderation, 'Moderation'],
   [/^\/packs$/, packs, 'Dossier Packs'], [/^\/archive$/, archive, 'The Archive'], [/^\/weekly$/, weekly, 'Something strange near you'],
   [/^\/heritage$/, heritage, 'Heritage Homes'],
-  [/^\/research$/, research, 'Commission a Research File'],
+  [/^\/research$/, research, 'Request a Research File'],
   [/^\/dossier\/(.+)$/, dossier, null],
   [/^\/album\/(.+)$/, album, null],
   [/^\/rules$/, rules, 'Community rules'], [/^\/about$/, about, 'About'],
@@ -165,7 +165,13 @@ function renderChrome(path) {
       if (cta) { cta.textContent = 'Unlock Full Archive'; cta.setAttribute('href', '#/patronage'); }
     }
   }
-  document.querySelectorAll('a[href="#/refunds"]').forEach((a) => { a.hidden = !!freeMode(); });
+  // free_mode: no payment pages anywhere for consumers (dormant code stays behind the switch).
+  document.querySelectorAll('a[href="#/refunds"], [data-paid-link]').forEach((a) => { a.hidden = !!freeMode(); });
+  if (freeMode()) {
+    const um = path.match(/^\/unlock\/(.+)$/);
+    if (um) { location.replace('#/l/' + um[1]); return; }
+    if (/^\/(patronage|membership|lifetime|refunds|packs)$/.test(path)) { location.replace('#/'); return; }
+  }
 
   const tabs = [['#/', 'Feed', '⌂', /^\/?$/], ['#/browse', 'Browse', '☰', /^\/browse/], ['#/map', 'Map', '◎', /^\/map/], ['live/', 'Live', '◉', /^$/], ['#/board', 'Board', '✉', /^\/board/], ['#/account', 'Account', '☺', /^\/account/]];
   $('#tabbar').innerHTML = tabs.map(([h, t, i, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}"><span>${i}</span>${t}</a>`).join('')
