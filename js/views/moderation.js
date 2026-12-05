@@ -70,10 +70,11 @@ export async function moderation(ctx, q) {
   if (!canMod && !isTrailStaff) return html`<div class="empty-state"><h1>The Keeper’s Desk</h1><p>This page is for moderators.</p>
     ${ctx.be.isPreview ? html`<p class="muted">Preview: you can act as a moderator to try the workflow.</p><button class="btn" data-preview-mod="1">Act as moderator (preview)</button>` : ''}</div>`;
   const isAdmin = ctx.me.role === 'admin';
-  const [qd, c, trailCounts] = await Promise.all([
+  const [qd, c, trailCounts, approvedSubs] = await Promise.all([
     canMod ? ctx.be.listQueue() : Promise.resolve({ submissions: [], board: [], comments: [], reports: [] }),
     canMod && ctx.be.modCounts ? ctx.be.modCounts().catch(() => null) : null,
     ctx.be.staffTrailCounts ? ctx.be.staffTrailCounts().catch(() => ({})) : {},
+    canMod && ctx.be.listApprovedContributions ? ctx.be.listApprovedContributions().catch(() => []) : [],
   ]);
   const trailN = (Number(trailCounts?.pending) || 0) + (Number(trailCounts?.claims_pending) || 0);
   // Payment Link mode: unlock requests waiting for a moderator to match the payment in Stripe.
@@ -100,7 +101,21 @@ export async function moderation(ctx, q) {
   const list = (rows, render, tabKey) => rows.length ? rows.map(render) : allClear(tabKey);
 
   let body = '';
-  if (tab === 'photos') body = html`<p class="small muted">Info, photos, lore and links. Approved items join the listing’s full file. Oldest first.</p>${list(qd.submissions.filter((s) => !isField(s) && !isNewProp(s)), subCard, 'photos')}`;
+  const scrollCard = (s) => {
+    const bit = s.payload?.title || s.payload?.caption || s.payload?.text || s.payload?.label || s.payload?.why || '';
+    return html`<div class="mod-item"><div class="post-meta"><span class="kind">${isField(s) ? 'field ' + s.kind : String(s.kind || '').replace('_', ' ')}</span> ${authorName(s.author)} · ${s.listing_id ? lk(s.listing_id) : html`<span class="muted">No listing</span>`} · ${ago(s.approved_at || s.created_at)}</div>
+    ${bit ? html`<p class="small">${bit}</p>` : ''}
+    ${s.used_in_scroll_at ? html`<p class="small muted">Already marked as used in a Scroll.</p>` : html`<form class="mod-actions" data-use-in-scroll="${s.id}"><button class="btn ok" type="submit">Used in a Scroll</button></form>
+    <p class="small muted">Awards 50 points, once, when you have used this as a sourced fact in a Scroll.</p>`}</div>`;
+  };
+  const unmarked = (approvedSubs || []).filter((s) => !s.used_in_scroll_at);
+  const marked = (approvedSubs || []).filter((s) => s.used_in_scroll_at);
+  const scrollSection = html`<h3 class="mod-sub">Used in a Scroll</h3>
+    <p class="small muted">When you use an approved contribution as a sourced fact in a Scroll, mark it here. That awards 50 points, once. Rejected submissions earn none.</p>
+    ${unmarked.length ? unmarked.map(scrollCard) : html`<p class="small muted">No unmarked approved contributions right now.</p>`}
+    ${marked.length ? html`<h4 class="mod-sub">Already marked</h4>${marked.slice(0, 12).map(scrollCard)}` : ''}`;
+
+  if (tab === 'photos') body = html`<p class="small muted">Info, photos, lore and links. Approved items join the listing’s full file. Oldest first.</p>${list(qd.submissions.filter((s) => !isField(s) && !isNewProp(s)), subCard, 'photos')}${scrollSection}`;
   else if (tab === 'field') body = html`<p class="small muted">Quick captures and field reports from the road. Approved photos of public places become preview samples; private homes stay on the Scroll. GPS is for review only.</p>${list(qd.submissions.filter(isField), subCard, 'field')}`;
   else if (tab === 'board') body = html`<p class="small muted">Board posts and replies.</p>${list(qd.board, (b) => html`<div class="mod-item"><div class="post-meta"><span class="kind">${b.parent_id ? 'reply' : 'post'}</span> ${authorName(b.author)} ${b.parent ? html`on <em>${b.parent.title}</em>` : ''} · ${ago(b.created_at)}</div>${b.title ? html`<h4>${b.title}</h4>` : ''}<p>${b.body}</p>${actions('board_posts', b)}</div>`, 'board')}`;
   else if (tab === 'comments') body = html`<p class="small muted">Comments on listing pages.</p>${list(qd.comments, (c2) => html`<div class="mod-item"><div class="post-meta"><span class="kind">${c2.parent_id ? 'reply' : 'comment'}</span> ${authorName(c2.author)} · ${lk(c2.listing_id)} · ${ago(c2.created_at)}</div><p>${c2.body}</p>${actions('comments', c2)}</div>`, 'comments')}`;

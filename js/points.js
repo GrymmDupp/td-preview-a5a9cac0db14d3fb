@@ -6,7 +6,7 @@ import * as P from './passport.js';
 export const esc = P.esc;
 const RULES_KEY = 'td-points-rules';
 
-export const KIND = { checkin: 'Checked in', seal: 'Wax seal', first: 'First to find', bounty: 'Bounty', trail: 'Trail finished', neighborhood: 'Neighborhood stamp', streak: 'Streak', redeem: 'Spent', adjust: 'Adjustment' };
+export const KIND = { checkin: 'Checked in', seal: 'Wax seal', first: 'First to find', bounty: 'Bounty', trail: 'Trail finished', neighborhood: 'Neighborhood stamp', trail_submit: 'Trails place approved', photo: 'Photo approved', tip: 'Tip approved', fact: 'Used in a Scroll', streak: 'Streak', redeem: 'Spent', adjust: 'Adjustment' };
 export const NEED = 'Sign in (Account) to earn points and a rank. Your stamps stay yours either way.';
 
 let rulesP = null, rulesAt = 0;
@@ -144,7 +144,7 @@ export function boardHtml(rows, { emptyNote } = {}) {
 }
 export function recentHtml(list) {
   if (!list || !list.length) return '<p class="tdpt-empty">Nothing yet. Drive or walk to a public place with the live map running.</p>';
-  return '<ul class="tdpt-recent">' + list.map((x) => `<li><span class="${x.points < 0 ? 'neg' : 'pos'}">${x.points > 0 ? '+' : ''}${x.points}</span> ${esc(KIND[x.kind] || x.kind)}${x.note && x.kind !== 'redeem' ? ' · ' + esc(P.noAddr(x.note)) : ''}</li>`).join('') + '</ul>';
+  return '<ul class="tdpt-recent">' + list.map((x) => { const label = KIND[x.kind] || x.kind; const note = x.note && x.kind !== 'redeem' && x.note !== label ? ' · ' + esc(P.noAddr(x.note)) : ''; return `<li><span class="${x.points < 0 ? 'neg' : 'pos'}">${x.points > 0 ? '+' : ''}${x.points}</span> ${esc(label)}${note}</li>`; }).join('') + '</ul>';
 }
 export const awardLine = (aw) => (aw || []).map((a) => `+${a.points} ${a.label}`).join(' · ');
 export function rankLevelUp(m) {

@@ -51,6 +51,8 @@
 //   report({target_type: 'comment'|'board_post'|'submission'|'listing', target_id, reason, details}): Promise<Report>
 //   // moderation (moderators only; RLS enforces it in Supabase)
 //   listQueue(): Promise<{submissions, comments, board, reports}>
+//   listApprovedContributions(): Promise<Submission[]>  recent approved submissions for the 'Used in a Scroll' action
+//   useInScroll(id): Promise<void>                      staff: mark a sourced fact used in a Scroll (fact points, once)
 //   moderate(table: 'submissions'|'comments'|'board_posts', id, decision: 'approved'|'rejected'|'removed', note?, opts?: {is_sample?}): Promise<void>
 //   resolveReport(id, action: 'dismissed'|'removed'): Promise<void>
 //   commentCounts(): Promise<{[listingId]: number}>     approved comments per listing (cards)

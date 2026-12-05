@@ -28,7 +28,8 @@ const listingField = (ctx, sel, required = true, { type = 'info' } = {}) => {
 };
 
 const rulesCheck = html`<label class="check"><input type="checkbox" name="rules" required> <span>This follows the <a href="#/rules" target="_blank">community rules</a>: public records or my own first-hand experience, no names or details of living private people, nothing gathered by trespassing.</span></label>`;
-const queueNote = html`<p class="queue-note">⚖ Every submission goes to the <b>moderation queue</b> and appears only after a moderator approves it. Approved submissions become part of the listing’s full file. You can track the status on your <a href="#/account">account page</a>.</p>`;
+const queueNote = html`<p class="queue-note">⚖ Every submission goes to the <b>moderation queue</b> and appears only after a moderator approves it. Approved submissions become part of the listing’s full file. You can track the status on your <a href="#/account">account page</a>.</p>
+<p class="small muted">An approved contribution earns 20 points (up to 10 a day). If a keeper uses it as a sourced fact in a Scroll, that’s 50 more, once. Rejections earn none.</p>`;
 const send = (ctx) => html`<button class="btn" ${ctx.me ? '' : 'disabled'}>Send for review</button>`;
 
 export async function contribute(ctx, q) {

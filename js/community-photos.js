@@ -83,7 +83,7 @@ function openUpload(id) {
     <label>Year visited (optional)<input name="year" type="number" inputmode="numeric" min="1900" max="${yr}" placeholder="${yr}"></label>
     <section class="cph-guide"><h3>Before you send</h3>${GUIDANCE}</section>
     <label class="check"><input type="checkbox" name="ok" required> <span>I took these myself from public ground, and they follow the rules above. Twisted Deeds may show them with my display name.</span></label>
-    <p class="small muted">Location data is stripped on your device before upload. Every photo waits at the Keeper’s Desk until a keeper approves it.</p>
+    <p class="small muted">Location data is stripped on your device before upload. Every photo waits at the Keeper’s Desk until a keeper approves it. An approved photo earns 15 points, up to five per place (10 approved contributions a day). Rejections earn none.</p>
     <p class="cph-status small" data-cph-status aria-live="polite"></p>
     <button class="btn" type="submit">Send for review</button></form>`;
   document.body.appendChild(d);

@@ -399,6 +399,9 @@ document.addEventListener('submit', async (e) => {
       const autoSample = table === 'submissions' && decision === 'approved' && !!data().field_capture && data().field_priv !== '1';
       await ctx.be.moderate(table, id, decision, data().note || '', { is_sample: !!data().is_sample || autoSample });
       toast(decision === 'approved' ? (table === 'submissions' ? 'Approved. It’s now part of the file and, if this place had no photo, its card.' : 'Approved. It’s public now.') : 'Rejected.'); await refreshCtx(); route(); }
+    else if (ds.useInScroll) { e.preventDefault();
+      await ctx.be.useInScroll(ds.useInScroll);
+      toast('Marked as used in a Scroll. The traveler earned 50 points, once.'); await refreshCtx(); route(); }
     else if (ds.trailSub) { e.preventDefault(); const d = data(); const action = e.submitter?.value;
       const r = await ctx.be.reviewTrailSubmission(ds.trailSub, action, d);
       toast(action === 'approve' ? 'Approved. It’s live on Twisted Trails, credited as a community pick, and the traveler has their points.' : action === 'reject' ? 'Turned back. The traveler can see the reason.' : 'Edits saved.');

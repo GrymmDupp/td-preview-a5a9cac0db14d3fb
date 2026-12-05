@@ -508,6 +508,18 @@ export class SupabaseBackend {
     const rows = this.ok(await this.sb.from(table).update(patch).eq('id', id).select('id'));
     if (!rows?.length) throw new Error('Not allowed, or that item is gone');
   }
+  // Recent approved contributions for the Keeper's Desk "Used in a Scroll" action.
+  async listApprovedContributions() {
+    return this._withUrls(await this._okAuthor(() => this.sb.from('submissions')
+      .select(`*, ${this._author('submissions')}`)
+      .eq('status', 'approved')
+      .order('approved_at', { ascending: false })
+      .limit(40)));
+  }
+  async useInScroll(id) {
+    const r = await this.sb.rpc('staff_use_in_scroll', { p_id: id });
+    if (r.error) throw new Error(r.error.message || 'Could not mark this as used in a Scroll');
+  }
   async resolveReport(id, action) {
     const r = this.ok(await this.sb.from('reports').select('*').eq('id', id).single());
     const t = { comment: 'comments', board_post: 'board_posts', submission: 'submissions' }[r.target_type];

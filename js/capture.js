@@ -425,7 +425,7 @@ function openSheet() {
     + places
     + '<label class="td-cap-label">A short note <span class="td-cap-opt">(optional)</span><textarea id="td-cap-note" rows="3" maxlength="1500" placeholder="What you saw from the public road…">' + esc(state.note) + '</textarea></label>'
     + '<label class="td-cap-check"><input type="checkbox" id="td-cap-rights"' + (state.rights ? ' checked' : '') + '> <span>I took these from a public road, they are my photos (or public domain), and they are not copied from a listing or news page. No trespassing, no shots into windows, no faces or plates.</span></label>'
-    + '<p class="td-cap-muted">Nothing goes public until it is reviewed. Approved reports join that place’s file.</p>'
+    + '<p class="td-cap-muted">Nothing goes public until it is reviewed. Approved reports join that place’s file and earn 20 points (up to 10 approved contributions a day). Rejections earn none.</p>'
     + '<div class="td-cap-actions"><button type="button" class="btn p td-cap-send" id="td-cap-send">Send for review</button></div>';
 
   shell.hidden = false;

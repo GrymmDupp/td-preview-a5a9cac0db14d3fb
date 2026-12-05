@@ -311,6 +311,24 @@ export class LocalBackend {
     }
     this.save();
   }
+  async listApprovedContributions() {
+    if (!this.isMod()) throw new Error('Moderators only');
+    return this.db.submissions
+      .filter((s) => s.status === 'approved')
+      .sort((a, b) => String(b.approved_at || b.created_at || '').localeCompare(String(a.approved_at || a.created_at || '')))
+      .slice(0, 40)
+      .map((s) => this.withAuthor(s));
+  }
+  async useInScroll(id) {
+    if (!this.isMod()) throw new Error('Moderators only');
+    const row = this.db.submissions.find((s) => s.id === id);
+    if (!row || row.status !== 'approved') throw new Error('That contribution is not approved');
+    if (!row.used_in_scroll_at) {
+      row.used_in_scroll_at = nowIso();
+      row.used_in_scroll_by = this.db.session;
+      this.save();
+    }
+  }
   // "Recently updated" signal: per listing, the kinds and latest approved_at of submissions
   // APPROVED in the last `days` days. Facts only, never content (safe for preview viewers).
   // Same shape as the Supabase rpc recent_listing_updates(days).
