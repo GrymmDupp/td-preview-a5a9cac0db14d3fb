@@ -359,3 +359,11 @@
 .tome .cv-brand,.tome .sc-brand,.tome .pg-brand,.tome .sc-brandroll{letter-spacing:.03em;-webkit-text-stroke:.5px currentColor}
 .tome.th .cv-title,.tome.th .pg-title h2,.tome.th .scroll h2,.tome.th .sc-name{letter-spacing:.03em;-webkit-text-stroke:.35px currentColor}
 .tome.th .spine span{letter-spacing:.07em}
+
+/* Public-venue Scrolls start unrolled: no wax seal, no unlock flourish. */
+.tome.is-free .seal,
+.tome.is-free .sc-hint,
+.tome.is-free .tribbon,
+.tome.is-free .bow{display:none}
+.tome.is-free .scroll[data-state=open] .sheet{height:auto;overflow:visible}
+

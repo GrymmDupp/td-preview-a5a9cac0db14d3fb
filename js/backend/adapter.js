@@ -34,7 +34,7 @@
 //   startCheckout(listingId): Promise<{redirect?:string, unlocked?:boolean}>   trial price, or by membership (planned)
 //        local: records a MOCK unlock (no payment); supabase: Stripe Checkout via Edge Function,
 //        or a server-recorded example unlock (rpc preview_mock_unlock) while mockCheckout
-//   getFullFile(listingId): Promise<FullFile|null>    null unless unlocked (or moderator)
+//   getFullFile(listingId): Promise<FullFile|null>    null unless the place is a free public venue, unlocked, or moderator
 //   saveFullFile(listingId, fields): Promise<FullFile>  staff only; writes listing_full (incl. Archive ids)
 //   fileCounts(listingId): Promise<{photo, lore, info, link}>   approved counts only, no content
 //   samplePhotos(listingId): Promise<Submission[]>   approved photos a moderator marked as preview samples

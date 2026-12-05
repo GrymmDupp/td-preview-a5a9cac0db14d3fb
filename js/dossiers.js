@@ -1,5 +1,5 @@
 // Research dossiers (t259u): the PUBLIC index only (data/dossiers.json: id, name, place, hero image + credit, counts).
-// The dossier text itself lives in Supabase (public.place_dossiers, RLS: admins/moderators for now) and is
+// The dossier text itself lives in Supabase (public.place_dossiers). Public venues are free to everyone; other dossiers stay staff-gated. It is
 // fetched by ctx.be.getDossier(id). Images are public-domain / CC copies stored with the app (assets/dossier/<id>/).
 let idx = null, loading = null;
 export async function loadDossierIndex() {

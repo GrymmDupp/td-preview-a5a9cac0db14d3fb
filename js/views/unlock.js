@@ -10,6 +10,8 @@ export async function unlock(ctx, q, id) {
   const l = ctx.feed.byId.get(id);
   if (!l) return html`<div class="empty-state"><h1>Not in the archive</h1><p>This listing isn’t in the current feed, so there is nothing to unlock here. It may have sold and been retired. <a href="#/browse">Browse the listings</a> or <a href="#/archive">visit the Archive</a>.</p></div>`;
   const back = html`<a href="#/l/${l.id}">← Back to the preview</a>`;
+  const full = ctx.be.getFullFile ? await ctx.be.getFullFile(l.id).catch(() => null) : null;
+  if (full?.is_public_venue) return html`<div class="empty-state"><h1>This Scroll is already free</h1><p>The full file for <b>${l.name}</b> is open to everyone. Public places carry no charge.</p><a class="btn" href="#/l/${l.id}?at=file">Open the full file</a></div>`;
   if (isArchiveShelf(l)) return html`<div class="empty-state"><h1>No full file for this one yet</h1><p><b>${l.name}</b> is in the Archive: a place that is not for sale. Its free preview is the whole record for now.</p><p>${back}</p></div>`;
   if (ctx.adminBypass || ctx.unlocks.includes(l.id)) return html`<div class="empty-state"><h1>Already unlocked</h1><p>The full file for <b>${l.name}</b> is on your account.</p><a class="btn" href="#/l/${l.id}">Open the full file</a></div>`;
   const plink = !!ctx.be.paymentLinkCheckout, req = ctx.unlockRequests?.get(l.id), pend = plink && req?.status === 'pending';

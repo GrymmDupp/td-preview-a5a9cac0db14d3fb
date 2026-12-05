@@ -34,6 +34,12 @@ export async function ping(id, lat, lon, acc, speed) {
 export async function states() { const r = await rpc('points_states'); return r.error ? [] : (r.data || []); }
 export async function leaderboard(state, limit = 50) { const r = await rpc('points_leaderboard', { p_state: state || null, p_limit: limit }); return r.error ? null : (r.data || []); }
 export async function setProfile(alias, show) { const r = await rpc('points_set_profile', { p_alias: alias, p_show: !!show }); if (r.error) throw new Error(r.error.message); return r.data; }
+export async function freePlaceIds() {
+  const sb = await P.backend(); if (!sb) return new Set();
+  const r = await sb.from('place_access').select('place_id').eq('is_public_venue', true);
+  if (r.error) return new Set();
+  return new Set((r.data || []).map((x) => x.place_id));
+}
 export async function redeemScroll(id) { const r = await rpc('points_redeem_scroll', { p_listing_id: id }); if (r.error) throw new Error(r.error.message); return r.data; }
 export async function redeemCredit() { const r = await rpc('points_redeem_credit'); if (r.error) throw new Error(r.error.message); return r.data; }
 

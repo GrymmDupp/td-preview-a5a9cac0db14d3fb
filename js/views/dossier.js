@@ -1,5 +1,6 @@
 // #/dossier/<id>: a place's research dossier (t259u). Index + images are public; the text comes from
-// public.place_dossiers (Supabase, RLS). Admins (public.admin_emails) and moderators read every dossier free.
+// public.place_dossiers (Supabase, RLS). Public venues are free to everyone; other dossiers stay staff-only during the preview.
+
 // Wikipedia text is rewritten in our voice and attributed (CC BY-SA 4.0); news is summaries + short quotes with links;
 // lore is labelled as lore. Nothing here touches for-sale data.
 // t395u: named sources, markdown links and bare http(s) URLs are clickable (new tab, rel=noopener).
@@ -315,7 +316,7 @@ export async function dossier(ctx, q, id) {
   if (!e) return html`<div class="empty-state"><h1>No dossier yet</h1><p>We haven't finished a research dossier for this place.</p><p><a class="btn" href="#/archive">The Archive</a></p></div>`;
   let d = null, err = '';
   if (so) { if (ctx.me && ctx.be.researchDossier) { try { d = await ctx.be.researchDossier(id); } catch (x) { err = x.message; } } }
-  else if (ctx.me && ctx.be.getDossier) { try { d = await ctx.be.getDossier(id); } catch (x) { err = x.message; } }
+  else if (ctx.be.getDossier) { try { d = await ctx.be.getDossier(id); } catch (x) { err = x.message; } }
   const reports = d && ctx.be.listFieldReports ? await ctx.be.listFieldReports(id).catch(() => []) : [];
   const cph = l && ctx.be.listCommunityPhotos ? await ctx.be.listCommunityPhotos(id).catch(() => null) : null;
   document.title = `${e.name} · Dossier · ${ctx.config.siteName}`;

@@ -55,6 +55,7 @@ export function fullFromRow(row, listing) {
     sources: Array.isArray(row.sources) ? row.sources : [], references: [],
     dossier: row.dossier_md || !!listing?.dossier,
     dossier_md: row.dossier_md || '',
+    is_public_venue: row.is_public_venue === true,
   };
 }
 

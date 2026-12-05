@@ -72,7 +72,7 @@ function scrollItem(s) {
   if (s.kind === 'link') { const u = publicUrl(P.url); return `<div class="line sc-item"><b>Link:</b> ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(P.label || host(u))}</a>` : esc(P.label || 'link (listing portal page, not linked)')}${P.why ? ` · ${esc(P.why)}` : ''}<br>${by}</div>`; }
   return '';
 }
-function fullFileContent(l, f, unlocked, vis, staff) {
+function fullFileContent(l, f, unlocked, vis, staff, free) {
   const sf = Object.entries(f.storyFields || {}).filter(([, v]) => v);
   const src = sourceLinks(l, f);
   const story = String(f.story || '').split(/\n{2,}|\n/).filter(Boolean);
@@ -85,7 +85,7 @@ function fullFileContent(l, f, unlocked, vis, staff) {
     <h2 class="line">${esc(l.name)}</h2>
     <div class="line sc-place">${esc(l.place)}</div>
     ${rule('line')}
-    <p class="line sc-note">${unlocked ? 'Unlocked on your account. Yours permanently, on every device you sign in on.' : 'Moderator view: you can read every full file.'}</p>
+    <p class="line sc-note">${free ? 'This Scroll is open to everyone. Public places carry no charge.' : unlocked ? 'Unlocked on your account. Yours permanently, on every device you sign in on.' : 'Moderator view: you can read every full file.'}</p>
     ${first ? `<h3 class="line">The Story</h3><p class="line sc-hook"><span class="drop">${esc(first[0])}</span>${esc(first.slice(1))}</p>${story.map((x) => `<p class="line">${esc(x)}</p>`).join('')}` : ''}
     ${f.history ? `<h3 class="line">History</h3>${lines(f.history)}` : ''}
     ${f.timeline?.length ? `<h3 class="line">Timeline</h3><ol class="sc-tl">${f.timeline.map((t) => `<li class="line"><b>${esc(t.year)}</b> ${esc(t.text)}</li>`).join('')}</ol><p class="line sc-small">Built from the dated lines in this file.</p>` : ''}
@@ -130,17 +130,18 @@ function visitedLockedContent(l, vis) {
     <p class="line sc-note">This scroll stays sealed. Sign in or join patronage to read the full file.</p>
   </div>`;
 }
-function fileIntro(unlocked, vis) {
+function fileIntro(unlocked, vis, free) {
   const note = vis ? `<p class="walked-note">${walkedLine(vis)}</p>` : '';
+  if (free) return `<div class="scroll-intro"><h2>The full file</h2>${note}<p class="paid-note">Open to everyone · no charge</p><p class="small">Public places keep their Scroll unrolled.</p></div>`;
   const paid = unlocked ? '🔓 Unlocked on your account · yours for good' : 'Moderator view';
   const how = vis ? 'A seal from our own steps. Break it to unroll the file.' : 'It comes sealed. Break the seal to unroll it.';
   return `<div class="scroll-intro"><h2>The full file</h2>${note}<p class="paid-note">${paid}</p><p class="small">${how}</p></div>`;
 }
-function fullFile(l, f, unlocked, vis, staff) {
-  return html`<section class="full-file full-file-wrap${vis ? ' is-visited' : ''}" id="file">
-    ${raw(fileIntro(unlocked, vis))}
+function fullFile(l, f, unlocked, vis, staff, free) {
+  return html`<section class="full-file full-file-wrap${vis ? ' is-visited' : ''}${free ? ' is-free' : ''}" id="file">
+    ${raw(fileIntro(unlocked, vis, free))}
     ${staff ? raw(staffScrollEntry(l.id)) : ''}
-    ${raw(scrollShell({ id: l.id, kind: 'file', name: l.name, content: fullFileContent(l, f, unlocked, vis, staff), hint: vis ? 'Tap the seal to unroll' : 'Tap the seal to open your file', visited: vis || undefined }))}
+    ${raw(scrollShell({ id: l.id, kind: 'file', name: l.name, content: fullFileContent(l, f, unlocked, vis, staff, free), hint: free ? 'Open to everyone' : vis ? 'Tap the seal to unroll' : 'Tap the seal to open your file', visited: vis || undefined, free }))}
   </section>`;
 }
 function visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) {
@@ -308,13 +309,15 @@ export async function listing(ctx, q, id) {
     ctx.be.listFieldReports ? ctx.be.listFieldReports(l.id).catch(() => []) : Promise.resolve([]),
     ctx.be.listCommunityPhotos ? ctx.be.listCommunityPhotos(l.id).catch(() => null) : Promise.resolve(null),
   ]);
-  const full = ctx.visitor && !ctx.unlocks.includes(l.id) ? null : fullRaw;   // View as visitor: no staff access to sealed files
+  const soEarly = !!l.searchOnly;
+  const free = !soEarly && !!(fullRaw && fullRaw.is_public_venue);
+  const full = ctx.visitor && !ctx.unlocks.includes(l.id) && !free ? null : fullRaw;   // View as visitor: no staff access to sealed files; free public venues stay open
   const top = comments.filter((c) => !c.parent_id), kids = (c) => comments.filter((r) => r.parent_id === c.id);
   const imgs = displayableImages(l);
   const nearby = (isArchiveShelf(l) ? ctx.feed.theArchive : ctx.feed.catalog).filter((x) => x.state === l.state && x.id !== l.id).slice(0, 3);
   const signedIn = !!ctx.me;
-  const canOpen = !!(ctx.adminBypass || ctx.unlocks.includes(l.id));
-  const unlocked = !!full && canOpen;
+  const canOpen = !!(ctx.adminBypass || ctx.unlocks.includes(l.id) || free);
+  const unlocked = !!full && canOpen && !free;
   const upd = ctx.updates?.get(l.id);   // fact + kinds only; the content stays in the full file
   const arch = isArchived(l);
   const enc = encodeURIComponent(l.id);
@@ -325,7 +328,7 @@ export async function listing(ctx, q, id) {
   await Promise.all([loadDossierIndex(), loadVisited(), loadAlbums()]);
   const dz = dossierEntry(l.id);
   const vis = visitFor(l.id);
-  const fileBtn = (full || (vis && canOpen)) ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
+  const fileBtn = (free || full || (vis && canOpen)) ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">${free ? 'Open the full file' : 'Open the sealed full file'}</a>`
     : vis ? '' : onShelf ? '' : canOpen ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
     : `<a class="ink bk-btn gold" href="#/unlock/${enc}" data-unlock-link>Unlock the full file · ${esc(unlockPrice(ctx))}</a>`;
   const fileBtnSO = (full || canOpen) ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>` : `<button class="ink bk-btn gold" type="button" data-checkout="${enc}">Unlock the deep dive · ${esc(researchPrice())}</button>`;
@@ -337,7 +340,7 @@ export async function listing(ctx, q, id) {
   <div class="detail-shell">
   <header class="detail-head book-head" style="--c:${l.layerI.color}">
     <h1 class="sr-only">${l.name}</h1>
-    <div class="book-badges detail-badges">${gradeBadge(l, true)} ${isArchiveShelf(l) ? archivePlate(l, 'inline') : forSaleSeal(l, 'inline')} ${newTag(l)} ${updatedTag(upd)} ${layerChip(l)} ${statusPill(l)} ${unlocked ? html`<span class="file-state open">🔓 Full file unlocked</span>` : full ? html`<span class="file-state open">Moderator view</span>` : html`<span class="file-state">🔒 Free preview</span>`}</div>
+    <div class="book-badges detail-badges">${gradeBadge(l, true)} ${isArchiveShelf(l) ? archivePlate(l, 'inline') : forSaleSeal(l, 'inline')} ${newTag(l)} ${updatedTag(upd)} ${layerChip(l)} ${statusPill(l)} ${free ? html`<span class="file-state open">Open Scroll</span>` : unlocked ? html`<span class="file-state open">🔓 Full file unlocked</span>` : full ? html`<span class="file-state open">Moderator view</span>` : html`<span class="file-state">🔒 Free preview</span>`}</div>
     ${l.collection === 'heritage' ? html`<p class="small heritage-crumb"><a href="#/heritage">❦ Heritage Homes</a> · a separate collection: one family, ${l.heritage?.years || '100+'} years${l.heritage?.since ? html` (since ${l.heritage.since})` : ''}</p>` : heritageCrossLink(l) ? html`<p class="small book-badges">${heritageCrossLink(l)}</p>` : ''}
     ${mediaCredit(l)}${crewLine(l)}
   </header>
@@ -348,7 +351,7 @@ export async function listing(ctx, q, id) {
     <button class="btn" type="button" data-capture-place="${enc}">Add photo or info</button>
     ${dz ? html`<a class="btn" href="#/dossier/${enc}">Research dossier</a>` : so ? html`<a class="btn" href="#/dossier/${enc}">Deep-dive dossier</a>` : ''}
     ${dz && !isPrivateHome(l) && albumForDossier(l.id) ? html`<a class="btn" href="#/album/${albumForDossier(l.id).slug}">Photo album</a>` : ''}
-    ${full || vis ? html`<a class="btn" href="#/l/${enc}?at=file">${full ? (unlocked ? 'Your full file' : 'Full file (moderator)') : 'The sealed scroll'} ↓</a>` : isArchiveShelf(l) ? '' : canOpen ? html`<a class="btn" href="#/l/${enc}?at=file">Your full file ↓</a>` : html`<a class="btn" href="#/unlock/${enc}" data-unlock-link>Unlock full file · ${unlockPrice(ctx)}</a>`}
+    ${free || full || vis ? html`<a class="btn" href="#/l/${enc}?at=file">${free ? 'The full file' : full ? (unlocked ? 'Your full file' : 'Full file (moderator)') : 'The sealed scroll'} ↓</a>` : isArchiveShelf(l) ? '' : canOpen ? html`<a class="btn" href="#/l/${enc}?at=file">Your full file ↓</a>` : html`<a class="btn" href="#/unlock/${enc}" data-unlock-link>Unlock full file · ${unlockPrice(ctx)}</a>`}
     ${isArchiveShelf(l) ? '' : html`<a class="btn ghost" href="${findListingUrl(l)}" target="_blank" rel="noopener">Find listing</a>`}
     ${orig ? html`<a class="btn ghost" href="${orig}" target="_blank" rel="noopener nofollow">Original listing ↗</a>` : ''}
     ${mapLink ? html`<a class="btn ghost" href="${mapLink}">Map</a>` : ''}
@@ -373,7 +376,7 @@ export async function listing(ctx, q, id) {
 
   <div class="with-side detail">
   <div class="detail-main">
-    ${full ? fullFile(l, full, unlocked, vis, ctx.canMod) : so ? raw(researchLock(ctx, l, signedIn)) : vis ? visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) : isArchiveShelf(l) ? '' : canOpen ? missingFilePanel(l, ctx.canMod) : lockedPanel(ctx, l, counts, signedIn)}
+    ${full ? fullFile(l, full, unlocked, vis, ctx.canMod, free) : so ? raw(researchLock(ctx, l, signedIn)) : vis ? visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) : isArchiveShelf(l) ? '' : canOpen ? missingFilePanel(l, ctx.canMod) : lockedPanel(ctx, l, counts, signedIn)}
 
     ${reports?.length && !isPrivateHome(l) ? raw(fieldReportsHtml(reports)) : (reports?.length ? html`<section class="td-fr" id="field-reports"><h2>Field reports</h2><p class="muted small">Field notes for this private home are in the full file, so the house is not shown on the public card.</p></section>` : '')}
 

@@ -281,18 +281,21 @@ export class SupabaseBackend {
     return { redirect: data.url };
   }
 
-  // Research dossiers (t259u): RLS returns the row only to admins/moderators (public.dossier_access()).
+  // Research dossiers: RLS returns the row to everyone for public venues (place_is_free),
+  // and to admins/moderators for the rest (public.dossier_access()). Paid research_places stay gated.
   async getDossier(id) {
-    if (!this.uid) return null;
-    const r = this.ok(await this.sb.from('place_dossiers').select('doc').eq('id', id).maybeSingle());
+    const r = this.ok(await this.sb.from('place_dossiers').select('doc, is_public_venue').eq('id', id).maybeSingle());
     return r?.doc || null;
   }
   async getFullFile(listingId) {
-    if (!this.uid) return null;
+    // Anon can read listing_full for public venues (place_is_free). Paid rows still need an unlock or staff.
     const f = this.ok(await this.sb.from('listing_full').select('*').eq('listing_id', listingId).maybeSingle());
-    if (!f) return null;   // RLS returns nothing without an unlock (or moderator role)
-    const community = await this._withUrls(await this._okAuthor(() => this.sb.from('submissions').select(`*, ${this._author('submissions')}`)
-      .eq('listing_id', listingId).eq('status', 'approved').order('created_at', { ascending: false })));
+    if (!f) return null;
+    let community = [];
+    try {
+      community = await this._withUrls(await this._okAuthor(() => this.sb.from('submissions').select(`*, ${this._author('submissions')}`)
+        .eq('listing_id', listingId).eq('status', 'approved').order('created_at', { ascending: false })));
+    } catch { community = []; }
     return { ...fullFromRow(f, feed.byId.get(listingId)), community };
   }
   // Staff only (RPC enforces is_admin() or is_moderator()). Upserts listing_full, including Archive ids.

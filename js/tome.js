@@ -85,32 +85,33 @@ const endpaper = () => `<div class="endpaper">
     <img class="ep-vine" src="assets/th/vine-edge.png" alt="" aria-hidden="true" draggable="false">
     <div class="ep-in"><img src="assets/logo-shield-144.png" alt="" width="72" height="74"><span>Twisted Deeds</span><small>A record of houses with a past</small><em class="ep-tag">where the past has a presence</em><small class="ep-credit">a Twisted History Tours production</small></div>${web('tr', 'ep-web')}${nyx('endpaper', 'nyx-ep')}</div>`;
 
-// S = { id, name, content (HTML; mark reveal lines with class "line"), hint, locked, lockedNote, kind, visited: { years, sealLogo } }
+// S = { id, name, content (HTML; mark reveal lines with class "line"), hint, locked, lockedNote, kind, free, visited: { years, sealLogo } }
 export function scrollShell(S) {
   const vis = S.visited;
+  const free = !!S.free && !S.locked;
   const logo = vis ? (vis.sealLogo || S.sealLogo || 'assets/logo-shield.png') : '';
   const year = vis && vis.years ? String(vis.years) : '';
   const walked = vis ? `Walked by Gussy & Grymm${year ? ' · ' + year : ''}` : '';
   const seal = waxSeal(logo || null);
   const motes = vis ? '<div class="sc-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : '';
   const mark = vis ? `<div class="sc-walked"><span class="sc-walked-mark">Walked by Gussy &amp; Grymm</span>${year ? `<span class="sc-walked-year">${esc(year)}</span>` : ''}</div>` : '';
-  return `<section class="tome th tome-scroll${S.locked ? ' is-locked' : ''}${vis ? ' is-visited' : ''}" data-scroll="${esc(S.id)}" data-kind="${esc(S.kind || '')}"${vis ? ' data-visited="1"' : ''}${logo ? ` data-seal-logo="${esc(logo)}"` : ''} aria-label="${esc(S.label || (walked ? S.name + ': the scroll. ' + walked : S.name + ': the scroll'))}">
-    <div class="scroll-stage"><div class="scroll" data-state="sealed">
+  return `<section class="tome th tome-scroll${S.locked ? ' is-locked' : ''}${vis ? ' is-visited' : ''}${free ? ' is-free' : ''}" data-scroll="${esc(S.id)}" data-kind="${esc(S.kind || '')}"${vis ? ' data-visited="1"' : ''}${free ? ' data-free="1"' : ''}${logo ? ` data-seal-logo="${esc(logo)}"` : ''} aria-label="${esc(S.label || (walked ? S.name + ': the scroll. ' + walked : S.name + ': the scroll'))}">
+    <div class="scroll-stage"><div class="scroll" data-state="${free ? 'open' : 'sealed'}">
       <div class="rod top"><i class="knob l"></i><i class="knob r"></i></div>
       <div class="sheet"><div class="sheet-content">${S.content || ''}</div>${vis ? '<i class="nyx-walked" aria-hidden="true"></i>' : ''}<i class="curl"></i></div>
       <div class="roll"><i class="knob l"></i><i class="knob r"></i>
         <div class="tribbon"></div><i class="bow" aria-hidden="true"><b></b><b></b><i></i></i>
         ${nyx('scroll', 'nyx-scroll')}
-        <button class="seal" ${S.locked ? 'disabled aria-disabled="true"' : ''} aria-label="${S.locked ? esc(S.lockedNote || 'Still sealed') : (vis ? 'Break the seal to unroll this walked scroll' : 'Break the seal to unroll')}">
+        ${free ? '' : `<button class="seal" ${S.locked ? 'disabled aria-disabled="true"' : ''} aria-label="${S.locked ? esc(S.lockedNote || 'Still sealed') : (vis ? 'Break the seal to unroll this walked scroll' : 'Break the seal to unroll')}">
           <span class="half a">${seal}</span><span class="half b">${seal}</span>
-        </button>
+        </button>`}
         <div class="sc-brandroll">Twisted <span>Deeds</span></div><div class="sc-name">${esc(S.name)}</div>
       </div>
       ${mark}
-      <div class="sc-hint">${esc(S.hint || (S.locked ? 'Sealed' : 'Tap the seal'))}</div>
+      ${free ? '' : `<div class="sc-hint">${esc(S.hint || (S.locked ? 'Sealed' : 'Tap the seal'))}</div>`}
       ${motes}
     </div></div>
-    <div class="ctl">${S.locked ? `<span class="ctl-l sealed-note">${esc(S.lockedNote || 'Still sealed')}</span>` : '<button class="ctl-w" data-roll>Break the seal</button>'}</div>
+    <div class="ctl">${S.locked ? `<span class="ctl-l sealed-note">${esc(S.lockedNote || 'Still sealed')}</span>` : `<button class="ctl-w" data-roll>${free ? 'Roll it back up' : 'Break the seal'}</button>`}</div>
   </section>`;
 }
 
@@ -287,6 +288,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 function mountScroll(root, { autoOpen = false, paid = false } = {}) {
   const sc = root.querySelector('.scroll'), btn = root.querySelector('[data-roll]');
   const locked = root.classList.contains('is-locked');
+  const free = root.classList.contains('is-free') || root.dataset.free === '1';
   let st = 'sealed', timers = [], tying = false;
   const later = (fn, ms) => timers.push(setTimeout(fn, reduced() ? 0 : ms));
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
@@ -301,9 +303,10 @@ function mountScroll(root, { autoOpen = false, paid = false } = {}) {
   function open() {
     if (st !== 'sealed' || locked || tying) return;
     clear(); tying = true;
+    // Free public-venue scrolls have no seal; unroll without the break flourish.
     // the ribbon unties first (reveal), then the seal breaks.
     // Visited scrolls skip the long untie so the crack, unroll and motes finish within 1.5s.
-    const untie = !visited && !reduced() && !calm();
+    const untie = !free && !visited && !reduced() && !calm();
     if (untie) { sc.classList.add('untie'); setTimeout(() => sc.classList.remove('untie'), 1600); }
     timers.push(setTimeout(() => {
     tying = false; setState('breaking'); buzz('seal');
@@ -352,19 +355,24 @@ function mountScroll(root, { autoOpen = false, paid = false } = {}) {
     requestAnimationFrame(() => requestAnimationFrame(() => { sheet.style.height = '0px'; }));
     later(() => { setState('resealing'); later(() => setState('sealed'), 700); }, dur + 60);
   }
-  sc.querySelector('.seal').addEventListener('click', open);
+  sc.querySelector('.seal')?.addEventListener('click', open);
   btn?.addEventListener('click', () => (st === 'open' ? close() : open()));
   root.addEventListener('click', (e) => { if (e.target.closest('[data-reroll]')) close(); });
-  setState('sealed');
+  if (free && !locked) {
+    setState('open');
+    sheet.style.height = 'auto';
+    sheet.classList.add('inked');
+    content.querySelectorAll('.line').forEach((el) => el.style.setProperty('--d', '0ms'));
+  } else setState('sealed');
   // just paid: red wax drips onto the scroll and the TH seal presses in, then it opens
-  const press = paid && !locked && !reduced() && !calm();
+  const press = paid && !locked && !reduced() && !calm() && !free;
   if (press) {
     const fx = document.createElement('div'); fx.className = 'paid-fx'; fx.setAttribute('aria-hidden', 'true');
     fx.innerHTML = '<i class="pd d1"></i><i class="pd d2"></i><i class="pd d3"></i><i class="pd d4"></i><i class="pd d5"></i><img class="th-press" src="assets/th/th-seal.png" alt="" draggable="false">';
     sc.querySelector('.roll').appendChild(fx); sc.classList.add('paid');
     setTimeout(() => { fx.remove(); sc.classList.remove('paid'); }, 4200);
   }
-  if (autoOpen && !locked) setTimeout(open, reduced() ? 0 : press ? 2100 : 700);
+  if (autoOpen && !locked && !free) setTimeout(open, reduced() ? 0 : press ? 2100 : 700);
   return { open, close, get state() { return st; } };
 }
 

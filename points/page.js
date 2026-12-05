@@ -59,10 +59,11 @@ async function spend() {
   const v = (R && R.values) || {}, bal = M ? M.balance : 0;
   const sc = Number(v.scroll_cost) || 600, cr = Number(v.credit_cost) || 500, cents = Number(v.credit_cents) || 1000;
   const cat = await P.loadCatalog('../').catch(() => new Map());
-  const opts = [...cat.values()].filter((m) => (m.layer === 'archive' || m.layer === 'listing') && m.name).sort((a, b) => a.name.localeCompare(b.name));
+  const freeIds = await T.freePlaceIds().catch(() => new Set());
+  const opts = [...cat.values()].filter((m) => (m.layer === 'archive' || m.layer === 'listing') && m.name && !freeIds.has(m.id)).sort((a, b) => a.name.localeCompare(b.name));
   const held = ((M && M.credits) || []).filter((c) => c.status === 'issued');
   $('#tp-spend').innerHTML = `<div class="tdpt-card"><h3>Unlock a Scroll</h3><div class="cost">${sc.toLocaleString()} points · up to ${v.scroll_per_30d || 2} every 30 days</div>`
-    + `<p style="margin:6px 0">Open the full Scroll of any place, yours for good. Research packs are not included: those are paid.</p>`
+    + `<p style="margin:6px 0">Open the full Scroll of a paid place, yours for good. Public venues are already free. Research packs are not included: those are paid.</p>`
     + `<div class="tdpt-row"><select class="tdpt-in" id="tp-scroll" ${M ? '' : 'disabled'}><option value="">Choose a place…</option>${opts.map((m) => `<option value="${esc(m.id)}">${esc(P.noAddr(m.name))}</option>`).join('')}</select><button class="tdpt-btn" id="tp-sbtn" ${M && bal >= sc ? '' : 'disabled'}>Unlock</button></div><div class="tdpt-msg" id="tp-smsg">${M ? (bal >= sc ? '' : `You need ${(sc - bal).toLocaleString()} more points.`) : 'Sign in to spend points.'}</div></div>`
     + `<div class="tdpt-card"><h3>Research-pack credit</h3><div class="cost">${cr.toLocaleString()} points · $${(cents / 100).toFixed(0)} off one pack</div>`
     + `<p style="margin:6px 0">You get a one-use code, good for 90 days. The pack is still paid through the normal checkout; quote the code in your research request and we take $${(cents / 100).toFixed(0)} off. It is a discount, never cash.</p>`
