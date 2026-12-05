@@ -430,7 +430,7 @@ export function openWelcome({ existing = true, toast } = {}) {
   const el = document.createElement('div');
   el.id = 'td-prefs';
   el.innerHTML = '<div class="prefs-sheet" role="dialog" aria-modal="true" aria-labelledby="td-prefs-title">'
-    + '<div class="prefs-bar"><b id="td-prefs-title">What shall we put first?</b>'
+    + '<div class="prefs-bar"><b id="td-prefs-title">Make the archive yours</b>'
     + '<button type="button" class="prefs-x" data-prefs-skip aria-label="Dismiss">×</button></div>'
     + '<div class="prefs-body">'
     + '<p class="prefs-lead">' + (existing

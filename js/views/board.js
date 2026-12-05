@@ -16,6 +16,6 @@ export async function board(ctx) {
     ${posts.length ? posts.map((p) => threadItem(p, p.replies, { type: 'board_post', replyAttr: 'data-board-reply', signedIn })) : html`<p class="muted">No posts yet.</p>`}
   </div><aside class="sidebar">
     <section class="box"><h4>Board rules</h4><ul class="small"><li>Public records and first-hand only</li><li>No names or details of living private people</li><li>Never trespass or contact occupants</li><li>Everything is reviewed before it appears</li></ul><a class="small" href="#/rules">Community rules →</a></section>
-    <section class="box"><h4>Adding to a file?</h4><p class="small">Facts, photos, lore and links for a listing go through <a href="#/contribute">Submit</a>, not the board. Approved submissions become part of that listing’s full file.</p></section>
+    <section class="box"><h4>Adding to a file?</h4><p class="small">Facts, photos, lore and links for a listing go through <a href="#/contribute">Add to the record</a>, not the board. Approved submissions become part of that listing’s full file.</p></section>
   </aside></div>`;
 }

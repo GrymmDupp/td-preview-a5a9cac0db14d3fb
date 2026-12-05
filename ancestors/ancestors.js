@@ -14,7 +14,7 @@ function gate(html) { $('#at-app').hidden = true; const g = $('#at-gate'); g.hid
 /* ------------------------------------------------ boot */
 async function boot() {
   const s = await A.init();
-  if (s.status === 'off') return gate('<div class="at-card"><p>The Ancestors Trail is almost ready. It switches on for accounts as soon as its database step has been run.</p><div class="row"><a class="btn" href="../">Back to the app</a></div></div>');
+  if (s.status === 'off') return gate('<div class="at-card"><p>The Ancestors Trail is resting for a moment. Please try again a little later.</p><div class="row"><a class="btn" href="../">Back to the app</a></div></div>');
   if (s.status === 'signed-out') return gate('<div class="at-card"><p>Your family tree is private to your account, so sign in to see your trail or to add a tree.</p><div class="row"><a class="btn p" href="../#/account">Sign in</a></div></div>' + about());
   if (s.status === 'error') return gate('<div class="at-card"><p>Could not load your tree right now. Check your connection and try again.</p><p class="muted small">' + esc(s.err) + '</p><div class="row"><button class="btn p" onclick="location.reload()">Try again</button></div></div>');
   if (s.status === 'none') return uploadGate();

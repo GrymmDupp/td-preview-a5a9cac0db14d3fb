@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/fonts/shadow-fonts.css">
 <link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="../assets/nav/td-nav.css">
+<script defer src="../assets/nav/td-nav.js"></script>
 </head>
 <body>
 <div id="st-stage" class="st-stage" aria-label="Your study. Tap a place in the room to walk to it.">
@@ -28,7 +30,7 @@
   <div class="st-tools">
     <button type="button" id="st-sound" class="st-ic" aria-pressed="false" aria-label="Sound off. Tap to turn the room's sound on."><span aria-hidden="true">♪</span><b>Sound off</b></button>
     <button type="button" id="st-sit" class="st-ic" aria-label="Sit a while: let the room play"><span aria-hidden="true">☾</span><b>Sit a while</b></button>
-    <a class="st-ic st-out" href="../#/account" aria-label="Account settings"><span aria-hidden="true">⚙</span><b>Account</b></a>
+    <button type="button" class="st-ic" data-tdn-menu aria-haspopup="dialog" aria-expanded="false" aria-label="Menu: every part of Twisted Deeds"><span aria-hidden="true">≡</span><b>Menu</b></button>
     <a class="st-ic st-out" href="../live/" aria-label="Live map"><span aria-hidden="true">◉</span><b>Map</b></a>
   </div>
 </header>

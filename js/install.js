@@ -114,7 +114,7 @@ export function showFirstRun(price = null) {
   strip = document.createElement('aside'); strip.className = 'firstrun'; strip.setAttribute('aria-label', 'Welcome');
   const lead = price
     ? `<b>Free preview on every listing.</b> Unlock the full sourced file for ${esc(price)}.`
-    : `<b>Every file is open</b> while we test the archive and take community contributions.`;
+    : `<b>Every Scroll lies open.</b> Read any house’s whole story, sources and all, and add what you know.`;
   strip.innerHTML = `<p><span class="fr-mark" aria-hidden="true">✦</span> ${lead}<span class="fr-install"${installedish() ? ' hidden' : ''}> <button type="button" class="link" data-firstrun-install>Install to your home screen.</button></span></p>
     <button type="button" class="fr-x" data-firstrun-close aria-label="Dismiss this tip">×</button>`;
   const main = document.getElementById('main'); main.parentNode.insertBefore(strip, main);

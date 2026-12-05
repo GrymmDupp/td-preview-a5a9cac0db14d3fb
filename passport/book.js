@@ -49,7 +49,7 @@ function render() {
   if (rankEl) {
     rankEl.innerHTML = '<p class="pp-rank-line" id="pp-rank-line"><b>Rank &amp; Points</b> <a href="../points/">how it works</a></p>'
       + (rk.badges.length ? '<p class="pp-badges">' + rk.badges.map((x) => '<span class="pp-badge">' + esc(x.name) + '</span>').join(' ') + '</p>' : '')
-      + '<p class="muted small">A drive-by leaves ink. Stay about 3 minutes at walking speed, or take a photo from the public road, and it becomes a wax seal. Points and your rank (Wanderer, Seeker, Keeper, Grave Warden) are earned on the live map at public places and counted by the server.</p>';
+      + '<p class="muted small">A drive-by leaves ink. Stay about 3 minutes at walking speed, or take a photo from the public road, and it becomes a wax seal. Points and your rank (Wanderer, Seeker, Keeper, Grave Warden) are earned on the live map at public places and kept with your account.</p>';
     T.ready().then((st) => (st === 'on' ? T.me() : null)).then((m) => {
       const el = $('#pp-rank-line'); if (!el) return;
       el.innerHTML = m ? '<b>Rank: ' + esc(m.rank.name) + '</b> · ' + (m.earned || 0).toLocaleString() + ' points · <a href="../points/">Rank &amp; Points</a>' : '<b>No rank yet.</b> Sign in and drive the live map to earn points. <a href="../points/">How it works</a>';
@@ -235,11 +235,11 @@ async function paintVersion() {
   let have = '', latest = '';
   try { have = (await caches.keys()).map((k) => (k.match(/^(td-pwa-\d{8}-\d{6})-shell$/) || [])[1]).filter(Boolean).sort().pop() || ''; } catch { /* no caches */ }
   const ctl = navigator.serviceWorker && navigator.serviceWorker.controller ? '' : ' (not installed offline)';
-  el.textContent = 'App version: ' + (have || 'unknown') + ctl + ' · stamps on this phone: ' + P.stamps().length;
+  el.title = 'App version: ' + (have || 'unknown') + ctl + ' · stamps on this phone: ' + P.stamps().length; el.textContent = '';   // kept for support, not shown
   try { latest = ((await (await fetch('../sw.js', { cache: 'no-store' })).text()).match(/VERSION = '(td-pwa-[\d-]+)'/) || [])[1] || ''; } catch { /* offline */ }
-  if (latest && !have) el.textContent = 'App version: ' + latest + ' (straight from the web)' + ' · stamps on this phone: ' + P.stamps().length;
+  if (latest && !have) el.title = 'App version: ' + latest + ' (straight from the web)' + ' · stamps on this phone: ' + P.stamps().length;
   if (latest && have && latest !== have) {
-    el.innerHTML = esc(el.textContent) + ' · <b>update ready (' + esc(latest) + ')</b> <button class="btn sm" id="pp-reload">Reload</button>';
+    el.innerHTML = 'A newer edition of the app is ready. <button class="btn sm" id="pp-reload">Reload</button>';
     $('#pp-reload').onclick = () => location.reload();
   }
 }

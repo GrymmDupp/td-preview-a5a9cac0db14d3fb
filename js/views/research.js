@@ -89,7 +89,7 @@ export function researchScrolls(rows, { emptyShell = true } = {}) {
         : scrollShell({ id: r.id, kind: 'research', name: 'Research File', label: `Research File ${r.reference}, still sealed`, locked: true,
             lockedNote: OPEN.includes(r.status) ? `Sealed until your file is delivered · ${RESEARCH_STATUS[r.status]}` : 'Sealed', hint: 'Sealed' }))}</div>`)
     : html`<div>${raw(scrollShell({ id: 'research-empty', kind: 'research', name: 'Your Research File', label: 'An empty, sealed research scroll', locked: true,
-        lockedNote: 'Your commissioned file will arrive here, sealed', hint: 'Sealed' }))}</div>`}
+        lockedNote: 'Your research file will arrive here, sealed', hint: 'Sealed' }))}</div>`}
     ${declined.map((r) => html`<div class="mod-item"><div class="post-meta"><span class="kind rf-st rf-declined">Declined</span> <code>${r.reference}</code> · ${ago(r.created_at)}</div><p>${r.address}</p></div>`)}
   </div>`;
 }
@@ -102,12 +102,12 @@ export async function research(ctx) {
   const mine = ctx.me && ctx.be.myResearchRequests ? await ctx.be.myResearchRequests().catch(() => []) : [];
   return html`<section class="hero research-hero">
     <div><p class="research-kicker">${freeMode() ? 'A private request' : 'A private commission'}</p>
-    <h1>${freeMode() ? 'Request' : 'Commission'} a <em>TwistedDeeds Research File</em></h1>
+    <h1>${freeMode() ? 'Request' : 'Commission'} a <em>Twisted Deeds Research File</em></h1>
     <div class="hero-intro">
-      <p>Have us dig into the documented history of a specific house, building, or active listing. We pull available public records, historical press mentions, and ownership threads into a structured TwistedDeeds dossier.</p>
+      <p>Have us dig into the documented history of a specific house, building, or active listing. We pull available public records, historical press mentions, and ownership threads into a structured Twisted Deeds dossier.</p>
       <p>Quiet work, done from the archive. We never knock on the door, never call the owner or the neighbors, and never go looking for the people who live there.</p>
     </div>
-    <div class="hero-stats">${freeMode() ? html`<span><b>Open now</b> while we test</span><span><b>Staff review</b> each request first</span><span><b>Private</b> to your account</span><span><b>Delivered as</b> a standalone PDF</span>` : html`<span><b>Record</b> ${money(product('pack_record').price)} · ${product('pack_record').days} business days</span><span><b>Dossier</b> ${money(product('pack_dossier').price)} · ${product('pack_dossier').days} business days</span><span><b>Rush</b> +${money(product('rush').price)} · 72 hours</span><span><b>Delivered as</b> a standalone PDF</span>`}</div></div>
+    <div class="hero-stats">${freeMode() ? html`<span><b>Open</b> to every reader</span><span><b>Read by hand</b> before work begins</span><span><b>Private</b> to your account</span><span><b>Delivered as</b> a standalone PDF</span>` : html`<span><b>Record</b> ${money(product('pack_record').price)} · ${product('pack_record').days} business days</span><span><b>Dossier</b> ${money(product('pack_dossier').price)} · ${product('pack_dossier').days} business days</span><span><b>Rush</b> +${money(product('rush').price)} · 72 hours</span><span><b>Delivered as</b> a standalone PDF</span>`}</div></div>
   </section>
   <div class="rf-grid">
     <section class="rf-col"><h2>What’s Included</h2>
@@ -120,7 +120,7 @@ export async function research(ctx) {
       <ul class="rf-labels">${LABELS.map(([k, t, d]) => html`<li><span class="rf-tag rf-${k}">${t}</span><span>${d}</span></li>`)}</ul>
     </section>
     <section class="rf-col"><h2>Request a file</h2>
-      ${freeMode() ? html`<p class="small muted">Requests still need a staff review before work begins.</p>` : html`<p class="small muted">Pack prices and the optional rush are on <a href="#/patronage">Patronage</a>.</p>`}
+      ${freeMode() ? html`<p class="small muted">Every request is read by hand before work begins.</p>` : html`<p class="small muted">Pack prices and the optional rush are on <a href="#/patronage">Patronage</a>.</p>`}
       ${requestForm(ctx)}
       ${myRequests(mine, !!ctx.me)}
     </section>

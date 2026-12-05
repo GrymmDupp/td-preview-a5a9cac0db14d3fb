@@ -1,0 +1,8 @@
+/* Final polish (2026-12-05): Menu button, quiet empty counters, a scroll hint on the dock's small buttons. */
+#top .tdn-live-menu{background:transparent;color:var(--parch,#d9c9a8);font-size:1.45rem;font-weight:400;min-width:44px;justify-content:center;padding:0;margin-left:0}
+#dock .mini button span:empty{display:none}
+@media (max-width:700px){
+  #dock .mini{overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+  #dock .mini::-webkit-scrollbar{display:none}
+  #dock .mini button{flex:0 0 auto;padding:0 12px;white-space:nowrap}
+}

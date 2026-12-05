@@ -184,7 +184,7 @@ export function listingCard(l, { comments = {}, unlocks = [], compact = false, u
     <div class="card-foot">
       <span class="posted">Added ${fmtDate(l.addedAt || l.logged)}</span>
       <a class="cc" href="#/l/${encodeURIComponent(l.id)}?at=comments">💬 ${plural(n, 'comment')}</a>
-      ${shelf ? html`<span class="file-state">${l.media.length ? 'From the Archive' : 'Preview'}</span>` : open ? html`<span class="file-state open">Full file</span>` : html`<a class="file-state unlock-link" href="#/unlock/${encodeURIComponent(l.id)}" title="Free preview on the listing page; unlock the full file for ${standardPrice()} one time">🔒 Unlock full file · ${standardPrice()}</a>`}
+      ${shelf ? html`<span class="file-state">From the Archive</span>` : open ? html`<span class="file-state open">Full file</span>` : html`<a class="file-state unlock-link" href="#/unlock/${encodeURIComponent(l.id)}" title="Free preview on the listing page; unlock the full file for ${standardPrice()} one time">🔒 Unlock full file · ${standardPrice()}</a>`}
     </div>
   </div></article>`;
 }

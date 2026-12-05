@@ -883,7 +883,7 @@ function renderNearby() {
     + '<div class="it-act">' + dirBtn(x.p, 'p sm g') + '<button class="btn sm g" data-det="' + esc(x.p.id) + '">Details</button><button class="btn sm" data-see="' + esc(x.p.id) + '">Map</button></div></div>';
   // markers and cemeteries go after the listings within 3 mi, before the farther ones
   const cut = list.findIndex((x) => x.d > 3), k = cut < 0 ? list.length : cut;
-  $('#sh-body').innerHTML = head + (list.length ? list.slice(0, k).map(card).join('') + lyrNearbyHtml() + list.slice(k).map(card).join('') : lyrNearbyHtml() || '<p>Nothing to show with these filters.</p>');
+  $('#sh-body').innerHTML = head + (list.length ? list.slice(0, k).map(card).join('') + lyrNearbyHtml() + list.slice(k).map(card).join('') : lyrNearbyHtml() || '<p>Nothing within reach yet. Widen the circle with <b>Within</b>, switch on more <b>Layers</b>, or press <b>Start</b> and drive: the night is full of places.</p>');
   bindItems();
 }
 function bindItems() {

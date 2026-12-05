@@ -13,11 +13,13 @@
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/fonts/shadow-fonts.css">
 <link rel="stylesheet" href="points.css">
+<link rel="stylesheet" href="../assets/nav/td-nav.css">
+<script defer src="../assets/nav/td-nav.js"></script>
 </head>
-<body class="tdpt-page">
+<body class="tdpt-page" data-tdn-tabs>
 <header class="tdpt-top">
   <a class="brand" href="../" aria-label="Back to the Twisted Deeds app"><img src="../assets/logo-shield-48.png" width="34" height="35" alt=""><span><b>Twisted</b> <i>Deeds</i></span></a>
-  <nav><a href="../live/">Live map</a><a href="../passport/">Passport</a><a href="../study/">Study</a><a href="../">Listings</a></nav>
+  <nav data-tdn-nav aria-label="Main"></nav>
 </header>
 <main class="tdpt-wrap" id="tp" aria-live="polite">
   <header>
@@ -38,7 +40,7 @@
   </section>
   <section aria-labelledby="h-spend"><h2 id="h-spend">Spend your points</h2><div class="tdpt-redeem" id="tp-spend"></div></section>
   <section aria-labelledby="h-recent"><h2 id="h-recent">Recent</h2><div id="tp-recent"></div></section>
-  <p class="tdpt-foot">Kept by Gussy &amp; Grymm · Twisted Midway Productions</p>
+  <p class="tdpt-foot">Kept by Gussy &amp; Grymm · a Twisted History Tours production</p>
 </main>
 <div id="tp-toast" role="status" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1a1415;border:1px solid #b8923f;color:#f0e6d0;padding:10px 16px;border-radius:10px;max-width:90vw;z-index:20;font:600 .9rem Inter,system-ui,sans-serif"></div>
 <script type="module" src="page.js"></script>

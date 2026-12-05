@@ -6,7 +6,7 @@
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1a">
-<title>Twisted Deeds · Live navigator</title>
+<title>Twisted Deeds · Live map</title>
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="../assets/css/capture.css">
 <link rel="stylesheet" href="../assets/css/prefs.css">
 <link rel="stylesheet" href="../assets/css/weekly.css">
+<link rel="stylesheet" href="../assets/nav/td-nav.css">
+<link rel="stylesheet" href="polish-live.css">
+<script defer src="../assets/nav/td-nav.js"></script>
 <script defer src="drive.js"></script>
 <script defer src="tales-live.js"></script>
 </head>
@@ -28,6 +31,7 @@
     <a class="brand" href="../" aria-label="Back to the Twisted Deeds app"><img src="../assets/logo-shield-48.png" width="34" height="35" alt=""><span><b>Twisted</b> <i>Deeds</i> <em>LIVE</em></span></a>
     <button type="button" id="gps" class="gps off" aria-live="polite" aria-label="GPS status. Tap to turn on GPS or try again.">GPS off · tap</button>
     <button type="button" id="findbtn" class="tl" aria-label="Search places, towns or ZIP">Find</button>
+    <button type="button" id="menubtn" class="tl tdn-live-menu" data-tdn-menu aria-haspopup="dialog" aria-expanded="false" aria-label="Menu">≡</button>
   </header>
   <div class="lyrbar">
     <button type="button" id="layers-btn" aria-expanded="false" aria-controls="lyr-panel" aria-haspopup="dialog" aria-label="Layers, 0 on">

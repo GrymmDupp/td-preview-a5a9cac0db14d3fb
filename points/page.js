@@ -9,7 +9,7 @@ const LABEL = { checkin: ['Check-in', 'Stop within about 500 ft of a public plac
   seal: ['Wax seal', 'Stay about 3 minutes at walking pace on public ground within about 200 ft. Added to the check-in.'],
   first: ['First to find', 'Be the first traveler to check in at a public place. Never for a view-from-the-road place.'],
   trail: ['Finish a trail', 'Check in at every stop of a town, county or Twisted Trails trail.'],
-  featured: ['Bounty', 'Featured places earn extra on the check-in. Staff bounties can run for a limited time.'] };
+  featured: ['Bounty', 'Featured places earn extra on the check-in. Bounties set by Gussy &amp; Grymm run for a limited time.'] };
 
 function values() {
   const v = R && R.values; if (!v) return '<p class="tdpt-empty">The rules could not be loaded. Try again in a moment.</p>';
@@ -18,7 +18,7 @@ function values() {
     + ['checkin', 'seal', 'first', 'trail'].map((k) => `<tr><td>+${v[k]}</td><td><b>${LABEL[k][0]}</b><br>${LABEL[k][1]}</td></tr>`).join('')
     + `<tr><td>+${v.featured}</td><td><b>${LABEL.featured[0]}</b><br>${LABEL.featured[1]}</td></tr>`
     + `<tr><td>+${st}…${mx}</td><td><b>Daily streak</b><br>Check in on consecutive days (Detroit time). Day 2 adds +${st}, growing by ${st} a day to +${mx}. Miss a day and it starts over.</td></tr>`
-    + `</tbody></table><p class="muted" style="margin:10px 0 0;font:.85rem Inter,system-ui,sans-serif;color:#a3967f">Fair play: the server checks your position and the time you stayed, limits how fast you can travel between fixes, and caps each day at ${v.cap_checkin_day} check-ins, ${v.cap_seal_day} seals and ${v.cap_first_day} firsts.</p>`;
+    + `</tbody></table><p class="muted" style="margin:10px 0 0;font:.85rem Inter,system-ui,sans-serif;color:#a3967f">Fair play: every check-in is weighed against your position and the time you stayed; the ledger limits how fast you can travel between fixes, and caps each day at ${v.cap_checkin_day} check-ins, ${v.cap_seal_day} seals and ${v.cap_first_day} firsts.</p>`;
 }
 function ranks() {
   const cur = M && M.rank && M.rank.id;
@@ -26,7 +26,7 @@ function ranks() {
 }
 function bounties() {
   const b = (R && R.bounties) || [];
-  if (!b.length) return '<p class="tdpt-empty">No bounties are posted right now.</p>';
+  if (!b.length) return '<p class="tdpt-empty">No bounties are posted tonight. Gussy &amp; Grymm pin new ones to featured places from time to time, so look back here before your next drive.</p>';
   return '<div class="tdpt-card">' + b.map((x) => `<div class="tdpt-trail"><span>${esc(x.name)}${x.town || x.state ? ' <small style="color:#a3967f">· ' + esc([x.town, x.state].filter(Boolean).join(', ')) + '</small>' : ''}${x.until ? ' <small style="color:#a3967f">until ' + esc(P.fmtDate(x.until)) + '</small>' : ''}</span><b>+${x.points}</b></div>`).join('') + '</div>';
 }
 function trails() {
@@ -38,7 +38,7 @@ function trails() {
 }
 async function board() {
   const rows = await T.leaderboard(tab || null, 50);
-  $('#tp-board').innerHTML = rows == null ? '<p class="tdpt-empty">The leaderboard could not be reached.</p>' : T.boardHtml(rows, { emptyNote: tab ? 'Nobody in ' + tab + ' is on the board yet. Be the first.' : null });
+  $('#tp-board').innerHTML = rows == null ? '<p class="tdpt-empty">The leaderboard is out of reach for a moment. Try again shortly.</p>' : T.boardHtml(rows, { emptyNote: tab ? 'Nobody in ' + tab + ' is on the board yet. Be the first.' : null });
 }
 function tabs() {
   const all = [['', 'All'], ...STATES.slice(0, 12).map((s) => [s, s])];
@@ -61,7 +61,7 @@ async function spend() {
   const cabinet = `<div class="tdpt-card"><h3>The Curio Cabinet</h3><div class="cost">${M ? bal.toLocaleString() + ' points to spend' : 'Color themes · map styles · card backs · covers · inks · titles · radio'}</div>`
     + `<p style="margin:6px 0">Trade points for finishes that change the whole app: color themes, map styles, card backs, passport covers, inks, titles and radio stations. Some are kept for Seekers, Keepers and Grave Wardens. Spending never lowers your lifetime points or your rank.</p>`
     + `<div class="tdpt-row"><a class="tdpt-btn" href="../study/#cabinet">Open the Curio Cabinet</a><a class="tdpt-btn" href="../study/" style="background:#160f0e;color:#e6c352">Visit your study</a></div></div>`
-    + `<div class="tdpt-card tdpt-soon"><h3>Twisted Midway merch</h3><div class="cost">Coming soon</div><p style="margin:6px 0">Something to hold in your hands, from the midway. Not redeemable yet.</p></div>`;
+    ;   // (Twisted Midway merch card held back until it is real: ask Grymm before bringing it back.)
   if (await T.freeMode()) { $('#tp-spend').innerHTML = cabinet; return; }
   const cr = Number(v.credit_cost) || 500, cents = Number(v.credit_cents) || 1000;
   const held = ((M && M.credits) || []).filter((c) => c.status === 'issued');
@@ -80,12 +80,12 @@ function paint() {
   $('#tp-panel').innerHTML = M ? T.panelHtml(M, { base: '../' }) : '<div class="tdpt-card"><p style="margin:0 0 8px"><b>' + esc(T.NEED) + '</b></p><a class="tdpt-btn" href="../#/account">Open Account</a></div>';
   T.nyxBind($('#tp-panel'), say);
   $('#tp-values').innerHTML = values(); $('#tp-ranks').innerHTML = ranks(); $('#tp-bounties').innerHTML = bounties(); $('#tp-trails').innerHTML = trails();
-  $('#tp-recent').innerHTML = M ? T.recentHtml(M.recent) : '<p class="tdpt-empty">Sign in to see your ledger.</p>';
+  $('#tp-recent').innerHTML = M ? T.recentHtml(M.recent) : '<p class="tdpt-empty">Sign in and every check-in, seal and first find is written into your ledger here.</p>';
   nameForm();
 }
 async function load() { M = await T.me(); paint(); await spend(); C.refresh(); }
 (async () => {
   await T.ready(); R = await T.rules();
-  if (R && R.enabled === false) { $('#tp-panel').innerHTML = '<p class="tdpt-empty">Points are switched off for now.</p>'; return; }
+  if (R && R.enabled === false) { $('#tp-panel').innerHTML = '<p class="tdpt-empty">The ledger is closed for the moment. Your points are safe; look back shortly.</p>'; return; }
   STATES = await T.states(); await load(); tabs(); await board();
 })();

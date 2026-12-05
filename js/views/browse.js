@@ -69,7 +69,7 @@ export async function browse(ctx, q) {
   const rpHits = qtext.length >= 5 && ctx.be.researchPlaceLookup ? await ctx.be.researchPlaceLookup(qtext).catch(() => []) : [];
   const rpHtml = rpHits.length ? html`<section class="rf-hit" aria-label="Researched place"><p class="small muted">Exact match, researched place (not part of the collection)</p>
     ${rpHits.map((h) => html`<a class="btn" href="#/l/${encodeURIComponent(h.id)}">${h.name}${h.card?.place ? ' · ' + h.card.place : ''} →</a>`)}</section>` : '';
-  return html`<div class="page-head"><h1>Browse</h1><p class="muted">Filter by state, category and price. Twisted Deeds always rank first. Shows properties for sale (active or pending). Places that are <b>not for sale</b> are on the other shelf, <a href="#/archive">the Archive</a>${ctx.feed.theArchive?.length ? ` (${ctx.feed.theArchive.length})` : ''}; sold and off-market listings are in <a href="#/archive?at=sold">Once for sale</a>.</p>
+  return html`<div class="page-head"><h1>Browse</h1><p class="muted">Every house on the market with a past, by state, story and price. The darkest records, the Twisted Deeds, rise to the top. Places that are <b>not for sale</b> are on the other shelf, <a href="#/archive">the Archive</a>${ctx.feed.theArchive?.length ? ` (${ctx.feed.theArchive.length})` : ''}; sold and off-market listings are in <a href="#/archive?at=sold">Once for sale</a>.</p>
     ${shelfTabs(ctx, 'sale')}
     ${sc ? html`<p class="scouting small">Currently scouting: <b>${sc.label}</b> · ${scOn ? html`<span class="muted">showing ${plural(scN, 'listing')}</span> · <a href="#/browse">all states</a>`
       : html`<a href="#/browse?state=${sc.focus.join(',')}">See ${sc.label} (${scN})</a>`}</p>` : ''}</div>

@@ -259,8 +259,9 @@ setInterval(() => { const el = document.querySelector(`.vp[data-v="fireplace"]`)
 
 function render(v = cur) {          // repaint the current view in place (after data or loadout changes)
   const old = document.querySelector('.vp.on'); const el = vpEl(v); el.classList.add('on');
+  const same = !!old && old.dataset.v === v;
   if (old) old.replaceWith(el); else views().appendChild(el);
-  size(el, true); mountView(el); paintNav();
+  size(el, same); mountView(el); paintNav();   // first paint centres the view on its focus (phones see the middle of the room)
 }
 function preload(v) { const i = RING.indexOf(v); [RING[(i + 1) % RING.length], RING[(i + RING.length - 1) % RING.length], 'overview'].forEach((n) => { const im = new Image(); im.src = imgUrl(n); }); }
 async function go(v, origin) {

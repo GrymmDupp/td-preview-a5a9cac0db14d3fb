@@ -59,7 +59,7 @@ function chip() {
   const mini = $('#dock .mini'); if (!mini || $('#tdwk-btn')) return;
   const b = document.createElement('button');
   b.id = 'tdwk-btn';
-  b.innerHTML = 'This week <span class="tdwk-chip-n" id="tdwk-n">·</span>';
+  b.innerHTML = 'This week <span class="tdwk-chip-n" id="tdwk-n"></span>';
   b.setAttribute('aria-label', 'Something strange near you');
   b.onclick = sheet;
   const after = $('#nearby');
@@ -68,7 +68,7 @@ function chip() {
 }
 function paintChip() {
   const n = $('#tdwk-n');
-  if (n) n.textContent = data && data.picks && data.picks.length ? String(data.picks.length) : '·';
+  if (n) n.textContent = data && data.picks && data.picks.length ? String(data.picks.length) : '';
 }
 
 function liveCard(expanded) {

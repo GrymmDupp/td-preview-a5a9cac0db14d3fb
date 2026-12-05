@@ -116,8 +116,8 @@ export function staffScrollEntry(id) {
 }
 
 function gate(ctx) {
-  if (!ctx.me) return html`<div class="empty-state se-page"><h1>Edit a Scroll</h1><p>Sign in with the Gussy &amp; Grymm staff account to edit a Scroll.</p><button class="btn" data-signin>Sign in</button></div>`;
-  if (!ctx.canMod) return html`<div class="empty-state se-page"><h1>Edit a Scroll</h1><p>This desk is for staff only. It does not appear to visitors.</p><p><a class="btn ghost" href="#/">Back to the listings</a></p></div>`;
+  if (!ctx.me) return html`<div class="empty-state se-page"><h1>A locked door</h1><p>This desk is kept by the keepers of the archive.</p><p><a class="btn" href="#/">Back home</a> <button class="btn ghost" data-signin>Keepers sign in</button></p></div>`;
+  if (!ctx.canMod) return html`<div class="empty-state se-page"><h1>A locked door</h1><p>This desk is kept by the keepers of the archive, and the door stays shut to readers.</p><p><a class="btn" href="#/">Back home</a></p></div>`;
   return null;
 }
 

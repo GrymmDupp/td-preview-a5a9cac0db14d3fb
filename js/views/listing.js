@@ -91,11 +91,11 @@ function fullFileContent(l, f, unlocked, vis, staff, free) {
     ${f.timeline?.length ? `<h3 class="line">Timeline</h3><ol class="sc-tl">${f.timeline.map((t) => `<li class="line"><b>${esc(t.year)}</b> ${esc(t.text)}</li>`).join('')}</ol><p class="line sc-small">Built from the dated lines in this file.</p>` : ''}
     <h3 class="line">Lore</h3>${f.lore?.length ? `<ul class="sc-lore">${f.lore.map((x) => `<li class="line">${esc(x)}</li>`).join('')}</ul><p class="line sc-small">Lore and reported sightings are witness claims, not fact.</p>` : '<p class="line sc-empty">No lore recorded beyond the story.</p>'}
     ${f.ownershipChain || sf.length ? `<h3 class="line">Ownership &amp; story notes</h3><dl class="sc-facts">${f.ownershipChain ? `<div class="line"><dt>Ownership chain</dt><dd>${esc(f.ownershipChain)}</dd></div>` : ''}${sf.map(([k, v]) => `<div class="line"><dt>${esc(STORY_FIELDS[k])}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-    <h3 class="line">Citations &amp; sources</h3>${f.citation ? `<p class="line">${esc(f.citation)}</p>` : '<p class="line sc-empty">No citation yet.</p>'}
+    <h3 class="line">Citations &amp; sources</h3>${f.citation ? `<p class="line">${esc(f.citation)}</p>` : '<p class="line sc-empty">The sources for this file are still being gathered.</p>'}
     <ul class="sc-src">${src.map(([u, label]) => `<li class="line"><a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(label)}</a> <span class="sc-host">${esc(host(u))}</span></li>`).join('')}<li class="line"><a href="${esc(findListingUrl(l))}" target="_blank" rel="noopener">Find the current listing</a> <span class="sc-host">address search</span></li></ul>
-    <h3 class="line">Field reports</h3>${(f.community || []).filter((s) => s.field_capture || s.payload?.capture).length ? (f.community || []).filter((s) => s.field_capture || s.payload?.capture).map(scrollItem).join('') : '<p class="line sc-empty">No approved field reports yet.</p>'}
-    <h3 class="line">Community archive</h3>${(f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).length ? (f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).map(scrollItem).join('') : '<p class="line sc-empty">No approved submissions yet.</p>'}
-    <h3 class="line">Dossier</h3>${typeof f.dossier === 'string' && f.dossier ? lines(f.dossier) + (dossierEntry(l.id) ? `<p class="line"><a href="#/dossier/${encodeURIComponent(l.id)}">Open the research dossier</a></p>` : '') : f.dossier ? '<p class="line">A research dossier exists for this file.</p><p class="line sc-small">The dossier text is still being prepared. Internal scoring and listing numbers are never included.</p>' : '<p class="line sc-empty">No dossier for this file yet.</p>'}
+    <h3 class="line">Field reports</h3>${(f.community || []).filter((s) => s.field_capture || s.payload?.capture).length ? (f.community || []).filter((s) => s.field_capture || s.payload?.capture).map(scrollItem).join('') : '<p class="line sc-empty">No field reports yet. Pass by on the Live map and bring one back: a photo or a note from the public road.</p>'}
+    <h3 class="line">Community archive</h3>${(f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).length ? (f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).map(scrollItem).join('') : '<p class="line sc-empty">Nothing from the community yet. Know something about this place? Add it below and it may be bound into this Scroll.</p>'}
+    <h3 class="line">Dossier</h3>${typeof f.dossier === 'string' && f.dossier ? lines(f.dossier) + (dossierEntry(l.id) ? `<p class="line"><a href="#/dossier/${encodeURIComponent(l.id)}">Open the research dossier</a></p>` : '') : f.dossier ? (dossierEntry(l.id) ? `<p class="line"><a href="#/dossier/${encodeURIComponent(l.id)}">Open the research dossier</a></p>` : '<p class="line">A research dossier for this place is being written. It will be bound into this Scroll when it is ready.</p>') : '<p class="line sc-empty">No dossier has been written for this place yet.</p>'}
     <p class="line sc-note">View from public ground only. Many of these places are occupied homes; never trespass or contact the owners or occupants.</p>
     <div class="line sc-btns">${staff ? staffScrollButton(l.id, { className: 'bk-btn gold staff', label: 'Edit this Scroll' }) : ''}<a class="bk-btn gold" href="#/contribute?listing=${encodeURIComponent(l.id)}">Share what you know</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div>
     <div class="line sc-sign">${sealFor(l, 96)}</div>
@@ -283,7 +283,7 @@ function bookFor(ctx, l, imgs, finis) {
         ${imgs.slice(0, 4).map((i) => { const u = publicUrl(i.source || i.page || ''); return `<li class="ink">${esc(imageType(i) === 'illustration' ? 'Illustration' : (i.caption || 'Photo'))}. ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(credText(i))}</a>` : esc(credText(i))}</li>`; }).join('')}
         ${onShelf ? '' : `<li class="ink">The listing: <a href="${esc(findListingUrl(l))}" target="_blank" rel="noopener">search the address</a>${publicUrl(l.url) ? ` · <a href="${esc(publicUrl(l.url))}" target="_blank" rel="noopener nofollow">original listing</a>` : ''}</li>`}
       </ul>
-      <p class="ink note">${onShelf ? 'This is the preview of an Archive record. Every place here is checked against written sources and public records before it is shelved.' : 'This is the preview Book. The full Scroll carries the full story, the dated history and every citation.'}</p>
+      <p class="ink note">${onShelf ? 'This is the Book of an Archive record. Every place here is checked against written sources and public records before it is shelved.' : 'This is the Book, the short telling. The Scroll unrolls the full story, the dated history and every citation.'}</p>
       ${folio(4)}</div>`,
     `<div class="pg pg-fin">
       <div class="ink fin-rose"><img src="assets/th/rose.webp" alt="" width="84" height="84" draggable="false"></div>
@@ -361,7 +361,7 @@ export async function listing(ctx, q, id) {
   <div class="reader" role="group" aria-label="Read this aloud"><button class="btn ghost sm" type="button" data-read="${l.id}" aria-pressed="false"><span class="rd-ic" aria-hidden="true">❧</span>Read this aloud</button>
     <button class="btn ghost sm" type="button" data-read-pause hidden>Pause</button><button class="btn ghost sm" type="button" data-read-stop hidden>Stop</button>
     <label>Speed <select data-read-rate aria-label="Reading speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Brisk</option></select></label></div>
-  <details class="book-alt"><summary>Read the preview as plain text</summary><div class="alt-body">
+  <details class="book-alt"><summary>Read the Book as plain text</summary><div class="alt-body">
     ${l.preview.summary ? html`<p class="summary">${l.preview.summary}</p>` : ''}
     ${l.preview.teaser ? html`<p class="teaser"><span class="kicker">Lore teaser</span> ${l.preview.teaser}</p>` : ''}
     <dl class="facts">${previewFacts(l).map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
@@ -383,7 +383,7 @@ export async function listing(ctx, q, id) {
     ${ctx.be.listCommunityPhotos ? raw(communityGalleryHtml(l, cph)) : ''}
 
     <section class="block comments" id="comments"><h2>Comments <small class="muted">${comments.length}</small></h2>
-      <p class="muted small">Public discussion about this listing. Separate from submissions: to add facts, photos, lore or links to the file, use <a href="#/contribute?listing=${l.id}">Submit</a>.</p>
+      <p class="muted small">Public discussion about this listing. Separate from submissions: to add facts, photos, lore or links to the file, use <a href="#/contribute?listing=${l.id}">Add to the record</a>.</p>
       ${signedIn ? html`<form class="composer" data-new-comment="${l.id}">
           <textarea name="body" rows="3" placeholder="Add a comment. Public records and first-hand only; no living private people." required minlength="2" maxlength="3000"></textarea>
           <div class="row"><label class="check"><input type="checkbox" required> <span>I follow the <a href="#/rules">community rules</a></span></label><button class="btn sm">Post comment</button></div>
@@ -395,7 +395,7 @@ export async function listing(ctx, q, id) {
   <aside class="sidebar">
     <section class="box warn"><h4>Before you visit</h4>${isArchiveShelf(l) ? html`<p>This place is <b>not for sale</b>, and it may be someone’s home. ${l.roadOnly ? 'View it from the public road only. ' : 'View from public ground only. '}Never trespass, and don’t contact owners or occupants about the history. We are a public-interest archive, not a broker.</p>` : html`<p>This is a public-interest archive, not a real-estate broker. Many of these places are <b>occupied homes</b>. View from public ground only, never trespass, and don’t contact owners or occupants about the history. To ask about buying, <a href="${findListingUrl(l)}" target="_blank" rel="noopener">find the current listing</a>${orig ? html` or open the <a href="${orig}" target="_blank" rel="noopener nofollow">original listing</a>` : ''}.</p>`}</section>
     ${ctx.canMod ? raw(staffScrollEntry(l.id)) : ''}
-    <section class="box"><h4>Submit to this file</h4>
+    <section class="box"><h4>Add to this file</h4>
       <p><button class="btn" type="button" data-capture-place="${l.id}">Add photo or info</button></p>
       <p class="small muted">One photo or a short note, sent for review. Or use the longer forms below.</p>
       <ul class="contrib"><li><a href="#/contribute?type=info&listing=${l.id}">✒ Add info or a correction</a></li><li><a href="#/contribute?type=photo&listing=${l.id}">🗄 Add a photo or document</a></li><li><a href="#/contribute?type=lore&listing=${l.id}">🕯 Add lore or a story</a></li><li><a href="#/contribute?type=link&listing=${l.id}">🔗 Add a link</a></li></ul>

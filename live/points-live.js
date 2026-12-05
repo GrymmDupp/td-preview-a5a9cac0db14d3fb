@@ -70,7 +70,7 @@ function pop(r, up) {
 }
 const toast = (t) => { try { api.toast(t, 3500); } catch { /* ignore */ } };
 async function refresh() { const m = await T.me().catch(() => null); if (m) { mine = m; paintChip(); } }
-function paintChip() { const n = $('#tdpt-n'); if (n) n.textContent = mine ? (mine.earned || 0).toLocaleString() : '–'; }
+function paintChip() { const n = $('#tdpt-n'); if (n) n.textContent = mine ? (mine.earned || 0).toLocaleString() : ''; }
 function sheet() {
   const sign = '<p class="note">' + esc(T.NEED) + '</p><div class="row"><a class="btn p g" href="../#/account">Open Account</a><a class="btn g" href="../points/">How points work</a></div>';
   if (state === 'signed-out' || state === 'local') { api.openSheet('points', 'Rank & Points', sign); return; }
@@ -90,7 +90,7 @@ function sheet() {
 }
 function chip() {
   const mini = $('#dock .mini'); if (!mini || $('#tdpt-btn')) return;
-  const b = document.createElement('button'); b.id = 'tdpt-btn'; b.innerHTML = 'Points <span id="tdpt-n" class="tdpt-chip-n">–</span>'; b.onclick = sheet;
+  const b = document.createElement('button'); b.id = 'tdpt-btn'; b.innerHTML = 'Points <span id="tdpt-n" class="tdpt-chip-n"></span>'; b.onclick = sheet;
   const after = $('#tdp-btn'); if (after && after.parentNode === mini) mini.insertBefore(b, after.nextSibling); else mini.insertBefore(b, mini.firstChild);
 }
 async function boot() {

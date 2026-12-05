@@ -276,10 +276,11 @@ function sourceMark(t, d, cat) {
 }
 
 function gate(ctx, e) {
-  const msg = !ctx.me ? html`<p>Dossiers are open to staff during the preview. <a href="#/account">Sign in</a> with your admin account to read this one.</p>`
+  const place = `#/l/${encodeURIComponent(e.id || '')}`;
+  const msg = !ctx.adminBypass ? html`<p>This dossier is still being bound into the record. The place’s Scroll lies open in the meantime${e.id ? html`: <a href="${place}">read it here</a>` : ''}.</p>`
     : ctx.adminBypass ? html`<p>This dossier should be open on your account, but it didn’t load. Close and reopen the app, then try again.</p>`
-    : html`<p>This dossier isn't open to your account yet. Dossiers are staff-only during the preview.</p>`;
-  return html`<section class="dz-gate" role="note"><h2>The dossier is sealed</h2>${msg}
+    : '';
+  return html`<section class="dz-gate" role="note"><h2>The dossier is still being bound</h2>${msg}
     <p class="small muted">${e.counts?.images || 0} credited photos · ${e.counts?.timeline || 0} dated events · ${e.counts?.news || 0} news summaries · ${e.counts?.documents || 0} documents</p></section>`;
 }
 
@@ -314,7 +315,7 @@ export async function dossier(ctx, q, id) {
   let e = dossierEntry(id); const l = ctx.feed.byId.get(id) || (ctx.feed.theArchive || []).find((x) => x.id === id);
   const so = !e && !!l?.searchOnly;   // researched search-only place: no public index entry; text unseals after the research unlock
   if (so) e = { name: l.name, place: l.place || '', counts: {} };
-  if (!e) return html`<div class="empty-state"><h1>No dossier yet</h1><p>We haven't finished a research dossier for this place.</p><p><a class="btn" href="#/archive">The Archive</a></p></div>`;
+  if (!e) return html`<div class="empty-state"><h1>No dossier yet</h1><p>No research dossier has been written for this place yet. The Archive holds plenty that have.</p><p><a class="btn" href="#/archive">The Archive</a></p></div>`;
   let d = null, err = '';
   if (so) {
     try {
@@ -332,7 +333,7 @@ export async function dossier(ctx, q, id) {
     <p class="dz-actions"><button class="btn ghost" type="button" data-share="${esc(id)}">Share</button>${l ? html` <a class="btn ghost" href="#/l/${encodeURIComponent(id)}">The place</a>` : ''}</p></header>
     ${e.hero ? fig({ ...e.hero, origin: e.hero.origin || (/wikimedia\.org/i.test(e.hero.source_url || '') ? 'Wikimedia Commons' : '') }, 'dz-hero') : ''}
     ${alb ? html`<p class="small"><a href="#/album/${alb.slug}">More photos from ${alb.name} →</a></p>` : ''}
-    ${d ? dossierBody(d) : so ? html`<section class="dz-gate" role="note"><h2>The dossier is sealed</h2><p>The deep-dive dossier unseals with the research pack unlock. <a href="#/l/${encodeURIComponent(id)}#file">Unlock it from the place page</a>.</p></section>` : gate(ctx, e)}
+    ${d ? dossierBody(d) : so ? html`<section class="dz-gate" role="note"><h2>The dossier is kept with its place</h2><p>This deep-dive dossier opens from the place’s own page. <a href="#/l/${encodeURIComponent(id)}#file">Go to the place</a>.</p></section>` : gate(ctx, { ...e, id: e.id || id })}
     ${d && reports.length ? raw(fieldReportsHtml(reports)) : ''}
     ${l && ctx.be.listCommunityPhotos ? raw(communityGalleryHtml(l, cph)) : ''}
     ${err ? html`<p class="small muted">Couldn't load the dossier: ${err}</p>` : ''}

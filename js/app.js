@@ -49,10 +49,10 @@ const ctx = { feed, be: null, me: null, membership: null, unlocks: [], comments:
 
 const suggest = (c, q) => { q.set('type', 'link'); q.set('new', '1'); return contribute(c, q); };
 const ROUTES = [
-  [/^\/?$/, home, 'Listings'], [/^\/browse$/, browse, 'Browse'], [/^\/l\/(.+)$/, listing, null], [/^\/map$/, mapView, 'Map'],
+  [/^\/?$/, home, null], [/^\/browse$/, browse, 'Browse'], [/^\/l\/(.+)$/, listing, null], [/^\/map$/, mapView, 'Listings map'],
   [/^\/board$/, board, 'Community board'], [/^\/unlock\/(.+)$/, unlock, 'Unlock the full file'], [/^\/patronage$/, patronage, 'Patronage'], [/^\/membership$/, patronage, 'Patronage'], [/^\/lifetime$/, patronage, 'Patronage'],
   [/^\/terms$/, terms, 'Terms of Service'], [/^\/privacy$/, privacy, 'Privacy Policy'], [/^\/refunds$/, refunds, 'Refund Policy'], [/^\/stories$/, stories, 'Stories & Corrections'], [/^\/account$/, account, 'Account'],
-  [/^\/contribute$/, contribute, 'Submit'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/staff-scroll$/, scrollEdit, 'Edit a Scroll'], [/^\/staff-scroll\/(.+)$/, scrollEdit, 'Edit this Scroll'], [/^\/moderate$/, moderation, 'Moderation'],
+  [/^\/contribute$/, contribute, 'Add to the record'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/staff-scroll$/, scrollEdit, 'Edit a Scroll'], [/^\/staff-scroll\/(.+)$/, scrollEdit, 'Edit this Scroll'], [/^\/moderate$/, moderation, 'Moderation'],
   [/^\/packs$/, packs, 'Dossier Packs'], [/^\/archive$/, archive, 'The Archive'], [/^\/weekly$/, weekly, 'Something strange near you'],
   [/^\/heritage$/, heritage, 'Heritage Homes'],
   [/^\/research$/, research, 'Request a Research File'],
@@ -145,8 +145,9 @@ setInterval(() => { if (ctx.canMod && document.visibilityState === 'visible') re
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ctx.canMod) refreshModCounts(); });
 
 function renderChrome(path) {
-  const nav = [['#/', 'Listings', /^\/?$/], ['#/browse', 'Browse', /^\/browse/], ['#/map', 'Map', /^\/map/], ['live/', 'Live', /^$/], ['#/weekly', 'This week', /^\/weekly/], ['passport/', 'Passport', /^$/], ['study/', 'Study', /^$/], ['ancestors/', 'Ancestors', /^$/], ...(CONFIG.show?.packs ? [['#/packs', 'Dossier Packs', /^\/packs/]] : []), ...(CONFIG.show?.heritage || (feed.heritage || []).length ? [['#/heritage', 'Heritage Homes', /^\/heritage/]] : []), ['#/board', 'Board', /^\/board/]];
-  $('#nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('') + `<a href="#/contribute" class="nav-cta ${/contribute|suggest/.test(path) ? 'on' : ''}">Submit</a>`;
+  // One navigation everywhere (assets/nav/td-nav.js): the same five sections plus More on every page.
+  const nav = [['#/', 'Home', /^\/?$/], ['#/browse', 'Browse', /^\/(browse|l\/|dossier|album|archive)/], ['live/', 'Live map', /^$/], ['#/weekly', 'This week', /^\/weekly/], ['passport/', 'Passport', /^$/], ['study/', 'Study', /^$/], ['#/board', 'Board', /^\/board/]];
+  $('#nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}"${re.test(path) ? ' aria-current="page"' : ''}>${t}</a>`).join('') + `<a href="#/contribute" class="nav-cta ${/contribute|suggest/.test(path) ? 'on' : ''}">Add to the record</a><button type="button" class="nav-more" data-tdn-menu aria-haspopup="dialog" aria-expanded="false">More <span aria-hidden="true">≡</span></button>`;
   $('#who').innerHTML = (ctx.me
     ? `${ctx.canMod ? `<a class="modlink" href="#/moderate" title="The Keeper’s Desk: moderation queue" aria-label="Moderate"><span class="ml-ic" aria-hidden="true">⚖</span><span class="ml-t">Moderate</span><b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></a>` : ''}
        ${ctx.staff ? `<button class="vis-toggle" data-visitor aria-pressed="${ctx.visitor}" title="${ctx.visitor ? 'Visitor view is on. Tap for your admin view' : 'View the app as a visitor sees it'}" aria-label="${ctx.visitor ? 'Back to admin view' : 'View as visitor'}">◐</button>` : ''}
@@ -173,9 +174,10 @@ function renderChrome(path) {
     if (/^\/(patronage|membership|lifetime|refunds|packs)$/.test(path)) { location.replace('#/'); return; }
   }
 
-  const tabs = [['#/', 'Feed', '⌂', /^\/?$/], ['#/browse', 'Browse', '☰', /^\/browse/], ['#/map', 'Map', '◎', /^\/map/], ['live/', 'Live', '◉', /^$/], ['#/board', 'Board', '✉', /^\/board/], ['#/account', 'Account', '☺', /^\/account/]];
-  $('#tabbar').innerHTML = tabs.map(([h, t, i, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}"><span>${i}</span>${t}</a>`).join('')
-    + (ctx.canMod ? `<a href="#/moderate" class="tab-mod ${/^\/moderate/.test(path) ? 'on' : ''}" aria-label="Moderate"><span>⚖<b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></span>Moderate</a>` : '');
+  const tabs = [['#/', 'Home', '⌂', /^\/?$/], ['#/browse', 'Browse', '☰', /^\/(browse|l\/|dossier|album|archive)/], ['live/', 'Live map', '◉', /^$/], ['passport/', 'Passport', '✠', /^$/], ['study/', 'Study', '❦', /^$/]];
+  $('#tabbar').innerHTML = tabs.map(([h, t, i, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}"${re.test(path) ? ' aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${t}</a>`).join('')
+    + (ctx.canMod ? `<a href="#/moderate" class="tab-mod ${/^\/moderate/.test(path) ? 'on' : ''}" aria-label="Moderate"><span>⚖<b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></span>Moderate</a>` : '')
+    + `<button type="button" class="tab-more" data-tdn-menu aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">≡</span>More</button>`;
   document.body.classList.toggle('has-modtab', !!ctx.canMod);
   document.body.classList.toggle('is-map', /^\/map/.test(path));
   // Footer "Moderation" link: moderators and admins only.
@@ -213,7 +215,8 @@ async function route() {
       document.body.classList.toggle('has-ubar', !!main.querySelector('.ubar'));
       if (view !== browse) filterPanel.open = false;
       const l = path.startsWith('/l/') ? feed.byId.get(decodeURIComponent(m[1])) : null;
-      document.title = (l ? l.name : title || 'Twisted Deeds') + ' · Twisted Deeds';
+      const dz = !l && /^\/dossier\//.test(path) ? feed.byId.get(decodeURIComponent(m[1])) : null;
+      document.title = l ? l.name + ' · Twisted Deeds' : dz ? dz.name + ' · Research dossier · Twisted Deeds' : title ? title + ' · Twisted Deeds' : 'Twisted Deeds · Houses for sale with a past';
       if (view === mapView) await mountMap(ctx, q, main);
       let paid = false; try { paid = !!l && sessionStorage.getItem('td-paid') === l.id; if (paid) sessionStorage.removeItem('td-paid'); } catch { /* ignore */ }
       mountTomes(main, { openScroll: !!(q.get('unlocked') || q.get('at') === 'file'), paid });
@@ -233,7 +236,7 @@ async function route() {
     } catch (e) { clearTimeout(slow); console.error(e); main.innerHTML = torn({ detail: `Something went wrong: ${esc(e.message)}` }); afterRender(main, { path }); }
     return;
   }
-  main.innerHTML = torn({ detail: 'Page not found. The page you asked for isn’t in the archive.', backText: 'Back to listings' }); afterRender(main, { path });
+  main.innerHTML = torn({ detail: 'This page has slipped out of the record. Try the menu, or head back home.', backText: 'Back home' }); afterRender(main, { path });
 }
 
 // ---------- modals
@@ -257,7 +260,7 @@ function signInModal() {
   const d = modal(`<form method="dialog" class="form" data-signin-form><div class="lc-head" aria-hidden="true"><span>Twisted Deeds Reading Room</span><small>Reader’s card · No. ${String(Math.floor(Date.now() / 1000) % 100000).padStart(5, '0')}</small></div><h2>${local ? 'Sign in (preview)' : 'Sign in'}</h2>
     ${local ? `<p class="notice">Preview mode: this creates a <b>test account in this browser only</b>. No email, nothing is sent anywhere.</p>
       <label>Handle<input name="handle" required maxlength="24" pattern="[A-Za-z0-9 _\\-]+" placeholder="e.g. grymm"></label>`
-    : `<p>Sign in with your email and password, or create an account. Your email is never shown or shared. Sign in with the same email on any device to see your unlocked files.</p>
+    : `<p>Sign in with your email and password, or create an account. Your email is never shown or shared. Sign in with the same email on any device and your saves, stamps and study are waiting.</p>
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
       <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
       <label class="check"><input type="checkbox" name="create" value="1"> <span>I’m new: create my account (we’ll email you a link to confirm it)</span></label>`}
@@ -499,6 +502,8 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   window.addEventListener('hashchange', route);
   await route();
   showFirstRun(freeMode() ? null : standardPrice());
+  // First visit: three short welcome cards (skippable, once per browser), then the interests picker for new readers.
+  try { await window.TDNav?.orient({ counts: { forSale: feed.catalog.length, archive: (feed.theArchive || []).length } }); } catch { /* ignore */ }
   maybeOpenWelcome(ctx.me, { toast });
   // Back from Stripe (or any load with a pending payment): check now, then keep watching briefly.
   if (hasPending()) { checkPayments(); startPoll(60000); }

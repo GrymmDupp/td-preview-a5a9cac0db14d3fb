@@ -1,0 +1,23 @@
+/* Final polish (2026-12-05): one navigation, tidy header, tap targets. Loaded last. */
+.tabbar a,.tabbar button.tab-more{flex:1;min-width:0}
+.tabbar button.tab-more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:none;border:0;padding:0;cursor:pointer;color:#a8a49c;font:400 .74rem var(--th-sc,'IM Fell English SC',serif);letter-spacing:.04em}
+.tabbar button.tab-more span{font-size:1.2rem;line-height:1}
+.tabbar a{white-space:nowrap}
+@media (max-width:420px){.tabbar a,.tabbar button.tab-more{font-size:.66rem;letter-spacing:0}}
+.nav .nav-more{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;color:var(--muted);font-family:var(--display);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.nav .nav-more:hover,.nav .nav-more[aria-expanded="true"]{color:var(--bone);border-bottom-color:var(--crimson)}
+.nav .nav-cta+.nav-more{margin-left:0}
+/* Header: a long reader name never pushes past the screen edge */
+.head-in{min-width:0}
+.who{min-width:0}
+.who .me{min-width:0;max-width:46vw}
+.who .me .me-name{max-width:30vw}
+@media (max-width:639px){.who .me .me-name{display:none}.who .me{min-width:44px;justify-content:center}}
+/* Small links that are tapped a lot get a comfortable target on phones */
+@media (max-width:959px){
+  .crumbs a,.breadcrumb a,.sub-links a{display:inline-block;padding:6px 0}
+  .skip:focus{min-height:44px}
+}
+/* Only the current section lights up in the tab bar (the Live map tab used to glow on every page) */
+.tabbar a[href="live/"]:not(.on){color:#a8a49c}
+.tabbar a[href="live/"]:not(.on) span{color:inherit;text-shadow:none}

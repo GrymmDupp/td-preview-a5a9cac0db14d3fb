@@ -67,7 +67,7 @@ export async function moderation(ctx, q) {
   const canMod = ctx.canMod || ['moderator', 'admin'].includes(ctx.me?.role);
   if (!ctx.me) return html`<div class="empty-state"><h1>The Keeper’s Desk</h1><p>Sign in with a moderator account.</p><button class="btn" data-signin>Sign in</button></div>`;
   const isTrailStaff = ctx.be.trailsStaff ? await ctx.be.trailsStaff().catch(() => false) : false;
-  if (!canMod && !isTrailStaff) return html`<div class="empty-state"><h1>The Keeper’s Desk</h1><p>This page is for moderators.</p>
+  if (!canMod && !isTrailStaff) return html`<div class="empty-state"><h1>A locked door</h1><p>This room is kept by the keepers of the archive, and the door stays shut to readers. Everything else is open to you.</p><p><a class="btn" href="#/">Back home</a> <a class="btn ghost" href="#/browse">Browse the shelves</a></p>
     ${ctx.be.isPreview ? html`<p class="muted">Preview: you can act as a moderator to try the workflow.</p><button class="btn" data-preview-mod="1">Act as moderator (preview)</button>` : ''}</div>`;
   const isAdmin = ctx.me.role === 'admin';
   const [qd, c, trailCounts, approvedSubs] = await Promise.all([
