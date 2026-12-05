@@ -2,6 +2,7 @@
 // as leather-bound pages: every stamp, then sets by town, county, theme and collection with honest progress.
 // Empty slots are real places from the app's own feed that you have not passed yet. No sample stamps, no fake counts.
 import * as P from '../js/passport.js';
+import * as T from '../js/points.js';
 import { moonPhase } from '../js/world.js';
 import * as A from '../js/ancestors.js';
 
@@ -44,11 +45,13 @@ function render() {
   $('#pp-stats').innerHTML = '<div><b>' + all.length + '</b>' + (all.length === 1 ? 'stamp' : 'stamps') + '</div><div><b>' + rk.wax + '</b>' + (rk.wax === 1 ? 'wax seal' : 'wax seals') + '</div><div><b>' + sets.filter((s) => s.kind === 'town').length + '</b>towns started</div><div><b>' + done + '</b>' + (done === 1 ? 'set' : 'sets') + ' complete</div>';
   const rankEl = $('#pp-rank');
   if (rankEl) {
-    const left = rk.next ? rk.next.need - rk.wax : 0;
-    rankEl.innerHTML = '<p class="pp-rank-line"><b>' + (rk.current ? 'Rank: ' + esc(rk.current.name) : 'No rank yet.') + '</b>'
-      + (rk.next ? ' ' + left + ' more wax seal' + (left === 1 ? '' : 's') + ' to become a ' + esc(rk.next.name) + '.' : (rk.current ? ' Every rank is earned.' : ' Stop at 5 places for Wanderer.')) + '</p>'
+    rankEl.innerHTML = '<p class="pp-rank-line" id="pp-rank-line"><b>Rank &amp; Points</b> <a href="../points/">how it works</a></p>'
       + (rk.badges.length ? '<p class="pp-badges">' + rk.badges.map((x) => '<span class="pp-badge">' + esc(x.name) + '</span>').join(' ') + '</p>' : '')
-      + '<p class="muted small">A drive-by leaves ink. Stay about 3 minutes at walking speed, or take a photo from the public road, and it becomes a wax seal. Seals count toward Wanderer, Pilgrim and Keeper.</p>';
+      + '<p class="muted small">A drive-by leaves ink. Stay about 3 minutes at walking speed, or take a photo from the public road, and it becomes a wax seal. Points and your rank (Wanderer, Seeker, Keeper, Grave Warden) are earned on the live map at public places and counted by the server.</p>';
+    T.ready().then((st) => (st === 'on' ? T.me() : null)).then((m) => {
+      const el = $('#pp-rank-line'); if (!el) return;
+      el.innerHTML = m ? '<b>Rank: ' + esc(m.rank.name) + '</b> · ' + (m.earned || 0).toLocaleString() + ' points · <a href="../points/">Rank &amp; Points</a>' : '<b>No rank yet.</b> Sign in and drive the live map to earn points. <a href="../points/">How it works</a>';
+    }).catch(() => {});
   }
   const kinds = [['all', 'Every stamp'], ['family', 'Family'], ['town', 'Towns'], ['county', 'Counties'], ['layer', 'Markers & cemeteries'], ['theme', 'Themes'], ['collection', 'Collections']].filter(([k]) => k === 'all' || (k === 'family' ? A.state.status === 'ready' : sets.some((s) => s.kind === k)));
   if (!kinds.some(([k]) => k === tab)) tab = 'all';
@@ -166,7 +169,6 @@ function readerPages() {
   const rk = P.ranks(all);
   const out = ['<div class="pp-leaf pp-title-leaf"><div class="pp-leaf-in"><span class="pp-kind">Twisted Passport</span><h2>This passport has traveled</h2>'
     + '<p class="pp-big">' + all.length + '</p><p>' + (all.length === 1 ? 'stamp' : 'stamps') + (all.length ? ' since ' + esc(P.fmtDate(all[0].at)) : '') + (rk.wax ? ' · ' + rk.wax + ' wax ' + (rk.wax === 1 ? 'seal' : 'seals') : '') + '</p>'
-    + (rk.current ? '<p class="pp-rank-line"><b>' + esc(rk.current.name) + '</b></p>' : '')
     + (rk.badges.length ? '<p class="pp-badges">' + rk.badges.map((x) => '<span class="pp-badge">' + esc(x.name) + '</span>').join(' ') + '</p>' : '')
     + (all.length ? '<p class="muted-ink">Turn the page to see them. Tap any stamp to open its place. Wax seals show your photo and a lore line.</p>' : '<p class="muted-ink">No stamps yet. Open the live map, press Start, and drive past any pin. Your first page is waiting.</p>') + '</div></div>'];
   for (let i = 0; i < all.length; i += PER) {

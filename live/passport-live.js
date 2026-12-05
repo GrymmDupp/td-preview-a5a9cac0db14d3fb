@@ -324,7 +324,7 @@ function suggestForm(about) {
 /* ------------------------------------------------ boot */
 async function boot() {
   api = window.__tdLiveApi; refreshSet();
-  window.TDPassport = { pinHtml, pinClass, onFix, details, onStop };
+  window.TDPassport = { pinHtml, pinClass, onFix: (pos) => { onFix(pos); try { window.TDPoints && window.TDPoints.onFix(pos); } catch (e) { console.warn('points', e); } }, details, onStop: () => { onStop(); try { window.TDPoints && window.TDPoints.onStop(); } catch (e) { /* ignore */ } }, targets };
   controls(); api.redraw();
   catalog = await P.loadCatalog('../').catch(() => new Map());
   drawArchive(); api.redraw();

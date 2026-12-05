@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1b1a">
+<title>Twisted Deeds · Rank &amp; Points</title>
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/fonts/shadow-fonts.css">
+<link rel="stylesheet" href="points.css">
+</head>
+<body class="tdpt-page">
+<header class="tdpt-top">
+  <a class="brand" href="../" aria-label="Back to the Twisted Deeds app"><img src="../assets/logo-shield-48.png" width="34" height="35" alt=""><span><b>Twisted</b> <i>Deeds</i></span></a>
+  <nav><a href="../live/">Live map</a><a href="../passport/">Passport</a><a href="../">Listings</a></nav>
+</header>
+<main class="tdpt-wrap" id="tp" aria-live="polite">
+  <header>
+    <h1>Rank &amp; Points</h1>
+    <p class="tdpt-lead">The live drive, kept in a ledger. Check in at public places, earn wax seals, be the first to find one, finish a trail, and rise from Wanderer to Grave Warden.</p>
+  </header>
+  <div id="tp-panel"></div>
+  <p class="tdpt-rule"><b>Public ground only.</b> Private homes never earn points, and nothing here asks you to leave the road, step onto private land, or go anywhere after hours. A place that can only be viewed from the road gives a check-in and nothing more. Never trespass.</p>
+  <section aria-labelledby="h-earn"><h2 id="h-earn">How points are earned</h2><div class="tdpt-card" id="tp-values"></div></section>
+  <section aria-labelledby="h-ranks"><h2 id="h-ranks">The ranks</h2><div class="tdpt-ranks" id="tp-ranks"></div></section>
+  <section aria-labelledby="h-bounty"><h2 id="h-bounty">Bounties</h2><div id="tp-bounties"></div></section>
+  <section aria-labelledby="h-trails"><h2 id="h-trails">Trails</h2><div id="tp-trails"></div></section>
+  <section aria-labelledby="h-board"><h2 id="h-board">Leaderboard</h2>
+    <p>Only travelers who pick a traveler name and switch it on appear here. A board shows names and totals, never places, times or accounts.</p>
+    <div class="tdpt-tabs" id="tp-tabs" role="tablist" aria-label="Leaderboard"></div>
+    <div id="tp-board"></div>
+    <div class="tdpt-card" id="tp-name" style="margin-top:12px"></div>
+  </section>
+  <section aria-labelledby="h-spend"><h2 id="h-spend">Spend your points</h2><div class="tdpt-redeem" id="tp-spend"></div></section>
+  <section aria-labelledby="h-recent"><h2 id="h-recent">Recent</h2><div id="tp-recent"></div></section>
+  <p class="tdpt-foot">Kept by Gussy &amp; Grymm · Twisted Midway Productions</p>
+</main>
+<div id="tp-toast" role="status" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1a1415;border:1px solid #b8923f;color:#f0e6d0;padding:10px 16px;border-radius:10px;max-width:90vw;z-index:20;font:600 .9rem Inter,system-ui,sans-serif"></div>
+<script type="module" src="page.js"></script>
+</body>
+</html>
