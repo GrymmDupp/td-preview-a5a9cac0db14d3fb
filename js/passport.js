@@ -127,7 +127,7 @@ export function loadCatalog(base = '../') {
     }
     try {
       for (const p of await getJson(base + 'live/jackson_pins.json')) {
-        if (p.cat === 'context' || !isFinite(p.lat)) continue;
+        if (p.cat === 'context' || p.cat === 'unverified' || !isFinite(p.lat)) continue;
         out.set(p.id, metaFromPin(p, out.get(p.id) ? { ...out.get(p.id), layer: out.get(p.id).layer } : null));
         if (!RAW.has(p.id)) RAW.set(p.id, { ...pinPublic(p), _pin: true }); else RAW.get(p.id)._pinInfo = pinPublic(p);
       }

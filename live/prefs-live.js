@@ -1,5 +1,5 @@
 // Apply the reader's interests and area to the live map chips, alerts, and a Show more control.
-import { bootPrefs, chipDefaults, hasSoftFilter, prefsSummary, setShowMoreCats, setShowMoreArea, showMoreCats, showMoreArea, interestOn, current, onPrefsChange } from '../js/prefs.js';
+import { bootPrefs, chipDefaults, hasSoftFilter, prefsSummary, setShowMoreCats, setShowMoreArea, showMoreCats, showMoreArea, interestOn, current, onPrefsChange, setStaffOk, hasStaff } from '../js/prefs.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -11,7 +11,9 @@ function css() {
 function applyChips() {
   const api = window.__tdLiveApi; if (!api || !api.setShowChip) return;
   const d = chipDefaults();
-  for (const k of ['deed', 'story', 'lead', 'unverified', 'archive', 'hmark', 'cem']) api.setShowChip(k, !!d[k]);
+  const keys = hasStaff() ? ['deed', 'story', 'lead', 'unverified', 'archive', 'hmark', 'cem'] : ['deed', 'story', 'lead', 'archive', 'hmark', 'cem'];
+  for (const k of keys) api.setShowChip(k, !!d[k]);
+  if (!hasStaff()) api.setShowChip('unverified', false);
   api.redraw();
   const fam = $('#anc-chip');
   if (fam && !!fam.classList.contains('on') !== !!d.ancestors) fam.click();
@@ -56,13 +58,20 @@ function maybeCenter() {
   api.map.setView([a.lat, a.lon], z);
 }
 
+function syncStaff() {
+  const api = window.__tdLiveApi;
+  setStaffOk(!!(api && api.staff));
+}
+
 async function boot() {
   css();
   try { const { getBackend } = await import('../js/backend/adapter.js'); const be = await getBackend(); await bootPrefs(be); } catch { /* signed out or local */ }
+  syncStaff();
   if (hasSoftFilter() || current().seen) applyChips();
   moreButton();
   maybeCenter();
   onPrefsChange(() => { applyChips(); moreButton(); });
+  window.addEventListener('td-staff', () => { syncStaff(); if (hasSoftFilter() || current().seen) applyChips(); });
 }
 
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });

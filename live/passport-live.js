@@ -27,6 +27,7 @@ function metaFor(p) {
   if (p.lyr) return p.r >= 1 && String(p.name || '').trim() && !/^(unnamed |)cemetery$/i.test(String(p.name).trim()) ? P.metaFromLayer(p) : null;   // named markers / cemeteries only
   if (p.arch) return p.meta;
   if (p.cat === 'context' || !isFinite(p.lat)) return null;
+  if (p.cat === 'unverified' && !(api && api.staff)) return null;
   if (api.isPriv ? api.isPriv(p) : p.privateHome) {   // private home (js/privacy.js): the whole public area circle is the stamp zone
     const m = P.metaFromPin(p, catalog.get(p.id));
     return Object.assign(m, { lat: p.lat, lon: p.lon, exact: true, area: api.radMi ? api.radMi(p) * 1609.344 : (Number(p.radiusM) || 201.17),

@@ -37,6 +37,35 @@ S.radius = clampRad(S.radius);
 const saveS = () => store.set('td-live-settings', S);
 const tripSet = new Set();   // ids on a planned trip (live/trip-live.js): shown and alerted even when their chip is off
 if (savedS && typeof savedS === 'object' && Number(savedS.radius) !== S.radius) saveS();
+// Unverified pins (purple '?') are staff-only: admin, moderator, or public.trails_allowlist,
+// checked with public.trails_staff(). Signed-out and regular users never see the toggle, the pins,
+// trip stops or drive alerts. Leads stay public. A saved unverified-on pref is kept but not applied
+// until staff is confirmed, so a late sign-in can restore it without writing a forced-off value.
+let STAFF = false;
+S.show.unverified = false;
+function staffOk(p) { return !p || p.cat !== 'unverified' || STAFF; }
+function unvChip() { return document.querySelector('#chips [data-k="unverified"], [data-k="unverified"]'); }
+function paintUnvChip() {
+  const b = unvChip(); if (!b) return;
+  b.hidden = !STAFF;
+  b.classList.toggle('on', !!(STAFF && S.show.unverified));
+  b.setAttribute('aria-pressed', !!(STAFF && S.show.unverified));
+}
+paintUnvChip();
+function setStaff(on) {
+  STAFF = !!on;
+  if (STAFF) {
+    const sh = savedS && savedS.show && typeof savedS.show === 'object' ? savedS.show : null;
+    if (sh && 'unverified' in sh) S.show.unverified = !!sh.unverified;
+    else if (savedS && typeof savedS === 'object') S.show.unverified = true; // SHOW_LEGACY default
+  } else {
+    S.show.unverified = false;   // in memory only; do not saveS() over a staff pref
+  }
+  paintUnvChip();
+  try { drawPins(); } catch (e) { /* pins may not be loaded yet */ }
+  try { checkAlerts(); refreshNearby(); } catch (e) { /* */ }
+  window.dispatchEvent(new CustomEvent('td-staff', { detail: { staff: STAFF } }));
+}
 
 // ---------- geometry
 const R_MI = 3958.8;
@@ -173,7 +202,7 @@ async function loadPins() {
   return src;
 }
 function prefAreaOk(p) { const P = window.TDPrefs; if (!P || P.showMoreArea()) return true; return P.inArea(p.lat, p.lon, P.placeState(p)); }
-function visible(p) { return (!!S.show[p.cat] || tripSet.has(p.id)) && prefAreaOk(p); }
+function visible(p) { return staffOk(p) && (!!S.show[p.cat] || tripSet.has(p.id)) && prefAreaOk(p); }
 const isLyr = (id) => typeof id === 'string' && id.startsWith('L:');
 function findAny(id) { return isLyr(id) ? LYR.items.get(id) : PINS.find((x) => x.id === id); }
 function alertable(p) { return visible(p) && !inactive(p) && (!p.approx || isPriv(p)); }
@@ -735,7 +764,7 @@ function applyRad() { S.radius = clampRad(radEl && radEl.value); paintRad(); sav
 if (radEl) { paintRad(); radEl.addEventListener('input', applyRad); }
 document.querySelectorAll('.chip').forEach((b) => {
   const k = b.dataset.k; b.classList.toggle('on', !!S.show[k]); b.setAttribute('aria-pressed', !!S.show[k]);
-  b.onclick = () => { S.show[k] = !S.show[k]; saveS(); b.classList.toggle('on', S.show[k]); b.setAttribute('aria-pressed', S.show[k]); if (k === 'hmark' || k === 'cem') { lyrRefresh(); lyrAttr(); refreshNearby(); toast((k === 'hmark' ? 'Historical markers' : 'Cemeteries') + (S.show[k] ? ' on' : ' off'), 1500); } else drawPins(); if (k === 'archive') window.dispatchEvent(new Event('td-arch-toggle')); checkAlerts(); };
+  b.onclick = () => { if (k === 'unverified' && !STAFF) return; S.show[k] = !S.show[k]; saveS(); b.classList.toggle('on', S.show[k]); b.setAttribute('aria-pressed', S.show[k]); if (k === 'hmark' || k === 'cem') { lyrRefresh(); lyrAttr(); refreshNearby(); toast((k === 'hmark' ? 'Historical markers' : 'Cemeteries') + (S.show[k] ? ' on' : ' off'), 1500); } else drawPins(); if (k === 'archive') window.dispatchEvent(new Event('td-arch-toggle')); checkAlerts(); };
 });
 (function () {
   const btn = $('#layers-btn'), panel = $('#lyr-panel'), backdrop = $('#lyr-backdrop'), close = $('#lyr-close'), bar = document.querySelector('.lyrbar');
@@ -832,7 +861,7 @@ function bindItems() {
 $('#nearby').onclick = () => { openSheet('nearby', 'Nearby', ''); renderNearby(); };
 function showDetails(id) {
   if (isLyr(id)) { showLyr(id); return; }
-  const p = PINS.find((x) => x.id === id); if (!p) return;
+  const p = PINS.find((x) => x.id === id); if (!p || !staffOk(p)) return;
   let h = '<div>' + tagHtml(p) + '</div><div class="addr" style="margin-top:8px">' + esc(p.name) + '</div><p class="muted">' + esc(locLabel(p)) + '</p>';
   if (isPriv(p)) h += '<p class="note">A private home: shown as a neighborhood area about a quarter mile across, not an exact pin or street address.</p>';
   if (p.price) h += '<p><b>' + esc(p.price) + '</b></p>';
@@ -906,7 +935,7 @@ async function whatsHere(pt, how) {
   if (hereBusy) return; hereBusy = true;
   const [lat, lon] = pt;
   openSheet('here', 'What’s here?', '<p>Looking up ' + esc(how) + '…</p><p class="note">Checking the address, our own files, Wikipedia and Wikidata.</p>');
-  const own = PINS.map((p) => ({ p, m: hav(lat, lon, p.lat, p.lon) * 1609.34 })).filter((x) => isPriv(x.p) ? x.m <= (Number(x.p.radiusM) || 201.17) : (x.m <= 150 && !x.p.approx)).sort((a, b) => a.m - b.m);
+  const own = PINS.map((p) => ({ p, m: hav(lat, lon, p.lat, p.lon) * 1609.34 })).filter((x) => staffOk(x.p) && (isPriv(x.p) ? x.m <= (Number(x.p.radiusM) || 201.17) : (x.m <= 150 && !x.p.approx))).sort((a, b) => a.m - b.m);
   const [nom, wiki, wd] = await Promise.allSettled([nominatim(lat, lon), wikiNear(lat, lon), wikidataNear(lat, lon)]);
   hereBusy = false;
   const j = nom.status === 'fulfilled' ? nom.value : null;
@@ -1019,7 +1048,7 @@ window.__tdLiveDriveApi = { get pins() { return PINS; }, get lyr() { return LYR.
   get running() { return running; }, get showing() { return showing; }, get queue() { return queue.slice(); }, get alerted() { return alerted; }, get show() { return S.show; }, get radius() { return S.radius; },
   invalidate() { map.invalidateSize(); if (me) map.panTo(me); },
   CATS, LTYPE, LSAY, hav, bearing, lyrDist, sayDist, sayDir, dirUrl, findAny, inactive, start, stop, toast, gpsTap, gpsMsg, get gpsErr() { return gpsErr; }, skip() { nextAlert(); },
-  setLayer(k, on) { const b = document.querySelector('#chips [data-k="' + k + '"], #lyrs [data-k="' + k + '"]'); if (b && !!S.show[k] !== !!on) b.click(); return !!S.show[k]; } };
+  get staff() { return STAFF; }, setStaff, setLayer(k, on) { if (k === 'unverified' && !STAFF) { S.show.unverified = false; return false; } const b = document.querySelector('#chips [data-k="' + k + '"], #lyrs [data-k="' + k + '"]'); if (b && !!S.show[k] !== !!on) b.click(); return !!S.show[k]; } };
 
 // ---------- boot
 paintLeads();
@@ -1027,17 +1056,34 @@ map.fire('moveend');
 loadPins().then((src) => { drawPins(); window.dispatchEvent(new Event('td-arch-toggle')); window.__tdLive = { pins: PINS.length, src }; document.documentElement.dataset.ready = '1'; });
 // For live/passport-live.js (Twisted Passport): read-only views of the map state plus the sheet/toast helpers.
 function setShowChip(k, on) {
+  if (k === 'unverified' && !STAFF) { S.show.unverified = false; return false; }
   const b = document.querySelector('#chips [data-k="' + k + '"], #lyrs [data-k="' + k + '"]');
   if (b && !!S.show[k] !== !!on) b.click();
   else if (!b) { S.show[k] = !!on; saveS(); }
   return !!S.show[k];
 }
 window.__tdLiveApi = { map, get pins() { return PINS; }, get lyr() { return LYR.items; }, get me() { return me; }, get meAcc() { return meAcc; }, get running() { return running; },
-  get show() { return S.show; }, isPriv, inPrivArea, locLabel, radMi,
+  get show() { return S.show; }, get staff() { return STAFF; }, setStaff, isPriv, inPrivArea, locLabel, radMi,
   redraw() { drawPins(); lyrDraw(); }, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace,
   // Plan a Trip (live/trip-live.js)
   LTYPE, lyrLoad, showLyr, start, esc, getJson, get items() { return LYR.items; }, get tripSize() { return tripSet.size; },
   setTrip(ids) { tripSet.clear(); (ids || []).forEach((i) => tripSet.add(i)); drawPins(); lyrDraw(); checkAlerts(); window.dispatchEvent(new Event('td-trip')); } };
 window.dispatchEvent(new Event('td-live-api'));
+(async function resolveStaff() {
+  try {
+    const { client } = await import('../js/passport.js');
+    const sb = await client();
+    if (!sb) { setStaff(false); return; }
+    const check = async () => {
+      try {
+        const acc = await sb.rpc('trails_staff');
+        setStaff(acc && acc.data === true);
+      } catch (e) { setStaff(false); }
+    };
+    await check();
+    sb.auth.onAuthStateChange(() => { check(); });
+  } catch (e) { setStaff(false); }
+})();
+
 window.__tdLiveDebug = { center: () => { const c = map.getCenter(); return [+c.lat.toFixed(4), +c.lng.toFixed(4)]; }, find: (q) => findPlace(q).then((r) => { if (r && !r.none && !r.err) findGo(r); return r; }), lyrStats: () => ({ items: LYR.items.size, tiles: LYR.tiles.size, blocks: LYR.blk.size, drawn: lyrLayer.getLayers().length, zoom: map.getZoom() }),  view: (la, lo, z) => map.setView([la, lo], z), lyr: () => [...LYR.items.values()], get state() { return { running, me, alerted: [...alerted], queue: [...queue], showing, lyrItems: LYR.items.size, lyrTiles: [...LYR.tiles.keys()], lyrLast }; } };
 })();

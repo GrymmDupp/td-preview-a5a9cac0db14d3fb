@@ -154,7 +154,7 @@ function where(p) {
 }
 function pool() {
   const out = [];
-  for (const p of A.pins) if (A.show[p.cat] && !A.inactive(p)) out.push(p);
+  for (const p of A.pins) if ((p.cat !== 'unverified' || A.staff) && A.show[p.cat] && !A.inactive(p)) out.push(p);
   for (const p of ARCH) out.push(p);
   for (const x of A.lyr.values()) if (A.show[x.kind] && x.r >= 1) out.push(x);
   return out;

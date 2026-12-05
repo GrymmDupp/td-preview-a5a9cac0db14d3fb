@@ -5,7 +5,7 @@ import { STATES } from './taxonomy.js';
 
 export const INTERESTS = [
   { key: 'deeds', label: 'Homes for sale with a dark past', note: 'Twisted Deeds and Strong Stories on the market now.' },
-  { key: 'legends', label: 'Local legends and leads', note: 'Stigmatized leads and unverified finds on the live map.' },
+  { key: 'legends', label: 'Local legends and leads', note: 'Stigmatized leads on the live map.' },
   { key: 'archive', label: 'The Archive', note: 'Verified places that are not for sale.' },
   { key: 'cemeteries', label: 'Cemeteries', note: 'Cemetery layers and alerts along the road.' },
   { key: 'markers', label: 'Historic markers', note: 'Historical markers and plaques.' },
@@ -15,6 +15,10 @@ export const INTERESTS = [
 ];
 let trailsOk = false;
 export const hasTrails = () => trailsOk;
+// Unverified layer is staff-only (admin, moderator, or trails_allowlist via public.trails_staff()).
+let staffOk = false;
+export const hasStaff = () => staffOk;
+export function setStaffOk(on) { staffOk = !!on; }
 const shownInterests = () => INTERESTS.filter((x) => !x.gated || trailsOk);
 export const RADII = [25, 50, 100, 250];
 export const INTEREST_KEYS = INTERESTS.map((x) => x.key);
@@ -153,7 +157,8 @@ export function pinCatInterest(cat, lyrKind) {
   if (lyrKind === 'cem' || cat === 'cem') return 'cemeteries';
   if (lyrKind === 'hmark' || cat === 'hmark') return 'markers';
   if (cat === 'deed' || cat === 'story') return 'deeds';
-  if (cat === 'lead' || cat === 'unverified') return 'legends';
+  if (cat === 'unverified') return staffOk ? 'legends' : null;
+  if (cat === 'lead') return 'legends';
   if (cat === 'archive') return 'archive';
   return null;
 }
@@ -171,7 +176,7 @@ export function chipDefaults() {
     deed: more || interestOn('deeds'),
     story: more || interestOn('deeds'),
     lead: more || interestOn('legends'),
-    unverified: more || interestOn('legends'),
+    unverified: staffOk && (more || interestOn('legends')),
     archive: more || interestOn('archive'),
     hmark: more || interestOn('markers'),
     cem: more || interestOn('cemeteries'),

@@ -88,7 +88,7 @@ function gather() {
   const L = T.line, mx = T.corr / 60 + 0.01, la = L.map((p) => p[0]), lo = L.map((p) => p[1]);
   const s = Math.min(...la) - mx, n = Math.max(...la) + mx, w = Math.min(...lo) - mx * 1.4, e = Math.max(...lo) + mx * 1.4;
   const out = [], add = (o) => { if (o.lat < s || o.lat > n || o.lon < w || o.lon > e) return; const q = near(o.lat, o.lon); o.off = Math.max(0, q.off - (o.edge || 0)); o.at = q.at; if (o.off <= T.corr) out.push(o); };
-  for (const p of api.pins) { const g = PINGRP[p.cat]; if (!g) continue; const priv = !!p.privateHome; add({ id: p.id, g, name: p.name.replace(/\s*\(\d+[^)]*\)\s*$/, ''), lat: p.lat, lon: p.lon, priv, edge: priv ? (Number(p.radiusM) || 201.17) / 1609.344 : 0,
+  for (const p of api.pins) { if (p.cat === 'unverified' && !api.staff) continue; const g = PINGRP[p.cat]; if (!g) continue; const priv = !!p.privateHome; add({ id: p.id, g, name: p.name.replace(/\s*\(\d+[^)]*\)\s*$/, ''), lat: p.lat, lon: p.lon, priv, edge: priv ? (Number(p.radiusM) || 201.17) / 1609.344 : 0,
     tag: priv ? 'Neighborhood circle · ' + (p.area || p.areaLabel || 'area of town') : (g === 'deeds' ? 'Twisted Deed' : g === 'stories' ? 'Strong Story' : g === 'archive' ? 'Archive' : 'Lead') + (p.approx ? ' · approximate' : ''),
     open: () => api.showDetails(p.id) }); }
   for (const x of api.items.values()) { if (x.r < 1) continue; add({ id: x.id, g: x.kind === 'cem' ? 'cemeteries' : 'markers', name: x.name, lat: x.lat, lon: x.lon, edge: (x.rad || 0) / 1609.34, tag: api.LTYPE[x.t] || 'Marker', open: () => api.showLyr(x.id) }); }
