@@ -38,9 +38,11 @@ const saveS = () => store.set('td-live-settings', S);
 const tripSet = new Set();   // ids on a planned trip (live/trip-live.js): shown and alerted even when their chip is off
 if (savedS && typeof savedS === 'object' && Number(savedS.radius) !== S.radius) saveS();
 // Unverified pins (purple '?') are staff-only: admin, moderator, or public.trails_allowlist,
-// checked with public.trails_staff(). Signed-out and regular users never see the toggle, the pins,
-// trip stops or drive alerts. Leads stay public. A saved unverified-on pref is kept but not applied
-// until staff is confirmed, so a late sign-in can restore it without writing a forced-off value.
+// checked with public.trails_staff(). They live in public.unverified_pins (RLS + no table grants)
+// and are loaded through public.staff_unverified_pins() only after staff is confirmed. Signed-out
+// and regular users never see the toggle, the pins, trip stops or drive alerts. Leads stay public.
+// A saved unverified-on pref is kept but not applied until staff is confirmed, so a late sign-in
+// can restore it without writing a forced-off value.
 let STAFF = false;
 S.show.unverified = false;
 function staffOk(p) { return !p || p.cat !== 'unverified' || STAFF; }
@@ -62,9 +64,36 @@ function setStaff(on) {
     S.show.unverified = false;   // in memory only; do not saveS() over a staff pref
   }
   paintUnvChip();
-  try { drawPins(); } catch (e) { /* pins may not be loaded yet */ }
-  try { checkAlerts(); refreshNearby(); } catch (e) { /* */ }
+  const after = () => { try { drawPins(); } catch (e) { /* pins may not be loaded yet */ } try { checkAlerts(); refreshNearby(); } catch (e) { /* */ } };
+  if (STAFF) loadStaffPins().then(after);
+  else { dropStaffPins(); after(); }
   window.dispatchEvent(new CustomEvent('td-staff', { detail: { staff: STAFF } }));
+}
+function dropStaffPins() { PINS = PINS.filter((p) => p.cat !== 'unverified'); }
+function mergeStaffPins(rows) {
+  const incoming = [];
+  for (const raw of rows || []) {
+    const p = raw && (raw.pin || raw);
+    if (!p || p.cat !== 'unverified' || !p.id) continue;
+    const lat = Number(p.lat), lon = Number(p.lon);
+    if (!isFinite(lat) || !isFinite(lon)) continue;
+    incoming.push(sanitizePrivacy(Object.assign({ src: [], hook: '', price: '', addr: '', off: false }, p, { id: p.id, cat: 'unverified', label: CATS.unverified, lat, lon })));
+  }
+  const byId = new Map(PINS.filter((p) => p.cat !== 'unverified').map((x) => [x.id, x]));
+  for (const p of incoming) byId.set(p.id, p);
+  PINS = [...byId.values()];
+}
+async function loadStaffPins() {
+  if (!STAFF) { dropStaffPins(); return; }
+  try {
+    const { client } = await import('../js/passport.js');
+    const sb = await client();
+    if (!sb) return;
+    const r = await sb.rpc('staff_unverified_pins');
+    if (r.error) return;
+    const rows = Array.isArray(r.data) ? r.data : [];
+    mergeStaffPins(rows.map((pin) => ({ pin })));
+  } catch (e) { /* stay without staff pins */ }
 }
 
 // ---------- geometry
@@ -195,10 +224,11 @@ async function loadPins() {
     for (const p of archiveToPins(arch, heroes)) if (!seen.has(p.id)) { feed.push(p); seen.add(p.id); }
   } catch (e) { /* Archive shelf offline */ }
   let jx = [];
-  try { jx = (await getJson('jackson_pins.json')).map((p) => Object.assign({}, p, { off: p.cat === 'deed' || p.cat === 'story' ? !/^active|^pending/i.test(p.status) : false })); } catch (e) { /* ignore */ }
+  try { jx = (await getJson('jackson_pins.json')).filter((p) => p.cat !== 'unverified').map((p) => Object.assign({}, p, { off: p.cat === 'deed' || p.cat === 'story' ? !/^active|^pending/i.test(p.status) : false })); } catch (e) { /* ignore */ }
   const byId = new Map(feed.map((p) => [p.id, p]));
   for (const p of jx) { const f = byId.get(p.id); byId.set(p.id, Object.assign({}, f || {}, p, f ? { app: true, approx: f.approx, photo: f.photo || p.photo, photo_cap: f.photo_cap || p.photo_cap } : {})); }
   PINS = [...byId.values()].map((p) => sanitizePrivacy(Object.assign({ src: [], hook: '', price: '', addr: '' }, p, { label: CATS[p.cat] || p.label || '' })));
+  if (STAFF) await loadStaffPins();
   return src;
 }
 function prefAreaOk(p) { const P = window.TDPrefs; if (!P || P.showMoreArea()) return true; return P.inArea(p.lat, p.lon, P.placeState(p)); }

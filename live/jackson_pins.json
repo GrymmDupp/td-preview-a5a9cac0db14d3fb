@@ -1,29 +1,5 @@
 [
- {
-  "id": "east-intermediate-new-tribes-jackson",
-  "cat": "unverified",
-  "label": "Unverified",
-  "name": "Former East Intermediate School / New Tribes Mission campus",
-  "addr": "1210 E Michigan Ave, Jackson, MI 49201",
-  "lat": 42.2513097,
-  "lon": -84.390344,
-  "status": "Unverified (rechecked Dec 4, 2026): still listed at $3,000,000 on Toman & Co. pages at Pro Realty and Keller Williams. Jackson's first burial ground was on East Michigan Avenue, with remains later moved to Woodland Cemetery; MLive (2010) and Find a Grave place that cemetery on this school site, but those two pages could not be opened this check. Needs a second confirmed story source before it counts as a Strong Story.",
-  "price": "$3,000,000",
-  "hook": "1911 school that later became a missionary campus (closed 2020); theatre, gym with indoor track and 40 dorm units, now abandoned and for sale.",
-  "src": [
-   "https://www.wkar.org/wkar-news/2026-05-06/former-missionary-school-in-jackson-back-on-the-market-for-3-million",
-   "https://99wfmk.com/abandoned-east-intermediate-bible-school-jackson/",
-   "https://www.mlive.com/news/jackson/2020/12/bible-institute-leaves-jackson-after-nearly-50-years.html",
-   "https://prorealty123.com/listing/86883821/",
-   "https://meeraharbola.com/listing/86883821/",
-   "https://www.cityofjackson.org/Facilities/Facility/Details/Woodland-Cemetery-2",
-   "https://migenweb.org/jackson/cemeteries/cemeteries-by-loc.html"
-  ],
-  "conf": "Medium",
-  "asof": "Dec 4, 2026",
-  "jackson": true
- },
- {
+  {
   "id": "fossores-chapter-house",
   "cat": "deed",
   "label": "Twisted Deed",
