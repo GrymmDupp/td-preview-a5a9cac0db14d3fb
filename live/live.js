@@ -1094,6 +1094,7 @@ function setShowChip(k, on) {
 window.__tdLiveApi = { map, get pins() { return PINS; }, get lyr() { return LYR.items; }, get me() { return me; }, get meAcc() { return meAcc; }, get running() { return running; },
   get show() { return S.show; }, get staff() { return STAFF; }, setStaff, isPriv, inPrivArea, locLabel, radMi,
   redraw() { drawPins(); lyrDraw(); }, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace,
+  unfollow() { follow = false; if (running) { const r = document.getElementById('recenter'); if (r) r.hidden = false; } },
   // Plan a Trip (live/trip-live.js)
   LTYPE, lyrLoad, showLyr, start, esc, getJson, get items() { return LYR.items; }, get tripSize() { return tripSet.size; },
   setTrip(ids) { tripSet.clear(); (ids || []).forEach((i) => tripSet.add(i)); drawPins(); lyrDraw(); checkAlerts(); window.dispatchEvent(new Event('td-trip')); } };

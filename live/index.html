@@ -24,7 +24,7 @@
   <header id="top">
     <a class="brand" href="../" aria-label="Back to the Twisted Deeds app"><img src="../assets/logo-shield-48.png" width="34" height="35" alt=""><span><b>Twisted</b> <i>Deeds</i> <em>LIVE</em></span></a>
     <button type="button" id="gps" class="gps off" aria-live="polite" aria-label="GPS status. Tap to turn on GPS or try again.">GPS off · tap</button>
-    <button type="button" id="findbtn" class="tl" aria-label="Find a place: town, county, state or ZIP">Find</button>
+    <button type="button" id="findbtn" class="tl" aria-label="Search places, towns or ZIP">Find</button>
   </header>
   <div class="lyrbar">
     <button type="button" id="layers-btn" aria-expanded="false" aria-controls="lyr-panel" aria-haspopup="dialog" aria-label="Layers, 0 on">
@@ -38,8 +38,9 @@
     <div id="map" aria-label="Map"></div>
     <div id="alert" role="alert" hidden></div>
     <form id="find" role="search" hidden>
-      <input id="find-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Town, county, state or ZIP" aria-label="Town, county, state or ZIP">
+      <input id="find-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search places, towns or ZIP" aria-label="Search places, towns or ZIP" aria-autocomplete="list" aria-controls="find-suggest" aria-expanded="false">
       <button type="submit" class="btn p">Go</button><button type="button" id="find-x" class="btn" aria-label="Close search">×</button>
+      <ul id="find-suggest" role="listbox" aria-label="Place suggestions" hidden></ul>
       <div class="find-m"><span id="find-st" role="status"></span><span class="find-a">Search © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Nominatim</span></div>
     </form>
     <div id="toast" role="status" hidden></div>
@@ -107,5 +108,6 @@
 <script type="module" src="capture-live.js"></script>
 <script type="module" src="prefs-live.js"></script>
 <script type="module" src="trip-live.js"></script>
+<script type="module" src="search-live.js"></script>
 </body>
 </html>
