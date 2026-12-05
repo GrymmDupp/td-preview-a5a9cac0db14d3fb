@@ -12,6 +12,10 @@ Private homes: description and card show the town or area only — never a stree
 address or a house photo.
 
 Does not touch the feed and must never run publish_feed.py.
+
+GitHub Actions (.github/workflows/share-pages.yml) runs this hourly and on
+push to main, using only public feeds and the public Supabase anon key in
+js/config.js. No secrets are required.
 """
 from __future__ import annotations
 
@@ -29,6 +33,22 @@ OG_DEFAULT = ROOT / 'assets' / 'og-image.jpg'
 CINZEL = '/usr/share/fonts/truetype/sand-box/google/Cinzel/Cinzel-VariableFont_wght.ttf'
 FELL = '/usr/share/fonts/truetype/sand-box/google/IM Fell French Canon/IMFellFrenchCanon-Regular.ttf'
 CORM = '/usr/share/fonts/truetype/sand-box/google/Cormorant Garamond/CormorantGaramond-VariableFont_wght.ttf'
+# GitHub-hosted runners won't have the box fonts; DejaVu/Liberation are enough.
+FONT_FALLBACKS = [
+    '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',
+    '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',
+    '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf',
+    '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf',
+]
+
+def first_font(*preferred):
+    from PIL import ImageFont
+    for pth in list(preferred) + FONT_FALLBACKS:
+        if pth and Path(pth).exists():
+            def load(size, _p=pth):
+                return ImageFont.truetype(_p, size)
+            return load
+    return lambda size: ImageFont.load_default()
 
 def slug_for(oid: str) -> str:
     return str(oid or '').replace(':', '--')
@@ -139,9 +159,11 @@ def make_cover(path: Path, name: str, place: str, kicker: str):
         md.line([(0, y), (1200, y)], fill=min(a, 230))
     card = Image.composite(overlay, base, mask)
     draw = ImageDraw.Draw(card)
-    kick_font = ImageFont.truetype(CINZEL if Path(CINZEL).exists() else CORM, 22)
-    name_font = ImageFont.truetype(CINZEL if Path(CINZEL).exists() else CORM, 54)
-    place_font = ImageFont.truetype(FELL if Path(FELL).exists() else CORM, 28)
+    font = first_font(CINZEL, CORM)
+    italic = first_font(FELL, CORM)
+    kick_font = font(22)
+    name_font = font(54)
+    place_font = italic(28)
     # kicker
     draw.text((64, 360), (kicker or 'TWISTED DEEDS').upper(), font=kick_font, fill=(208, 167, 90))
     lines = wrap_text(draw, name, name_font, 1070)

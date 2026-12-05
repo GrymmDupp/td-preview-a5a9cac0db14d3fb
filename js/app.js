@@ -7,7 +7,7 @@ import { CONFIG } from './config.js';
 import { loadFeed, feed, updatesMap, normalize } from './feed.js';
 import { getBackend } from './backend/adapter.js';
 import { $, toast, esc } from './util.js';
-import { sharePlace } from './share.js';
+import { sharePlace, loadShareIds } from './share.js';
 import { home, resetHomeMix } from './views/home.js';
 import { browse, filterPanel } from './views/browse.js';
 import { listing } from './views/listing.js';
@@ -161,7 +161,6 @@ function renderChrome(path) {
 
 // random pick: the listings shown on this page (browse results), else the whole catalog
 const currentResults = () => { const ids = [...new Set([...document.querySelectorAll('#main .grid a[href^="#/l/"]')].map((a) => decodeURIComponent(a.getAttribute('href').slice(4).split(/[?#]/)[0])))]; const L = ids.map((i) => feed.byId.get(i)).filter(Boolean); return L.length ? L : feed.catalog; };
-let shareIds = new Set();   // listings with a static share page (s/<id>/: og tags + cover), built by design_lab/build_share_cards.py
 let refocusFilter = null;   // a filter dropdown that just changed: keep focus on it after the re-render
 // Search-only researched places (t402u) are not in the feed. A direct link (#/l/, #/unlock/, #/dossier/) fetches
 // the one place by id and adds it to feed.byId ONLY (never the catalog, shelves, map, counts or search lists).
@@ -441,7 +440,7 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
 (async function boot() {
   syncRm(); syncFx(); syncSound(); syncRadio(); onRadio(syncRadio);
   initRadio({ soundOn }); initWorld();
-  fetch('s/ids.json').then((r) => r.ok ? r.json() : []).then((a) => { shareIds = new Set(a); }).catch(() => {});
+  loadShareIds();
   initReveals({ toast, refresh: async () => { await refreshCtx(); await route(); } });
   initCommunityPhotos({ getCtx: () => ctx, rerender: () => route(), toast });
   $('#disclaimer').textContent = DISCLAIMER;

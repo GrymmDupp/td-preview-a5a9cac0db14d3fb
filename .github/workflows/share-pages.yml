@@ -1,0 +1,54 @@
+# Rebuild /s/<slug>/ preview pages for new listings, Archive entries, and
+# live Trails stops (including later community submissions).
+# Public data only: the listings/archive feeds and Supabase via the publishable
+# anon key already in js/config.js. No repository secrets are used.
+name: Rebuild share pages
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # hourly
+  push:
+    branches: [main]
+    paths-ignore:
+      - 's/**'
+  workflow_dispatch:
+
+concurrency:
+  group: share-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  share-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
+      - name: Build share pages
+        run: python3 design-lab/build_share_pages.py
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name GrymmDupp
+          git config user.email GrymmDupp@users.noreply.github.com
+          git add s/
+          if git diff --cached --quiet; then
+            echo 'No share-page changes.'
+            exit 0
+          fi
+          git commit -m "Rebuild share pages (automated). New or updated /s/ previews for listings, Archive and live Trails stops."
+          git pull --rebase origin main
+          git push origin main
