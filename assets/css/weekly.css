@@ -1,0 +1,77 @@
+/* Something strange near you — Gussy & Grymm, 2026-12-04 */
+.tdwk{position:relative;margin:22px 0;padding:22px 20px 16px;border:1px solid #3a2e1a;border-top:3px solid var(--gold);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(201,162,39,.08), transparent 50%),
+    linear-gradient(165deg, #1a1210 0%, var(--panel, #171213) 55%, #120e0c 100%);
+  box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(201,162,39,.12)}
+.tdwk-kicker{margin:0 0 4px;font:700 .72rem/1 var(--display, Cinzel, Georgia, serif);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.tdwk-head h2, .tdwk-page-head h1{margin:0 0 8px;font-family:var(--display, Cinzel, Georgia, serif);font-weight:600;letter-spacing:.03em;color:var(--bone, #e8dcc4);line-height:1.2}
+.tdwk-intro, .tdwk-page-head .muted{margin:0;color:var(--parch, #d9c9a8);font-family:var(--serif, 'Cormorant Garamond', Georgia, serif);font-size:1.08rem;line-height:1.45}
+.tdwk-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:14px;margin:16px 0 10px}
+.tdwk-pick{display:flex;flex-direction:column;background:#110c0c;border:1px solid #3a2e1a;padding:14px 14px 12px;min-height:0}
+.tdwk-pick.stamped{opacity:.86}
+.tdwk-k{font:700 .68rem/1.3 var(--sans, Inter, system-ui, sans-serif);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.tdwk-n{margin:0 0 2px;font:600 1.15rem/1.25 var(--display, Cinzel, Georgia, serif);color:var(--bone, #e8dcc4)}
+.tdwk-where{color:var(--muted, #a3967f);font-size:.9rem;margin:0 0 8px}
+.tdwk-teaser{margin:0 0 10px;flex:1;font-family:var(--serif, 'Cormorant Garamond', Georgia, serif);font-size:1.05rem;line-height:1.4;color:var(--parch, #d9c9a8);
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tdwk-pts{font:700 .75rem/1.4 var(--sans, Inter, system-ui, sans-serif);color:var(--gold);letter-spacing:.02em;margin:0 0 10px}
+.tdwk-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tdwk-actions .btn{text-decoration:none}
+.tdwk-fine{margin:8px 0 0;font-size:.82rem;color:var(--dim, #6f6556)}
+.tdwk-fine a{color:var(--gold)}
+.tdwk-note{margin:16px 0 8px;color:var(--muted, #a3967f);font-size:.95rem;line-height:1.45}
+.tdwk-wait{margin:0;color:var(--muted, #a3967f);font-family:var(--serif, 'Cormorant Garamond', Georgia, serif);font-style:italic}
+.tdwk-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:1px solid var(--line, #3d3033);border-radius:50%;background:#00000055;color:var(--bone, #e8dcc4);font-size:24px;line-height:1;cursor:pointer}
+.tdwk-home{margin:8px 0 22px;scroll-margin-top:96px}
+.tdwk-page{margin-top:0}
+.tdwk-page-head{margin-bottom:8px}
+
+/* Live map floating card */
+#tdwk-live{position:absolute;z-index:980;left:8px;right:8px;bottom:10px;max-width:420px;margin:0;padding:12px 14px 10px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.65)}
+#tdwk-live .tdwk-head h2{font-size:1.15rem}
+#tdwk-live .tdwk-intro{font-size:.95rem;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+#tdwk-live .tdwk-grid{grid-template-columns:1fr;gap:8px;margin:10px 0 6px;max-height:36vh;overflow:auto}
+#tdwk-live .tdwk-pick{padding:10px 10px 8px}
+#tdwk-live .tdwk-n{font-size:1.02rem}
+#tdwk-live .tdwk-teaser{-webkit-line-clamp:3;font-size:.98rem}
+#tdwk-live .tdwk-fine{margin:4px 0 0}
+#tdwk-live.mini .tdwk-grid, #tdwk-live.mini .tdwk-fine, #tdwk-live.mini .tdwk-intro, #tdwk-live.mini .tdwk-actions{display:none}
+
+/* Driving mode: a short, dismissible card that does not cover the nav card */
+#tdwk-drive{position:absolute;z-index:1200;left:8px;right:8px;top:8px;margin:0;padding:10px 48px 10px 14px;border-radius:14px;max-width:none}
+#tdwk-drive .tdwk-grid, #tdwk-drive .tdwk-fine{display:none}
+#tdwk-drive .tdwk-head h2{font-size:1.05rem;margin:0 0 2px}
+#tdwk-drive .tdwk-intro{font-size:.92rem;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+#tdwk-drive .tdwk-one{margin:6px 0 0;font-family:var(--display, Cinzel, Georgia, serif);color:var(--bone, #e8dcc4);font-size:1.02rem}
+#tdwk-drive .tdwk-one span{display:block;font-family:var(--serif, 'Cormorant Garamond', Georgia, serif);font-size:.95rem;color:var(--parch, #d9c9a8);font-weight:400}
+
+#tdwk-btn .tdwk-chip-n{color:var(--gold, #c9a227);font-weight:700}
+
+@media (max-width:720px){
+  .tdwk{padding:16px 14px 12px}
+  .tdwk-grid{grid-template-columns:1fr}
+  #tdwk-live{left:6px;right:6px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .tdwk, #tdwk-live, #tdwk-drive{box-shadow:0 4px 12px rgba(0,0,0,.4)}
+}
+
+#tdwk-live.mini{display:block;max-width:min(380px, calc(100% - 16px));padding:10px 48px 12px 14px;cursor:pointer}
+#tdwk-live.mini .tdwk-head, #tdwk-live.mini .tdwk-one{display:block;width:auto;float:none}
+#tdwk-live.mini .tdwk-head h2{margin:0;font-size:1.02rem;line-height:1.2;white-space:normal}
+#tdwk-live.mini .tdwk-one{margin:6px 0 0;font-size:1rem;line-height:1.3}
+#tdwk-live.mini .tdwk-one span{display:block;margin-top:2px;font-size:.85rem}
+
+/* Sheet: one-column compact list so Go / Scroll stay inside the scrolling body */
+#sheet .tdwk{margin:0;padding:0 0 8px;border:0;background:none;box-shadow:none}
+#sheet .tdwk-head h2{font-size:1.15rem}
+#sheet .tdwk-grid{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:none}
+#sheet .tdwk-pick{padding:10px}
+#sheet .tdwk-teaser{-webkit-line-clamp:3}
+#sheet .tdwk-actions{margin-top:4px}
+#sheet .tdwk-fine{margin:6px 0 12px}
+
+/* Hide the map peek while Driving mode is up (the drive card takes over) */
+body:has(#drive:not([hidden])) #tdwk-live{display:none}
+

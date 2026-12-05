@@ -6,7 +6,7 @@ import * as P from './passport.js';
 export const esc = P.esc;
 const RULES_KEY = 'td-points-rules';
 
-export const KIND = { checkin: 'Checked in', seal: 'Wax seal', first: 'First to find', bounty: 'Bounty', trail: 'Trail finished', neighborhood: 'Neighborhood stamp', trail_submit: 'Trails place approved', photo: 'Photo approved', tip: 'Tip approved', fact: 'Used in a Scroll', streak: 'Streak', redeem: 'Spent', adjust: 'Adjustment' };
+export const KIND = { checkin: 'Checked in', seal: 'Wax seal', first: 'First to find', bounty: 'Bounty', trail: 'Trail finished', neighborhood: 'Neighborhood stamp', trail_submit: 'Trails place approved', photo: 'Photo approved', tip: 'Tip approved', fact: 'Used in a Scroll', weekly: 'This week’s strange', streak: 'Streak', redeem: 'Spent', adjust: 'Adjustment' };
 export const NEED = 'Sign in (Account) to earn points and a rank. Your stamps stay yours either way.';
 
 let rulesP = null, rulesAt = 0;

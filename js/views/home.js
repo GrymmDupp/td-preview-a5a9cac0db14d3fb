@@ -7,6 +7,7 @@ import { LAYERS, PRICE_BANDS, STATES, layerInfo } from '../taxonomy.js';
 import { newThisWeek, displayableImages } from '../feed.js';
 import { CONFIG } from '../config.js';
 import { hasSoftFilter, prefsSummary, partitionList, interestOn } from '../prefs.js';
+import { homeSlot } from '../weekly.js';
 
 const PER = 10;
 
@@ -184,7 +185,7 @@ export async function home(ctx, q) {
     <p>Every door here opens on a real house or building for sale today, its dark history researched and sourced from the public record.</p>
     <p>${freeMode() ? 'Every Scroll and dossier is open while we test the archive and take community contributions.' : "Read any file's preview free, then unlock the full file when one keeps hold of you."}</p></div>
     <div class="hero-stats"><span><b>${actT1}</b> ${actT1 === 1 ? 'Twisted Deed' : 'Twisted Deeds'}</span><span><b>${actT2}</b> ${actT2 === 1 ? 'Strong Story' : 'Strong Stories'} on the market now</span>${freeMode() ? html`<span>Full files are <b>open</b></span>` : html`<span>Full files <b>${standardPrice()}</b>${isTrial() ? ' at the founder price' : ''}</span>`}</div></div>
-  </section>${shelfTabs(ctx, 'sale')}${newThisWeekBlock(ctx)}${archiveDoor(ctx)}${sponsorSlots('inline')}${CONFIG.show?.packs ? packsTeaser() : ''}` : ''}
+  </section>${shelfTabs(ctx, 'sale')}${raw(homeSlot())}${newThisWeekBlock(ctx)}${archiveDoor(ctx)}${sponsorSlots('inline')}${CONFIG.show?.packs ? packsTeaser() : ''}` : ''}
   <div class="with-side"><div class="feed">
     ${page === 1 ? prefsBanner() : ''}
     <div class="feed-head"><h2>${page === 1 ? 'From the collection' : `Listings · page ${page}`}</h2><span class="muted">${page === 1 ? (hasSoftFilter() ? 'A fresh mix from your usual shelf' : 'A fresh mix each visit') : 'More from the collection'}</span></div>

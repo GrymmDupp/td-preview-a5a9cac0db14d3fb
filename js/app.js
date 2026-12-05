@@ -26,6 +26,8 @@ import { exportSuggestions } from './views/admin_panels.js';
 import { rules, about, DISCLAIMER } from './views/pages.js';
 import { packs } from './views/packs.js';
 import { archive } from './views/archive.js';
+import { weekly } from './views/weekly.js';
+import * as Weekly from './weekly.js';
 import { heritage } from './views/heritage.js';
 import { research } from './views/research.js';
 import { dossier } from './views/dossier.js';
@@ -50,7 +52,7 @@ const ROUTES = [
   [/^\/board$/, board, 'Community board'], [/^\/unlock\/(.+)$/, unlock, 'Unlock the full file'], [/^\/patronage$/, patronage, 'Patronage'], [/^\/membership$/, patronage, 'Patronage'], [/^\/lifetime$/, patronage, 'Patronage'],
   [/^\/terms$/, terms, 'Terms of Service'], [/^\/privacy$/, privacy, 'Privacy Policy'], [/^\/refunds$/, refunds, 'Refund Policy'], [/^\/stories$/, stories, 'Stories & Corrections'], [/^\/account$/, account, 'Account'],
   [/^\/contribute$/, contribute, 'Submit'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/staff-scroll$/, scrollEdit, 'Edit a Scroll'], [/^\/staff-scroll\/(.+)$/, scrollEdit, 'Edit this Scroll'], [/^\/moderate$/, moderation, 'Moderation'],
-  [/^\/packs$/, packs, 'Dossier Packs'], [/^\/archive$/, archive, 'The Archive'],
+  [/^\/packs$/, packs, 'Dossier Packs'], [/^\/archive$/, archive, 'The Archive'], [/^\/weekly$/, weekly, 'Something strange near you'],
   [/^\/heritage$/, heritage, 'Heritage Homes'],
   [/^\/research$/, research, 'Commission a Research File'],
   [/^\/dossier\/(.+)$/, dossier, null],
@@ -142,7 +144,7 @@ setInterval(() => { if (ctx.canMod && document.visibilityState === 'visible') re
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ctx.canMod) refreshModCounts(); });
 
 function renderChrome(path) {
-  const nav = [['#/', 'Listings', /^\/?$/], ['#/browse', 'Browse', /^\/browse/], ['#/map', 'Map', /^\/map/], ['live/', 'Live', /^$/], ['passport/', 'Passport', /^$/], ['ancestors/', 'Ancestors', /^$/], ...(CONFIG.show?.packs ? [['#/packs', 'Dossier Packs', /^\/packs/]] : []), ...(CONFIG.show?.heritage || (feed.heritage || []).length ? [['#/heritage', 'Heritage Homes', /^\/heritage/]] : []), ['#/board', 'Board', /^\/board/]];
+  const nav = [['#/', 'Listings', /^\/?$/], ['#/browse', 'Browse', /^\/browse/], ['#/map', 'Map', /^\/map/], ['live/', 'Live', /^$/], ['#/weekly', 'This week', /^\/weekly/], ['passport/', 'Passport', /^$/], ['ancestors/', 'Ancestors', /^$/], ...(CONFIG.show?.packs ? [['#/packs', 'Dossier Packs', /^\/packs/]] : []), ...(CONFIG.show?.heritage || (feed.heritage || []).length ? [['#/heritage', 'Heritage Homes', /^\/heritage/]] : []), ['#/board', 'Board', /^\/board/]];
   $('#nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('') + `<a href="#/contribute" class="nav-cta ${/contribute|suggest/.test(path) ? 'on' : ''}">Submit</a>`;
   $('#who').innerHTML = (ctx.me
     ? `${ctx.canMod ? `<a class="modlink" href="#/moderate" title="The Keeper’s Desk: moderation queue" aria-label="Moderate"><span class="ml-ic" aria-hidden="true">⚖</span><span class="ml-t">Moderate</span><b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></a>` : ''}
@@ -209,6 +211,7 @@ async function route() {
       let paid = false; try { paid = !!l && sessionStorage.getItem('td-paid') === l.id; if (paid) sessionStorage.removeItem('td-paid'); } catch { /* ignore */ }
       mountTomes(main, { openScroll: !!(q.get('unlocked') || q.get('at') === 'file'), paid });
       afterRender(main, { path }); syncRm(); syncFx(); syncSound(); syncRadio(); syncHaptics(); wirePrefs(main);
+      if (main.querySelector('[data-tdwk]')) Weekly.mount(main, { feed: ctx.feed }).catch(() => {});
       wirePlacePickers(main, ctx);
       wireScrollEdit(main, ctx, { toast, route });
       if (l) { keepBook(l); rememberViewed(l.id); }
