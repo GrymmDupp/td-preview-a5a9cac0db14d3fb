@@ -78,7 +78,7 @@ async function buildTown() {
   const saved = (S && S.scrolls && S.scrolls.saved) || [], stamped = ((S && S.stamped) || []).map((x) => x);
   const want = [];
   for (const id of saved) { const l = P.RAW.get(id); want.push({ id, kind: l ? kindOf(l, l._shelf) : kindOf({ name: String(id).replace(/[-_]/g, ' '), kind: 'house' }, '') }); }   // off the shelf: guess from its slug, never named
-  for (const s of stamped) { if (want.length >= 30) break; if (want.some((w) => w.id === s.id)) continue; const l = P.RAW.get(s.id); want.push({ id: s.id, kind: kindOf(l, s.layer) }); }
+  for (const s of stamped) { if (want.length >= 30) break; if (want.some((w) => w.id === s.id)) continue; const l = P.RAW.get(s.id) || { name: String(s.id).replace(/[-_]/g, ' '), kind: 'house' }; want.push({ id: s.id, kind: kindOf(l, s.layer) }); }
   let stored = [];
   const sb = status === 'on' ? await P.backend().catch(() => null) : null;
   if (sb) { const r = await sb.from('study_town').select('place_id,slot,kind').limit(200); if (!r.error) stored = r.data || []; }

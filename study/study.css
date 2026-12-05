@@ -174,40 +174,19 @@ button.brass-card{cursor:pointer;font-style:normal;font-family:var(--display);le
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.99)}}
 /* the town outside the window (view only) */
 .town-wrap{position:absolute;inset:0;pointer-events:none}
-.town{position:absolute;inset:0;width:100%;height:100%;--tw-sky1:#090d22;--tw-sky2:#1a2044;--tw-sky3:#3a2d52}
-.town .stars circle{fill:#e8ecff;animation:tw var(--d) infinite alternate}
-@keyframes tw{from{opacity:.25}to{opacity:.95}}
+.town{position:absolute;inset:0;width:100%;height:100%}
 .town .halo{animation:halo 8s infinite alternate ease-in-out}@keyframes halo{from{opacity:.7}to{opacity:1}}
-.town .moon2{fill:#cfc6e8;opacity:.5;filter:blur(.4px)}
-.town .hills{fill:#14172c;opacity:.95}
-.town .city path,.town .city rect:not(.lw):not(.beacon){fill:#0b0d1a}
-.town .bd.l1 path,.town .bd.l1 rect:not(.lw){fill:#161a32}.town .bd.l2 path,.town .bd.l2 rect:not(.lw){fill:#1f2442}
-.town .bd.l1{opacity:.92}.town .bd.l2{opacity:.8}
-.town .city .st,.town .city .bar{stroke:#0b0d1a;fill:none}
-.town .lean{transform-box:fill-box;transform-origin:50% 100%;animation:lean var(--bob) infinite alternate ease-in-out}
-@keyframes lean{from{transform:rotate(calc(var(--lean)*.6))}to{transform:rotate(var(--lean)) translateY(-1.5px)}}
-.town .lw{fill:#ffcf6a!important;opacity:.9}.town .lw.dim{opacity:.45}.town .lw.f{animation:win var(--d) infinite}
-@keyframes win{0%,70%{opacity:.9}75%{opacity:.15}100%{opacity:.9}}
-.town .snow{fill:#e8eef8!important;opacity:.85}
-.town .beacon{fill:#fff1b0}.town .beam{fill:rgba(255,240,180,.16);animation:beam 7s infinite linear;transform-origin:0 -43px}
-@keyframes beam{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
-.town .smoke circle{fill:rgba(200,200,215,.22);animation:smk 6s infinite linear}
-.town .smoke circle:nth-child(2){animation-delay:-2s}.town .smoke circle:nth-child(3){animation-delay:-4s}
-@keyframes smk{from{transform:translate(0,0) scale(.6);opacity:.6}to{transform:translate(6px,-16px) scale(1.8);opacity:0}}
-.town .tree{fill:#0b0d1a}
-.town .street{fill:#090a14}
-.town .fog ellipse{fill:rgba(190,195,220,.16)}.town .fog.f1{animation:fogx 50s infinite alternate ease-in-out}.town .fog.f2{animation:fogx 70s infinite alternate-reverse ease-in-out}
+.town .cobbles{pointer-events:none}
+.town .city image{pointer-events:none}
+.town .bd.l0 image{filter:contrast(1.04) saturate(1.05)}
+.town .bd.l1{opacity:.9}.town .bd.l1 image{filter:saturate(.88) brightness(.88)}
+.town .bd.l2{opacity:.78}.town .bd.l2 image{filter:saturate(.72) brightness(.78) blur(.35px)}
+.town .fog ellipse{fill:rgba(90,60,120,.16)}.town .fog.f1{animation:fogx 50s infinite alternate ease-in-out}.town .fog.f2{animation:fogx 70s infinite alternate-reverse ease-in-out}
 @keyframes fogx{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
-.town.empty .fog ellipse{fill:rgba(190,195,220,.3)}
-.town .lan{animation:lan var(--d) infinite linear;animation-delay:var(--dl)}
-.town .lan-g{fill:rgba(255,190,90,.25);filter:blur(1px)}.town .lan-b{fill:#ffcf7a}
-@keyframes lan{0%{transform:translate(0,30px);opacity:0}15%{opacity:1}100%{transform:translate(18px,-90px);opacity:0}}
-.town .lamp-g{fill:rgba(255,210,120,.35);filter:blur(2px)}.town .lamp path{fill:#0b0d1a;stroke:#0b0d1a}
-.town .bats path{fill:#06070d}.town .bats{animation:bats 26s infinite linear;opacity:0}
-@keyframes bats{0%,70%{transform:translate(300px,140px);opacity:0}72%{opacity:1}100%{transform:translate(760px,60px);opacity:1}}
-.town .carriage path,.town .carriage circle{fill:#06070d}.town .carriage{animation:carr 48s infinite linear}
-@keyframes carr{0%{transform:translate(270px,366px)}60%,100%{transform:translate(760px,366px)}}
-.town .city{filter:blur(.5px)}
+.town.empty .fog ellipse{fill:rgba(90,60,120,.28)}
+.town .flake{fill:#e8eef8;opacity:.5;animation:flake var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes flake{from{transform:translate(0,-8px);opacity:0}18%{opacity:.55}100%{transform:translate(10px,130px);opacity:0}}
+.town.winter .bd image{filter:saturate(.8) brightness(1.05) hue-rotate(-8deg)}
 /* chrome */
 .st-chrome{transition:opacity .8s}
 body.idle .st-chrome,body.idle .st-arrow,body.idle .hs::after{opacity:0!important;pointer-events:none}
@@ -334,31 +313,25 @@ button.st-row{font:inherit;color:var(--bone);width:100%}
 .pl-rub blockquote,.pl-sheet blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid currentColor;font:italic 1rem/1.45 var(--serif);opacity:.85;white-space:pre-line}
 .pl-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:.92rem}.pl-facts dt{font:600 .72rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}.pl-facts dd{margin:0}
 .tv-go.ghost{background:transparent;color:#e8e4d8;border:1px solid #e8e4d8;margin-left:.4em}
-/* street life in the window town (t473u): view only, a few at a time, in and out of the mist */
+/* street life in the window town (t473u, t474u): view only, soft silhouettes, a few at a time */
 .town .street-life{pointer-events:none}
-.town .fig path,.town .fig circle:not(.fl):not(.flg):not(.gh-g):not(.gh-c),.town .fig rect:not(.lw):not(.fl):not(.bk){fill:#07080f}
-.town .fig .st{stroke:#07080f;fill:none}
-.town .fig .fl{fill:#ffd27a}.town .fig .flg{fill:rgba(255,200,110,.28)}.town .fig .bk{fill:#1a1a22}
+.town .fig{opacity:.9}
+.town .fig image{pointer-events:none}
 .town .fig .walk{transform:translateX(var(--xm));animation:walk var(--d) linear infinite;animation-delay:var(--dl)}
-.town .fig{opacity:.85}
 @keyframes walk{0%{transform:translateX(var(--x0));opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--x1));opacity:0}}
 .town .fig .bob{animation:fbob .9s ease-in-out infinite alternate}
-@keyframes fbob{from{transform:translateY(0)}to{transform:translateY(-.5px)}}
-.town .fig.f-carriage .bob{animation-duration:.45s}
-.town .fig.gh{opacity:.5;mix-blend-mode:screen}
+@keyframes fbob{from{transform:translateY(0)}to{transform:translateY(-.6px)}}
+.town .fig.gh{opacity:.62;mix-blend-mode:screen;filter:blur(.35px)}
 .town .fig.gh .bob{animation:float 3.6s ease-in-out infinite alternate}
 @keyframes float{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-.town .gh-g{fill:rgba(215,230,255,.55);filter:blur(1.4px)}.town .gh-c{fill:rgba(235,242,255,.85)}
-.town .gh-t{fill:none!important;stroke:rgba(210,225,255,.4);stroke-width:1.2;filter:blur(.8px)}
-.town .fig .gh-b,.town .winghost .gh-b{fill:rgba(220,230,255,.55)!important;filter:blur(.7px)}
+.town .fig .gh-b,.town .winghost .gh-b{fill:rgba(220,210,240,.55)!important;filter:blur(.7px)}
 .town .fig.gh .walk{animation-name:drift}
 @keyframes drift{0%{transform:translateX(var(--x0));opacity:0}25%{opacity:.9}50%{opacity:.35}75%{opacity:.85}100%{transform:translateX(var(--x1));opacity:0}}
 .town .winghost{opacity:0;animation:wing var(--d) ease-in-out infinite;animation-delay:var(--dl)}
-@keyframes wing{0%,62%,100%{opacity:0}70%,84%{opacity:.75}}
+@keyframes wing{0%,62%,100%{opacity:0}70%,84%{opacity:.7}}
 .vp:not(.on) .town *{animation-play-state:paused!important}
-@media (prefers-reduced-motion: reduce){.town .fig .walk{transform:translateX(var(--xm));opacity:1}.town .winghost{opacity:.5}}
+@media (prefers-reduced-motion: reduce){.town .fig .walk{transform:translateX(var(--xm));opacity:1}.town .winghost{opacity:.5}.town .flake{animation:none;opacity:.35}}
 :root.rm .town .fig .walk{transform:translateX(var(--xm));opacity:1}
-.town .fig:not(.gh) path:not(.st),.town .fig:not(.gh) circle:not(.fl):not(.flg){stroke:rgba(175,185,225,.45);stroke-width:.35px;paint-order:stroke}
-.town .fig.gh{opacity:.8}
+:root.rm .town .flake{animation:none;opacity:.35}
 .vp:not(.on){pointer-events:none}
 @media (max-width:700px){.st-arrow.b,.vp .st-arrow.b{top:auto;bottom:calc(env(safe-area-inset-bottom) + 116px);left:10px}.st-who span{white-space:nowrap;font-size:.64rem}}

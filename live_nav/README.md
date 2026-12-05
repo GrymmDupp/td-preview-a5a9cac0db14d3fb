@@ -1,0 +1,2 @@
+Build-time tools for the live map's enriched place layers (`live/layers/e/`).
+`photo_match.py` rejects Commons photos whose title, filename, or categories show a different named building or a dwelling attached to a cemetery, marker, or other unmatched layer. `enrich_layers.py` is the workshop enricher; it now imports that matcher so a future rebuild will not reattach those photos. Published JSON is edited surgically; this folder is not served to the app.
