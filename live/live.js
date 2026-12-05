@@ -902,6 +902,7 @@ function showDetails(id) {
   if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twisted Deed or Strong Story.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
   if (p.asof) h += '<p class="note">Checked ' + esc(p.asof) + '.</p>';
   h += '<div class="row">' + dirBtn(p);
+  if (p.cat !== 'unverified') h += '<button class="btn g" type="button" data-share-place="' + esc(p.id) + '" data-share-name="' + esc(p.name) + '">Share</button>';
   if (p.app) h += '<a class="btn g" href="../#/l/' + encodeURIComponent(p.id) + '">Open in app</a>' + (p.cat === 'archive' && !isPriv(p) ? '<a class="btn g" href="../#/dossier/' + encodeURIComponent(p.id) + '">Research dossier</a>' : '');
   h += '</div><div class="row">';
   if (p.find && !isPriv(p) && p.addr) h += '<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=' + encodeURIComponent(p.addr + ' for sale') + '">Find listing</a>';

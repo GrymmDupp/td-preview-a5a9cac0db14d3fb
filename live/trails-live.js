@@ -161,7 +161,8 @@ function card(p) {
     + '<details class="trl-hd"><summary>Hours</summary>' + hoursTable(hoursSrc) + (p.claimed ? '<p class="muted trl-chk">Hours kept by the owner, when they have written them.</p>' : '') + '</details>'
     + '<p class="muted trl-chk">Hours last checked ' + esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>'
     + '<div class="row"><a class="btn p g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon + '&travelmode=driving">Directions</a>'
-    + (p.website ? '<a class="btn g" target="_blank" rel="noopener" href="' + esc(p.website) + '">Their site</a>' : '') + '</div>');
+    + (p.website ? '<a class="btn g" target="_blank" rel="noopener" href="' + esc(p.website) + '">Their site</a>' : '')
+    + (p.status !== 'staged' && p.status !== 'retired' ? '<button class="btn g" type="button" data-share-place="' + esc(p.id) + '" data-share-name="' + esc(p.name) + '">Share</button>' : '') + '</div>');
   passportBox(p, $('#sh-body'));
   if (window.TDTrailOwner && window.TDTrailOwner.decorate) window.TDTrailOwner.decorate(p, $('#sh-body'));
 }
@@ -278,6 +279,14 @@ async function boot() {
   window.TDTrails = { onFix, onStop() { last = null; }, card, reload, get places() { return places; } };
   css(); chip(); draw();
   window.addEventListener('td-passport', () => draw());
+  const stop = new URLSearchParams(location.search).get('stop');
+  if (stop) {
+    const p = places.find((x) => x.id === stop);
+    if (p && p.status !== 'retired' && (p.status !== 'staged' || (api && api.staff))) {
+      try { api.map.setView([p.lat, p.lon], 16); } catch { /* */ }
+      card(p);
+    }
+  }
 }
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });
 window.__tdTrailsDebug = { get state() { return { n: places.length, on, uid: !!uid, told: told.size }; }, openState, onFix, pinSvg, CAT };

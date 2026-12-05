@@ -7,6 +7,7 @@ import { CONFIG } from './config.js';
 import { loadFeed, feed, updatesMap, normalize } from './feed.js';
 import { getBackend } from './backend/adapter.js';
 import { $, toast, esc } from './util.js';
+import { sharePlace } from './share.js';
 import { home, resetHomeMix } from './views/home.js';
 import { browse, filterPanel } from './views/browse.js';
 import { listing } from './views/listing.js';
@@ -316,11 +317,10 @@ document.addEventListener('click', async (e) => {
     else if (ds.rejectPaid) { const note = prompt('Reject this unlock request? Optional note (not shown publicly):', ''); if (note === null) return;
       t.disabled = true; await ctx.be.rejectUnlockRequest(ds.rejectPaid, note); toast('Request rejected.'); route(); }
     else if (ds.resolve) { const [id, action] = ds.resolve.split(':'); await ctx.be.resolveReport(id, action); toast(action === 'removed' ? 'Content removed' : 'Report dismissed'); route(); }
-    else if (ds.share) { e.preventDefault(); const l = feed.byId.get(ds.share); const base = location.href.split('#')[0].replace(/[?].*$/, ''), url = shareIds.has(ds.share) ? new URL('s/' + encodeURIComponent(ds.share) + '/', base).href : base + '#/l/' + encodeURIComponent(ds.share);
-      const title = (l?.name || 'A listing') + ' · Twisted Deeds';
+    else if (ds.share) { e.preventDefault(); const l = feed.byId.get(ds.share);
       await sealBook(document.querySelector(`[data-book="${CSS.escape(ds.share)}"]`));
-      if (navigator.share) { try { await navigator.share({ title, url }); } catch { /* dismissed */ } }
-      else { try { await navigator.clipboard.writeText(url); toast('Sealed and copied. The link opens this listing’s book.'); } catch { prompt('Copy this link:', url); } } }
+      const how = await sharePlace({ id: ds.share, name: l?.name });
+      if (how === 'copied') toast('Copied the link to ' + (l?.name || 'this place') + '.'); }
     else if ('random' in ds) { e.preventDefault(); pullRandom(ds.random === 'shelf' ? currentResults() : feed.catalog, (l) => { location.hash = '#/l/' + encodeURIComponent(l.id); }); }
     else if ('read' in ds) { e.preventDefault(); const l = feed.byId.get(ds.read), box = t.closest('.reader'); if (!l || !box) return;
       if (box.classList.contains('on')) { stopReading(); return; }

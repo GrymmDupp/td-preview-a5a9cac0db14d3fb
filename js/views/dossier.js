@@ -322,7 +322,8 @@ export async function dossier(ctx, q, id) {
   document.title = `${e.name} · Dossier · ${ctx.config.siteName}`;
   return html`<nav class="crumbs"><a href="#/archive">The Archive</a> › ${l ? html`<a href="#/l/${encodeURIComponent(id)}">${l.name}</a> › ` : ''}Dossier</nav>
   <article class="dossier">
-    <header class="dz-head"><p class="dz-kicker">Twisted Deeds research dossier</p><h1>${e.name}</h1><p class="muted">${e.place}</p></header>
+    <header class="dz-head"><p class="dz-kicker">Twisted Deeds research dossier</p><h1>${e.name}</h1><p class="muted">${e.place}</p>
+    <p class="dz-actions"><button class="btn ghost" type="button" data-share="${esc(id)}">Share</button>${l ? html` <a class="btn ghost" href="#/l/${encodeURIComponent(id)}">The place</a>` : ''}</p></header>
     ${e.hero ? fig({ ...e.hero, origin: e.hero.origin || (/wikimedia\.org/i.test(e.hero.source_url || '') ? 'Wikimedia Commons' : '') }, 'dz-hero') : ''}
     ${alb ? html`<p class="small"><a href="#/album/${alb.slug}">More photos from ${alb.name} →</a></p>` : ''}
     ${d ? dossierBody(d) : so ? html`<section class="dz-gate" role="note"><h2>The dossier is sealed</h2><p>The deep-dive dossier unseals with the research pack unlock. <a href="#/l/${encodeURIComponent(id)}#file">Unlock it from the place page</a>.</p></section>` : gate(ctx, e)}
