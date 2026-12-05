@@ -1,7 +1,7 @@
-// Twisted Trails on the live map (2026-11-27, Grymm t296u-t300u): metaphysical and occult shops, oddities, dark museums,
-// spiritual places and haunted eats. Preview layer: it only exists for accounts the server lets in (public.trails_access():
-// admins/staff, the trails_allowlist, or app_settings 'trails_public' = 'true'). The places come from public.twisted_trails
-// behind row level security, so nobody else can read them; for everyone else this file draws nothing and adds no chip.
+// Twisted Trails on the live map (2026-11-27, Grymm t296u-t300u; public launch t408u): metaphysical and occult shops, oddities, dark museums,
+// spiritual places and haunted eats. The layer is on when public.trails_access() is true (app_settings 'trails_public' = 'true',
+// or the signed-in account is staff / on the trails_allowlist). Places come from public.twisted_trails behind row level security:
+// live stops are public; staged/draft stops stay staff-only. If access is false this file draws nothing and adds no chip.
 import * as P from '../js/passport.js';
 const $ = (s) => document.querySelector(s);
 const esc = P.esc;
@@ -19,7 +19,7 @@ const CAT = {
 const DAYS = ['su', 'mo', 'tu', 'we', 'th', 'fr', 'sa'], DAYN = { mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat', su: 'Sun' };
 let api = null, lyr = null, on = true, places = [], uid = null, lastNudge = 0, queue = [], last = null;
 const told = new Set(JSON.parse(sessionStorage.getItem('td-trails-told') || '[]'));
-try { on = localStorage.getItem(SHOW) === '1'; } catch { /* */ }
+try { const v = localStorage.getItem(SHOW); if (v === '0') on = false; else if (v === '1') on = true; } catch { /* */ }
 const R = 6371000;
 function meters(a, b, c, d) { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
 function bearing(a, b, c, d) { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r); return (Math.atan2(y, x) / r + 360) % 360; }
@@ -93,7 +93,7 @@ function draw() {
 }
 function card(p) {
   const c = CAT[p.category] || CAT.oddities;
-  api.openSheet('trail', 'Twisted Trails', '<div><span class="tag trl-tag" style="--c:' + c.col + '">' + esc(c.label) + '</span> <span class="tag off">Preview</span></div>'
+  api.openSheet('trail', 'Twisted Trails', '<div><span class="tag trl-tag" style="--c:' + c.col + '">' + esc(c.label) + '</span></div>'
     + '<div class="addr" style="margin-top:8px">' + esc(p.name) + '</div>'
     + (p.kind ? '<p class="muted" style="margin:2px 0">' + esc(p.kind) + '</p>' : '')
     + '<p class="muted" style="margin:2px 0">' + esc(p.address || [p.town, p.state].filter(Boolean).join(', ')) + '</p>'
@@ -145,7 +145,7 @@ function flush() {
 /* ------------------------------------------------ chip + boot */
 function chip() {
   const row = $('#chips') || $('#lyrs'); if (!row || row.querySelector('[data-k="trails"]')) return;
-  const b = document.createElement('button'); b.id = 'trl-chip'; b.dataset.k = 'trails'; b.className = 'chip lchip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Twisted Trails (preview)');
+  const b = document.createElement('button'); b.id = 'trl-chip'; b.dataset.k = 'trails'; b.className = 'chip lchip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Twisted Trails');
   b.innerHTML = LANTERN('#d9a6ff', 16) + '<span>Trails</span>';
   b.onclick = () => { on = !on; try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); draw(); api.toast(on ? 'Twisted Trails on: oddities, occult shops, dark museums' : 'Twisted Trails hidden', 1800); };
   row.appendChild(b);

@@ -10,7 +10,7 @@ export const INTERESTS = [
   { key: 'cemeteries', label: 'Cemeteries', note: 'Cemetery layers and alerts along the road.' },
   { key: 'markers', label: 'Historic markers', note: 'Historical markers and plaques.' },
   { key: 'ancestors', label: 'Ancestors Trail', note: 'Your family’s places, private to your account.' },
-  // Twisted Trails is a preview: only offered to accounts the server lets in (public.trails_access()).
+  // Twisted Trails is offered to signed-in accounts the server lets in (public.trails_access(); public since t408u).
   { key: 'trails', label: 'Twisted Trails', note: 'Oddities, occult and metaphysical shops, dark museums and spiritual places.', gated: true },
 ];
 let trailsOk = false;
