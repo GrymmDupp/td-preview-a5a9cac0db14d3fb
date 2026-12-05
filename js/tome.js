@@ -48,7 +48,7 @@ const waxSeal = (logoHref) => {
 /* ---------------- markup ---------------- */
 // B = { id, name, kicker, place, city, state, era, sealHTML, pages: [plate, title, facts, timeline, sources, finis] (HTML strings) }
 export function bookShell(B) {
-  return `<section class="tome th tome-book" data-book="${esc(B.id)}" aria-label="${esc(B.name)}: the book"${B.fx ? ` data-fx="${esc(B.fx)}"` : ''}${B.shelf ? ` data-shelf="${esc(B.shelf)}"` : ''}${B.saved ? ' data-saved' : ''}${B.leather ? ` style="--leather:${esc(B.leather)};--band:${esc(B.band || '#8d2012')}"` : ''}>
+  return `<section class="tome th tome-book" data-book="${esc(B.id)}" aria-label="${esc(B.name)}: the book${B.saved ? ', saved' : ''}"${B.fx ? ` data-fx="${esc(B.fx)}"` : ''}${B.shelf ? ` data-shelf="${esc(B.shelf)}"` : ''}${B.saved ? ' data-saved' : ''}${B.leather ? ` style="--leather:${esc(B.leather)};--band:${esc(B.band || '#8d2012')}"` : ''}>
     <div class="book-stage" data-book-stage></div>
     <div class="ctl">
       <button class="ctl-b" data-act="prev" aria-label="Previous page">‹</button>
@@ -144,10 +144,10 @@ function mountBook(root) {
         <div class="back-cover"></div>
         <div class="page-block"></div>
         <div class="spine"><span><b>Twisted Deeds · </b>${esc(name)}</span><img src="assets/logo-shield-48.png" alt="" width="20" height="21"></div>
-        <i class="bookmark${root.hasAttribute('data-saved') ? ' in' : ''}" aria-hidden="true"></i>
+        <i class="bookmark${root.hasAttribute('data-saved') ? ' in' : ''}" ${root.hasAttribute('data-saved') ? 'role="img" aria-label="Saved"' : 'aria-hidden="true"'}></i>
         ${faces.map(([f, b], i) => `<div class="leaf${i === 0 ? ' is-cover' : ''}" data-i="${i}"><div class="face front${i === 0 ? ' cover' : ' paper'}">${f}<i class="shade"></i></div><div class="face back paper">${b}<i class="shade"></i></div></div>`).join('')}
       </div></div>`;
-    stage.style.height = (H + 80) + 'px';
+    stage.style.height = (H + 128) + 'px';
     leaves = [...stage.querySelectorAll('.leaf')];
     k = Math.max(0, Math.min(k, leaves.length)); place();
   }

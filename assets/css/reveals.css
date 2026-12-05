@@ -65,16 +65,38 @@
 .empty-bay .eb-nyx{left:54px;top:52px;width:22px;height:24px;transform:rotate(-12deg)}
 .shelf-empty .se-h{font:400 1.4rem var(--th-display);letter-spacing:.06em;margin:0 0 4px}
 
-/* ---------- Save: a red ribbon bookmark slipping into the book ---------- */
-.tome .bookmark{display:none;position:absolute;top:-14px;left:calc(var(--pw) + var(--pw) * .16);width:13px;height:calc(var(--ph) + 34px);transform:translateZ(60px);pointer-events:none;z-index:40;
-  background:linear-gradient(90deg,#5e0a0f,#a3121b 35%,#c42430 55%,#7a0d14);box-shadow:1px 2px 4px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%)}
-.tome .book.single .bookmark{left:calc(var(--pw) * .7)}
+/* ---------- Save: a slim oxblood silk bookmark hanging from the spine ---------- */
+/* Shared silk: deep oxblood, vertical folds, a soft sheen, swallowtail with a worn gilt tip. */
+.tome .bookmark,.saved-shelf .spine .bookmark{
+  --bm-silk:linear-gradient(90deg,#3a0a0e 0%,#5c1218 12%,#8a222a 28%,#4a0e12 44%,#a32e36 58%,#5c1218 74%,#7a1a20 88%,#3a0a0e 100%);
+  --bm-sheen:linear-gradient(180deg,rgba(255,220,200,.28) 0 8%,rgba(255,200,180,.08) 28%,rgba(0,0,0,.1) 52%,rgba(255,210,190,.14) 76%,rgba(0,0,0,.06) 100%);
+  background:var(--bm-sheen),var(--bm-silk);
+  box-shadow:1px 3px 6px rgba(0,0,0,.42),0 1px 2px rgba(0,0,0,.28),inset 1px 0 0 rgba(255,214,186,.2),inset -1px 0 0 rgba(0,0,0,.4);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),50% 100%,0 calc(100% - 11px));
+  pointer-events:none;
+}
+.tome .bookmark::before,.saved-shelf .spine .bookmark::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0 38%,rgba(255,228,210,.28) 50%,transparent 64%);
+  clip-path:inherit;
+}
+/* Worn gilt along the swallowtail fork, so the hanging tip reads against the book's shadow */
+.tome .bookmark::after,.saved-shelf .spine .bookmark::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:16px;pointer-events:none;
+  background:linear-gradient(180deg,transparent 8%,rgba(201,164,92,.2) 42%,rgba(212,176,96,.85) 78%,rgba(140,100,42,.98) 100%);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),50% 100%,0 calc(100% - 11px));
+}
+/* Sit in the binding gutter, never across the plate or title. Modest Z so perspective does not drift it onto the cover. */
+.tome .bookmark{display:none;position:absolute;top:-8px;left:calc(var(--pw) + 1px);width:7px;height:calc(var(--ph) + 72px);transform:translateZ(14px);z-index:40}
+.tome .book.single .bookmark{left:1px}
 .tome .bookmark.in{display:block}
 .tome .bookmark.slip{animation:bm-slip .9s cubic-bezier(.3,.7,.3,1) 1}
-@keyframes bm-slip{from{transform:translateZ(60px) translateY(-70%);opacity:0}30%{opacity:1}to{transform:translateZ(60px)}}
-.save-btn .rib{display:inline-block;width:8px;height:13px;margin-right:6px;vertical-align:-2px;background:#7c6f66;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
-.save-btn[aria-pressed=true] .rib{background:#c42430}
-[data-save][aria-pressed=true]{border-color:#a3121b}
+@keyframes bm-slip{from{transform:translateZ(14px) translateY(-70%);opacity:0}30%{opacity:1}to{transform:translateZ(14px)}}
+/* Saved-shelf spines: the same ribbon hangs from the top of each spine, clear of the title and the shelf plate. */
+.saved-shelf .spine .bookmark{position:absolute;top:0;left:6px;width:5px;height:calc(var(--h,95%) + 20px);z-index:2}
+.save-btn .rib{display:inline-block;width:7px;height:13px;margin-right:6px;vertical-align:-2px;background:#7c6f66;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.save-btn[aria-pressed=true] .rib{background:#6e181e}
+[data-save][aria-pressed=true]{border-color:#5c1016}
 
 /* ---------- price written in by a quill; ledger stamps on the timeline ---------- */
 .tome .quill dd{position:relative}

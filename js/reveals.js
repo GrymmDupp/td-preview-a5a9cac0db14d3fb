@@ -38,12 +38,24 @@ export function whisper() {
 /* ---------------- Save (this browser) ---------------- */
 export const savedList = () => json('td-saved', []).filter((x) => x && x.id);
 export const isSaved = (id) => savedList().some((x) => x.id === id);
+function setRibbon(r, on, animate) {
+  r.classList.toggle('in', on);
+  if (on) { r.setAttribute('role', 'img'); r.setAttribute('aria-label', 'Saved'); r.removeAttribute('aria-hidden');
+    if (animate && !calm()) { r.classList.remove('slip'); void r.offsetWidth; r.classList.add('slip'); }
+  } else { r.setAttribute('aria-hidden', 'true'); r.removeAttribute('role'); r.removeAttribute('aria-label'); r.classList.remove('slip'); }
+}
+function setBookSaved(bk, on, animate) {
+  bk.toggleAttribute('data-saved', on);
+  const label = (bk.getAttribute('aria-label') || '').replace(/, saved$/, '');
+  if (label) bk.setAttribute('aria-label', on ? `${label}, saved` : label);
+  bk.querySelectorAll('.bookmark').forEach((r) => setRibbon(r, on, animate));
+}
 export function toggleSave(id) {
   let s = savedList(); const on = !s.some((x) => x.id === id);
   s = on ? [{ id, at: new Date().toISOString() }, ...s] : s.filter((x) => x.id !== id);
   ls.set('td-saved', JSON.stringify(s.slice(0, 300)));
   document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach((b) => { b.setAttribute('aria-pressed', String(on)); b.querySelector('.sv-t') && (b.querySelector('.sv-t').textContent = on ? 'Saved' : 'Save'); });
-  document.querySelectorAll(`[data-book="${CSS.escape(id)}"]`).forEach((bk) => { bk.toggleAttribute('data-saved', on); bk.querySelectorAll('.bookmark').forEach((r) => { r.classList.toggle('in', on); if (on && !calm()) { r.classList.remove('slip'); void r.offsetWidth; r.classList.add('slip'); } }); });
+  document.querySelectorAll(`[data-book="${CSS.escape(id)}"]`).forEach((bk) => setBookSaved(bk, on, true));
   if (on) buzz('ribbon');
   return on;
 }
@@ -209,7 +221,7 @@ export function afterRender(main, { path = '' } = {}) {
   }
   if (main.querySelector('.th-card .nyx-home')) scheduleDrop(); else clearTimeout(dropTimer);
   // books: the saved ribbon state
-  main.querySelectorAll('[data-book]').forEach((bk) => { const on = isSaved(bk.dataset.book); bk.toggleAttribute('data-saved', on); bk.querySelectorAll('.bookmark').forEach((r) => r.classList.toggle('in', on)); });
+  main.querySelectorAll('[data-book]').forEach((bk) => setBookSaved(bk, isSaved(bk.dataset.book), false));
   void path;
 }
 

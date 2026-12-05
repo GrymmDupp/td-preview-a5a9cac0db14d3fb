@@ -202,7 +202,7 @@
 @keyframes tm-stamp{0%{transform:scale(1.5);opacity:0}60%{transform:scale(.94);opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.tome .cv-tap,.tome .sc-hint,.tome .scroll[data-state=sealed] .seal{animation:none}}
 @media (max-width:420px){.tome .ctl-l{min-width:120px;font-size:.72rem}}
-@media (max-width:520px){.tome .book-stage{padding:14px 0 22px}}
+@media (max-width:520px){.tome .book-stage{padding:16px 0 60px}}
 .tome.th .gd-only{display:none!important}
 .tome.th{
   --chalk:#4a4a47;--chalk2:#605d5d;--char:#1b1b1a;--bar:#2d2d2d;--filmblack:#0a0b04;--smoke:#969694;

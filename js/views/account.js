@@ -39,9 +39,9 @@ function savedShelf(ctx) {
   return html`<section class="block saved-block"><h2>Saved <small class="muted">${items.length}</small></h2>
     ${items.length ? html`<div class="shelf-wrap saved-wrap"><div class="shelf saved-shelf">${items.map((l, i) => { const t = l.name.replace(/\s*\(.*?\)\s*$/, ''); const short = t.length > 26 ? t.slice(0, 25) + '…' : t;
       return html`<a class="spine ${i % 4 === 2 ? 'paper' : ''} two" href="#/l/${encodeURIComponent(l.id)}" aria-label="${l.name} (saved)" style="--c:${layerInfo(l.layer).color};--leather:${leatherFor(l.layer)};--h:${H[i % H.length]}%">
-        <span class="bk" aria-hidden="true"><span class="band"><i></i></span><span class="ttl">${short}</span><span class="cnt">❦</span></span></a>`; })}</div>
-      <div class="shelf-plate" aria-hidden="true"><span>Saved</span><small>marked with a red ribbon · this browser</small></div></div>`
-    : html`<p class="muted">Nothing saved yet. Open any listing and tap <b>Save</b>: a red ribbon slips into the book and it lands on this shelf.</p>`}
+        <span class="bk" aria-hidden="true"><span class="band"><i></i></span><span class="ttl">${short}</span><span class="cnt">❦</span></span><i class="bookmark in" role="img" aria-label="Saved"></i></a>`; })}</div>
+      <div class="shelf-plate" aria-hidden="true"><span>Saved</span><small>marked with a silk ribbon · this browser</small></div></div>`
+    : html`<p class="muted">Nothing saved yet. Open any listing and tap <b>Save</b>: a silk ribbon slips into the spine and it lands on this shelf.</p>`}
     <p class="small muted">Saved listings are kept in this browser.</p></section>`;
 }
 function nyxBlock() {

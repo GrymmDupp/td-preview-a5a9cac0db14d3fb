@@ -310,7 +310,7 @@ document.addEventListener('click', async (e) => {
     else if ('readPause' in ds) { e.preventDefault(); pauseReading(); }
     else if ('readStop' in ds) { e.preventDefault(); stopReading(); }
     else if ('haptics' in ds) { const on = !hapticsOn(); setHaptics(on); syncHaptics(); if (on) buzz('ribbon'); toast(on ? 'Haptics on: tiny pulses on seals, pages and ribbons (Android phones).' : 'Haptics off.'); }
-    else if (ds.save) { e.preventDefault(); const on = toggleSave(ds.save); toast(on ? 'Saved. A red ribbon marks it; find it on the Saved shelf in Account.' : 'Ribbon removed. No longer saved.'); }
+    else if (ds.save) { e.preventDefault(); const on = toggleSave(ds.save); toast(on ? 'Saved. A silk ribbon marks the spine; find it on the Saved shelf in Account.' : 'Ribbon removed. No longer saved.'); }
     else if ('visitor' in ds) { const on = !ctx.visitor; setVisitorView(on); await refreshCtx(); await route(); toast(on ? 'Visitor view: the app as a signed-in free user sees it (this device only; your role is unchanged).' : 'Back to your admin view.'); }
     else if ('radio' in ds) { if (!soundOn()) { setSound(true); syncSound(); } const on = await radioToggle(); track('radio_toggle', on ? 'on' : 'off'); syncRadio(); toast(on ? 'The radio in the next room is playing, softly.' : 'Radio off.'); }
     else if ('caselock' in ds) { e.preventDefault(); t.classList.remove('rattle'); void t.offsetWidth; t.classList.add('rattle'); buzz?.('ribbon'); toast('Locked. The curator is still cataloguing the Archive.'); }
