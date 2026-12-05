@@ -42,6 +42,13 @@ export async function freePlaceIds() {
 }
 export async function redeemScroll(id) { const r = await rpc('points_redeem_scroll', { p_listing_id: id }); if (r.error) throw new Error(r.error.message); return r.data; }
 export async function redeemCredit() { const r = await rpc('points_redeem_credit'); if (r.error) throw new Error(r.error.message); return r.data; }
+// free_mode from app_settings. Fallback is free, same as the rest of the app (t437u).
+export async function freeMode() {
+  const sb = await P.backend(); if (!sb) return true;
+  const r = await sb.from('app_settings').select('value').eq('key', 'free_mode').maybeSingle();
+  if (r.error || r.data == null) return true;
+  return r.data.value === 'true';
+}
 
 /* ---------------------------------------------------------------- rank crests (procedural, no sample art) */
 const TIER = { wanderer: 0, seeker: 1, keeper: 2, warden: 3 };

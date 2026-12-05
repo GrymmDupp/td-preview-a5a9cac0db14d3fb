@@ -3,7 +3,7 @@
 import { html, raw } from '../util.js';
 import { CONFIG } from '../config.js';
 import { rule } from '../tome.js';
-import { PRICING, product, money, founderOn, founderRemaining, linkNow, isOpen, withReference } from '../pricing.js';
+import { PRICING, product, money, founderOn, founderRemaining, linkNow, isOpen, withReference, freeMode } from '../pricing.js';
 
 const plate = (id, { lead = false, extra = '', cta = '' } = {}) => {
   const p = product(id), fOn = founderOn(id), now = fOn ? p.founder.price : p.price, rem = founderRemaining(id);
@@ -22,6 +22,16 @@ const plate = (id, { lead = false, extra = '', cta = '' } = {}) => {
 const buyLink = (id) => html`<a class="btn" data-pricing-click="${id}" href="${linkNow(id)}" target="_blank" rel="noopener">Buy · ${money(founderOn(id) ? product(id).founder.price : product(id).price)}</a>`;
 
 export async function patronage(ctx) {
+  if (freeMode()) {
+    return html`<section class="pt-hero">
+      <p class="research-kicker">The archive is open</p>
+      <h1>Everything is open while we test</h1>
+      <p class="pt-lede">Scrolls, dossiers and research files are free during this testing period, while we take community contributions. No payment is taken. You can still commission a research file; staff review each request before work begins, and there is no deposit or checkout step.</p>
+      ${raw(rule('pt-rule'))}
+    </section>
+    <p><a class="btn" href="#/browse">Browse the listings</a> <a class="btn ghost" href="#/research">Request a research file</a> <a class="btn ghost" href="#/contribute">Contribute</a></p>
+    <p class="small muted pt-foot">Twisted Deeds, a Twisted History Tours production · Horton, Michigan.</p>`;
+  }
   const u = product('unlock');
   const unlockCta = html`<a class="btn" href="#/browse" data-pricing-click="unlock_browse">Choose a file to unlock</a>`;
   return html`<section class="pt-hero">

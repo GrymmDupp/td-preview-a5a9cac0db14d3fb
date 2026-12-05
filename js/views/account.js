@@ -1,4 +1,5 @@
 import { CONFIG } from '../config.js';
+import { freeMode } from '../pricing.js';
 import { html, raw, fmtDate, ago, safeUrl, host } from '../util.js';
 import { savedList, nyxFriend, nyxFound, friendSeal, NYX_GOAL, nyx, openedList, nightOwl, fieldLeads, soundOn, visitorView } from '../reveals.js';
 import { hapticsOn } from '../world.js';
@@ -14,7 +15,8 @@ import { modDeskCard, unlockPrice, standardPrice, monthlyUnlockPrice, lifetimeUn
 // Plan shown as a plain fact. The "Lifetime" badge appears HERE ONLY (the member's own
 // account page), never next to comments, board posts or listings.
 function planBlock(ctx) {
-  if (ctx.adminBypass) return html`<p><b>Full access.</b> Every scroll, book and dossier opens on this account, with no checkout. <a href="#/staff-scroll">Add to a Scroll</a></p>`;
+  if (ctx.adminBypass) return html`<p><b>Full access.</b> Every scroll, book and dossier opens on this account. <a href="#/staff-scroll">Edit a Scroll</a></p>`;
+  if (freeMode()) return html`<p>Every Scroll, dossier and research file is open while we test the archive and take community contributions. No payment is taken.</p>`;
   const m = ctx.membership, mock = m?.mock ? ' (example checkout, no real payment)' : '';
   if (m?.plan === 'lifetime') return html`<p><span class="plan-badge">Lifetime</span> since ${fmtDate(m.purchased_at)}</p>
     <p class="small muted">Paid ${money(m.amount)} one time${mock} · ${m.payment_ref}. It never expires.</p>`;
@@ -64,7 +66,7 @@ function libraryCard(ctx) {
   return html`<section class="lib-card" aria-label="Your reader’s card">${raw(nyx('card', 'nyx-peek'))}
     <div class="lc-top"><span>Twisted Deeds Reading Room</span><span class="lc-no">No. ${cardNo(me.id)}</span></div>
     <div class="lc-row"><span class="lc-k">Reader</span><span class="lc-ink">${readerLabel(me)}</span></div>
-    <div class="lc-row"><span class="lc-k">Privileges</span><span class="lc-v">${ctx.adminBypass ? 'Full access · no checkout' : ctx.membership?.plan === 'lifetime' ? 'Lifetime' : ctx.membership?.plan === 'monthly' ? 'Monthly' : 'Reading room · free previews'}</span></div>
+    <div class="lc-row"><span class="lc-k">Privileges</span><span class="lc-v">${freeMode() || ctx.adminBypass ? 'Full access' : ctx.membership?.plan === 'lifetime' ? 'Lifetime' : ctx.membership?.plan === 'monthly' ? 'Monthly' : 'Reading room · free previews'}</span></div>
     <div class="lc-stamp" aria-label="Member since ${since}"><small>Member since</small><b>${since}</b></div>
     <p class="lc-fine">Only you see this page. The card number is drawn from your account, nothing more.</p></section>`;
 }
@@ -72,7 +74,7 @@ function invitation() {
   return html`<section class="lib-card invite" aria-label="An invitation">${raw(nyx('card', 'nyx-peek'))}
     <div class="lc-top"><span>Twisted Deeds Reading Room</span><span class="lc-no">By invitation</span></div>
     <p class="inv-h">You are cordially invited<br>to take a reader’s card.</p>
-    <p class="inv-b">A card keeps the files you unlock on every device, lets you add to the record, and remembers you here. Free to hold.</p>
+    <p class="inv-b">${freeMode() ? 'A card lets you add to the record and remembers you here, on every device you sign in on. Free to hold.' : 'A card keeps the files you unlock on every device, lets you add to the record, and remembers you here. Free to hold.'}</p>
     <p><button class="btn" data-signin>Sign in or take a card</button></p></section>`;
 }
 // Seals: real criteria, tracked in this browser (plus your account’s own unlocks / requests).
@@ -80,7 +82,7 @@ function seals(ctx, { unlocks = [], rf = [], subs = [] } = {}) {
   const opened = openedList().length, saved = savedList().length, leads = fieldLeads().length;
   const S = [
     ['nyx', 'Friend of Nyx', nyxFriend(), `Find Nyx in ${NYX_GOAL} places (${nyxFound().length} so far)`],
-    ['unlock', 'First Unlock', unlocks.length > 0, 'Unlock your first full file'],
+    ['unlock', freeMode() ? 'First Scroll' : 'First Unlock', unlocks.length > 0 || (freeMode() && openedList().length > 0), freeMode() ? 'Open a full Scroll' : 'Unlock your first full file'],
     ['ten', 'Ten Books Opened', opened >= 10, `Open ten different books (${Math.min(opened, 10)}/10)`],
     ['owl', 'Night Owl', !!nightOwl(), 'Visit between midnight and 4 a.m.'],
     ['ribbon', 'Ribbon Keeper', saved >= 5, `Save five listings (${Math.min(saved, 5)}/5)`],
@@ -185,8 +187,9 @@ export async function account(ctx) {
     ${prefsBlock(true)}
     ${libraryCard(ctx)}
     <section class="block"><h2>Plan</h2>${planBlock(ctx)}</section>
-    <section class="block"><h2>Unlocked files <small class="muted">${unlocks.length}</small></h2>
-      ${unlocks.length ? html`${cubbies(ctx, unlocks)}<details class="receipts"><summary>Receipts</summary><table class="tbl"><thead><tr><th>Property</th><th>Unlocked</th><th>Price paid</th><th>Payment</th></tr></thead><tbody>
+    <section class="block"><h2>${freeMode() ? 'Your files' : 'Unlocked files'} <small class="muted">${unlocks.length}</small></h2>
+      ${freeMode() ? html`<p class="muted">Every full file is open during this testing period. ${unlocks.length ? html`Files you opened earlier are still listed below.` : html`Open any listing to read its Scroll.`}</p>${unlocks.length ? cubbies(ctx, unlocks) : ''}`
+        : unlocks.length ? html`${cubbies(ctx, unlocks)}<details class="receipts"><summary>Receipts</summary><table class="tbl"><thead><tr><th>Property</th><th>Unlocked</th><th>Price paid</th><th>Payment</th></tr></thead><tbody>
         ${unlocks.map((u) => html`<tr><td>${L(u.listing_id) ? html`<a href="#/l/${u.listing_id}?at=file">${L(u.listing_id).name}</a> <span class="small muted">· open the scroll</span>` : u.listing_id}</td><td>${fmtDate(u.unlocked_at)}</td>
         <td>${money(u.amount_paid ?? u.amount_cents / 100)} <span class="muted small">${TIER_LABEL[u.price_tier] || 'standard'}</span></td>
         <td>${u.mock ? html`<span class="example">Example checkout</span> ` : ''}<span class="muted small">${u.payment_ref}</span></td></tr>`)}</tbody></table></details>`
@@ -218,7 +221,7 @@ export async function account(ctx) {
       <label class="check"><input type="checkbox" data-notify-pref ${ctx.notifyPref?.opted_in ? 'checked' : ''}> <span>Get notified about new Twisted Deeds</span></label>
       <p class="small muted">At most one short email a day, only when a new Twisted Deed is added, with a one-click unsubscribe. Nothing is sent yet; ${ctx.be.mode === 'local' ? 'this choice is saved in this browser only' : 'this choice is saved to your account'}.</p></section>` : ''}
     <section class="box sync-box"><h4>Saved with your account</h4><p class="small">${ctx.be.mode === 'supabase' ? html`Your saves, reading log and the spiders you have found follow you to every device you sign in on. ${syncLine()}` : 'Preview mode: kept in this browser only.'}</p></section>
-    ${pendingBox(ctx)}<section class="box"><h4>How unlocks work</h4><p class="small">Each listing’s full file is a one-time unlock: ${standardPrice()}${trialNote()}. Unlocked files never expire and open on every device you sign in on. <a href="#/patronage">Membership and research packs</a>.</p></section>
+    ${freeMode() ? '' : pendingBox(ctx)}${freeMode() ? html`<section class="box"><h4>The files</h4><p class="small">Every Scroll and dossier is open while we test the archive and take community contributions. No payment is taken.</p></section>` : html`<section class="box"><h4>How unlocks work</h4><p class="small">Each listing’s full file is a one-time unlock: ${standardPrice()}${trialNote()}. Unlocked files never expire and open on every device you sign in on. <a href="#/patronage">Membership and research packs</a>.</p></section>`}
     ${ctx.be.isPreview && !ctx.visitor ? html`<section class="box"><h4>Preview tools</h4><p class="small">Try the moderation queue with this test account.</p>
       ${['moderator', 'admin'].includes(ctx.me.role) ? html`<button class="btn sm ghost" data-preview-mod="0">Stop acting as moderator</button>` : html`<button class="btn sm ghost" data-preview-mod="1">Act as moderator (preview)</button>`}</section>` : ''}
   </aside></div>`;

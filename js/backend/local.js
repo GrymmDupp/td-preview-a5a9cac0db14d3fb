@@ -10,6 +10,7 @@ import { uid, nowIso } from '../util.js';
 import { feed } from '../feed.js';
 import { CONFIG } from '../config.js';
 import { priceTier, tierAmount, viewerTier } from '../components.js';
+import { freeMode } from '../pricing.js';
 
 const KEY = 'td-community-preview-v3';
 // Older keys: v1 = first prototype (votes, badges); v2 = seeded EXAMPLE accounts/submissions/comments/board.
@@ -88,11 +89,13 @@ export class LocalBackend {
   async getDossier() { return null; }   // dossiers live in Supabase only (t259u)
   async listUnlocks() { return this.db.unlocks.filter((u) => u.user_id === this.db.session).sort((a, b) => b.unlocked_at.localeCompare(a.unlocked_at)); }
   async hasUnlock(listingId) {
+    if (freeMode()) return true;
     const m = this.me();
     if (m && (m.role === 'admin' || m.is_admin)) return true;
     return !!this.db.session && this.db.unlocks.some((u) => u.user_id === this.db.session && u.listing_id === listingId);
   }
   async startCheckout(listingId) {
+    if (freeMode()) return { unlocked: true };
     const m = this.requireMe();
     if (!feed.byId.has(listingId)) throw new Error('Unknown listing');
     if (!(await this.hasUnlock(listingId))) {
@@ -141,7 +144,7 @@ export class LocalBackend {
   }
   approvedFor(listingId) { return this.db.submissions.filter((s) => s.listing_id === listingId && s.status === 'approved'); }
   async getFullFile(listingId) {
-    if (!(await this.hasUnlock(listingId)) && !this.isMod()) return null;
+    if (!freeMode() && !(await this.hasUnlock(listingId)) && !this.isMod()) return null;
     let f = feed.fullLocal.get(listingId);
     if (!f && this.db.fullFiles?.[listingId]) {
       const { fullFromRow } = await import('../feed.js');

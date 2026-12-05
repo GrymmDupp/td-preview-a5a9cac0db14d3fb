@@ -58,6 +58,11 @@ function nameForm() {
 async function spend() {
   const v = (R && R.values) || {}, bal = M ? M.balance : 0;
   const sc = Number(v.scroll_cost) || 600, cr = Number(v.credit_cost) || 500, cents = Number(v.credit_cents) || 1000;
+  if (await T.freeMode()) {
+    $('#tp-spend').innerHTML = `<div class="tdpt-card"><h3>Scrolls are open</h3><p style="margin:6px 0">Every Scroll is open while we test the archive and take community contributions, so there is nothing to redeem points for right now. Keep earning a rank; midway merch is still on the way.</p></div>`
+      + `<div class="tdpt-card tdpt-soon"><h3>Twisted Midway merch</h3><div class="cost">Coming soon</div><p style="margin:6px 0">Something to hold in your hands, from the midway. Not redeemable yet.</p></div>`;
+    return;
+  }
   const cat = await P.loadCatalog('../').catch(() => new Map());
   const freeIds = await T.freePlaceIds().catch(() => new Set());
   const opts = [...cat.values()].filter((m) => (m.layer === 'archive' || m.layer === 'listing') && m.name && !freeIds.has(m.id)).sort((a, b) => a.name.localeCompare(b.name));

@@ -105,26 +105,26 @@ export function staffScrollHref(id) {
   return `#/staff-scroll/${encodeURIComponent(id)}`;
 }
 
-export function staffScrollButton(id, { className = 'btn', label = 'Add to this Scroll' } = {}) {
+export function staffScrollButton(id, { className = 'btn', label = 'Edit this Scroll' } = {}) {
   return `<a class="${className}" href="${staffScrollHref(id)}">${label}</a>`;
 }
 
 export function staffScrollEntry(id) {
   return `<div class="staff-scroll-entry"><p class="se-kicker" style="margin:0 0 .45em">Staff desk</p>
-    <a class="btn" href="${staffScrollHref(id)}">Add to this Scroll</a>
+    <a class="btn" href="${staffScrollHref(id)}">Edit this Scroll</a>
     <span class="muted small">Opens already set to this place, with no picker.</span></div>`;
 }
 
 function gate(ctx) {
-  if (!ctx.me) return html`<div class="empty-state se-page"><h1>Add to a Scroll</h1><p>Sign in with the Gussy &amp; Grymm staff account to edit a Scroll.</p><button class="btn" data-signin>Sign in</button></div>`;
-  if (!ctx.canMod) return html`<div class="empty-state se-page"><h1>Add to a Scroll</h1><p>This desk is for staff only. It does not appear to visitors.</p><p><a class="btn ghost" href="#/">Back to the listings</a></p></div>`;
+  if (!ctx.me) return html`<div class="empty-state se-page"><h1>Edit a Scroll</h1><p>Sign in with the Gussy &amp; Grymm staff account to edit a Scroll.</p><button class="btn" data-signin>Sign in</button></div>`;
+  if (!ctx.canMod) return html`<div class="empty-state se-page"><h1>Edit a Scroll</h1><p>This desk is for staff only. It does not appear to visitors.</p><p><a class="btn ghost" href="#/">Back to the listings</a></p></div>`;
   return null;
 }
 
 function pickerPage(ctx) {
   return html`<div class="se-page">
-    <div class="page-head"><h1>Add to a Scroll</h1>
-      <p class="muted">Staff only. Type a name, town or state to open that place’s Scroll. Recently viewed places are listed first. On a place’s own page, use <b>Add to this Scroll</b> and this search is skipped.</p>
+    <div class="page-head"><h1>Edit a Scroll</h1>
+      <p class="muted">Staff only. Type a name, town or state to open that place’s Scroll. Recently viewed places are listed first. On a place’s own page, use <b>Edit this Scroll</b> and this search is skipped.</p>
     </div>
     <form class="form se-form" data-scroll-pick>
       <div class="td-pp" data-place-picker data-pp-required="1">

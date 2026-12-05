@@ -412,7 +412,7 @@ function storyParts(p) {
   if (!parts.length && p.hook) sentences(p.hook).forEach((s) => parts.push(s));
   return parts;
 }
-const paidNote = (p) => (isArch(p) || p.lyr) ? '' : ' The full file is in the app; open or unlock it when you’re parked.';
+const paidNote = (p) => (isArch(p) || p.lyr) ? '' : ' The full file is in the app; open it when you’re parked.';
 const R = {
   what() {
     const near = nearest(0.12, 0.12)[0];          // something right beside you beats the last thing we talked about

@@ -6,7 +6,7 @@
 // Stripe is set up (app_settings.checkout_mode = 'mock') the server-side functions
 // preview_mock_unlock / preview_mock_membership record EXAMPLE purchases (no payment).
 import { fullFromRow, feed } from '../feed.js';
-import { setServerPricing, linkForAmount, withReference, isOpen } from '../pricing.js';
+import { setServerPricing, linkForAmount, withReference, isOpen, freeMode } from '../pricing.js';
 import { CONFIG } from '../config.js';
 const SDK = 'https://esm.sh/@supabase/supabase-js@2.118.0';
 const BUCKET = 'contributions';
@@ -192,6 +192,8 @@ export class SupabaseBackend {
   }
   // The price is resolved server-side (trial: app_settings trial_unlock_price; planned: by membership).
   async startCheckout(listingId) {
+    // Stripe stays in the file but is not called while free_mode is on.
+    if (freeMode()) return { unlocked: true };
     if (await this.hasUnlock(listingId)) return { unlocked: true };
     if (this.paymentLinkCheckout) {
       if (!isOpen('unlock') && !(await this.isResearchPlace(listingId) && isOpen('pack_record'))) throw new Error('Unlocks at this price open soon.');   // no link yet: never create a request that cannot be paid
@@ -307,7 +309,7 @@ export class SupabaseBackend {
     return r?.doc || null;
   }
   async getFullFile(listingId) {
-    // Anon can read listing_full for public venues (place_is_free). Paid rows still need an unlock or staff.
+    // Anon can read listing_full when place_is_free (public venues, or free_mode). Otherwise an unlock or staff.
     const f = this.ok(await this.sb.from('listing_full').select('*').eq('listing_id', listingId).maybeSingle());
     if (!f) return null;
     let community = [];

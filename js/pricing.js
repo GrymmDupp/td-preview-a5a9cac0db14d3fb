@@ -41,9 +41,17 @@ export const PRICING = {
 
 const live = { founderRemaining: null, unlockLink: '', unlockStandard: null, unlockFounder: null, founderLimit: null };
 
+// free_mode (t437u): one switch, read from app_settings via pricing_settings.
+// Static fallback is free, so a missing or old server still hides payment UI.
+let FREE_MODE = true;
+export const freeMode = () => FREE_MODE;
+
 // Merge the server's public switches (rpc pricing_settings). Never trusted for charging, only for display.
 export function setServerPricing(d) {
   if (!d) return;
+  if (Object.prototype.hasOwnProperty.call(d, 'free_mode')) {
+    FREE_MODE = d.free_mode === true || d.free_mode === 'true';
+  }
   const u = PRICING.products.unlock;
   if (Number.isFinite(Number(d.unlock_standard_price)) && d.unlock_standard_price != null) u.price = Number(d.unlock_standard_price);
   if (Number.isFinite(Number(d.unlock_founder_price)) && d.unlock_founder_price != null) u.founder.price = Number(d.unlock_founder_price);

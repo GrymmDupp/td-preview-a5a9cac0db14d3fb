@@ -1,6 +1,6 @@
 // Shared UI pieces: grade labels, listing cards, the archival "plate" image, price, lock.
 import { html, raw, esc, fmtDate, truncate, plural, safeUrl, host } from './util.js';
-import { PRICING, founderOn, priceNow, isOpen as productOpen } from './pricing.js';
+import { PRICING, founderOn, priceNow, isOpen as productOpen, freeMode } from './pricing.js';
 import { CONFIG } from './config.js';
 import { statusInfo, kindLabel, tierInfo, storyLabel, PUBLIC_TIER1, PUBLIC_TIER2, PUBLIC_HERITAGE, heritageTierInfo } from './taxonomy.js';
 import { displayableImages } from './feed.js';
@@ -165,10 +165,10 @@ export const readerLabel = (p) => {
 };
 
 // Admin bypass (ctx.adminBypass): signed-in admins see every file as unlocked. Visitor view leaves this off.
-export const fileUnlocked = (ctx, id) => !!(ctx && (ctx.adminBypass || (ctx.unlocks || []).includes(id)));
+export const fileUnlocked = (ctx, id) => !!(freeMode() || (ctx && (ctx.adminBypass || (ctx.unlocks || []).includes(id))));
 
 export function listingCard(l, { comments = {}, unlocks = [], compact = false, updates, adminBypass = false } = {}) {
-  const n = comments[l.id] || 0, open = adminBypass || unlocks.includes(l.id), upd = updates?.get?.(l.id);
+  const n = comments[l.id] || 0, open = freeMode() || adminBypass || unlocks.includes(l.id), upd = updates?.get?.(l.id);
   const shelf = isArchiveShelf(l);
   return html`<article class="card ${l.tier === 1 ? 't1' : 't2'} ${compact ? 'compact' : ''} ${shelf ? 'in-archive' : ''}" style="--c:${l.layerI.color}">
   <a class="card-media" href="#/l/${encodeURIComponent(l.id)}" aria-label="${l.name}">${photoOrPlate(l)}
@@ -184,7 +184,7 @@ export function listingCard(l, { comments = {}, unlocks = [], compact = false, u
     <div class="card-foot">
       <span class="posted">Added ${fmtDate(l.addedAt || l.logged)}</span>
       <a class="cc" href="#/l/${encodeURIComponent(l.id)}?at=comments">💬 ${plural(n, 'comment')}</a>
-      ${shelf ? html`<span class="file-state">${l.media.length ? 'From the Archive' : 'Preview'}</span>` : open ? html`<span class="file-state open">🔓 Full file</span>` : html`<a class="file-state unlock-link" href="#/unlock/${encodeURIComponent(l.id)}" title="Free preview on the listing page; unlock the full file for ${standardPrice()} one time">🔒 Unlock full file · ${standardPrice()}</a>`}
+      ${shelf ? html`<span class="file-state">${l.media.length ? 'From the Archive' : 'Preview'}</span>` : open ? html`<span class="file-state open">Full file</span>` : html`<a class="file-state unlock-link" href="#/unlock/${encodeURIComponent(l.id)}" title="Free preview on the listing page; unlock the full file for ${standardPrice()} one time">🔒 Unlock full file · ${standardPrice()}</a>`}
     </div>
   </div></article>`;
 }

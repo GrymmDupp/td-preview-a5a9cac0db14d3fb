@@ -4,7 +4,7 @@
 // Prices come from js/pricing.js. Until a pack's Payment Link exists, requests are saved as 'requested' and confirmed by email.
 import { html, raw, ago, esc, fmtDate } from '../util.js';
 import { scrollShell, wordmark, rule } from '../tome.js';
-import { money, product } from '../pricing.js';
+import { money, product, freeMode } from '../pricing.js';
 
 export const RESEARCH_STATUS = {
   requested: 'Requested', paid: 'Paid', authorized: 'Authorized', in_research: 'In research', in_progress: 'In research',
@@ -83,7 +83,7 @@ export function researchScrolls(rows, { emptyShell = true } = {}) {
   if (!live.length && !emptyShell) return '';
   return html`<div class="rf-scrolls">
     ${live.length ? live.map((r) => html`<div><p class="rf-scroll-meta"><span class="kind rf-st rf-${r.status}">${RESEARCH_STATUS[r.status] || r.status}</span> <code>${r.reference}</code> · requested ${ago(r.created_at)}</p>
-      ${r.status === 'ready' && r.place_id ? html`<p class="rf-ready" role="status"><b>Your research file is ready.</b> <a class="btn sm" href="#/l/${encodeURIComponent(r.place_id)}">Open the file</a> <span class="small muted">The basics are free. The deep-dive dossier and full Scroll unseal with the research pack unlock.</span></p>` : ''}
+      ${r.status === 'ready' && r.place_id ? html`<p class="rf-ready" role="status"><b>Your research file is ready.</b> <a class="btn sm" href="#/l/${encodeURIComponent(r.place_id)}">Open the file</a>${freeMode() ? html` <span class="small muted">The Scroll and dossier are open.</span>` : html` <span class="small muted">The basics are free. The deep-dive dossier and full Scroll unseal with the research pack unlock.</span>`}</p>` : ''}
       ${raw(r.status === 'ready' ? '' : r.status === 'delivered'
         ? scrollShell({ id: r.id, kind: 'research', name: 'Research File', label: `Research File ${r.reference}: the scroll`, content: deliveredContent(r), hint: 'Tap the seal' })
         : scrollShell({ id: r.id, kind: 'research', name: 'Research File', label: `Research File ${r.reference}, still sealed`, locked: true,
@@ -107,7 +107,7 @@ export async function research(ctx) {
       <p>Have us dig into the documented history of a specific house, building, or active listing. We pull available public records, historical press mentions, and ownership threads into a structured TwistedDeeds dossier.</p>
       <p>Quiet work, done from the archive. We never knock on the door, never call the owner or the neighbors, and never go looking for the people who live there.</p>
     </div>
-    <div class="hero-stats"><span><b>Record</b> ${money(product('pack_record').price)} · ${product('pack_record').days} business days</span><span><b>Dossier</b> ${money(product('pack_dossier').price)} · ${product('pack_dossier').days} business days</span><span><b>Rush</b> +${money(product('rush').price)} · 72 hours</span><span><b>Delivered as</b> a standalone PDF</span></div></div>
+    <div class="hero-stats">${freeMode() ? html`<span><b>Open now</b> while we test</span><span><b>Staff review</b> each request first</span><span><b>No deposit</b> or payment step</span><span><b>Delivered as</b> a standalone PDF</span>` : html`<span><b>Record</b> ${money(product('pack_record').price)} · ${product('pack_record').days} business days</span><span><b>Dossier</b> ${money(product('pack_dossier').price)} · ${product('pack_dossier').days} business days</span><span><b>Rush</b> +${money(product('rush').price)} · 72 hours</span><span><b>Delivered as</b> a standalone PDF</span>`}</div></div>
   </section>
   <div class="rf-grid">
     <section class="rf-col"><h2>What’s Included</h2>
@@ -120,7 +120,7 @@ export async function research(ctx) {
       <ul class="rf-labels">${LABELS.map(([k, t, d]) => html`<li><span class="rf-tag rf-${k}">${t}</span><span>${d}</span></li>`)}</ul>
     </section>
     <section class="rf-col"><h2>Request a file</h2>
-      <p class="small muted">Pack prices and the optional rush are on <a href="#/patronage">Patronage</a>.</p>
+      ${freeMode() ? html`<p class="small muted">Requests still need a staff review before work begins. There is no deposit or payment step while we test.</p>` : html`<p class="small muted">Pack prices and the optional rush are on <a href="#/patronage">Patronage</a>.</p>`}
       ${requestForm(ctx)}
       ${myRequests(mine, !!ctx.me)}
     </section>
@@ -146,10 +146,10 @@ export function researchModSection(rows, places = []) {
   const open = rows.filter((r) => OPENS.includes(r.status)).length;
   const pl = new Map((places || []).map((p) => [p.id, p]));
   return html`<section class="rf-queue"><h2>Research requests <small>${open} open</small></h2>
-    <p class="small muted">Paid Research Pack intake (separate service). Screen each request against the research terms: property-focused and public sources only; decline anything aimed at locating or harassing a person. <b>Authorize research</b> queues the free basics; the deep dive starts only after a deposit or payment (or your override). Researched places stay search-only until you promote them.</p>
+    <p class="small muted">${freeMode() ? html`Research-file intake. Screen each request against the research terms: property-focused and public sources only; decline anything aimed at locating or harassing a person. <b>Authorize research</b> queues the work; there is no deposit or payment step while free mode is on. Researched places stay search-only until you promote them.` : html`Paid Research Pack intake (separate service). Screen each request against the research terms: property-focused and public sources only; decline anything aimed at locating or harassing a person. <b>Authorize research</b> queues the free basics; the deep dive starts only after a deposit or payment (or your override). Researched places stay search-only until you promote them.`}</p>
     ${rows.length ? rows.map((r) => { const p = r.place_id ? pl.get(r.place_id) : null; const canAuth = ['requested', 'paid', 'declined'].includes(r.status);
       return html`<div class="mod-item" data-research-row="${r.reference}"><div class="post-meta"><span class="kind rf-st rf-${r.status}">${RESEARCH_STATUS[r.status] || r.status}</span>
-        <span class="kind rf-pay rf-pay-${r.payment_status || 'unpaid'}">${PAYMENT_STATUS[r.payment_status || 'unpaid']}</span> <code>${r.reference}</code> · ${r.email || 'no email'} · ${ago(r.created_at)}${r.authorized_at ? html` · authorized ${ago(r.authorized_at)}` : ''}</div>
+        ${freeMode() ? '' : html`<span class="kind rf-pay rf-pay-${r.payment_status || 'unpaid'}">${PAYMENT_STATUS[r.payment_status || 'unpaid']}</span> `}<code>${r.reference}</code> · ${r.email || 'no email'} · ${ago(r.created_at)}${r.authorized_at ? html` · authorized ${ago(r.authorized_at)}` : ''}</div>
       <p><b>${r.address}</b></p>${r.purpose ? html`<blockquote>${r.purpose}</blockquote>` : ''}
       ${r.notes ? html`<p class="small muted rf-notes">${r.notes}</p>` : ''}
       ${p ? html`<p class="small">Place file: <a href="#/l/${encodeURIComponent(p.id)}">${p.name}</a> · <span class="kind">${p.visibility === 'public' ? 'Promoted (normal visibility)' : 'Search-only'}</span>
@@ -157,7 +157,7 @@ export function researchModSection(rows, places = []) {
       <div class="mod-actions rf-actions">
         ${canAuth ? html`<button class="btn sm" type="button" data-research-authorize="${r.id}">Authorize research</button>` : ''}
         ${!['ready', 'delivered', 'declined'].includes(r.status) ? html`<button class="btn sm ghost" type="button" data-research-decline="${r.id}">Decline</button>` : ''}
-        <form class="rf-pay-form" data-research-pay="${r.id}"><select name="payment" aria-label="Payment status">${Object.entries(PAYMENT_STATUS).map(([k, t]) => html`<option value="${k}" ${k === (r.payment_status || 'unpaid') ? 'selected' : ''}>${t}</option>`)}</select><button class="btn sm ghost">Set payment</button></form>
+        ${freeMode() ? '' : html`<form class="rf-pay-form" data-research-pay="${r.id}"><select name="payment" aria-label="Payment status">${Object.entries(PAYMENT_STATUS).map(([k, t]) => html`<option value="${k}" ${k === (r.payment_status || 'unpaid') ? 'selected' : ''}>${t}</option>`)}</select><button class="btn sm ghost">Set payment</button></form>`}
       </div>
       <form class="mod-actions" data-research-status="${r.id}"><select name="status" aria-label="Override status">${Object.entries(RESEARCH_STATUS).filter(([k]) => k !== 'in_progress').map(([k, t]) => html`<option value="${k}" ${k === r.status ? 'selected' : ''}>${t}</option>`)}</select>
         <input name="note" placeholder="Internal note (optional)" maxlength="300"><button class="btn sm">Update</button></form></div>`; })

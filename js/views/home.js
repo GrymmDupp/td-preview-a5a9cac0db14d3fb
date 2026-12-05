@@ -2,6 +2,7 @@ import { web, nyx } from '../reveals.js';
 import { onThisDayLine } from '../world.js';
 import { html, raw, plural, ago, fmtDate, safeUrl } from '../util.js';
 import { modDeskCard, listingCard, shelfTabs, gradeBadge, unlockPrice, standardPrice, monthlyUnlockPrice, lifetimeUnlockPrice, monthlyPrice, lifetimePrice, membershipsOn, trialNote, soonChip, isTrial } from '../components.js';
+import { freeMode } from '../pricing.js';
 import { LAYERS, PRICE_BANDS, STATES, layerInfo } from '../taxonomy.js';
 import { newThisWeek, displayableImages } from '../feed.js';
 import { CONFIG } from '../config.js';
@@ -22,7 +23,7 @@ export function sidebar(ctx) {
     ${states.map((s) => html`<option value="${s}">${STATES[s] || s} (${count((l) => l.state === s)})</option>`)}</select>
     <a class="small" href="#/map">or explore the map →</a>
     ${ctx.feed.meta.scouting ? html`<p class="small muted scouting-mini">Currently scouting: <a href="#/browse?state=${ctx.feed.meta.scouting.focus.join(',')}">${ctx.feed.meta.scouting.label}</a></p>` : ''}</section>
-  <section class="box how"><h4>How files work</h4><ul class="small"><li><b>Free preview</b> on every listing: facts, a short summary, a lore teaser, sample photos and the original listing link.</li><li><b>Full file</b>: ${standardPrice()}${trialNote()} one time per listing, yours permanently on every device. Use “Unlock full file” on any listing.</li><li><b>Patronage</b>: membership and research files. <a href="#/patronage">See the prices</a>.</li></ul><a class="small" href="#/about">More about the archive →</a></section>
+  <section class="box how"><h4>How files work</h4>${freeMode() ? html`<ul class="small"><li><b>Every file is open</b> while we test the archive and take community contributions: the preview Book and the full Scroll, plus any dossier.</li><li><b>Contribute</b> a photo, a story or a correction when you have one to share.</li><li>No payment is taken during this period.</li></ul>` : html`<ul class="small"><li><b>Free preview</b> on every listing: facts, a short summary, a lore teaser, sample photos and the original listing link.</li><li><b>Full file</b>: ${standardPrice()}${trialNote()} one time per listing, yours permanently on every device. Use “Unlock full file” on any listing.</li><li><b>Patronage</b>: membership and research files. <a href="#/patronage">See the prices</a>.</li></ul>`}<a class="small" href="#/about">More about the archive →</a></section>
   <section class="box"><h4>Categories</h4><ul class="cats">
     <li class="cat-tier"><a href="#/browse?tier=1">Twisted Deeds <span>${count((l) => l.tier === 1)}</span></a></li>
     ${layers.map((k) => { const n = count((l) => l.layer === k); const i = layerInfo(k); return html`<li class="${n ? '' : 'empty'}"><a href="#/browse?layer=${k}" style="--c:${i.color}"><span class="dot"></span>${i.label} <span>${n || 'soon'}</span></a></li>`; })}
@@ -181,8 +182,8 @@ export async function home(ctx, q) {
     <div><h2 class="hero-h">Some houses <em>remember</em></h2>
     <div class="hero-intro"><p>Come in, and mind the threshold.</p>
     <p>Every door here opens on a real house or building for sale today, its dark history researched and sourced from the public record.</p>
-    <p>Read any file's preview free, then unlock the full file when one keeps hold of you.</p></div>
-    <div class="hero-stats"><span><b>${actT1}</b> ${actT1 === 1 ? 'Twisted Deed' : 'Twisted Deeds'}</span><span><b>${actT2}</b> ${actT2 === 1 ? 'Strong Story' : 'Strong Stories'} on the market now</span><span>Full files <b>${standardPrice()}</b>${isTrial() ? ' at the founder price' : ''}</span></div></div>
+    <p>${freeMode() ? 'Every Scroll and dossier is open while we test the archive and take community contributions.' : "Read any file's preview free, then unlock the full file when one keeps hold of you."}</p></div>
+    <div class="hero-stats"><span><b>${actT1}</b> ${actT1 === 1 ? 'Twisted Deed' : 'Twisted Deeds'}</span><span><b>${actT2}</b> ${actT2 === 1 ? 'Strong Story' : 'Strong Stories'} on the market now</span>${freeMode() ? html`<span>Full files are <b>open</b></span>` : html`<span>Full files <b>${standardPrice()}</b>${isTrial() ? ' at the founder price' : ''}</span>`}</div></div>
   </section>${shelfTabs(ctx, 'sale')}${newThisWeekBlock(ctx)}${archiveDoor(ctx)}${sponsorSlots('inline')}${CONFIG.show?.packs ? packsTeaser() : ''}` : ''}
   <div class="with-side"><div class="feed">
     ${page === 1 ? prefsBanner() : ''}

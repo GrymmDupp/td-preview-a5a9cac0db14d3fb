@@ -109,10 +109,13 @@ function maybeShowCard() {
 let strip = null;
 const installedish = () => isStandalone() || ls.get(LS_INSTALLED) === '1';
 function closeStrip() { ls.set(LS_FIRSTRUN, String(Date.now())); strip?.remove(); strip = null; }
-export function showFirstRun(price = '$5') {
+export function showFirstRun(price = null) {
   if (strip || ls.get(LS_FIRSTRUN)) return;
   strip = document.createElement('aside'); strip.className = 'firstrun'; strip.setAttribute('aria-label', 'Welcome');
-  strip.innerHTML = `<p><span class="fr-mark" aria-hidden="true">✦</span> <b>Free preview on every listing.</b> Unlock the full sourced file for ${esc(price)}.<span class="fr-install"${installedish() ? ' hidden' : ''}> <button type="button" class="link" data-firstrun-install>Install to your home screen.</button></span></p>
+  const lead = price
+    ? `<b>Free preview on every listing.</b> Unlock the full sourced file for ${esc(price)}.`
+    : `<b>Every file is open</b> while we test the archive and take community contributions.`;
+  strip.innerHTML = `<p><span class="fr-mark" aria-hidden="true">✦</span> ${lead}<span class="fr-install"${installedish() ? ' hidden' : ''}> <button type="button" class="link" data-firstrun-install>Install to your home screen.</button></span></p>
     <button type="button" class="fr-x" data-firstrun-close aria-label="Dismiss this tip">×</button>`;
   const main = document.getElementById('main'); main.parentNode.insertBefore(strip, main);
   hideCard();

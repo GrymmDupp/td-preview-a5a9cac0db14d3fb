@@ -32,6 +32,7 @@ import { dossier } from './views/dossier.js';
 import { album } from './views/album.js';
 import { initPwa, showFirstRun } from './install.js';
 import { standardPrice, readerLabel } from './components.js';
+import { freeMode } from './pricing.js';
 import { mountTomes, setReduceMotion } from './tome.js';
 import { bootCapture, startCaptureForPlace, flushQueue } from './capture.js';
 import { setFieldCovers } from './field-covers.js';
@@ -48,7 +49,7 @@ const ROUTES = [
   [/^\/?$/, home, 'Listings'], [/^\/browse$/, browse, 'Browse'], [/^\/l\/(.+)$/, listing, null], [/^\/map$/, mapView, 'Map'],
   [/^\/board$/, board, 'Community board'], [/^\/unlock\/(.+)$/, unlock, 'Unlock the full file'], [/^\/patronage$/, patronage, 'Patronage'], [/^\/membership$/, patronage, 'Patronage'], [/^\/lifetime$/, patronage, 'Patronage'],
   [/^\/terms$/, terms, 'Terms of Service'], [/^\/privacy$/, privacy, 'Privacy Policy'], [/^\/refunds$/, refunds, 'Refund Policy'], [/^\/stories$/, stories, 'Stories & Corrections'], [/^\/account$/, account, 'Account'],
-  [/^\/contribute$/, contribute, 'Submit'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/staff-scroll$/, scrollEdit, 'Add to a Scroll'], [/^\/staff-scroll\/(.+)$/, scrollEdit, 'Add to this Scroll'], [/^\/moderate$/, moderation, 'Moderation'],
+  [/^\/contribute$/, contribute, 'Submit'], [/^\/suggest$/, suggest, 'Suggest a property'], [/^\/staff-scroll$/, scrollEdit, 'Edit a Scroll'], [/^\/staff-scroll\/(.+)$/, scrollEdit, 'Edit this Scroll'], [/^\/moderate$/, moderation, 'Moderation'],
   [/^\/packs$/, packs, 'Dossier Packs'], [/^\/archive$/, archive, 'The Archive'],
   [/^\/heritage$/, heritage, 'Heritage Homes'],
   [/^\/research$/, research, 'Commission a Research File'],
@@ -149,7 +150,20 @@ function renderChrome(path) {
        <a class="me" href="#/account" title="Your account"><span class="avatar" aria-hidden="true">☺</span><span class="me-name">${esc(readerLabel(ctx.me))}</span></a>
        <button class="link small" data-signout>Sign out</button>`
     : `<button class="btn sm" data-signin>Sign in</button>`);
-  const vb = $('#visitor-banner'); if (vb) { vb.hidden = !ctx.visitor; const vr = vb.querySelector('[data-reset-preview]'); if (vr) vr.hidden = !(ctx.be && ctx.be.isPreview); }
+  const vb = $('#visitor-banner'); if (vb) { vb.hidden = !ctx.visitor; const vr = vb.querySelector('[data-reset-preview]'); if (vr) vr.hidden = !(ctx.be && ctx.be.isPreview);
+    const body = vb.querySelector('.vb-body'), cta = vb.querySelector('.vb-cta'), title = vb.querySelector('.vb-title');
+    if (freeMode()) {
+      if (title) title.textContent = 'Visitor preview';
+      if (body) body.textContent = 'You are viewing the public visitor preview. Scrolls and dossiers are open while we test the archive.';
+      if (cta) { cta.textContent = 'Browse the archive'; cta.setAttribute('href', '#/browse'); }
+    } else {
+      if (title) title.textContent = 'Visitor Preview — Public Teaser Records';
+      if (body) body.textContent = 'Full property dossiers, archival timelines, and source citations are locked in visitor mode. Sign in or join Patronage to open the complete files.';
+      if (cta) { cta.textContent = 'Unlock Full Archive'; cta.setAttribute('href', '#/patronage'); }
+    }
+  }
+  document.querySelectorAll('a[href="#/refunds"]').forEach((a) => { a.hidden = !!freeMode(); });
+
   const tabs = [['#/', 'Feed', '⌂', /^\/?$/], ['#/browse', 'Browse', '☰', /^\/browse/], ['#/map', 'Map', '◎', /^\/map/], ['live/', 'Live', '◉', /^$/], ['#/board', 'Board', '✉', /^\/board/], ['#/account', 'Account', '☺', /^\/account/]];
   $('#tabbar').innerHTML = tabs.map(([h, t, i, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}"><span>${i}</span>${t}</a>`).join('')
     + (ctx.canMod ? `<a href="#/moderate" class="tab-mod ${/^\/moderate/.test(path) ? 'on' : ''}" aria-label="Moderate"><span>⚖<b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></span>Moderate</a>` : '');
@@ -288,10 +302,10 @@ document.addEventListener('click', async (e) => {
     else if ('signin' in ds) { e.preventDefault(); signInModal(); }
     else if ('exportSuggestions' in ds) { const n = await exportSuggestions(ctx); toast(n ? `Downloaded ${n} approved place${n === 1 ? '' : 's'} for research.` : 'Nothing approved yet.'); }
     else if ('signout' in ds) { await ctx.be.signOut(); await refreshCtx(); route(); }
-    else if (ds.researchAuthorize) { e.preventDefault(); t.disabled = true; await ctx.be.authorizeResearch(ds.researchAuthorize, ''); toast('Authorized. The basics are queued; the deep dive waits for payment or a deposit.'); route(); }
+    else if (ds.researchAuthorize) { e.preventDefault(); t.disabled = true; await ctx.be.authorizeResearch(ds.researchAuthorize, ''); toast(freeMode() ? 'Authorized. The work is queued. There is no deposit or payment step.' : 'Authorized. The basics are queued; the deep dive waits for payment or a deposit.'); route(); }
     else if (ds.researchDecline) { e.preventDefault(); if (!confirm('Decline this research request?')) return; await ctx.be.declineResearch(ds.researchDecline, ''); toast('Declined.'); route(); }
     else if (ds.researchPromote) { e.preventDefault(); if (!confirm('Promote this place to normal visibility? It still needs a normal feed entry to appear on the map and shelves.')) return; await ctx.be.promoteResearchPlace(ds.researchPromote); toast('Promoted. Search-only is off for this place.'); route(); }
-    else if (ds.checkout) { e.preventDefault(); if (!needMe()) return;
+    else if (ds.checkout) { e.preventDefault(); if (freeMode() || ctx.adminBypass || (ctx.unlocks || []).includes(ds.checkout)) { location.hash = `#/l/${encodeURIComponent(ds.checkout)}?at=file`; return; } if (!needMe()) return;
       if (ctx.adminBypass || (ctx.unlocks || []).includes(ds.checkout)) { location.hash = `#/l/${encodeURIComponent(ds.checkout)}?at=file`; return; }
       t.disabled = true;
       // Payment Link: open the tab synchronously (popup blockers), then point it at Stripe.
@@ -471,7 +485,7 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   onPrefsChange(() => { resetHomeMix(); });
   window.addEventListener('hashchange', route);
   await route();
-  showFirstRun(standardPrice());
+  showFirstRun(freeMode() ? null : standardPrice());
   maybeOpenWelcome(ctx.me, { toast });
   // Back from Stripe (or any load with a pending payment): check now, then keep watching briefly.
   if (hasPending()) { checkPayments(); startPoll(60000); }

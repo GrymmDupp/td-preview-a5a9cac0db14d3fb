@@ -5,6 +5,7 @@ import { researchModSection } from './research.js';
 import { MASTER_SHEET_STAGING_URL } from '../config.js';
 import { analyticsPanel, correctionsPanel, suggestionsPanel, prefsDemandPanel } from './admin_panels.js';
 import { trailDeskPanel } from './trail-desk.js';
+import { freeMode } from '../pricing.js';
 
 // One queue for everything user-written: DATA (submissions) and SOCIAL (comments,
 // board posts and replies). Nothing is public until approved here.
@@ -76,8 +77,8 @@ export async function moderation(ctx, q) {
   ]);
   const trailN = (Number(trailCounts?.pending) || 0) + (Number(trailCounts?.claims_pending) || 0);
   // Payment Link mode: unlock requests waiting for a moderator to match the payment in Stripe.
-  const pays = canMod && ctx.be.paymentLinkCheckout && ctx.be.listUnlockRequests ? await ctx.be.listUnlockRequests('pending').catch((e) => { console.warn(e.message); return []; }) : null;
-  const counts = modTabCounts(qd, c, { payments: pays?.length, trails: trailN });
+  const pays = !freeMode() && canMod && ctx.be.paymentLinkCheckout && ctx.be.listUnlockRequests ? await ctx.be.listUnlockRequests('pending').catch((e) => { console.warn(e.message); return []; }) : null;
+  const counts = modTabCounts(qd, c, { payments: freeMode() ? 0 : pays?.length, trails: trailN });
   const total = modBadgeTotal(counts);
   ctx.modCounts = { ...(c || {}), ...counts, total }; ctx.setModBadge?.(total);
   const visible = TABS.filter(([k]) => (k !== 'payments' || pays) && (canMod || k === 'trails'));
@@ -100,7 +101,7 @@ export async function moderation(ctx, q) {
 
   let body = '';
   if (tab === 'photos') body = html`<p class="small muted">Info, photos, lore and links. Approved items join the listing’s full file. Oldest first.</p>${list(qd.submissions.filter((s) => !isField(s) && !isNewProp(s)), subCard, 'photos')}`;
-  else if (tab === 'field') body = html`<p class="small muted">Quick captures and field reports from the road. Approved photos of public places become free-preview samples; private homes stay in the unlocked file. GPS is for review only.</p>${list(qd.submissions.filter(isField), subCard, 'field')}`;
+  else if (tab === 'field') body = html`<p class="small muted">Quick captures and field reports from the road. Approved photos of public places become preview samples; private homes stay on the Scroll. GPS is for review only.</p>${list(qd.submissions.filter(isField), subCard, 'field')}`;
   else if (tab === 'board') body = html`<p class="small muted">Board posts and replies.</p>${list(qd.board, (b) => html`<div class="mod-item"><div class="post-meta"><span class="kind">${b.parent_id ? 'reply' : 'post'}</span> ${authorName(b.author)} ${b.parent ? html`on <em>${b.parent.title}</em>` : ''} · ${ago(b.created_at)}</div>${b.title ? html`<h4>${b.title}</h4>` : ''}<p>${b.body}</p>${actions('board_posts', b)}</div>`, 'board')}`;
   else if (tab === 'comments') body = html`<p class="small muted">Comments on listing pages.</p>${list(qd.comments, (c2) => html`<div class="mod-item"><div class="post-meta"><span class="kind">${c2.parent_id ? 'reply' : 'comment'}</span> ${authorName(c2.author)} · ${lk(c2.listing_id)} · ${ago(c2.created_at)}</div><p>${c2.body}</p>${actions('comments', c2)}</div>`, 'comments')}`;
   else if (tab === 'places') {
@@ -142,7 +143,7 @@ export async function moderation(ctx, q) {
     ${counts.payments || counts.notes ? html`<p class="small muted">${[counts.payments ? `${counts.payments} payment ${counts.payments === 1 ? 'request' : 'requests'} to match` : '', counts.notes ? `${counts.notes} on the desk-notes tab` : ''].filter(Boolean).join(' · ')}</p>` : ''}
     <p class="muted small">Nothing is public until it’s approved here. Check each item against the <a href="#/rules">community rules</a>: public record or first-hand, no living private people, no trespass, rights confirmed for photos.</p>
     ${ctx.be.isPreview ? html`<button class="btn sm ghost" data-preview-mod="0">Stop acting as moderator</button>` : ''}
-    <p class="small mod-links"><a href="#/account">Account</a> · <a href="#/staff-scroll">Add to a Scroll</a>${MASTER_SHEET_STAGING_URL ? html` · <a href="${MASTER_SHEET_STAGING_URL}" target="_blank" rel="noopener">Scout Staging sheet ↗</a>` : ''}</p></div>
+    <p class="small mod-links"><a href="#/account">Account</a> · <a href="#/staff-scroll">Edit a Scroll</a>${MASTER_SHEET_STAGING_URL ? html` · <a href="${MASTER_SHEET_STAGING_URL}" target="_blank" rel="noopener">Scout Staging sheet ↗</a>` : ''}</p></div>
   <nav class="mod-tabs" aria-label="Moderation sections">${visible.map(([k, t]) => html`<a class="mod-tab ${k === tab ? 'on' : ''} ${counts[k] ? 'has' : ''}" href="#/moderate?tab=${k}" ${k === tab ? 'aria-current="page"' : ''}>${t}${k !== 'stats' ? html` <span class="mod-n">${counts[k] || 0}</span>` : ''}</a>`)}</nav>
   <section class="mod-pane" aria-live="polite"><h2 class="mod-h">${visible.find(([k]) => k === tab)[1]}${tab !== 'stats' ? html` <small>${counts[tab] || 0}</small>` : ''}</h2>${body}</section>
   </div>`;

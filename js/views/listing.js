@@ -1,7 +1,7 @@
 import { html, raw, esc, fmtDate, ago, plural, safeUrl, host } from '../util.js';
 import { heritageCrossLink, forSaleSeal, archivePlate, mediaCredit, mediaLine, crewLine } from '../components.js';
 import { newTag, updatedTag, gradeBadge, layerChip, statusPill, plate, photoCredit, imageType, imgAlt, authorName, pendingTag, reportBtn, sourceLinks, listingCard, kindLabel, unlockPrice, readerLabel, membersLine, viewerTier, TIER_LABEL, trialNote, isTrial, unlockBar, publicUrl, findListingUrl } from '../components.js';
-import { money, product, isOpen as productOpen } from '../pricing.js';
+import { money, product, isOpen as productOpen, freeMode } from '../pricing.js';
 const researchPrice = () => money(product('pack_record').price);
 import { STATES, ratingLabel, leatherFor, layerInfo } from '../taxonomy.js';
 import { displayableImages, updateLine, isArchived, isArchiveShelf } from '../feed.js';
@@ -85,7 +85,7 @@ function fullFileContent(l, f, unlocked, vis, staff, free) {
     <h2 class="line">${esc(l.name)}</h2>
     <div class="line sc-place">${esc(l.place)}</div>
     ${rule('line')}
-    <p class="line sc-note">${free ? 'This Scroll is open to everyone. Public places carry no charge.' : unlocked ? 'Unlocked on your account. Yours permanently, on every device you sign in on.' : 'Moderator view: you can read every full file.'}</p>
+    <p class="line sc-note">${free ? 'This Scroll is open to everyone.' : unlocked ? 'Unlocked on your account. Yours permanently, on every device you sign in on.' : 'Moderator view: you can read every full file.'}</p>
     ${first ? `<h3 class="line">The Story</h3><p class="line sc-hook"><span class="drop">${esc(first[0])}</span>${esc(first.slice(1))}</p>${story.map((x) => `<p class="line">${esc(x)}</p>`).join('')}` : ''}
     ${f.history ? `<h3 class="line">History</h3>${lines(f.history)}` : ''}
     ${f.timeline?.length ? `<h3 class="line">Timeline</h3><ol class="sc-tl">${f.timeline.map((t) => `<li class="line"><b>${esc(t.year)}</b> ${esc(t.text)}</li>`).join('')}</ol><p class="line sc-small">Built from the dated lines in this file.</p>` : ''}
@@ -97,7 +97,7 @@ function fullFileContent(l, f, unlocked, vis, staff, free) {
     <h3 class="line">Community archive</h3>${(f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).length ? (f.community || []).filter((s) => !(s.field_capture || s.payload?.capture)).map(scrollItem).join('') : '<p class="line sc-empty">No approved submissions yet.</p>'}
     <h3 class="line">Dossier</h3>${typeof f.dossier === 'string' && f.dossier ? lines(f.dossier) + (dossierEntry(l.id) ? `<p class="line"><a href="#/dossier/${encodeURIComponent(l.id)}">Open the research dossier</a></p>` : '') : f.dossier ? '<p class="line">A research dossier exists for this file.</p><p class="line sc-small">The dossier text is being prepared for members. Internal scoring and listing numbers are never included.</p>' : '<p class="line sc-empty">No dossier for this file yet.</p>'}
     <p class="line sc-note">View from public ground only. Many of these places are occupied homes; never trespass or contact the owners or occupants.</p>
-    <div class="line sc-btns">${staff ? staffScrollButton(l.id, { className: 'bk-btn gold staff', label: 'Add to this Scroll' }) : ''}<a class="bk-btn gold" href="#/contribute?listing=${encodeURIComponent(l.id)}">Add to this file</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div>
+    <div class="line sc-btns">${staff ? staffScrollButton(l.id, { className: 'bk-btn gold staff', label: 'Edit this Scroll' }) : ''}<a class="bk-btn gold" href="#/contribute?listing=${encodeURIComponent(l.id)}">Share what you know</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div>
     <div class="line sc-sign">${sealFor(l, 96)}</div>
   </div>`;
 }
@@ -132,7 +132,7 @@ function visitedLockedContent(l, vis) {
 }
 function fileIntro(unlocked, vis, free) {
   const note = vis ? `<p class="walked-note">${walkedLine(vis)}</p>` : '';
-  if (free) return `<div class="scroll-intro"><h2>The full file</h2>${note}<p class="paid-note">Open to everyone · no charge</p><p class="small">Public places keep their Scroll unrolled.</p></div>`;
+  if (free) return `<div class="scroll-intro"><h2>The full file</h2>${note}<p class="paid-note">Open to everyone</p><p class="small">The Scroll is unrolled for this place.</p></div>`;
   const paid = unlocked ? '🔓 Unlocked on your account · yours for good' : 'Moderator view';
   const how = vis ? 'A seal from our own steps. Break it to unroll the file.' : 'It comes sealed. Break the seal to unroll it.';
   return `<div class="scroll-intro"><h2>The full file</h2>${note}<p class="paid-note">${paid}</p><p class="small">${how}</p></div>`;
@@ -283,7 +283,7 @@ function bookFor(ctx, l, imgs, finis) {
         ${imgs.slice(0, 4).map((i) => { const u = publicUrl(i.source || i.page || ''); return `<li class="ink">${esc(imageType(i) === 'illustration' ? 'Illustration' : (i.caption || 'Photo'))}. ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(credText(i))}</a>` : esc(credText(i))}</li>`; }).join('')}
         ${onShelf ? '' : `<li class="ink">The listing: <a href="${esc(findListingUrl(l))}" target="_blank" rel="noopener">search the address</a>${publicUrl(l.url) ? ` · <a href="${esc(publicUrl(l.url))}" target="_blank" rel="noopener nofollow">original listing</a>` : ''}</li>`}
       </ul>
-      <p class="ink note">${onShelf ? 'This is the free preview of an Archive record. Every place here is checked against written sources and public records before it is shelved.' : 'This is the free preview. The full file carries the full story, the dated history and every citation.'}</p>
+      <p class="ink note">${onShelf ? 'This is the preview of an Archive record. Every place here is checked against written sources and public records before it is shelved.' : 'This is the preview Book. The full Scroll carries the full story, the dated history and every citation.'}</p>
       ${folio(4)}</div>`,
     `<div class="pg pg-fin">
       <div class="ink fin-rose"><img src="assets/th/rose.webp" alt="" width="84" height="84" draggable="false"></div>
@@ -310,7 +310,7 @@ export async function listing(ctx, q, id) {
     ctx.be.listCommunityPhotos ? ctx.be.listCommunityPhotos(l.id).catch(() => null) : Promise.resolve(null),
   ]);
   const soEarly = !!l.searchOnly;
-  const free = !soEarly && !!(fullRaw && fullRaw.is_public_venue);
+  const free = !!(freeMode() || (!soEarly && fullRaw && fullRaw.is_public_venue));
   const full = ctx.visitor && !ctx.unlocks.includes(l.id) && !free ? null : fullRaw;   // View as visitor: no staff access to sealed files; free public venues stay open
   const top = comments.filter((c) => !c.parent_id), kids = (c) => comments.filter((r) => r.parent_id === c.id);
   const imgs = displayableImages(l);

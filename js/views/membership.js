@@ -1,5 +1,6 @@
 import { html, fmtDate } from '../util.js';
 import { standardPrice, monthlyUnlockPrice, lifetimeUnlockPrice, monthlyPrice, lifetimePrice, unlockPrice, membershipsOn, soonChip, soonButton, trialNote, readerLabel } from '../components.js';
+import { freeMode } from '../pricing.js';
 
 // Membership checkout (planned model, prices in js/config.js): Monthly (per month, lower unlock
 // price while active) or Lifetime (one time, lowest unlock price forever). Memberships ONLY change the unlock price. Files already unlocked
@@ -8,6 +9,9 @@ import { standardPrice, monthlyUnlockPrice, lifetimeUnlockPrice, monthlyPrice, l
 // TRIAL: while memberships are off (app_settings memberships_enabled = 'false') this page only
 // describes them as "Coming soon": no prices as offers and no purchase buttons.
 export async function membership(ctx, q) {
+  if (freeMode()) {
+    return html`<div class="empty-state"><h1>The archive is open</h1><p>Every Scroll and dossier is open while we test and take community contributions. No payment is taken.</p><p><a class="btn" href="#/browse">Browse the listings</a> <a class="btn ghost" href="#/account">Account</a></p></div>`;
+  }
   const plan = q.get('plan') === 'monthly' ? 'monthly' : 'lifetime';
   const from = q.get('from'), l = from && ctx.feed.byId.get(from);
   const back = l ? html`<a href="#/l/${l.id}">← Back to ${l.name}</a>` : html`<a href="#/account">← Account</a>`;

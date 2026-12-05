@@ -7,6 +7,7 @@
 // Timeline labels such as "Oregon Encyclopedia" are matched to the dossier's sources, news, documents
 // and Wikipedia entry. Unverifiable names stay plain text. Future dossiers pick this up automatically.
 import { html, raw, esc, safeUrl, fmtDate } from '../util.js';
+import { freeMode } from '../pricing.js';
 import { loadDossierIndex, dossierEntry } from '../dossiers.js';
 import { fieldReportsHtml } from '../field-covers.js';
 import { loadAlbums, albumForDossier } from '../albums.js';
@@ -315,7 +316,12 @@ export async function dossier(ctx, q, id) {
   if (so) e = { name: l.name, place: l.place || '', counts: {} };
   if (!e) return html`<div class="empty-state"><h1>No dossier yet</h1><p>We haven't finished a research dossier for this place.</p><p><a class="btn" href="#/archive">The Archive</a></p></div>`;
   let d = null, err = '';
-  if (so) { if (ctx.me && ctx.be.researchDossier) { try { d = await ctx.be.researchDossier(id); } catch (x) { err = x.message; } } }
+  if (so) {
+    try {
+      if (ctx.be.getDossier) d = await ctx.be.getDossier(id);
+      if (!d && ctx.be.researchDossier) d = await ctx.be.researchDossier(id);
+    } catch (x) { err = x.message; }
+  }
   else if (ctx.be.getDossier) { try { d = await ctx.be.getDossier(id); } catch (x) { err = x.message; } }
   const reports = d && ctx.be.listFieldReports ? await ctx.be.listFieldReports(id).catch(() => []) : [];
   const cph = l && ctx.be.listCommunityPhotos ? await ctx.be.listCommunityPhotos(id).catch(() => null) : null;

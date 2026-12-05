@@ -1,6 +1,6 @@
 import { html, fmtDate } from '../util.js';
 import { isArchived, isArchiveShelf } from '../feed.js';
-import { unlockOpen, founderRemaining, founderOn, PRICING } from '../pricing.js';
+import { unlockOpen, founderRemaining, founderOn, PRICING, freeMode } from '../pricing.js';
 import { gradeBadge, plate, unlockPrice, membersLine, viewerTier, TIER_LABEL, trialNote, isTrial, unlockBar, readerLabel } from '../components.js';
 
 // Checkout. Local preview: a MOCK that records a test unlock, no card, no payment.
@@ -11,7 +11,7 @@ export async function unlock(ctx, q, id) {
   if (!l) return html`<div class="empty-state"><h1>Not in the archive</h1><p>This listing isn’t in the current feed, so there is nothing to unlock here. It may have sold and been retired. <a href="#/browse">Browse the listings</a> or <a href="#/archive">visit the Archive</a>.</p></div>`;
   const back = html`<a href="#/l/${l.id}">← Back to the preview</a>`;
   const full = ctx.be.getFullFile ? await ctx.be.getFullFile(l.id).catch(() => null) : null;
-  if (full?.is_public_venue) return html`<div class="empty-state"><h1>This Scroll is already free</h1><p>The full file for <b>${l.name}</b> is open to everyone. Public places carry no charge.</p><a class="btn" href="#/l/${l.id}?at=file">Open the full file</a></div>`;
+  if (freeMode() || full?.is_public_venue) return html`<div class="empty-state"><h1>This file is open</h1><p>The full file for <b>${l.name}</b> is open to everyone while we test the archive and take community contributions.</p><a class="btn" href="#/l/${l.id}?at=file">Open the full file</a></div>`;
   if (isArchiveShelf(l)) return html`<div class="empty-state"><h1>No full file for this one yet</h1><p><b>${l.name}</b> is in the Archive: a place that is not for sale. Its free preview is the whole record for now.</p><p>${back}</p></div>`;
   if (ctx.adminBypass || ctx.unlocks.includes(l.id)) return html`<div class="empty-state"><h1>Already unlocked</h1><p>The full file for <b>${l.name}</b> is on your account.</p><a class="btn" href="#/l/${l.id}">Open the full file</a></div>`;
   const plink = !!ctx.be.paymentLinkCheckout, req = ctx.unlockRequests?.get(l.id), pend = plink && req?.status === 'pending';

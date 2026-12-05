@@ -1,5 +1,5 @@
 import { html } from '../util.js';
-import { PRICING, money } from '../pricing.js';
+import { PRICING, money, freeMode } from '../pricing.js';
 import { standardPrice, membershipsOn, isTrial, trialNote, soonChip } from '../components.js';
 
 export const DISCLAIMER = 'Twisted Deeds is an information and community project, not a real-estate broker or agent. We don’t represent buyers or sellers, collect leads, or take referral fees. Listing links go to the original public listing. Many properties are occupied: respect occupants and private property, view from public ground only, and never trespass.';
@@ -31,10 +31,11 @@ export function about(ctx) {
   <p><span class="badge story">Strong Story<i>Heritage</i></span> A strong story without the dark record: Architecture &amp; Oddity, Folklore, Failed Attraction, Heritage and Long-Vacant places with lore.</p>
   <h2>Photos</h2>
   <p>When the listing has photos, the preview shows them straight from the original listing page, with a credit and a link back; we don’t copy them. Where the listing has none we can use, we look for photos on other listings or for public-domain and Creative Commons images, each labelled with its type, author and license. Drawn images are always labelled “Illustration, not a photo”.</p>
-  <h2>Free preview and full file</h2>
-  <p>Every listing has a free preview: name, place, price and status, the original listing link, basic facts, a short summary, a lore teaser and sample photos. A one-time ${standardPrice()}${trialNote()} unlock opens that listing’s <b>full file</b> for your account, permanently and on every device: the full story, history and timeline, citations and sources, full lore, ownership chain and story notes, every approved community photo, document and story, and the dossier.</p>
+  <h2>The preview and the full file</h2>
+  ${freeMode() ? html`<p>Every listing opens with a preview Book: name, place, asking price and status, the original listing link, basic facts, a short summary, a lore teaser and sample photos. The <b>full file</b> (the Scroll) is open too while we test the archive and take community contributions: the full story, history and timeline, citations and sources, full lore, ownership chain and story notes, every approved community photo, document and story, and the dossier. No payment is taken during this period.</p>`
+    : html`<p>Every listing has a free preview: name, place, price and status, the original listing link, basic facts, a short summary, a lore teaser and sample photos. A one-time ${standardPrice()}${trialNote()} unlock opens that listing’s <b>full file</b> for your account, permanently and on every device: the full story, history and timeline, citations and sources, full lore, ownership chain and story notes, every approved community photo, document and story, and the dossier.</p>
   ${isTrial() ? html`<p class="small muted">Founder price: the first ${PRICING.products.unlock.founder.limit} unlocks are ${money(PRICING.products.unlock.founder.price)}; after that a single unlock is ${money(PRICING.products.unlock.price)}.</p>` : ''}
-  <p><b>Patronage</b> (membership and research files) has its own page: <a href="#/patronage">see the prices</a>. ${!membershipsOn() ? 'Memberships are not on sale yet.' : ''}</p>
+  <p><b>Patronage</b> (membership and research files) has its own page: <a href="#/patronage">see the prices</a>. ${!membershipsOn() ? 'Memberships are not on sale yet.' : ''}</p>`}
   <h2>Submissions and community</h2>
   <p><b>Submissions</b> add data to a file: info, photos, lore and links. <b>Community</b> is just two things: comments on each listing, and one general board. Both are moderated. There are no levels, badges, likes or public profiles.</p>
   <h2>Where the data comes from</h2><p>Listings come from a public feed (version ${ctx.feed.meta.version}, ${ctx.feed.meta.count} listings) that Twisted Deeds publishes after checking each listing and its sources. ${ctx.feed.source === 'snapshot' ? 'This page is showing the bundled snapshot because the live feed could not be reached.' : 'This page reads the live feed.'}</p>
