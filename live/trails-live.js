@@ -1,6 +1,6 @@
 // Twisted Trails on the live map (2026-11-27, Grymm t296u-t300u; public launch t408u; category pins t424u):
 // metaphysical and occult shops, oddities, dark museums, spiritual places, haunted eats, haunted venues,
-// crime and mayhem sites, cemeteries and cryptid sites. The layer is on when public.trails_access() is true
+// crime and mayhem sites, cemeteries, cryptid sites, bookstores and spiritual supply shops. Community picks and owner claims (t428u). The layer is on when public.trails_access() is true
 // (app_settings 'trails_public' = 'true', or the signed-in account is staff / on the trails_allowlist).
 // Places come from public.twisted_trails behind row level security: live stops are public; staged/draft
 // stops stay staff-only. If access is false this file draws nothing and adds no chip.
@@ -22,8 +22,10 @@ const CAT = {
   crime_mayhem: { label: 'Crime & mayhem', short: 'crime and mayhem site', legend: 'Crime', col: '#8a2a22', glyph: 'dagger' },
   cemetery: { label: 'Cemetery', short: 'cemetery', legend: 'Cemetery', col: '#5a675c', glyph: 'stone' },
   cryptid: { label: 'Cryptid site', short: 'cryptid site', legend: 'Cryptid', col: '#3d5a3a', glyph: 'print' },
+  bookstore: { label: 'Bookstore', short: 'occult or used bookstore', legend: 'Bookstore', col: '#6a4a28', glyph: 'book' },
+  spiritual_supply: { label: 'Spiritual supply', short: 'spiritual supply shop', legend: 'Spiritual supply', col: '#4a6a52', glyph: 'vial' },
 };
-const LEGEND = ['metaphysical', 'oddities', 'dark_museum', 'spiritual', 'haunted_eats', 'haunted_venue', 'crime_mayhem', 'cemetery', 'cryptid'];
+const LEGEND = ['metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'dark_museum', 'spiritual', 'haunted_eats', 'haunted_venue', 'crime_mayhem', 'cemetery', 'cryptid'];
 const DAYS = ['su', 'mo', 'tu', 'we', 'th', 'fr', 'sa'], DAYN = { mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat', su: 'Sun' };
 let api = null, lyr = null, on = true, places = [], uid = null, lastNudge = 0, queue = [], last = null;
 const told = new Set(JSON.parse(sessionStorage.getItem('td-trails-told') || '[]'));
@@ -42,6 +44,8 @@ const GLYPH = {
   dagger: '<path d="M12 10.3v2.2M9.5 12.5h5" stroke="' + GOLD + '" stroke-width="1.35" stroke-linecap="round"/><path d="M10.85 12.6h2.3v6.4L12 21.5 10.85 19z" fill="' + GOLD + '"/>',
   stone: '<path d="M8.3 21.6V14.4a3.7 3.7 0 0 1 7.4 0v7.2z" fill="none" stroke="' + GOLD + '" stroke-width="1.35" stroke-linejoin="round"/><path d="M12 13.5v5.4M10.3 15.4h3.4" stroke="' + GOLD + '" stroke-width="1.2" stroke-linecap="round"/>',
   print: '<ellipse cx="11.4" cy="18.7" rx="2.35" ry="2.7" fill="none" stroke="' + GOLD + '" stroke-width="1.25"/><circle cx="8.7" cy="14.2" r=".8" fill="' + GOLD + '"/><circle cx="10.35" cy="13.05" r=".9" fill="' + GOLD + '"/><circle cx="12.25" cy="12.85" r=".95" fill="' + GOLD + '"/><circle cx="13.95" cy="13.55" r=".85" fill="' + GOLD + '"/><circle cx="15.1" cy="14.9" r=".7" fill="' + GOLD + '"/>',
+  book: '<path d="M12 12.2c-1.5-1-3.4-1.2-4-1.2v8.4c.8 0 2.6.3 4 1.2 1.5-.9 3.2-1.2 4-1.2v-8.4c-.7 0-2.5.2-4 1.2z" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 12.2v8.4" stroke="' + GOLD + '" stroke-width="1.15"/>',
+  vial: '<path d="M10.7 11.2h2.6v1.2h-2.6z" fill="' + GOLD + '"/><path d="M10.3 12.4h3.4v8c0 .6-.6 1-1.1 1h-1.2c-.5 0-1.1-.4-1.1-1z" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="16.6" r="1.05" fill="' + GOLD + '"/>',
   flame: '<path d="M12 10.6c1.7 1.7 1.7 3.8 0 5.3-1.7-1.5-1.7-3.6 0-5.3z" fill="' + GOLD + '"/>',
 };
 function catOf(key) { return CAT[key] || CAT.oddities; }
@@ -121,24 +125,45 @@ function draw() {
   if (!on) return;
   for (const p of places) {
     const c = catOf(p.category), s = P.showOnMap() ? P.stampOf(p.id) : null;
-    const html = s ? '<div class="tdp-pin">' + P.stampSvg(s, { mini: true, size: 36 }) + '</div>' : '<div class="trl-pin" style="--c:' + c.col + '">' + pinSvg(p.category, 22) + '</div>';
+    const pin = '<div class="trl-pin' + (p.claimed ? ' trl-kept' : '') + '" style="--c:' + c.col + '">' + pinSvg(p.category, 22) + '</div>';
+    const html = s ? '<div class="tdp-pin">' + P.stampSvg(s, { mini: true, size: 36 }) + '</div>' : (p.claimed ? '<div class="trl-kept-wrap">' + pin + '</div>' : pin);
     const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: '', html, iconSize: [32, 40], iconAnchor: [16, 38] }), keyboard: false, title: p.name + ' · ' + c.label, zIndexOffset: -100 });
     m.on('click', () => card(p)); lyr.addLayer(m);
   }
 }
+function communityBlock(p) {
+  if (!(p.community || p.community_note || p.credit)) return '';
+  return '<div class="trl-comm"><p class="trl-comm-k">A community pick' + (p.credit ? ' · ' + esc(p.credit) : '') + '</p>'
+    + (p.community_note ? '<p class="trl-comm-note">“' + esc(p.community_note) + '”</p>' : '')
+    + '<p class="muted trl-comm-disc">A traveler’s note, not verified history.</p></div>';
+}
+function ownerBlock(own) {
+  if (!own) return '';
+  let h = '';
+  if (own.description) h += '<div class="trl-owner-words"><p class="trl-comm-k">The owner’s words</p><p class="trl-comm-note">' + esc(own.description) + '</p></div>';
+  const ev = Array.isArray(own.events) ? own.events.filter((e) => e && (e.title || e.when_text)) : [];
+  if (ev.length) h += '<h4>Upcoming</h4><ul class="trl-events">' + ev.map((e) => '<li><b>' + esc(e.title || 'Event') + '</b>' + (e.when_text ? ' · ' + esc(e.when_text) : '') + (e.note ? '<br><span class="muted">' + esc(e.note) + '</span>' : '') + '</li>').join('') + '</ul>';
+  const ph = Array.isArray(own.photos) ? own.photos.filter((e) => e && e.url && /^https:\/\//i.test(e.url)) : [];
+  if (ph.length) h += '<div class="trl-own-photos">' + ph.map((e) => '<figure><img src="' + esc(e.url) + '" alt="' + esc(e.caption || 'Owner photo') + '" loading="lazy">' + (e.caption ? '<figcaption class="muted">' + esc(e.caption) + '</figcaption>' : '') + '</figure>').join('') + '</div>';
+  return h;
+}
 function card(p) {
   const c = catOf(p.category);
+  const own = ownerOf(p.id);
+  const hoursSrc = (own && own.hours) ? Object.assign({}, p, { hours: own.hours, hours_text: own.hours_text != null ? own.hours_text : p.hours_text }) : p;
   api.openSheet('trail', 'Twisted Trails', '<div class="trl-type">' + pinSvg(p.category, 18) + '<span class="tag trl-tag" style="--c:' + c.col + '">' + esc(c.label) + '</span></div>'
     + '<div class="addr" style="margin-top:8px">' + esc(p.name) + '</div>'
     + (p.kind ? '<p class="muted" style="margin:2px 0">' + esc(p.kind) + '</p>' : '')
     + '<p class="muted" style="margin:2px 0">' + esc(p.address || [p.town, p.state].filter(Boolean).join(', ')) + '</p>'
-    + '<p>' + stateLine(p) + (p.seasonal ? ' <span class="trl-st unk">Seasonal</span>' : '') + '</p>'
-    + '<p class="trl-blurb">' + esc(p.blurb) + '</p>'
-    + '<details class="trl-hd"><summary>Hours</summary>' + hoursTable(p) + '</details>'
+    + '<p>' + stateLine(hoursSrc) + (p.seasonal ? ' <span class="trl-st unk">Seasonal</span>' : '') + '</p>'
+    + ownerBlock(own)
+    + (p.community || p.community_note ? communityBlock(p) : '<p class="trl-blurb">' + esc(p.blurb) + '</p>')
+    + '<details class="trl-hd"><summary>Hours</summary>' + hoursTable(hoursSrc) + (p.claimed ? '<p class="muted trl-chk">Hours kept by the owner, when they have written them.</p>' : '') + '</details>'
     + '<p class="muted trl-chk">Hours last checked ' + esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>'
     + '<div class="row"><a class="btn p g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon + '&travelmode=driving">Directions</a>'
     + (p.website ? '<a class="btn g" target="_blank" rel="noopener" href="' + esc(p.website) + '">Their site</a>' : '') + '</div>');
   passportBox(p, $('#sh-body'));
+  if (window.TDTrailOwner && window.TDTrailOwner.decorate) window.TDTrailOwner.decorate(p, $('#sh-body'));
 }
 
 /* ------------------------------------------------ nudges and stamps while driving */
@@ -222,9 +247,10 @@ async function load() {
     const acc = await sb.rpc('trails_access');
     if (acc.error) throw acc.error;
     if (acc.data !== true) { try { localStorage.removeItem(CACHE); } catch { /* */ } return false; }
-    const r = await sb.from('twisted_trails').select('id,name,category,kind,address,town,state,lat,lon,hours,hours_text,seasonal,website,blurb,last_checked,tz').limit(2000);
+    const r = await sb.from('twisted_trails').select('id,name,category,kind,address,town,state,lat,lon,hours,hours_text,seasonal,website,blurb,last_checked,tz,community,credit,community_note,claimed').limit(2000);
     if (r.error) throw r.error;
     places = r.data || [];
+    await loadOwner();
     if (uid) try { localStorage.setItem(CACHE, JSON.stringify({ u: uid, at: Date.now(), places })); } catch { /* */ }
     return places.length > 0;
   } catch {
@@ -232,10 +258,24 @@ async function load() {
     return false;
   }
 }
+let ownerMap = new Map();
+function ownerOf(id) { return ownerMap.get(id) || null; }
+async function loadOwner() {
+  ownerMap = new Map();
+  try {
+    const sb = await P.client(); if (!sb) return;
+    const r = await sb.from('trail_owner_public').select('trail_id,hours,hours_text,description,events,photos').limit(2000);
+    if (!r.error) for (const row of r.data || []) ownerMap.set(row.trail_id, row);
+  } catch { /* */ }
+}
+async function reload() {
+  await load().catch(() => false);
+  draw();
+}
 async function boot() {
   api = window.__tdLiveApi;
   if (!(await load().catch(() => false))) return;      // no access: nothing at all
-  window.TDTrails = { onFix, onStop() { last = null; }, card, get places() { return places; } };
+  window.TDTrails = { onFix, onStop() { last = null; }, card, reload, get places() { return places; } };
   css(); chip(); draw();
   window.addEventListener('td-passport', () => draw());
 }

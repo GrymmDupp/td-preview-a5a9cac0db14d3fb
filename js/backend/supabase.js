@@ -265,6 +265,25 @@ export class SupabaseBackend {
   async passportReady() { if (this._pp === undefined) { const r = await this.sb.from('app_settings').select('value').eq('key', 'passport_enabled').maybeSingle(); this._pp = !r.error && r.data?.value === 'true'; } return this._pp; }
   async listPlaceSuggestions() { return this.ok(await this.sb.from('place_suggestions').select('id,created_at,lat,lon,name,story,source_url,public_road,place_id,status,admin_note,reviewed_at').order('created_at', { ascending: false }).limit(300)) || []; }
   async reviewPlaceSuggestion(id, decision, note) { return this.ok(await this.sb.rpc('review_place_suggestion', { p_id: id, p_decision: decision, p_note: note || null })); }
+  async trailsStaff() { const r = await this.sb.rpc('trails_staff'); if (r.error) return false; return r.data === true; }
+  async staffTrailCounts() { return this.ok(await this.sb.rpc('staff_trail_submission_counts')) || {}; }
+  async listTrailSubmissions(status = 'pending') { return this.ok(await this.sb.rpc('staff_trail_submissions', { p_status: status })) || []; }
+  async listTrailClaims(status = 'pending') { return this.ok(await this.sb.rpc('staff_trail_claims', { p_status: status })) || []; }
+  async reviewTrailSubmission(id, action, fields = {}) {
+    return this.ok(await this.sb.rpc('staff_review_trail_submission', {
+      p_id: id, p_action: action,
+      p_name: fields.name ?? null, p_address: fields.address ?? null, p_town: fields.town ?? null, p_state: fields.state ?? null,
+      p_category: fields.category ?? null, p_note: fields.note ?? null, p_website: fields.website ?? null, p_group_name: fields.group_name ?? null,
+      p_lat: fields.lat != null && fields.lat !== '' ? Number(fields.lat) : null,
+      p_lon: fields.lon != null && fields.lon !== '' ? Number(fields.lon) : null,
+      p_reason: fields.reason ?? null,
+    }));
+  }
+  async reviewTrailClaim(id, action, fields = {}) {
+    return this.ok(await this.sb.rpc('staff_review_trail_claim', {
+      p_id: id, p_action: action, p_staff_email: fields.staff_email ?? null, p_reason: fields.reason ?? null,
+    }));
+  }
   async logEvent(event, ref) { const { error } = await this.sb.from('analytics_events').insert({ event, ref: ref || '' }); if (error) throw new Error(error.message); }
   async analyticsSummary(days) { return this.ok(await this.sb.rpc('analytics_summary', { p_days: days })) || []; }
   // ---- synced saves / reading log / finds (one JSON document per account, RLS owner-only)

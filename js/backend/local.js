@@ -232,6 +232,12 @@ export class LocalBackend {
   async setCorrectionStatus(id, status, note) { const r = (this.db.corrections || []).find((x) => x.id === id); if (r) { r.status = status; r.admin_note = note || null; this.save(); } }
   async analyticsSummary() { return []; }
   async listResearchRequests() { if (!this.isMod()) return null; return [...(this.db.research || [])].sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+  async trailsStaff() { return this.isMod(); }
+  async staffTrailCounts() { return { pending: 0, approved: 0, rejected: 0, claims_pending: 0, claims_verified: 0 }; }
+  async listTrailSubmissions() { return []; }
+  async listTrailClaims() { return []; }
+  async reviewTrailSubmission() { throw new Error('Trail review is not available in local preview.'); }
+  async reviewTrailClaim() { throw new Error('Trail claims are not available in local preview.'); }
   // Authorization pipeline + search-only places: server-backed only (Supabase). Local preview has none.
   async listResearchPlaces() { return []; }
   async authorizeResearch(id, note) { return this.setResearchStatus(id, 'authorized', note); }

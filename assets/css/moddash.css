@@ -62,3 +62,8 @@
 .mod-desk .mod-actions .check{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;padding:0}
 .mod-desk .mod-actions .check input{width:24px;height:24px;flex:0 0 24px;margin:0}
 .mod-desk .mod-actions .check span{flex:1}
+
+.mod-desk .trl-desk-form{display:flex;flex-direction:column;gap:8px}
+.mod-desk .trl-desk-form label{display:block;font-weight:650;font-size:.9rem}
+.mod-desk .trl-desk-form input,.mod-desk .trl-desk-form textarea,.mod-desk .trl-desk-form select{width:100%;margin-top:4px;min-height:44px;padding:8px 10px;font:inherit}
+.mod-desk .trl-desk-form .btn{width:100%}

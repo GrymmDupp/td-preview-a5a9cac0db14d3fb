@@ -386,6 +386,15 @@ document.addEventListener('submit', async (e) => {
       const autoSample = table === 'submissions' && decision === 'approved' && !!data().field_capture && data().field_priv !== '1';
       await ctx.be.moderate(table, id, decision, data().note || '', { is_sample: !!data().is_sample || autoSample });
       toast(decision === 'approved' ? (table === 'submissions' ? 'Approved. It’s now part of the file and, if this place had no photo, its card.' : 'Approved. It’s public now.') : 'Rejected.'); await refreshCtx(); route(); }
+    else if (ds.trailSub) { e.preventDefault(); const d = data(); const action = e.submitter?.value;
+      const r = await ctx.be.reviewTrailSubmission(ds.trailSub, action, d);
+      toast(action === 'approve' ? 'Approved. It’s live on Twisted Trails, credited as a community pick, and the traveler has their points.' : action === 'reject' ? 'Turned back. The traveler can see the reason.' : 'Edits saved.');
+      await refreshCtx(); route(); }
+    else if (ds.trailClaim) { e.preventDefault(); const d = data(); const action = e.submitter?.value;
+      const r = await ctx.be.reviewTrailClaim(ds.trailClaim, action, d);
+      const mail = r && r.email;
+      toast(action === 'verify_manual' ? 'Verified. They are the keeper of this place.' : action === 'reject' ? 'Claim turned back. The claimant can see the reason.' : action === 'send_code' ? (mail && mail.configured ? 'A one-time code is on its way to the confirmed address.' : 'No outbound email is configured yet. Use “Verify by hand,” or set up mail and try again.') : action === 'revoke' ? 'The claim was withdrawn.' : 'Contact address saved.');
+      await refreshCtx(); route(); }
     else if (ds.submit) {
       e.preventDefault(); if (!needMe()) return;
       const d = data(); const kind = ds.submit;

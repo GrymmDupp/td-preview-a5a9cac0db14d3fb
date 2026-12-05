@@ -2,7 +2,7 @@
  * Scope is the folder this file is served from ('./'), so it works on a GitHub Pages subpath.
  * Bump VERSION on every deploy (the preview deploy script stamps it automatically); the old
  * caches are deleted when the new worker activates. See _build/PWA_NOTES.md. */
-const VERSION = 'td-pwa-20261204-2158-live-search';
+const VERSION = 'td-pwa-20261204-2210-trail-submit';
 const SHELL = `${VERSION}-shell`;      // precached app shell
 const RUNTIME = `${VERSION}-runtime`;  // static assets + data seen while browsing
 const OFFLINE = 'offline.html';
@@ -26,14 +26,14 @@ const PRECACHE = [
   'js/app.js', 'js/config.js', 'js/feed.js', 'js/privacy.js', 'js/util.js', 'js/components.js', 'js/taxonomy.js', 'js/notify.js', 'js/install.js',
   'js/backend/adapter.js', 'js/backend/local.js', 'js/backend/supabase.js',
   'js/views/home.js', 'js/views/browse.js', 'js/views/listing.js', 'js/views/map.js', 'js/views/board.js', 'js/views/unlock.js',
-  'js/views/membership.js', 'js/views/account.js', 'js/views/contribute.js', 'js/views/moderation.js', 'js/views/pages.js',
+  'js/views/membership.js', 'js/views/account.js', 'js/views/contribute.js', 'js/views/moderation.js', 'js/views/trail-desk.js', 'js/views/pages.js',
   'js/views/packs.js', 'js/views/archive.js', 'js/views/heritage.js', 'js/views/research.js', 'js/views/dossier.js', 'js/dossiers.js', 'js/views/album.js', 'js/albums.js',
   'js/pricing.js', 'js/analytics.js', 'js/sync.js', 'js/views/patronage.js', 'js/views/legal.js', 'js/views/admin_panels.js', 'assets/css/launch.css',
   'data/listings.snapshot.json', 'data/packs.json', 'data/visited.json', 'assets/logo-shield.png',
   'jackson/', 'jackson/index.html',
   'live/', 'live/index.html', 'live/live.js', 'live/live.css', 'live/drive.js', 'live/drive.css', 'live/jackson_pins.json', 'live/layers/index.json', 'live/vendor/leaflet.js', 'live/vendor/leaflet.css',
   'js/passport.js', 'js/points.js', 'live/points-live.js', 'points/', 'points/index.html', 'points/page.js', 'points/points.css', 'js/unwritten.js', 'js/capture.js', 'js/field-covers.js', 'js/community-photos.js', 'js/prefs.js', 'assets/css/capture.css', 'assets/css/prefs.css', 'assets/css/moddash.css', 'assets/css/scroll-edit.css', 'js/places.js', 'js/views/scroll-edit.js', 'live/passport-live.js', 'live/trip-live.js', 'live/passport.css', 'live/capture-live.js', 'live/prefs-live.js', 'passport/', 'passport/index.html', 'passport/book.js', 'passport/passport.css',
-  'js/ancestors.js', 'js/ancestors-core.js', 'live/ancestors-live.js', 'live/trails-live.js', 'live/albums-live.js', 'ancestors/', 'ancestors/index.html', 'ancestors/ancestors.js', 'ancestors/ancestors.css',
+  'js/ancestors.js', 'js/ancestors-core.js', 'live/ancestors-live.js', 'live/trails-live.js', 'live/trail-submit-live.js', 'live/trail-owner-live.js', 'live/albums-live.js', 'ancestors/', 'ancestors/index.html', 'ancestors/ancestors.js', 'ancestors/ancestors.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon.ico',
   'assets/logo-shield-48.png', 'assets/logo-shield-96.png', 'assets/logo-shield-144.png',

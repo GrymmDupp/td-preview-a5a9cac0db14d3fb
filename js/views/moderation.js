@@ -4,6 +4,7 @@ import { isPrivateHome } from '../privacy.js';
 import { researchModSection } from './research.js';
 import { MASTER_SHEET_STAGING_URL } from '../config.js';
 import { analyticsPanel, correctionsPanel, suggestionsPanel, prefsDemandPanel } from './admin_panels.js';
+import { trailDeskPanel } from './trail-desk.js';
 
 // One queue for everything user-written: DATA (submissions) and SOCIAL (comments,
 // board posts and replies). Nothing is public until approved here.
@@ -28,7 +29,7 @@ function captureFacts(s) {
 // Tabs: Photos & notes | Field reports | Board | Comments | Places | Reports | Payments | Desk notes | Stats.
 const TABS = [
   ['photos', 'Photos & notes'], ['field', 'Field reports'], ['board', 'Board'], ['comments', 'Comments'],
-  ['places', 'Places'], ['reports', 'Reports'], ['payments', 'Payments'], ['notes', 'Desk notes'], ['stats', 'Stats'],
+  ['places', 'Places'], ['trails', 'Trails'], ['reports', 'Reports'], ['payments', 'Payments'], ['notes', 'Desk notes'], ['stats', 'Stats'],
 ];
 const CLEAR = {
   photos: ['Every photo and note has been read.', 'No new submissions are waiting at the door.'],
@@ -36,6 +37,7 @@ const CLEAR = {
   board: ['The board is settled.', 'No posts or replies are waiting for a keeper.'],
   comments: ['Nothing murmurs in the margins.', 'No listing comments are waiting.'],
   places: ['No new places whispered tonight.', 'Nothing suggested from the map or the property form.'],
+  trails: ['No shop is waiting at the door.', 'The lanterns are all spoken for, for now.'],
   reports: ['No one has raised a hand.', 'No open reports.'],
   payments: ['No payments to match.', 'Every request is settled.'],
   notes: ['The desk is tidy.', 'No corrections or research requests are open.'],
@@ -44,7 +46,7 @@ const isNewProp = (s) => s.kind === 'link' && !s.listing_id;
 const isField = (s) => !!(s.field_capture || s.payload?.capture);
 // Badge total = things that need a keeper's decision. Unconfirmed payments and desk notes
 // (corrections, research) have their own tab counts but stay out of the badge, so it can reach zero.
-export const modBadgeTotal = (c) => c ? ['photos', 'field', 'places', 'board', 'comments', 'reports'].reduce((a, k) => a + (Number(c[k]) || 0), 0) : 0;
+export const modBadgeTotal = (c) => c ? ['photos', 'field', 'places', 'trails', 'board', 'comments', 'reports'].reduce((a, k) => a + (Number(c[k]) || 0), 0) : 0;
 export const modTabCounts = (qd, c, extra = {}) => {
   const np = qd.submissions.filter((s) => !isField(s) && isNewProp(s)).length;
   return {
@@ -52,6 +54,7 @@ export const modTabCounts = (qd, c, extra = {}) => {
     field: qd.submissions.filter(isField).length,
     board: qd.board.length, comments: qd.comments.length, reports: qd.reports.length,
     places: c ? Number(c.places) || 0 : np,
+    trails: extra.trails ?? 0,
     payments: extra.payments ?? Number(c?.payments) ?? 0,
     notes: c ? (Number(c.corrections) || 0) + (Number(c.research) || 0) : 0,
   };
@@ -62,16 +65,22 @@ const allClear = (tab) => html`<div class="mod-clear"><span class="mod-clear-ic"
 export async function moderation(ctx, q) {
   const canMod = ctx.canMod || ['moderator', 'admin'].includes(ctx.me?.role);
   if (!ctx.me) return html`<div class="empty-state"><h1>The Keeper’s Desk</h1><p>Sign in with a moderator account.</p><button class="btn" data-signin>Sign in</button></div>`;
-  if (!canMod) return html`<div class="empty-state"><h1>The Keeper’s Desk</h1><p>This page is for moderators.</p>
+  const isTrailStaff = ctx.be.trailsStaff ? await ctx.be.trailsStaff().catch(() => false) : false;
+  if (!canMod && !isTrailStaff) return html`<div class="empty-state"><h1>The Keeper’s Desk</h1><p>This page is for moderators.</p>
     ${ctx.be.isPreview ? html`<p class="muted">Preview: you can act as a moderator to try the workflow.</p><button class="btn" data-preview-mod="1">Act as moderator (preview)</button>` : ''}</div>`;
   const isAdmin = ctx.me.role === 'admin';
-  const [qd, c] = await Promise.all([ctx.be.listQueue(), ctx.be.modCounts ? ctx.be.modCounts().catch(() => null) : null]);
+  const [qd, c, trailCounts] = await Promise.all([
+    canMod ? ctx.be.listQueue() : Promise.resolve({ submissions: [], board: [], comments: [], reports: [] }),
+    canMod && ctx.be.modCounts ? ctx.be.modCounts().catch(() => null) : null,
+    ctx.be.staffTrailCounts ? ctx.be.staffTrailCounts().catch(() => ({})) : {},
+  ]);
+  const trailN = (Number(trailCounts?.pending) || 0) + (Number(trailCounts?.claims_pending) || 0);
   // Payment Link mode: unlock requests waiting for a moderator to match the payment in Stripe.
-  const pays = ctx.be.paymentLinkCheckout && ctx.be.listUnlockRequests ? await ctx.be.listUnlockRequests('pending').catch((e) => { console.warn(e.message); return []; }) : null;
-  const counts = modTabCounts(qd, c, { payments: pays?.length });
+  const pays = canMod && ctx.be.paymentLinkCheckout && ctx.be.listUnlockRequests ? await ctx.be.listUnlockRequests('pending').catch((e) => { console.warn(e.message); return []; }) : null;
+  const counts = modTabCounts(qd, c, { payments: pays?.length, trails: trailN });
   const total = modBadgeTotal(counts);
   ctx.modCounts = { ...(c || {}), ...counts, total }; ctx.setModBadge?.(total);
-  const visible = TABS.filter(([k]) => k !== 'payments' || pays);
+  const visible = TABS.filter(([k]) => (k !== 'payments' || pays) && (canMod || k === 'trails'));
   const pick = q?.get('tab');
   let tab = visible.some(([k]) => k === pick) ? pick : (visible.find(([k]) => k !== 'stats' && counts[k] > 0)?.[0] || 'photos');
 
@@ -98,6 +107,13 @@ export async function moderation(ctx, q) {
     const sugg = await suggestionsPanel(ctx);
     const np = qd.submissions.filter((s) => !isField(s) && isNewProp(s));
     body = html`${np.length ? html`<h3 class="mod-sub">New-property suggestions <small>${np.length}</small></h3>${np.map(subCard)}` : ''}${sugg}${!np.length && String(sugg).includes('Nothing waiting right now') ? allClear('places') : ''}`;
+  }
+  else if (tab === 'trails') {
+    const [subs, claims] = await Promise.all([
+      ctx.be.listTrailSubmissions ? ctx.be.listTrailSubmissions('pending').catch(() => []) : [],
+      ctx.be.listTrailClaims ? ctx.be.listTrailClaims('pending').catch(() => []) : [],
+    ]);
+    body = trailDeskPanel({ submissions: subs || [], claims: claims || [], counts: trailCounts || {} });
   }
   else if (tab === 'reports') body = html`<p class="small muted">Reports of comments, posts and submissions.</p>${list(qd.reports, (r) => html`<div class="mod-item report"><div class="post-meta"><span class="kind warn">${r.reason}</span> on ${r.target_type.replace('_', ' ')} · ${ago(r.created_at)}</div>
     <p>${r.details || html`<span class="muted">No details</span>`}</p>${r.target ? html`<blockquote>${r.target.title || r.target.body || r.target.payload?.title || ''}</blockquote>` : html`<p class="muted small">Target: ${r.target_type} ${r.target_id}</p>`}
