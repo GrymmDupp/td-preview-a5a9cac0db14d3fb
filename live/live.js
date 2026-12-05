@@ -200,6 +200,7 @@ function feedToPins(data) {
     const st = l.status || 'Active';
     out.push({ id: l.id, cat, label: CATS[cat], name: l.name, addr: l.address || l.place || '', lat, lon, status: st, price: l.price || '',
       hook: l.summary || l.loreTeaser || '', src: [], app: true, approx: l.geo_precision && l.geo_precision !== 'address',
+      kind: l.kind || '', deedHome: l.kind === 'house' || l.privateHome === true || l.private_home === true,
       ...firstFeedPhoto(l), off: !(st === 'Active' || st === 'Pending') });
   }
   return out;
@@ -548,7 +549,7 @@ function lyrNearbyHtml() {
   if (!(S.show.hmark || S.show.cem)) return '';
   const o = origin(); const list = lyrAround(o[0], o[1], 3).filter((x) => x.p.r >= 1).slice(0, 15);
   if (!list.length) return '';
-  return '<h4 style="margin:14px 0 6px">Markers and cemeteries</h4>' + list.map((x) => '<div class="item"><div>' + lyrTag(x.p) + '</div><div class="t">' + esc(x.p.name) + '</div><div class="m"><span class="dist">' + esc(fmtDist(x.d)) + ' ' + compass(x.b) + '</span></div>'
+  return '<h4 style="margin:14px 0 6px">Markers and cemeteries</h4>' + list.map((x) => '<div class="item"><div>' + lyrTag(x.p) + ptsTag(x.p) + '</div><div class="t">' + esc(x.p.name) + '</div><div class="m"><span class="dist">' + esc(fmtDist(x.d)) + ' ' + compass(x.b) + '</span></div>'
     + '<div class="it-act"><a class="btn p sm g" target="_blank" rel="noopener" href="' + dirUrl(x.p) + '">Directions</a><button class="btn sm g" data-det="' + esc(x.p.id) + '">Details</button><button class="btn sm" data-see="' + esc(x.p.id) + '">Map</button></div></div>').join('');
 }
 lyrAttr();
@@ -871,7 +872,8 @@ paintSound();
 function openSheet(kind, title, html) { const s = $('#sheet'); s.hidden = false; if (showing) renderAlert(); s.dataset.kind = kind; $('#sh-title').textContent = title; $('#sh-body').innerHTML = html; $('#sh-body').scrollTop = 0; }
 function closeSheet() { $('#sheet').hidden = true; $('#sheet').dataset.kind = ''; if (pickMode) endPick(); if (showing) renderAlert(); else $('#stage').classList.remove('has-alert'); }
 $('#sh-close').onclick = closeSheet;
-function tagHtml(p) { return '<span class="tag ' + p.cat + '">' + esc(CATS[p.cat] || p.label || p.cat) + '</span>' + (inactive(p) ? ' <span class="tag off">Not currently listed</span>' : '') + (p.approx ? ' <span class="tag off">Area only</span>' : ''); }
+function tagHtml(p) { return '<span class="tag ' + p.cat + '">' + esc(CATS[p.cat] || p.label || p.cat) + '</span>' + (inactive(p) ? ' <span class="tag off">Not currently listed</span>' : '') + (p.approx ? ' <span class="tag off">Area only</span>' : '') + ptsTag(p); }
+function ptsTag(p) { try { const T = window.TDPoints; return (T && T.ptsTag) ? T.ptsTag(p) : ''; } catch (e) { return ''; } }
 function renderNearby() {
   const list = nearbyList().slice(0, 40);
   const o = me || origin();
@@ -1094,7 +1096,7 @@ function setShowChip(k, on) {
 }
 window.__tdLiveApi = { map, get pins() { return PINS; }, get lyr() { return LYR.items; }, get me() { return me; }, get meAcc() { return meAcc; }, get running() { return running; },
   get show() { return S.show; }, get staff() { return STAFF; }, setStaff, isPriv, inPrivArea, locLabel, radMi,
-  redraw() { drawPins(); lyrDraw(); }, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace,
+  redraw() { drawPins(); lyrDraw(); }, refreshNearby, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace,
   unfollow() { follow = false; if (running) { const r = document.getElementById('recenter'); if (r) r.hidden = false; } },
   // Plan a Trip (live/trip-live.js)
   LTYPE, lyrLoad, showLyr, start, esc, getJson, get items() { return LYR.items; }, get tripSize() { return tripSet.size; },

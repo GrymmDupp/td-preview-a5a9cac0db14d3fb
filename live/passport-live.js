@@ -22,19 +22,34 @@ const R = 6371000;
 function meters(a, b, c, d) { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
 
 /* ------------------------------------------------ what can be stamped */
+function deedInfo(id) {
+  try {
+    const tags = window.TDPoints && window.TDPoints.tags;
+    return tags && tags._deed ? tags._deed.get(id) : null;
+  } catch { return null; }
+}
 function metaFor(p) {
   if (!p) return null;
   if (p.lyr) return p.r >= 1 && String(p.name || '').trim() && !/^(unnamed |)cemetery$/i.test(String(p.name).trim()) ? P.metaFromLayer(p) : null;   // named markers / cemeteries only
   if (p.arch) return p.meta;
   if (p.cat === 'context' || !isFinite(p.lat)) return null;
   if (p.cat === 'unverified' && !(api && api.staff)) return null;
-  if (api.isPriv ? api.isPriv(p) : p.privateHome) {   // private home (js/privacy.js): the whole public area circle is the stamp zone
+  const deed = deedInfo(p.id);
+  const offMarket = !!(p.off || (deed && !deed.on_market));
+  const deedHome = !!(p.deedHome || p.privateHome || (deed && deed.private_home));
+  const circle = deed && deed.circle;
+  if ((api.isPriv ? api.isPriv(p) : p.privateHome) || (deedHome && (p.cat === 'deed' || p.cat === 'story'))) {
     const m = P.metaFromPin(p, catalog.get(p.id));
-    return Object.assign(m, { lat: p.lat, lon: p.lon, exact: true, area: api.radMi ? api.radMi(p) * 1609.344 : (Number(p.radiusM) || 201.17),
-      areaLabel: api.locLabel ? api.locLabel(p) : (p.area || ''), priv: true, firstOk: false, inArea: (la, lo) => (api.inPrivArea ? api.inPrivArea(la, lo, p) : false) });
+    const lat = circle ? circle.lat : p.lat, lon = circle ? circle.lon : p.lon;
+    const rad = circle ? circle.rad_m : (api.radMi ? api.radMi(p) * 1609.344 : (Number(p.radiusM) || 201.17));
+    return Object.assign(m, { lat, lon, exact: true, area: rad, circle: circle || { lat, lon, rad_m: rad },
+      areaLabel: api.locLabel ? api.locLabel(p) : (p.area || ''), priv: true, deedHome: true, firstOk: false, offMarket,
+      inArea: (la, lo) => meters(la, lo, lat, lon) <= rad });
   }
   if (p.approx) return null;
-  return P.metaFromPin(p, catalog.get(p.id));
+  const m = P.metaFromPin(p, catalog.get(p.id));
+  if (m && (m.layer === 'listing' || p.cat === 'deed' || p.cat === 'story')) m.offMarket = offMarket;
+  return m;
 }
 function targets() {
   const out = [];
@@ -45,11 +60,19 @@ function targets() {
 }
 
 /* ------------------------------------------------ pins (called by live.js) */
-const stampable = (p) => !!metaFor(p);
+const stampable = (p) => { const m = metaFor(p); return !!(m && !m.offMarket); };
+function displayStamp(s, p) {
+  if (!s) return s;
+  const m = p && metaFor(p);
+  if (P.isSoldDeedStamp(s) || (m && m.offMarket) || (p && p.off && (p.cat === 'deed' || p.cat === 'story')))
+    return Object.assign({}, s, { soldDeed: true, offMarket: true });
+  return s;
+}
 function pinHtml(p) {
   if (!P.showOnMap() || !stamped.has(p.id)) return null;
-  const s = P.stampOf(p.id); if (!s) return null;
-  return '<div class="tdp-pin' + (p.lyr ? ' sm' : '') + '" title="Stamped ' + esc(P.fmtDate(s.at)) + '">' + P.stampSvg(s, { mini: true, size: p.lyr ? 30 : 40 }) + '</div>';
+  const s = displayStamp(P.stampOf(p.id), p); if (!s) return null;
+  const label = P.isSoldDeedStamp(s) ? 'A Twisted Deed, since sold' : ('Stamped ' + P.fmtDate(s.at));
+  return '<div class="tdp-pin' + (p.lyr ? ' sm' : '') + '" title="' + esc(label) + '">' + P.stampSvg(s, { mini: true, size: p.lyr ? 30 : 40 }) + '</div>';
 }
 function pinClass(p) { return P.showOnMap() && stampable(p) && !stamped.has(p.id) ? ' unstamped' : ''; }
 
@@ -103,14 +126,17 @@ function details(p, el) {
   const m = metaFor(p); if (!m || !el) return;
   const s = P.stampOf(m.id);
   const box = document.createElement('div'); box.className = 'tdp-det';
-  const wax = s && s.tier === 'wax';
+  const sold = P.isSoldDeedStamp(s) || !!(s && m.offMarket);
+  if (s && sold) { s = Object.assign({}, s, { soldDeed: true, offMarket: true }); }
+  const wax = s && s.tier === 'wax' && !sold && !m.deedHome;
+  const homeNote = m.deedHome || m.priv;
   box.innerHTML = '<h4>Twisted Passport</h4>' + (s
-    ? '<div class="tdp-row">' + P.stampSvg(s, { size: 86 }) + '<div><b>' + (wax ? 'Wax seal' : 'Ink stamp') + ' · ' + esc(P.fmtDate(wax ? (s.sealedAt || s.at) : s.at)) + '</b>'
-      + (wax ? '<br><span class="tdp-rare">You stopped here' + (s.sealHow === 'photo' ? ' and took a photo from the road' : '') + '.</span>' : '<br><span class="note">Drive-by ink. Stay for about 3 minutes, or add a photo from the road, for a wax seal.</span>')
-      + ((s.rare || []).length ? '<br><span class="tdp-rare">Rare: ' + esc(s.rare.map((r) => P.RARE[r]).join(', ')) + '</span>' : '') + (s.first ? '<br><span class="tdp-rare">First to find</span>' : '') + '</div></div>'
-    : '<p class="note">Not stamped yet. ' + (m.area ? 'Drive through its area with <b>Start</b> on and it lands as ink in your passport.' : 'Pass within about 300 ft (farther at driving speed) with <b>Start</b> on and the live map on screen, and it lands as ink in your passport.') + ' Stay about 3 minutes at walking speed, or add a photo from the public road, and the stamp becomes a wax seal. ' + (m.priv ? 'This is a private home: stamp it from the road, and please don’t leave the road or approach the house.' : 'Stamp it from the road or the public grounds.') + '</p>')
+    ? '<div class="tdp-row">' + P.stampSvg(s, { size: 86 }) + '<div><b>' + (sold ? 'A Twisted Deed, since sold' : (wax ? 'Wax seal' : (homeNote ? 'Neighborhood stamp' : 'Ink stamp'))) + ' · ' + esc(P.fmtDate(s.at)) + '</b>'
+      + (sold ? '<br><span class="note">This deed is no longer for sale. The stamp stays in your book as the town and a date.</span>' : wax ? '<br><span class="tdp-rare">You stopped here' + (s.sealHow === 'photo' ? ' and took a photo from the road' : '') + '.</span>' : homeNote ? '<br><span class="note">A neighborhood stamp, from passing through the public area circle. Private homes have no wax seal, first-to-find or dwell reward.</span>' : '<br><span class="note">Drive-by ink. Stay for about 3 minutes, or add a photo from the road, for a wax seal.</span>')
+      + ((!sold && (s.rare || []).length) ? '<br><span class="tdp-rare">Rare: ' + esc(s.rare.map((r) => P.RARE[r]).join(', ')) + '</span>' : '') + ((!sold && s.first) ? '<br><span class="tdp-rare">First to find</span>' : '') + '</div></div>'
+    : '<p class="note">' + (m.offMarket ? 'This Twisted Deed is no longer for sale, so it cannot be stamped.' : (homeNote ? 'Drive through its neighborhood circle with <b>Start</b> on and a neighborhood stamp lands in your passport. Private homes have no wax seal or first-to-find.' : 'Not stamped yet. ' + (m.area ? 'Drive through its area with <b>Start</b> on and it lands as ink in your passport.' : 'Pass within about 300 ft (farther at driving speed) with <b>Start</b> on and the live map on screen, and it lands as ink in your passport.') + ' Stay about 3 minutes at walking speed, or add a photo from the public road, and the stamp becomes a wax seal. Stamp it from the road or the public grounds.')) + '</p>')
     + '<p class="tdp-cnt" hidden></p>'
-    + (m.firstOk && P.remote.ready && !s ? '<p class="note tdp-first">The first traveler to stamp this public place gets a rare “first to find” seal.</p>' : '')
+    + (m.firstOk && !homeNote && !m.offMarket && P.remote.ready && !s ? '<p class="note tdp-first">The first traveler to stamp this public place gets a rare “first to find” seal.</p>' : '')
     + '<div class="row"><a class="btn sm g" href="../passport/">Open my passport</a></div>';
   el.appendChild(box);
   P.counts([m.id]).then((c) => { const n = c.get(m.id); const q = box.querySelector('.tdp-cnt'); if (n && q) { q.textContent = P.countLine(n); q.hidden = false; } }).catch(() => {});
@@ -130,6 +156,7 @@ function tickDwell(here, now, speed, acc) {
   const hereIds = new Set();
   for (const m of targets()) {
     const s = P.stampOf(m.id);
+    if (m.deedHome || m.offMarket) { dwell.delete(m.id); continue; }
     if (s && s.tier === 'wax') { dwell.delete(m.id); continue; }
     const inside = walking && inSealZone(m, here[0], here[1]);
     if (!inside) { dwell.delete(m.id); continue; }
@@ -197,7 +224,7 @@ function onFix(pos) {
   const lim = radiusFor(Math.max(v || 0, avg));
   const pad = meters(from[0], from[1], here[0], here[1]);
   for (const m of targets()) {
-    if (stamped.has(m.id)) continue;
+    if (stamped.has(m.id) || m.offMarket) continue;
     const reach = (m.area || (lim + (m.rad || 0))) + pad;
     if (Math.abs(m.lat - here[0]) > 0.001 + reach / 111000 || Math.abs(m.lon - here[1]) > 0.0014 + reach / 80000) continue;
     const cl = closest(from, here, [m.lat, m.lon]);
@@ -212,6 +239,7 @@ function onFix(pos) {
   tickDwell(here, now, v != null ? v : avg, acc);
 }
 function stamp(m, at) {
+  if (m.offMarket) return;
   const s = P.addStamp(m, at); if (!s) return;
   refreshSet(); redraw();
   if (!s.town && (m.layer === 'marker' || m.layer === 'cemetery')) townFor(m.lat, m.lon).then((t) => { if (t) { P.patchStamp(s.id, t); } });

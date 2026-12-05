@@ -7,7 +7,7 @@ import * as T from '../js/points.js';
 (() => { if (!document.querySelector('link[href="../points/points.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../points/points.css'; document.head.appendChild(l); } })();
 const $ = (s) => document.querySelector(s), esc = T.esc;
 const MAX_ACC = 100, PING_EVERY = 4000, REACH = 150 + 25;     // ask only when within the server's check-in distance (+ a little for GPS noise)
-const OK_LAYERS = new Set(['archive', 'marker', 'cemetery', 'trail']);
+const OK_LAYERS = new Set(['archive', 'marker', 'cemetery', 'trail', 'listing']);
 let api = null, state = 'init', mine = null, busy = 0, rules = null;
 const last = new Map(), skip = new Set();      // place id -> last ping time; places the server said are not eligible or already done
 let pending = [];                               // awards earned while Driving mode is on, shown when you slow down
@@ -19,7 +19,14 @@ function candidates(here) {
   const out = [], seen = new Set();
   const consider = (m) => {
     if (!m || !m.id || seen.has(m.id) || skip.has(m.id)) return;
-    if (m.priv || m.area || m.exact === false || !OK_LAYERS.has(m.layer)) return;     // never a private home or an area-only record
+    if (!OK_LAYERS.has(m.layer)) return;
+    if (m.offMarket || m.off) return;     // off-market deeds are not eligible
+    if (m.deedHome || (m.layer === 'listing' && m.priv && m.circle)) {
+      const c = m.circle || { lat: m.lat, lon: m.lon, rad_m: m.area || 201.17 };
+      if (!isFinite(c.lat) || !isFinite(c.lon) || meters(here[0], here[1], c.lat, c.lon) > (c.rad_m || 201.17) + 25) return;
+      seen.add(m.id); out.push(m); return;
+    }
+    if (m.priv || m.area || m.exact === false) return;     // never a private home or an area-only record for regular check-ins
     if (!isFinite(m.lat) || !isFinite(m.lon) || meters(here[0], here[1], m.lat, m.lon) > REACH + (m.rad || 0)) return;
     seen.add(m.id); out.push(m);
   };
@@ -87,11 +94,17 @@ function chip() {
 }
 async function boot() {
   api = window.__tdLiveApi;
-  window.TDPoints = { onFix, onStop() { last.clear(); if (pending.length && !driveMode()) toast('You earned ' + pending.reduce((n, x) => n + x.awards.reduce((a, b) => a + b.points, 0), 0) + ' points on that drive. Tap Points to see them.'); }, sheet, get state() { return state; } };
+  let tags = null;
+  const ptsTag = (p) => T.ptsTagHtml(p, tags);
+  window.TDPoints = { onFix, onStop() { last.clear(); if (pending.length && !driveMode()) toast('You earned ' + pending.reduce((n, x) => n + x.awards.reduce((a, b) => a + b.points, 0), 0) + ' points on that drive. Tap Points to see them.'); }, sheet, ptsTag, get tags() { return tags; }, get state() { return state; } };
   chip();
   state = await T.ready();
   if (state === 'on') { rules = await T.rules(); if (rules && rules.enabled === false) state = 'off'; }
   if (state === 'on') await refresh();
+  try {
+    tags = await T.nearbyTags();
+    if (api && api.refreshNearby) api.refreshNearby();
+  } catch { /* tags optional */ }
   window.__tdPointsDebug = { get state() { return { state, mine, pending: pending.length, skip: skip.size }; } };
 }
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });

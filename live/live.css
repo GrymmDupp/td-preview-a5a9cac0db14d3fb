@@ -192,3 +192,7 @@ textarea{width:100%;min-height:76px;background:#100c0c;color:var(--bone);border:
 .trip .tp-pills button.on{border-color:var(--gold);color:var(--bone);background:#2d2d2d}
 .trip .tp-n{font-weight:800;color:var(--gold2);font-size:.8rem;margin-right:4px}
 .trip .item{cursor:pointer}.trip .tp-note{background:#2a1d10;border-left:4px solid var(--gold);border-radius:8px;padding:8px 10px;font-size:.88rem}
+
+/* Gold points tag on What's Nearby (t446u). Compact; values come from point_values. */
+.pts-tag{display:inline-block;margin:2px 0 0 6px;padding:1px 7px;border:1px solid var(--gold);border-radius:8px;color:var(--gold2);background:#1c1410;font:700 .7rem/1.45 var(--sans);letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
+.item .pts-tag{margin-left:0;margin-top:4px}

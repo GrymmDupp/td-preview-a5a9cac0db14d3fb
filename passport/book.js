@@ -8,14 +8,15 @@ import * as A from '../js/ancestors.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = P.esc;
-let catalog = new Map(), tab = 'all', sets = [];
+let catalog = new Map(), tab = 'all', sets = [], deedTags = null;
 const GHOSTS = 12;
 
 function toast(t, ms) { const el = $('#pp-toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, ms || 3500); }
-const list = () => P.enrich(P.stamps(), catalog).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+const list = () => P.markSoldDeeds(P.enrich(P.stamps(), catalog), deedTags && deedTags._deed).sort((a, b) => String(b.at).localeCompare(String(a.at)));
 const place = (s) => P.placeLine(s);
 const cutText = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n - 20).replace(/\s+\S*$/, '') + '…' : s; };
-const fig = (s) => '<figure class="pp-tap" data-open="' + esc(s.id) + '" tabindex="0" role="button" aria-label="Open the card for ' + esc(P.noAddr(s.name) || 'this stamp') + '">' + P.stampSvg(s, { size: 124 }) + '<figcaption>' + esc(s.layer === 'scout' ? 'Scout: ' + s.name : P.noAddr(s.name)) + '<small>' + esc([place(s), P.fmtDate(s.at)].filter(Boolean).join(' · ')) + '</small>'
+const deedCaption = (s) => P.isSoldDeedStamp(s) ? ([s.town, s.state].filter(Boolean).join(', ') || 'A town') : (s.layer === 'scout' ? 'Scout: ' + s.name : P.noAddr(s.name));
+const fig = (s) => '<figure class="pp-tap" data-open="' + esc(s.id) + '" tabindex="0" role="button" aria-label="Open the card for ' + esc(deedCaption(s) || 'this stamp') + '">' + P.stampSvg(s, { size: 124 }) + '<figcaption>' + esc(deedCaption(s)) + (P.isSoldDeedStamp(s) ? '<small>a Twisted Deed, since sold</small>' : '') + '<small>' + esc([P.isSoldDeedStamp(s) ? '' : place(s), P.fmtDate(s.at)].filter(Boolean).join(' · ')) + '</small>'
   + (s.tier === 'wax' ? '<small class="pp-wax">Wax seal</small>' : '') + ((s.rare || []).length ? '<small>Rare: ' + esc(s.rare.map((r) => P.RARE[r]).join(', ')) + '</small>' : '') + (s.first ? '<small><b>First to find</b></small>' : '') + '</figcaption></figure>';
 const ghost = (m) => '<figure class="ghost">' + P.stampSvg(m, { size: 124, ghost: true }) + '<figcaption>' + esc(P.noAddr(m.name)) + '<small>' + esc(place(m) || 'Not stamped yet') + '</small></figcaption></figure>';
 
@@ -126,37 +127,39 @@ fetch('../data/dossiers.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json(
 
 function openCard(id) {
   const s = list().find((x) => x.id === id); if (!s) return;
-  const r = P.RAW.get(id) || null, priv = !!(s.priv || r?.privateHome || r?.townOnly);
-  const name = s.layer === 'scout' ? s.name : priv ? (s.area || P.placeLine(s) || 'A private home') : P.noAddr(s.name);
+  const sold = P.isSoldDeedStamp(s);
+  const r = sold ? null : (P.RAW.get(id) || null), priv = !sold && !!(s.priv || r?.privateHome || r?.townOnly);
+  const name = sold ? 'A Twisted Deed, since sold' : s.layer === 'scout' ? s.name : priv ? (s.area || P.placeLine(s) || 'A private home') : P.noAddr(s.name);
   const story = priv || !r ? '' : String(r.preview?.summary || r.preview?.teaser || r.hook || r._pinInfo?.hook || '').trim();
-  const inApp = r && !r._pin && s.layer !== 'scout';      // a feed or Archive record with its own page in the app
+  const inApp = !sold && r && !r._pin && s.layer !== 'scout';      // a feed or Archive record with its own page in the app
   const meta = [P.placeLine(s) === name ? '' : P.placeLine(s), s.county && !(P.placeLine(s) || '').includes(s.county) ? s.county : ''].filter(Boolean).join(' · ');
   const rare = (s.rare || []).map((x) => P.RARE[x]).filter(Boolean);
   let h = '<div class="pp-card-stamp">' + P.stampSvg(s, { size: 180 }) + '</div>'
-    + '<span class="pp-kind">' + esc(LAYER_NAME[s.layer] || 'Twisted place') + (priv ? ' · private home' : '') + '</span>'
+    + '<span class="pp-kind">' + esc(sold ? 'Twisted Deed' : (LAYER_NAME[s.layer] || 'Twisted place')) + (priv ? ' · private home' : '') + '</span>'
     + '<h2 id="pp-card-h">' + esc(name) + '</h2>' + (meta && meta !== name ? '<p class="pp-card-where">' + esc(meta) + '</p>' : '')
     + '<p class="pp-card-when">' + (s.tier === 'wax' ? 'Wax seal' : 'Ink stamp') + ' · ' + esc(P.fmtDate(s.tier === 'wax' ? (s.sealedAt || s.at) : s.at)) + (rare.length ? ' · <b>Rare: ' + esc(rare.join(', ')) + '</b>' : '') + (s.first ? ' · <b>First to find</b>' : '') + '</p>';
-  if (s.tier === 'wax' && s.sealPhoto) h += '<figure class="pp-seal-photo"><img src="' + esc(s.sealPhoto) + '" alt="Your photo from the public road"><figcaption>Your photo from the public road</figcaption></figure>';
-  if (s.layer === 'scout') h += '<p>Your tip about this place was approved after a check against public records. Thank you for scouting.</p>';
+  if (!sold && s.tier === 'wax' && s.sealPhoto) h += '<figure class="pp-seal-photo"><img src="' + esc(s.sealPhoto) + '" alt="Your photo from the public road"><figcaption>Your photo from the public road</figcaption></figure>';
+  if (sold) h += '<p>This Twisted Deed is no longer for sale. The stamp stays in your book as a town and a date, with no name, story, photo, address or link.</p>';
+  else if (s.layer === 'scout') h += '<p>Your tip about this place was approved after a check against public records. Thank you for scouting.</p>';
   else if (unwritten(r)) h += '<p><b>We haven’t found this place’s story yet.</b></p><p><a class="btn" href="../live/#suggest=' + encodeURIComponent(id) + '">Know this place? Tell us</a></p>';
   else if (story) h += '<p class="pp-card-story">' + esc(cutText(story, 420)) + '</p>';
-  if (s.tier === 'wax' && !priv) {
+  if (!sold && s.tier === 'wax' && !priv) {
     const teaser = String(r?.preview?.teaser || '').trim();
     const loreLine = String(Array.isArray(r?.lore) ? (r.lore[0]?.text || r.lore[0] || '') : '').trim();
     const lore = (teaser && teaser !== story) ? teaser : (loreLine && loreLine !== story ? loreLine : '');
     if (lore) h += '<p class="pp-card-lore"><span class="pp-kind">Lore, unlocked with your wax seal</span> ' + esc(cutText(lore, 360)) + '</p>';
     else h += '<p class="pp-card-lore muted small">Your wax seal is in the book. Lore for this place will show here when we have a line to share.</p>';
-  } else if (s.tier !== 'wax' && s.layer !== 'scout') {
+  } else if (!sold && s.tier !== 'wax' && s.layer !== 'scout' && !priv) {
     h += '<p class="muted small">Ink from a drive-by. Stay about 3 minutes, or add a photo from the public road, to earn a wax seal and unlock a lore line on this page.</p>';
   }
     if (priv) h += '<p class="pp-warn">This is a private home with people living in it. Only its area is shown. Stay on the public road: don’t stop, park, knock or go onto the property.</p>';
   h += '<p class="pp-card-count muted small" id="pp-card-count"></p><p class="row">'
-    + (inApp ? '<a class="btn p" href="../#/l/' + encodeURIComponent(id) + '">' + (s.layer === 'archive' ? 'Read its story' : 'Open its page') + '</a>' : '') + (hasDossier(id) && !priv ? '<a class="btn p" href="../#/dossier/' + encodeURIComponent(id) + '">Research dossier</a>' : '')
-    + (!priv && isFinite(s.lat) && isFinite(s.lon) ? '<a class="btn" href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon + '#map=17/' + s.lat + '/' + s.lon + '" target="_blank" rel="noopener">Where it is ↗</a>' : '')
+    + (inApp ? '<a class="btn p" href="../#/l/' + encodeURIComponent(id) + '">' + (s.layer === 'archive' ? 'Read its story' : 'Open its page') + '</a>' : '') + (hasDossier(id) && !priv && !sold ? '<a class="btn p" href="../#/dossier/' + encodeURIComponent(id) + '">Research dossier</a>' : '')
+    + (!sold && !priv && isFinite(s.lat) && isFinite(s.lon) ? '<a class="btn" href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon + '#map=17/' + s.lat + '/' + s.lon + '" target="_blank" rel="noopener">Where it is ↗</a>' : '')
     + '<a class="btn" href="../live/">Live map</a><button class="btn ghost" id="pp-card-x">Close</button></p>';
   const d = $('#pp-card'); $('#pp-card-in').innerHTML = h; $('#pp-card-x').onclick = () => d.close();
   if (!d.open) d.showModal();
-  if (s.layer !== 'scout') P.counts([id]).then((m) => { const n = m && (m.get ? m.get(id) : m[id]); const el = $('#pp-card-count'); if (el && n > 0) el.textContent = P.countLine(n); }).catch(() => {});
+  if (!sold && s.layer !== 'scout') P.counts([id]).then((m) => { const n = m && (m.get ? m.get(id) : m[id]); const el = $('#pp-card-count'); if (el && n > 0) el.textContent = P.countLine(n); }).catch(() => {});
 }
 $('#pp-card').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
@@ -218,6 +221,7 @@ async function boot() {
   A.init().then(() => render()).catch(() => {});
   window.addEventListener('td-family-stamp', () => render());
   if (P.remote.status === 'on') { await P.sync().catch(() => null); render(); }
+  try { deedTags = await T.nearbyTags(); render(); } catch { /* tags optional */ }
   document.documentElement.dataset.ready = '1';
 }
 // Debug line: which app version this phone is running (the service worker's cache name) and the newest one online.

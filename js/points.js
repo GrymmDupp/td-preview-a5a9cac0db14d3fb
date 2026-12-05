@@ -6,7 +6,7 @@ import * as P from './passport.js';
 export const esc = P.esc;
 const RULES_KEY = 'td-points-rules';
 
-export const KIND = { checkin: 'Checked in', seal: 'Wax seal', first: 'First to find', bounty: 'Bounty', trail: 'Trail finished', streak: 'Streak', redeem: 'Spent', adjust: 'Adjustment' };
+export const KIND = { checkin: 'Checked in', seal: 'Wax seal', first: 'First to find', bounty: 'Bounty', trail: 'Trail finished', neighborhood: 'Neighborhood stamp', streak: 'Streak', redeem: 'Spent', adjust: 'Adjustment' };
 export const NEED = 'Sign in (Account) to earn points and a rank. Your stamps stay yours either way.';
 
 let rulesP = null, rulesAt = 0;
@@ -26,6 +26,57 @@ export async function rules() {
   })();
   return rulesP;
 }
+
+let tagsP = null, tagsAt = 0;
+function indexTags(raw) {
+  const t = raw && typeof raw === 'object' ? raw : { values: {}, firsted: [], no_seal: [], bounties: [], deeds: [] };
+  t.values = t.values || {};
+  t._firsted = new Set(t.firsted || []);
+  t._noSeal = new Set(t.no_seal || []);
+  t._bounty = new Map((t.bounties || []).map((b) => [b.id, b]));
+  t._deed = new Map((t.deeds || []).map((d) => [d.id, d]));
+  return t;
+}
+export async function nearbyTags() {
+  if (tagsP && Date.now() - tagsAt < 60000) return tagsP;
+  tagsAt = Date.now();
+  tagsP = (async () => {
+    const r = await rpc('points_nearby_tags');
+    const fallback = { values: { checkin: 10, seal: 25, first: 50, featured: 15, deed_neighborhood: 5 }, firsted: [], no_seal: [], bounties: [], deeds: [] };
+    return indexTags(r.error || !r.data ? fallback : r.data);
+  })();
+  return tagsP;
+}
+// Compact gold tag for What's Nearby. Off-market deeds: nothing. Private-home deeds: neighborhood value only.
+export function ptsTagHtml(p, tags) {
+  if (!p || !tags) return '';
+  const deed = tags._deed && tags._deed.get(p.id);
+  const isDeed = p.cat === 'deed' || p.cat === 'story' || (deed && (p.cat || p.layer === 'listing'));
+  if (deed && !deed.on_market) return '';
+  if (isDeed && p.off) return '';
+  const home = !!(p.privateHome || p.deedHome || (deed && deed.private_home));
+  const v = tags.values || {};
+  const parts = [];
+  if (isDeed && home) {
+    parts.push((v.deed_neighborhood || 5) + ' pts');
+  } else if (p.lyr || p.cat === 'archive' || p.cat === 'deed' || p.cat === 'story' || (p.layer && ['archive', 'marker', 'cemetery', 'trail', 'listing'].includes(p.layer))) {
+    const noSeal = !!(tags._noSeal && tags._noSeal.has(p.id)) || (isDeed && !home);
+    parts.push((v.checkin || 10) + ' pts');
+    if (!noSeal) parts.push('+' + (v.seal || 25) + ' seal');
+    const canFirst = !home && !noSeal;
+    if (canFirst && tags._firsted && !tags._firsted.has(p.id)) parts.push('first to find');
+    const b = tags._bounty && tags._bounty.get(p.id);
+    if (b && b.points) parts.push('+' + b.points);
+  } else {
+    return '';
+  }
+  return parts.length ? '<span class="pts-tag">' + esc(parts.join(' · ')) + '</span>' : '';
+}
+export function isSoldDeed(id, tags) {
+  const d = tags && tags._deed && tags._deed.get(id);
+  return !!(d && !d.on_market);
+}
+
 export async function me() { if ((await ready()) !== 'on') return null; const r = await rpc('points_me'); return r.error ? null : r.data; }
 export async function ping(id, lat, lon, acc, speed) {
   const r = await rpc('points_ping', { p_place_id: id, p_lat: lat, p_lon: lon, p_acc: acc, p_speed: speed == null || !isFinite(speed) ? null : speed });
