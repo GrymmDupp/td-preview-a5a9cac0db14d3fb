@@ -220,19 +220,21 @@ if (canTalk) { try { speechSynthesis.addEventListener('voiceschanged', pickVoice
 function speak(text, opt) {
   opt = opt || {};
   text = String(text || '').trim(); if (!text) return;
-  const it = { text, prio: opt.prio == null ? 1 : opt.prio, listen: !!opt.listen, kind: opt.kind || 'reply', id: opt.id || null };
+  const it = { text, prio: opt.prio == null ? 1 : opt.prio, listen: !!opt.listen, kind: opt.kind || 'reply', id: opt.id || null,
+    tale: !!opt.tale, voice: opt.voice || null, rate: opt.rate || 1, pitch: opt.pitch || 1, play: opt.play || null, onstart: opt.onstart || null, onend: opt.onend || null, expires: opt.expires || 0 };   // Twisted Tales (tale/voice/play/onstart/onend)
   if (it.kind === 'reply') lastSaid = text; else if (it.kind === 'alert') lastSaid = text;
   // a listing alert or a reply cuts a marker alert short rather than waiting behind it
-  if (cur && cur.prio === 2 && it.prio < 2) { cur.listen = false; cut(); }
+  if (cur && cur.prio >= 2 && it.prio < 2) { cur.listen = false; cut(); }
   if (it.prio === 2) { for (let i = Q.length - 1; i >= 0; i--) if (Q[i].prio === 2) Q.splice(i, 1); }   // only the newest marker waits
   const i = Q.findIndex((q) => q.prio > it.prio);
   if (i < 0) Q.push(it); else Q.splice(i, 0, it);
   pump();
 }
-function cut() { try { if (canTalk) speechSynthesis.cancel(); } catch (e) { /* ignore */ } finish(cur); }
+function cut() { try { if (cur && cur.cancel) cur.cancel(); if (canTalk) speechSynthesis.cancel(); } catch (e) { /* ignore */ } finish(cur); }
 function finish(it) {
   if (!it || cur !== it) return;
   clearTimeout(watchdog); cur = null;
+  try { if (it.onend) it.onend(); if (window.__tdTalk) window.__tdTalk.end(it); } catch (e) { /* ignore */ }
   if (it.listen && !Q.length && active && D.follow) setTimeout(() => { if (!cur && !Q.length) listen(6000, 'follow'); }, 250);
   else if (!Q.length) idle();
   setTimeout(pump, 120);
@@ -240,18 +242,21 @@ function finish(it) {
 function pump() {
   if (cur || !Q.length || !active) return;
   const it = Q.shift();
-  if (it.kind === 'alert' && muted()) { pump(); return; }
+  if ((it.kind === 'alert' || it.tale) && muted()) { try { if (it.onend) it.onend(); } catch (e) { /* ignore */ } pump(); return; }
+  if (it.expires && Date.now() > it.expires) { try { if (it.onend) it.onend(); } catch (e) { /* ignore */ } pump(); return; }
   cur = it; stopRec(true);
+  try { if (it.onstart) it.onstart(); if (window.__tdTalk) window.__tdTalk.start(it); } catch (e) { /* ignore */ }
   said.push({ t: Date.now(), text: it.text, prio: it.prio, kind: it.kind });
   if (said.length > 60) said.shift();
   paintState('speaking', it.text);
+  if (it.play) { try { it.cancel = it.play(() => finish(it)) || null; } catch (e) { finish(it); return; } watchdog = setTimeout(() => finish(it), 120000); return; }   // prerecorded audio
   if (!canTalk) { watchdog = setTimeout(() => finish(it), 1800 + it.text.length * 45); return; }
   try {
     pickVoice();
-    const u = new SpeechSynthesisUtterance(it.text); u.lang = 'en-US'; u.rate = D.rate; u.pitch = 1; u.volume = 1; if (voice) u.voice = voice;
+    const u = new SpeechSynthesisUtterance(it.text); u.lang = 'en-US'; u.rate = D.rate * it.rate; u.pitch = it.pitch; u.volume = 1; if (it.voice) u.voice = it.voice; else if (voice) u.voice = voice;
     u.onend = () => finish(it); u.onerror = () => finish(it);
     speechSynthesis.speak(u);
-    watchdog = setTimeout(() => finish(it), 3000 + it.text.length * 110 / D.rate);   // some browsers never fire onend
+    watchdog = setTimeout(() => finish(it), 3000 + it.text.length * 110 / (D.rate * it.rate));   // some browsers never fire onend
   } catch (e) { finish(it); }
 }
 function hush() { Q.length = 0; if (cur) { cur.listen = false; cut(); } }
@@ -673,7 +678,7 @@ function exit() {
 }
 
 build();
-window.TDDrive = { on: () => active, alert, enter: () => enter(true), exit };
+window.TDDrive = { on: () => active, alert, enter: () => enter(true), exit, speak, get speaking() { return cur; }, cutSpeech() { if (cur) { cur.listen = false; cut(); } }, dropQueued(fn) { for (let i = Q.length - 1; i >= 0; i--) if (fn(Q[i])) Q.splice(i, 1); }, get busy() { return !!cur || Q.length > 0; } };
 window.__tdDriveDebug = {
   match, norm, clean, spokenName, areaOf, handle: (t) => handle([t]), said, get queue() { return Q.map((q) => ({ text: q.text, prio: q.prio })); },
   get speaking() { return cur && cur.text; }, get listening() { return recMode; }, get muted() { return muted(); }, support: () => ({ sr: !!SR, canHear: canHear(), canTalk, iosPwa, micBlocked, text: supportText() }),

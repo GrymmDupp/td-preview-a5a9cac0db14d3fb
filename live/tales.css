@@ -1,0 +1,12 @@
+/* Twisted Tales radio (Drive view) */
+.tt-bar{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+.tt-row{display:flex;gap:8px}
+.tt-b{flex:1;min-height:48px;border-radius:12px;border:2px solid #6b5a1a;background:#14110a;color:#ffd23f;font:800 .95rem system-ui,-apple-system,sans-serif;padding:0 8px}
+.tt-b[aria-pressed="true"]{background:#2a2208;border-color:#ffd23f}
+.tt-b:disabled{opacity:.45}
+.tt-now{min-height:1.3em;color:#cfc7a8;font:600 .9rem system-ui,sans-serif;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-st{display:block;width:100%;text-align:left;min-height:56px;margin:0 0 8px;padding:8px 12px;border-radius:12px;border:2px solid #555;background:#222;color:#fff;font:600 1rem system-ui,sans-serif}
+.tt-st b{display:block;font-weight:900}.tt-st em{font-style:normal;font-size:.75rem;color:#141000;background:#ffd23f;border-radius:6px;padding:1px 6px;margin-left:6px}
+.tt-st small{display:block;color:#aaa;font-weight:500;margin-top:2px}
+.tt-st.on{border-color:#ffd23f}.tt-st:disabled{opacity:.5}
+@media (max-height:700px){.tt-b{min-height:40px}}
