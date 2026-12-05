@@ -312,7 +312,7 @@ export async function dossier(ctx, q, id) {
   return html`<nav class="crumbs"><a href="#/archive">The Archive</a> › ${l ? html`<a href="#/l/${encodeURIComponent(id)}">${l.name}</a> › ` : ''}Dossier</nav>
   <article class="dossier">
     <header class="dz-head"><p class="dz-kicker">Twisted Deeds research dossier</p><h1>${e.name}</h1><p class="muted">${e.place}</p></header>
-    ${e.hero ? fig({ ...e.hero, origin: 'Wikimedia Commons' }, 'dz-hero') : ''}
+    ${e.hero ? fig({ ...e.hero, origin: e.hero.origin || (/wikimedia\.org/i.test(e.hero.source_url || '') ? 'Wikimedia Commons' : '') }, 'dz-hero') : ''}
     ${alb ? html`<p class="small"><a href="#/album/${alb.slug}">More photos from ${alb.name} →</a></p>` : ''}
     ${d ? dossierBody(d) : gate(ctx, e)}
     ${d && reports.length ? raw(fieldReportsHtml(reports)) : ''}
