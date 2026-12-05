@@ -30,7 +30,14 @@ export const ext = (u, t) => {
 };
 
 const credit = (g) => html`${g.author ? html`${g.author} · ` : ''}${ext(g.license_url, g.license)} · ${ext(g.source_url, g.origin || 'source')}`;
-const fig = (g, cls = '') => html`<figure class="dz-fig ${cls}"><img src="${g.src}" alt="${g.caption || ''}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async">
+const fig = (g, cls = '') => g.type === 'video'
+  ? html`<figure class="dz-fig dz-vid ${cls}">
+      <video controls playsinline preload="none" poster="${g.poster}" width="${g.w}" height="${g.h}">
+        <source src="${g.src}" type="video/mp4">
+      </video>
+      <figcaption>${g.caption && g.caption.length < 160 ? html`${linkify(g.caption)}<br>` : ''}<span class="dz-cred">${credit(g)}</span></figcaption>
+    </figure>`
+  : html`<figure class="dz-fig ${cls}"><img src="${g.src}" alt="${g.caption || ''}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async">
   <figcaption>${g.caption && g.caption.length < 160 ? html`${linkify(g.caption)}<br>` : ''}<span class="dz-cred">${credit(g)}</span></figcaption></figure>`;
 
 /** Markdown links and bare http(s) URLs become dossier links. Everything else is escaped. */

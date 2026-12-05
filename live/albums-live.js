@@ -16,7 +16,8 @@ async function load() {
 }
 function card(p) {
   const cred = p.album.credit || J.credit || '';
-  const th = p.photos.slice(0, 6).map((x) => '<figure style="margin:0 0 10px"><img src="' + esc(BASE + x.src) + '" alt="' + esc(x.caption) + '" loading="lazy" style="width:100%;border-radius:6px;display:block"><figcaption class="muted" style="font-size:.8em;margin-top:3px">' + esc(x.caption) + '</figcaption></figure>').join('');
+  const thSrc = (x) => x.poster || (x.type === 'video' ? '' : x.src);
+  const th = p.photos.slice(0, 6).map((x) => { const s = thSrc(x); return s ? '<figure style="margin:0 0 10px"><img src="' + esc(BASE + s) + '" alt="' + esc(x.caption) + '" loading="lazy" style="width:100%;border-radius:6px;display:block"><figcaption class="muted" style="font-size:.8em;margin-top:3px">' + esc(x.caption) + '</figcaption></figure>' : ''; }).join('');
   const more = p.photos.length > 6 ? '<p class="muted">+ ' + (p.photos.length - 6) + ' more in the album.</p>' : '';
   api.openSheet('album', p.group ? 'Cemetery photos' : 'Photo album',
     '<div class="addr">' + esc(p.name) + '</div><p class="muted" style="margin:2px 0">' + esc(p.place) + ' · ' + p.photos.length + ' photo' + (p.photos.length === 1 ? '' : 's') + ' · ' + esc((p.years || []).join(', ')) + '</p>'

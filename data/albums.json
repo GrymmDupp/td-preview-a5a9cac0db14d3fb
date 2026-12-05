@@ -216,11 +216,22 @@
      "h": 825,
      "year": "2021",
      "caption": "The former Federal Building at 45 E. Loucks Street, built in 1910 as the post office and federal courthouse."
+    },
+    {
+     "src": "assets/album/sheridan-wy/07.mp4",
+     "poster": "assets/album/sheridan-wy/07.webp",
+     "type": "video",
+     "w": 406,
+     "h": 720,
+     "year": "2020",
+     "caption": "James Muir's bronze 'The Dance,' a public sculpture in Sheridan.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours"
     }
    ],
-   "count": 6,
+   "count": 7,
    "years": [
     "2019",
+    "2020",
     "2021"
    ]
   },
@@ -557,9 +568,19 @@
      "h": 825,
      "year": "2019",
      "caption": "A painting of an eagle over the prairie with two figures, at the Indian Museum of North America."
+    },
+    {
+     "src": "assets/album/black-hills-sd/07.mp4",
+     "poster": "assets/album/black-hills-sd/07.webp",
+     "type": "video",
+     "w": 720,
+     "h": 406,
+     "year": "2016",
+     "caption": "Last light over the Badlands buttes and prairie.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours"
     }
    ],
-   "count": 6,
+   "count": 7,
    "years": [
     "2016",
     "2019"
@@ -1093,9 +1114,20 @@
      "caption": "Official 2026 promotional art of the house in the rain, with the venue's 'open rain or shine' line.",
      "g": "official",
      "credit": "Photo: DarkSyde Acres"
+    },
+    {
+     "src": "assets/album/darksyde-acres/24.mp4",
+     "poster": "assets/album/darksyde-acres/24.webp",
+     "type": "video",
+     "w": 406,
+     "h": 720,
+     "year": "2025",
+     "caption": "The 'Enter if you dare / The Darksyde Acre' banner, then the fortune teller's wagon-shack.",
+     "credit": "Video: Gussy & Grymm / Twisted Midway Productions",
+     "g": "our-photos"
     }
    ],
-   "count": 23,
+   "count": 24,
    "years": [
     "2025",
     "2026"
@@ -1105,7 +1137,7 @@
      "id": "our-photos",
      "name": "Gussy & Grymm / Twisted Midway Productions",
      "place": "DarkSyde Acres, Jonesville, MI",
-     "count": 16,
+     "count": 17,
      "year": "2025",
      "credit": "Photo: Gussy & Grymm / Twisted Midway Productions",
      "blurb": "Our own photographs from the 2025 season: the fortune teller's wooden shack, its candles, skulls and crystal ball, and the costumed creatures on its stairs."
@@ -1115,7 +1147,7 @@
      "name": "Official DarkSyde Acres art, 2025–2026",
      "place": "DarkSyde Acres, Jonesville, MI",
      "count": 7,
-     "year": "2025–2026",
+     "year": "2025, 2026",
      "credit": "Photo: DarkSyde Acres",
      "blurb": "Public-facing promotional art from the venue's website for the 2025 and 2026 seasons, used with permission. These are official graphics, not straight documentary photographs."
     }
@@ -1647,9 +1679,86 @@
      "year": "2018",
      "caption": "In costume beside a fireplace.",
      "g": "us"
+    },
+    {
+     "src": "assets/album/port-townsend-wa/64.mp4",
+     "poster": "assets/album/port-townsend-wa/64.webp",
+     "type": "video",
+     "w": 720,
+     "h": 406,
+     "year": "2019",
+     "caption": "The Port Townsend ferry at the downtown pier at dusk.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours",
+     "g": "waterfront"
+    },
+    {
+     "src": "assets/album/port-townsend-wa/65.mp4",
+     "poster": "assets/album/port-townsend-wa/65.webp",
+     "type": "video",
+     "w": 720,
+     "h": 406,
+     "year": "2019",
+     "caption": "Haller Fountain and Galatea at dusk, looking down Water Street toward the bay.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours",
+     "g": "landmarks"
+    },
+    {
+     "src": "assets/album/port-townsend-wa/66.mp4",
+     "poster": "assets/album/port-townsend-wa/66.webp",
+     "type": "video",
+     "w": 720,
+     "h": 406,
+     "year": "2019",
+     "caption": "Old pilings standing in Port Townsend Bay.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours",
+     "g": "waterfront"
+    },
+    {
+     "src": "assets/album/port-townsend-wa/67.mp4",
+     "poster": "assets/album/port-townsend-wa/67.webp",
+     "type": "video",
+     "w": 720,
+     "h": 406,
+     "year": "2019",
+     "caption": "A Port Townsend crest hanging on a stone building downtown.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours",
+     "g": "signs"
+    },
+    {
+     "src": "assets/album/port-townsend-wa/68.mp4",
+     "poster": "assets/album/port-townsend-wa/68.webp",
+     "type": "video",
+     "w": 720,
+     "h": 406,
+     "year": "2019",
+     "caption": "The Jefferson Museum of Art & History, in the 1891 city hall building.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours",
+     "g": "landmarks"
+    },
+    {
+     "src": "assets/album/port-townsend-wa/69.mp4",
+     "poster": "assets/album/port-townsend-wa/69.webp",
+     "type": "video",
+     "w": 720,
+     "h": 350,
+     "year": "2020",
+     "caption": "The Port Townsend Salmon Club sign on the beach, with the pier beyond.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours",
+     "g": "waterfront"
+    },
+    {
+     "src": "assets/album/port-townsend-wa/70.mp4",
+     "poster": "assets/album/port-townsend-wa/70.webp",
+     "type": "video",
+     "w": 720,
+     "h": 350,
+     "year": "2020",
+     "caption": "The beach and tidal flats at Port Townsend.",
+     "credit": "Video: Gussy & Grymm / Twisted History Tours",
+     "g": "waterfront"
     }
    ],
-   "count": 63,
+   "count": 70,
    "years": [
     "2016",
     "2017",
@@ -1671,7 +1780,7 @@
      "name": "Landmarks and old buildings",
      "place": "Port Townsend and Fort Worden",
      "blurb": "Buildings we identified from their signs, plaques and shapes, each with its own page in the Archive, plus a few brick blocks we could not name.",
-     "count": 21,
+     "count": 23,
      "year": "2016, 2017, 2018, 2019"
     },
     {
@@ -1679,7 +1788,7 @@
      "name": "Waterfront and Fort Worden",
      "place": "Port Townsend Bay and Fort Worden",
      "blurb": "Marinas, old pilings, the Salmon Club beach and the deer at Fort Worden.",
-     "count": 12,
+     "count": 16,
      "year": "2017, 2018, 2019, 2020"
     },
     {
@@ -1687,7 +1796,7 @@
      "name": "Shops and signs",
      "place": "Water Street",
      "blurb": "Hanging shop signs along Water Street.",
-     "count": 9,
+     "count": 10,
      "year": "2019"
     },
     {
