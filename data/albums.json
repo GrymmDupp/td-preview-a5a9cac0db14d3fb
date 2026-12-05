@@ -878,129 +878,247 @@
    "slug": "darksyde-acres",
    "city": "Jonesville",
    "state": "MI",
-   "name": "Darksyde Acres, Jonesville, Michigan",
-   "lat": 41.98,
-   "lon": -84.66,
+   "name": "DarkSyde Acres, Jonesville, Michigan",
+   "lat": 42.064072,
+   "lon": -84.627216,
    "credit": "Photo: Gussy & Grymm / Twisted Midway Productions",
-   "blurb": "A Hillsdale County farm turned scare complex, open since 2008. Twisted Midway Productions (Gussy & Grymm) provides the midway entertainment. These are our own photos from the 2025 season: the fortune teller's wooden shack, its candles, skulls and crystal ball, and the costumed creatures on its stairs.",
-   "dossiers": [],
+   "blurb": "A former Hillsdale County hog farm opened as a haunt in 2008, now five walk-throughs on one ticket. Twisted Midway Productions (Gussy & Grymm) provides the midway entertainment, by our own account. The first group is our 2025 photos of the fortune teller's shack and the costumed creatures on its stairs. The second is official DarkSyde Acres promotional art from the 2025 and 2026 seasons, used with the venue's permission.",
+   "dossiers": [
+    "darksyde-acres"
+   ],
    "photos": [
     {
      "src": "assets/album/darksyde-acres/01.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A weathered wooden wagon-shack in the field at Darksyde Acres."
+     "caption": "A weathered wooden wagon-shack in the field at Darksyde Acres.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/02.webp",
      "w": 619,
      "h": 1100,
      "year": "2025",
-     "caption": "A selfie in a green witch hat, taken in the shack."
+     "caption": "A selfie in a green witch hat, taken in the shack.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/03.webp",
      "w": 1100,
      "h": 825,
      "year": "2025",
-     "caption": "Inside the fortune teller's shack: gold tablecloth, bottles, mirror and hanging charms."
+     "caption": "Inside the fortune teller's shack: gold tablecloth, bottles, mirror and hanging charms.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/04.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "The wooden shack at dusk, its window glowing."
+     "caption": "The wooden shack at dusk, its window glowing.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/05.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A costumed creature perched on the shack stairs."
+     "caption": "A costumed creature perched on the shack stairs.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/06.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "The same costumed creature on the stairs, from another angle."
+     "caption": "The same costumed creature on the stairs, from another angle.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/07.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A shelf of skulls, candles and a lace-covered lamp inside the shack."
+     "caption": "A shelf of skulls, candles and a lace-covered lamp inside the shack.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/08.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "Candle, skull and dried flowers on the fortune teller's table."
+     "caption": "Candle, skull and dried flowers on the fortune teller's table.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/09.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A hanging gilly-suit of moss-green strands among the costumes."
+     "caption": "A hanging gilly-suit of moss-green strands among the costumes.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/10.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "The fortune teller seated behind her crystal ball and potion bottles."
+     "caption": "The fortune teller seated behind her crystal ball and potion bottles.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/11.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A red light show swirling over a crystal ball."
+     "caption": "A red light show swirling over a crystal ball.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/12.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A clock, flowers and a skull in amber light."
+     "caption": "A clock, flowers and a skull in amber light.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/13.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A witch's hat and glasses in cool blue light."
+     "caption": "A witch's hat and glasses in cool blue light.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/14.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "Candle, crystal ball and cards on the table."
+     "caption": "Candle, crystal ball and cards on the table.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/15.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "A selfie in witch hats at Darksyde Acres."
+     "caption": "A selfie in witch hats at Darksyde Acres.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
     },
     {
      "src": "assets/album/darksyde-acres/16.webp",
      "w": 825,
      "h": 1100,
      "year": "2025",
-     "caption": "The same selfie, a second take."
+     "caption": "The same selfie, a second take.",
+     "g": "our-photos",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions"
+    },
+    {
+     "src": "assets/album/darksyde-acres/17.webp",
+     "w": 1100,
+     "h": 619,
+     "year": "2026",
+     "caption": "Official 2026 promotional art of the weathered house facade at DarkSyde Acres, with the venue's logo.",
+     "g": "official",
+     "credit": "Photo: DarkSyde Acres"
+    },
+    {
+     "src": "assets/album/darksyde-acres/18.webp",
+     "w": 1100,
+     "h": 1100,
+     "year": "2025",
+     "caption": "Official 2025 season art: Labyrinth performers in pig masks, holding chainsaws, in front of the house.",
+     "g": "official",
+     "credit": "Photo: DarkSyde Acres"
+    },
+    {
+     "src": "assets/album/darksyde-acres/19.webp",
+     "w": 800,
+     "h": 900,
+     "year": "2026",
+     "caption": "Official 2026 season art: two chainsaw-wielding pig-mask performers and a third costumed figure in front of the house.",
+     "g": "official",
+     "credit": "Photo: DarkSyde Acres"
+    },
+    {
+     "src": "assets/album/darksyde-acres/20.webp",
+     "w": 1100,
+     "h": 401,
+     "year": "2026",
+     "caption": "Official 2026 banner listing the five haunts on one ticket: the Catacombs, Rusthole, KlowneTowne, the Labyrinth and the Dark Abyss.",
+     "g": "official",
+     "credit": "Photo: DarkSyde Acres"
+    },
+    {
+     "src": "assets/album/darksyde-acres/21.webp",
+     "w": 1100,
+     "h": 314,
+     "year": "2025",
+     "caption": "Official 2025 art for The Catacombs, the zombie-themed walk-through.",
+     "g": "official",
+     "credit": "Photo: DarkSyde Acres"
+    },
+    {
+     "src": "assets/album/darksyde-acres/22.webp",
+     "w": 600,
+     "h": 171,
+     "year": "2025",
+     "caption": "Official 2025 art for The Dark Abyss, billed as Michigan's only haunted pirate ship.",
+     "g": "official",
+     "credit": "Photo: DarkSyde Acres"
+    },
+    {
+     "src": "assets/album/darksyde-acres/23.webp",
+     "w": 960,
+     "h": 787,
+     "year": "2026",
+     "caption": "Official 2026 promotional art of the house in the rain, with the venue's 'open rain or shine' line.",
+     "g": "official",
+     "credit": "Photo: DarkSyde Acres"
     }
    ],
-   "count": 16,
+   "count": 23,
    "years": [
-    "2025"
+    "2025",
+    "2026"
+   ],
+   "groups": [
+    {
+     "id": "our-photos",
+     "name": "Gussy & Grymm / Twisted Midway Productions",
+     "place": "DarkSyde Acres, Jonesville, MI",
+     "count": 16,
+     "year": "2025",
+     "credit": "Photo: Gussy & Grymm / Twisted Midway Productions",
+     "blurb": "Our own photographs from the 2025 season: the fortune teller's wooden shack, its candles, skulls and crystal ball, and the costumed creatures on its stairs."
+    },
+    {
+     "id": "official",
+     "name": "Official DarkSyde Acres art, 2025–2026",
+     "place": "DarkSyde Acres, Jonesville, MI",
+     "count": 7,
+     "year": "2025–2026",
+     "credit": "Photo: DarkSyde Acres",
+     "blurb": "Public-facing promotional art from the venue's website for the 2025 and 2026 seasons, used with permission. These are official graphics, not straight documentary photographs."
+    }
    ]
   },
   {
