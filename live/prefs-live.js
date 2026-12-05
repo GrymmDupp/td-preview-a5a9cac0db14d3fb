@@ -21,7 +21,7 @@ function applyChips() {
 
 function moreButton() {
   if ($('#prefs-live-more') || !hasSoftFilter()) return;
-  const row = $('#chips') || $('#lyrs'); if (!row) return;
+  const row = $('#lyr-more') || $('#chips') || $('#lyrs'); if (!row) return;
   const b = document.createElement('button');
   b.id = 'prefs-live-more';
   b.className = 'prefs-live-more' + (showMoreCats() || showMoreArea() ? ' on' : '');

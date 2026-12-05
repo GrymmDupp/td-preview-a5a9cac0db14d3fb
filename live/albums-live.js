@@ -35,7 +35,7 @@ async function draw() {
   }
 }
 function chip() {
-  const row = $('#chips'); if (!row || row.querySelector('[data-k="albums"]')) return;
+  const row = $('#lyr-gg') || $('#chips'); if (!row || document.querySelector('[data-k="albums"]')) return;
   const b = document.createElement('button'); b.id = 'alb-chip'; b.dataset.k = 'albums'; b.className = 'chip lchip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Photo albums');
   b.innerHTML = CAM(16) + '<span>Photos</span>';
   b.onclick = () => { on = !on; try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); draw(); api.toast(on ? 'Photo albums on: tap a camera to see our photos' : 'Photo albums hidden', 1800); };

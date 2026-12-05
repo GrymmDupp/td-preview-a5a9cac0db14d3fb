@@ -267,7 +267,7 @@ function paintMode() {
 
 /* ------------------------------------------------ controls: Stamps chip, Passport button, Suggest a place */
 function controls() {
-  const row = $('#chips') || $('#lyrs');
+  const row = $('#lyr-gg') || $('#chips') || $('#lyrs');
   if (row && !$('#tdp-chip')) {
     const b = document.createElement('button'); b.id = 'tdp-chip'; b.className = 'chip lchip pchip' + (P.showOnMap() ? ' on' : ''); b.setAttribute('aria-pressed', P.showOnMap());
     b.setAttribute('aria-label', 'Passport stamps on the map');

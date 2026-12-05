@@ -738,17 +738,66 @@ document.querySelectorAll('.chip').forEach((b) => {
   b.onclick = () => { S.show[k] = !S.show[k]; saveS(); b.classList.toggle('on', S.show[k]); b.setAttribute('aria-pressed', S.show[k]); if (k === 'hmark' || k === 'cem') { lyrRefresh(); lyrAttr(); refreshNearby(); toast((k === 'hmark' ? 'Historical markers' : 'Cemeteries') + (S.show[k] ? ' on' : ' off'), 1500); } else drawPins(); if (k === 'archive') window.dispatchEvent(new Event('td-arch-toggle')); checkAlerts(); };
 });
 (function () {
-  const bar = document.querySelector('.lyrbar'), row = document.querySelector('#chips');
-  if (!bar || !row) return;
-  const paint = () => {
-    const max = row.scrollWidth - row.clientWidth - 2;
-    bar.classList.toggle('fade-l', row.scrollLeft > 2);
-    bar.classList.toggle('fade-r', max > 2 && row.scrollLeft < max);
-  };
-  row.addEventListener('scroll', paint, { passive: true });
-  try { new ResizeObserver(paint).observe(row); } catch (e) { /* */ }
-  try { new MutationObserver(paint).observe(row, { childList: true }); } catch (e) { /* */ }
-  paint();
+  const btn = $('#layers-btn'), panel = $('#lyr-panel'), backdrop = $('#lyr-backdrop'), close = $('#lyr-close'), bar = document.querySelector('.lyrbar');
+  if (!btn || !panel) return;
+  let prevFocus = null;
+  const HOME = { albums: 'lyr-gg', 'alb-chip': 'lyr-gg', 'tdp-chip': 'lyr-gg', trails: 'lyr-trails', 'trl-chip': 'lyr-trails', 'anc-chip': 'lyr-trails', 'prefs-live-more': 'lyr-more' };
+  function homeFor(el) { return document.getElementById(HOME[el.id] || HOME[el.dataset.k] || '') || $('#lyr-places'); }
+  function countOn() {
+    const n = document.querySelectorAll('#chips .chip.on').length;
+    const badge = $('#layers-count');
+    if (badge) badge.textContent = String(n);
+    btn.setAttribute('aria-label', n === 1 ? 'Layers, 1 on' : 'Layers, ' + n + ' on');
+  }
+  function placeChips() {
+    document.querySelectorAll('#chips .chip, #chips .prefs-live-more, #tripbtn').forEach((el) => {
+      if (el.id === 'tripbtn') { if (bar && el.parentNode !== bar) bar.appendChild(el); return; }
+      const home = homeFor(el);
+      if (home && el.parentNode !== home) home.appendChild(el);
+    });
+    countOn();
+  }
+  function openPanel() {
+    if (!panel.hidden) return;
+    prevFocus = document.activeElement;
+    if (bar) panel.style.setProperty('--lyr-top', Math.round(bar.getBoundingClientRect().bottom + 6) + 'px');
+    const dock = $('#dock');
+    const gap = dock ? Math.max(12, Math.round(window.innerHeight - dock.getBoundingClientRect().top + 8)) : 16;
+    panel.style.setProperty('--lyr-bottom-gap', gap + 'px');
+    panel.hidden = false; if (backdrop) backdrop.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    if ($('#app')) $('#app').classList.add('lyr-open');
+    (close || panel).focus();
+  }
+  function closePanel() {
+    if (panel.hidden) return;
+    panel.hidden = true; if (backdrop) backdrop.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if ($('#app')) $('#app').classList.remove('lyr-open');
+    const back = prevFocus && typeof prevFocus.focus === 'function' && document.contains(prevFocus) ? prevFocus : btn;
+    back.focus();
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); panel.hidden ? openPanel() : closePanel(); });
+  if (close) close.addEventListener('click', closePanel);
+  if (backdrop) backdrop.addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (panel.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((el) => !el.disabled && el.offsetParent);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const mapEl = $('#map');
+  if (mapEl) mapEl.addEventListener('pointerdown', () => { if (!panel.hidden) closePanel(); }, { capture: true });
+  try { map.on('mousedown click', () => { if (!panel.hidden) closePanel(); }); } catch (e) { /* */ }
+  const chips = $('#chips');
+  if (chips) try { new MutationObserver(placeChips).observe(chips, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) { /* */ }
+  document.addEventListener('click', (e) => { if (e.target.closest('#chips .chip, #chips .prefs-live-more')) setTimeout(countOn, 0); }, true);
+  try { new MutationObserver(() => { if ($('#app') && $('#app').classList.contains('driving')) closePanel(); }).observe($('#app'), { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* */ }
+  placeChips();
 })();
 $('#speak') && ($('#speak').onclick = () => {
   S.speak = !S.speak; saveS(); paintSpeak();

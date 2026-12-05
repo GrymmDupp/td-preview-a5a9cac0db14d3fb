@@ -144,7 +144,7 @@ function flush() {
 
 /* ------------------------------------------------ chip + boot */
 function chip() {
-  const row = $('#chips') || $('#lyrs'); if (!row || row.querySelector('[data-k="trails"]')) return;
+  const row = $('#lyr-trails') || $('#chips') || $('#lyrs'); if (!row || document.querySelector('[data-k="trails"]')) return;
   const b = document.createElement('button'); b.id = 'trl-chip'; b.dataset.k = 'trails'; b.className = 'chip lchip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Twisted Trails');
   b.innerHTML = LANTERN('#d9a6ff', 16) + '<span>Trails</span>';
   b.onclick = () => { on = !on; try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); draw(); api.toast(on ? 'Twisted Trails on: oddities, occult shops, dark museums' : 'Twisted Trails hidden', 1800); };
