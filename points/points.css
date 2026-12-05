@@ -84,3 +84,4 @@ body.tdpt-page{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a2018,#
 .tdpt-code{font:700 1.2rem 'Cinzel',Georgia,serif;letter-spacing:.12em;color:#f3dc9d;background:#0f0b0b;border:1px dashed #b8923f;border-radius:8px;padding:6px 12px;display:inline-block;user-select:all}
 .tdpt-foot{text-align:center;color:#a3967f;font:italic .95rem 'IM Fell English',Georgia,serif}
 @media (max-width:560px){.tdpt-panel{flex-direction:column;text-align:center}.tdpt-stats{justify-content:center}.tdpt-nyx{right:24px}}
+.tdpt-title{font:italic .9rem "IM Fell English","Cormorant Garamond",Georgia,serif;color:#e6c352;margin-left:4px}

@@ -5,6 +5,7 @@ import * as P from '../js/passport.js';
 import * as T from '../js/points.js';
 import { moonPhase } from '../js/world.js';
 import * as A from '../js/ancestors.js';
+import * as C from '../js/cosmetics.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = P.esc;
@@ -222,6 +223,10 @@ async function boot() {
   window.addEventListener('td-family-stamp', () => render());
   if (P.remote.status === 'on') { await P.sync().catch(() => null); render(); }
   try { deedTags = await T.nearbyTags(); render(); } catch { /* tags optional */ }
+  C.refresh().then(() => render()).catch(() => {});
+  // Deep link from the study: passport/#open=<place id> opens that stamp's card.
+  const want = (location.hash.match(/^#open=(.+)$/) || [])[1];
+  if (want) openCard(decodeURIComponent(want));
   document.documentElement.dataset.ready = '1';
 }
 // Debug line: which app version this phone is running (the service worker's cache name) and the newest one online.

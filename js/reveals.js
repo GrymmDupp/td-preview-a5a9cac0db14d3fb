@@ -74,7 +74,7 @@ export const setVisitorView = (on) => ls.set('td-visitor', on ? '1' : '0');
 
 /* ---------------- Nyx: the hidden spider ---------------- */
 // One swappable file: assets/th/nyx.svg. Places she can be found (distinct ones count toward Friend of Nyx).
-export const NYX_PLACES = { home: 'the title card', shelf: 'the empty shelf', cover: 'a book cover', torn: 'a lost record', endpaper: 'the endpapers', footer: 'the colophon', scroll: 'a sealed scroll', card: 'your reader’s card', points: 'the leaderboard' };
+export const NYX_PLACES = { home: 'the title card', shelf: 'the empty shelf', cover: 'a book cover', torn: 'a lost record', endpaper: 'the endpapers', footer: 'the colophon', scroll: 'a sealed scroll', card: 'your reader’s card', points: 'the leaderboard', study: 'the study' };
 export const NYX_GOAL = 5;
 export const nyxFound = () => json('td-nyx', []).filter((p) => p in NYX_PLACES);
 export const nyxFriend = () => nyxFound().length >= NYX_GOAL;

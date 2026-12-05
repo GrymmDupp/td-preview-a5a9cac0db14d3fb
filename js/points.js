@@ -140,7 +140,7 @@ export function panelHtml(m, { base = '../', compact = false } = {}) {
 }
 export function boardHtml(rows, { emptyNote } = {}) {
   if (!rows || !rows.length) return `<p class="tdpt-empty">${esc(emptyNote || 'Nobody is on this board yet. The first traveler to pick a name and check in is the first one named here.')}</p>`;
-  return '<ol class="tdpt-board">' + rows.map((x) => `<li class="${x.is_me ? 'me' : ''}"><span class="n">${x.pos}</span><span class="who">${esc(x.alias)}<small>${esc(x.rank_name || '')}</small></span><span class="p">${(x.points || 0).toLocaleString()}</span></li>`).join('') + '</ol>';
+  return '<ol class="tdpt-board">' + rows.map((x) => `<li class="${x.is_me ? 'me' : ''}"><span class="n">${x.pos}</span><span class="who">${esc(x.alias)}${x.title ? ' <i class="tdpt-title">' + esc(x.title) + '</i>' : ''}<small>${esc(x.rank_name || '')}</small></span><span class="p">${(x.points || 0).toLocaleString()}</span></li>`).join('') + '</ol>';
 }
 export function recentHtml(list) {
   if (!list || !list.length) return '<p class="tdpt-empty">Nothing yet. Drive or walk to a public place with the live map running.</p>';

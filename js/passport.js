@@ -257,7 +257,9 @@ export function faceText(s, forShare) {
 export function stampSvg(s, opts = {}) {
   const size = opts.size || 120, n = ++uidN, h = hash(s.id), mini = !!opts.mini;
   const rare = (s.rare || []).filter((r) => RARE[r]);
-  const ink = opts.ghost ? '#8a7d66' : rare.length ? RARE_INK[rare[0]] : (INK[s.layer] || INK.place);
+  // A Curio Cabinet ink (js/cosmetics.js) recolors the traveler's own ink stamps; deeds keep their red D, family and rare inks stay.
+  const skin = !opts.ghost && !rare.length && s.layer !== 'listing' && s.layer !== 'family' && globalThis.TDCosmetics?.inkColor?.();
+  const ink = opts.ghost ? '#8a7d66' : rare.length ? RARE_INK[rare[0]] : (skin || INK[s.layer] || INK.place);
   const shape = s.layer === 'listing' ? 0 : s.layer === 'scout' ? 3 : s.layer === 'trail' ? 2 : s.layer === 'cemetery' ? [4, 1][h % 2] : s.layer === 'marker' ? [3, 2][h % 2] : (h % 5);
   const rot = opts.ghost ? 0 : ((h >> 3) % 25) - 12;
   const glyph = (s.sub === 'U' && GLYPH.museum) || (s.sub === 'N' && GLYPH.register) || GLYPH[s.layer] || GLYPH.listing;

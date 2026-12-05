@@ -4,6 +4,7 @@ import { initWorld, syncWorld, keepBook, pullRandom, readAloud, pauseReading, st
 import { initReveals, afterRender, candle, torn, toggleSave, sealBook, soundOn, setSound, visitorView, setVisitorView } from './reveals.js';
 import { initRadio, radioToggle, radioOff, onRadio, state as radioState } from './radio.js';
 import { CONFIG } from './config.js';
+import { refresh as refreshCosmetics } from './cosmetics.js';
 import { loadFeed, feed, updatesMap, normalize } from './feed.js';
 import { getBackend } from './backend/adapter.js';
 import { $, toast, esc } from './util.js';
@@ -144,7 +145,7 @@ setInterval(() => { if (ctx.canMod && document.visibilityState === 'visible') re
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ctx.canMod) refreshModCounts(); });
 
 function renderChrome(path) {
-  const nav = [['#/', 'Listings', /^\/?$/], ['#/browse', 'Browse', /^\/browse/], ['#/map', 'Map', /^\/map/], ['live/', 'Live', /^$/], ['#/weekly', 'This week', /^\/weekly/], ['passport/', 'Passport', /^$/], ['ancestors/', 'Ancestors', /^$/], ...(CONFIG.show?.packs ? [['#/packs', 'Dossier Packs', /^\/packs/]] : []), ...(CONFIG.show?.heritage || (feed.heritage || []).length ? [['#/heritage', 'Heritage Homes', /^\/heritage/]] : []), ['#/board', 'Board', /^\/board/]];
+  const nav = [['#/', 'Listings', /^\/?$/], ['#/browse', 'Browse', /^\/browse/], ['#/map', 'Map', /^\/map/], ['live/', 'Live', /^$/], ['#/weekly', 'This week', /^\/weekly/], ['passport/', 'Passport', /^$/], ['study/', 'Study', /^$/], ['ancestors/', 'Ancestors', /^$/], ...(CONFIG.show?.packs ? [['#/packs', 'Dossier Packs', /^\/packs/]] : []), ...(CONFIG.show?.heritage || (feed.heritage || []).length ? [['#/heritage', 'Heritage Homes', /^\/heritage/]] : []), ['#/board', 'Board', /^\/board/]];
   $('#nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}">${t}</a>`).join('') + `<a href="#/contribute" class="nav-cta ${/contribute|suggest/.test(path) ? 'on' : ''}">Submit</a>`;
   $('#who').innerHTML = (ctx.me
     ? `${ctx.canMod ? `<a class="modlink" href="#/moderate" title="The Keeper’s Desk: moderation queue" aria-label="Moderate"><span class="ml-ic" aria-hidden="true">⚖</span><span class="ml-t">Moderate</span><b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></a>` : ''}
@@ -496,3 +497,4 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   // Back from Stripe (or any load with a pending payment): check now, then keep watching briefly.
   if (hasPending()) { checkPayments(); startPoll(60000); }
 })();
+setTimeout(() => { refreshCosmetics(); }, 2500);

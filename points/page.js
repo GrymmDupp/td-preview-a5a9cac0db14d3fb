@@ -1,6 +1,7 @@
 // Rank & Points page (2026-12-04, Gussy & Grymm). Reads everything from the server; nothing here can write points.
 import * as P from '../js/passport.js';
 import * as T from '../js/points.js';
+import * as C from '../js/cosmetics.js';
 const $ = (s) => document.querySelector(s), esc = T.esc;
 const say = (t, ms = 5000) => { const el = $('#tp-toast'); el.textContent = t; el.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { el.hidden = true; }, ms); };
 let R = null, M = null, tab = '', STATES = [];
@@ -57,30 +58,19 @@ function nameForm() {
 }
 async function spend() {
   const v = (R && R.values) || {}, bal = M ? M.balance : 0;
-  const sc = Number(v.scroll_cost) || 600, cr = Number(v.credit_cost) || 500, cents = Number(v.credit_cents) || 1000;
-  if (await T.freeMode()) {
-    $('#tp-spend').innerHTML = `<div class="tdpt-card"><h3>Scrolls are open</h3><p style="margin:6px 0">Every Scroll is open while we test the archive and take community contributions, so there is nothing to redeem points for right now. Keep earning a rank; midway merch is still on the way.</p></div>`
-      + `<div class="tdpt-card tdpt-soon"><h3>Twisted Midway merch</h3><div class="cost">Coming soon</div><p style="margin:6px 0">Something to hold in your hands, from the midway. Not redeemable yet.</p></div>`;
-    return;
-  }
-  const cat = await P.loadCatalog('../').catch(() => new Map());
-  const freeIds = await T.freePlaceIds().catch(() => new Set());
-  const opts = [...cat.values()].filter((m) => (m.layer === 'archive' || m.layer === 'listing') && m.name && !freeIds.has(m.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const cabinet = `<div class="tdpt-card"><h3>The Curio Cabinet</h3><div class="cost">${M ? bal.toLocaleString() + ' points to spend' : 'Color themes · map styles · card backs · covers · inks · titles · radio'}</div>`
+    + `<p style="margin:6px 0">Spend points on finishes for the app: color themes, map styles, card backs, passport covers, inks, titles and radio stations. Some are kept for Seekers, Keepers and Grave Wardens. Spending never lowers your lifetime points or your rank.</p>`
+    + `<div class="tdpt-row"><a class="tdpt-btn" href="../study/#cabinet">Open the Curio Cabinet</a><a class="tdpt-btn" href="../study/" style="background:#160f0e;color:#e6c352">Visit your study</a></div></div>`
+    + `<div class="tdpt-card tdpt-soon"><h3>Twisted Midway merch</h3><div class="cost">Coming soon</div><p style="margin:6px 0">Something to hold in your hands, from the midway. Not redeemable yet.</p></div>`;
+  if (await T.freeMode()) { $('#tp-spend').innerHTML = cabinet; return; }
+  const cr = Number(v.credit_cost) || 500, cents = Number(v.credit_cents) || 1000;
   const held = ((M && M.credits) || []).filter((c) => c.status === 'issued');
-  $('#tp-spend').innerHTML = `<div class="tdpt-card"><h3>Unlock a Scroll</h3><div class="cost">${sc.toLocaleString()} points · up to ${v.scroll_per_30d || 2} every 30 days</div>`
-    + `<p style="margin:6px 0">Open the full Scroll of a paid place, yours for good. Public venues are already free. Research packs are not included: those are paid.</p>`
-    + `<div class="tdpt-row"><select class="tdpt-in" id="tp-scroll" ${M ? '' : 'disabled'}><option value="">Choose a place…</option>${opts.map((m) => `<option value="${esc(m.id)}">${esc(P.noAddr(m.name))}</option>`).join('')}</select><button class="tdpt-btn" id="tp-sbtn" ${M && bal >= sc ? '' : 'disabled'}>Unlock</button></div><div class="tdpt-msg" id="tp-smsg">${M ? (bal >= sc ? '' : `You need ${(sc - bal).toLocaleString()} more points.`) : 'Sign in to spend points.'}</div></div>`
+  $('#tp-spend').innerHTML = cabinet
     + `<div class="tdpt-card"><h3>Research-pack credit</h3><div class="cost">${cr.toLocaleString()} points · $${(cents / 100).toFixed(0)} off one pack</div>`
     + `<p style="margin:6px 0">You get a one-use code, good for 90 days. The pack is still paid through the normal checkout; quote the code in your research request and we take $${(cents / 100).toFixed(0)} off. It is a discount, never cash.</p>`
     + (held.length ? held.map((c) => `<p style="margin:6px 0"><span class="tdpt-code">${esc(c.code)}</span><br><small style="color:#a3967f">$${(c.cents / 100).toFixed(0)} off · expires ${esc(P.fmtDate(c.expires_at))}</small></p>`).join('') : '')
-    + `<div class="tdpt-row"><button class="tdpt-btn" id="tp-cbtn" ${M && bal >= cr && !held.length ? '' : 'disabled'}>Get a credit</button></div><div class="tdpt-msg" id="tp-cmsg">${M ? (held.length ? 'You already hold an unused credit.' : bal >= cr ? '' : `You need ${(cr - bal).toLocaleString()} more points.`) : 'Sign in to spend points.'}</div></div>`
-    + `<div class="tdpt-card tdpt-soon"><h3>Twisted Midway merch</h3><div class="cost">Coming soon</div><p style="margin:6px 0">Something to hold in your hands, from the midway. Not for sale or redeemable yet.</p></div>`;
-  const sb = $('#tp-sbtn'), cb = $('#tp-cbtn');
-  if (sb) sb.onclick = async () => {
-    const id = $('#tp-scroll').value, msg = $('#tp-smsg'); if (!id) { msg.className = 'tdpt-msg err'; msg.textContent = 'Choose a place first.'; return; }
-    sb.disabled = true;
-    try { const r = await T.redeemScroll(id); say('Unlocked. ' + r.spent + ' points spent.'); await load(); } catch (err) { msg.className = 'tdpt-msg err'; msg.textContent = err.message; sb.disabled = false; }
-  };
+    + `<div class="tdpt-row"><button class="tdpt-btn" id="tp-cbtn" ${M && bal >= cr && !held.length ? '' : 'disabled'}>Get a credit</button></div><div class="tdpt-msg" id="tp-cmsg">${M ? (held.length ? 'You already hold an unused credit.' : bal >= cr ? '' : `You need ${(cr - bal).toLocaleString()} more points.`) : 'Sign in to spend points.'}</div></div>`;
+  const cb = $('#tp-cbtn');
   if (cb) cb.onclick = async () => {
     cb.disabled = true; const msg = $('#tp-cmsg');
     try { await T.redeemCredit(); say('Credit issued. Your code is below.'); await load(); } catch (err) { msg.className = 'tdpt-msg err'; msg.textContent = err.message; cb.disabled = false; }
@@ -93,7 +83,7 @@ function paint() {
   $('#tp-recent').innerHTML = M ? T.recentHtml(M.recent) : '<p class="tdpt-empty">Sign in to see your ledger.</p>';
   nameForm();
 }
-async function load() { M = await T.me(); paint(); await spend(); }
+async function load() { M = await T.me(); paint(); await spend(); C.refresh(); }
 (async () => {
   await T.ready(); R = await T.rules();
   if (R && R.enabled === false) { $('#tp-panel').innerHTML = '<p class="tdpt-empty">Points are switched off for now.</p>'; return; }

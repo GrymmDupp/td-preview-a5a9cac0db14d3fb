@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0909">
+<title>Twisted Deeds · The Study</title>
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/fonts/shadow-fonts.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="st-top">
+  <a class="brand" href="../" aria-label="Back to the Twisted Deeds app"><img src="../assets/logo-shield-48.png" width="34" height="35" alt=""><span><b>Twisted</b> <i>Deeds</i></span></a>
+  <nav><a href="../live/">Live map</a><a href="../passport/">Passport</a><a href="../points/">Points</a><a href="../">Listings</a></nav>
+</header>
+<main class="st-wrap">
+  <header class="st-head">
+    <h1>The Study</h1>
+    <p class="st-lead">Your room at the end of the hall. The shelves keep the Scrolls you have read, and every keepsake on the walls came home from a real road: a lantern for each trail you finished, a rubbing for each cemetery, a key for each place you found first.</p>
+    <div class="st-who" id="st-who"></div>
+  </header>
+  <div class="st-room" id="st-room" aria-label="Your study"></div>
+  <p class="st-hint" id="st-hint"></p>
+  <section aria-labelledby="h-souv"><h2 id="h-souv">Souvenirs</h2>
+    <p class="st-note">Souvenirs can’t be bought. Each one comes from something you earned on the road or in the archive, and opens the place it came from.</p>
+    <div id="st-souv"></div></section>
+  <section id="cabinet" aria-labelledby="h-cab"><h2 id="h-cab">The Curio Cabinet</h2>
+    <p class="st-note">Spend points on finishes for the app: color themes, map styles, card backs, passport covers, inks, titles and radio stations. A purchase only lowers what you have <b>to spend</b>. Your lifetime points and your rank never go down.</p>
+    <div class="st-bal" id="st-bal"></div>
+    <div class="st-tabs" id="st-tabs" role="tablist" aria-label="Cabinet drawers"></div>
+    <div class="st-items" id="st-items"></div></section>
+  <p class="st-foot">Kept by Gussy &amp; Grymm · Twisted Midway Productions</p>
+</main>
+<dialog class="st-dlg" id="st-dlg"><div class="st-dlg-in"><button class="st-x" type="button" aria-label="Close" data-close>×</button><div id="st-dlg-body"></div></div></dialog>
+<div id="st-toast" class="st-toast" role="status" hidden></div>
+<script type="module" src="study.js"></script>
+</body>
+</html>

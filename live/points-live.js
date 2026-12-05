@@ -4,6 +4,7 @@
 // how fast you travelled and your daily caps, and decides every award. Nothing here can write points.
 import * as P from '../js/passport.js';
 import * as T from '../js/points.js';
+import * as C from '../js/cosmetics.js';
 (() => { if (!document.querySelector('link[href="../points/points.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../points/points.css'; document.head.appendChild(l); } })();
 const $ = (s) => document.querySelector(s), esc = T.esc;
 const MAX_ACC = 100, PING_EVERY = 4000, REACH = 150 + 25;     // ask only when within the server's check-in distance (+ a little for GPS noise)
@@ -108,3 +109,4 @@ async function boot() {
   window.__tdPointsDebug = { get state() { return { state, mine, pending: pending.length, skip: skip.size }; } };
 }
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });
+C.refresh();
