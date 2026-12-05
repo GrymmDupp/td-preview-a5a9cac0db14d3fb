@@ -189,7 +189,7 @@ function onFix(pos) {
     if (Math.abs(p.lat - here[0]) > 0.05 || Math.abs(p.lon - here[1]) > 0.07) continue;
     const d = meters(here[0], here[1], p.lat, p.lon);
     if (d <= STAMP_M && on) stamp(p);
-    if (d <= NEAR_M && wanted() && !told.has(p.id)) {
+    if (d <= NEAR_M && wanted() && !told.has(p.id) && !(window.TDNudge && window.TDNudge.on())) {   // the On your way card (nudge-live.js) takes over this job when it is on
       const st = openState(p); if (!st.open) continue;           // only nudge when they're open
       told.add(p.id); sessionStorage.setItem('td-trails-told', JSON.stringify([...told]));
       const b = bearing(here[0], here[1], p.lat, p.lon), ahead = head != null && Math.abs(((b - head + 540) % 360) - 180) < 50;
@@ -281,7 +281,7 @@ async function reload() {
 async function boot() {
   api = window.__tdLiveApi;
   if (!(await load().catch(() => false))) return;      // no access: nothing at all
-  window.TDTrails = { onFix, onStop() { last = null; }, card, reload, get places() { return places; } };
+  window.TDTrails = { onFix, onStop() { last = null; }, card, reload, openState, get places() { return places; } };
   css(); chip(); draw();
   window.addEventListener('td-passport', () => draw());
   const stop = new URLSearchParams(location.search).get('stop');

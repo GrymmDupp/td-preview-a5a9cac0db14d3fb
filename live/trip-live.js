@@ -182,6 +182,7 @@ function boot() {
   const b = $('#tripbtn'); if (!b) return;
   b.onclick = () => (T ? results() : form());
   window.addEventListener('td-trip', () => b.classList.toggle('on', api.tripSize > 0));
+  window.TDTripRoute = { active: () => !!(T && T.line && T.line.length > 1), near: (la, lo) => (T && T.line && cum.length ? near(la, lo) : null) };   // for live/nudge-live.js (On your way)
   window.__tdTrip = { parseGoogle, get state() { return { T, items }; }, plan: (to, from) => { form(); $('#tp-to').value = to; if (from) $('#tp-from').value = from; return plan(); } };
 }
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });

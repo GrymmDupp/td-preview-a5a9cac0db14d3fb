@@ -1,0 +1,25 @@
+/* "On your way" detour card: Twisted Deeds dark ornate tone. Big tap targets, no typing. */
+#tdn{position:absolute;z-index:1090;left:8px;right:8px;bottom:8px;max-width:520px;margin:0 auto;box-sizing:border-box;padding:12px 14px 14px;color:#f0e6d0;
+  background:linear-gradient(180deg,#241619,#130d0f);border:2px solid #c9a227;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.75),inset 0 0 0 1px rgba(230,195,82,.18)}
+#tdn[hidden]{display:none}
+#tdn.in{animation:tdnIn .45s ease-out}
+#tdn.tdn-pause{opacity:0;pointer-events:none;transition:opacity .2s}
+#app.driving #tdn{top:6px;bottom:auto}
+.tdn-top{display:flex;align-items:center;gap:8px}
+.tdn-k{flex:0 0 auto;white-space:nowrap;font:650 .74rem/1 'Cinzel',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#e6c352}
+.tdn-lab{flex:1 1 auto;min-width:0;margin-left:auto;font-size:.74rem;color:#a3967f;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdn-name{font:600 1.3rem/1.15 'Cinzel',Georgia,serif;margin:6px 0 4px;color:#f0e6d0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tdn-story{margin:0 0 8px;font:italic 1.08rem/1.35 'Cormorant Garamond',Georgia,serif;color:#d9c9a8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#app.driving .tdn-story{-webkit-line-clamp:2}
+.tdn-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font-size:.92rem;font-weight:700;color:#e6c352}
+.tdn-pts .pts-tag{display:inline-block;border:1px solid #9a6a2c;border-radius:999px;padding:1px 9px;font-size:.78rem;color:#f2d27a;background:#1c150f}
+.tdn-sign{margin-left:6px;font-size:.74rem;font-weight:600;color:#a3967f}
+.tdn-btns{display:flex;gap:10px}
+.tdn-go,.tdn-no{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;font:800 1.1rem/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.tdn-go{background:linear-gradient(180deg,#e6c352,#c9a227);color:#1a1200;border:2px solid #e6c352}
+.tdn-no{background:#1c1410;color:#d9c9a8;border:2px solid #5a4a3a}
+.tdn-go:focus-visible,.tdn-no:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tdn-lyr{margin:10px 0 6px}#tdn-lyr h3{margin:8px 0 6px;padding-bottom:3px;border-bottom:1px solid #3d3033;font:650 .68rem/1.2 'Cinzel',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a227}.tdn-lyr-btn{display:flex;align-items:center;width:100%;min-height:48px;padding:0 12px;border:1.5px solid #c9a227;background:#1c1410;border-radius:8px;color:#e6c352;font:700 .86rem/1 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}.tdn-lyr-btn b{margin-left:6px;color:#f0e6d0}
+.tdn-note{margin:6px 2px 0;font-size:.78rem;line-height:1.35;color:#a3967f}
+@keyframes tdnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#tdn.in{animation:none}}
