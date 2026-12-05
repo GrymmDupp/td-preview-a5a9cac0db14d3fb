@@ -148,7 +148,8 @@ function ownerBlock(own) {
   return h;
 }
 function card(p) {
-  if (new URLSearchParams(location.search).get('card') === 'tarot' && window.TDTrailTarot) {
+  // ?card=sheet keeps the old slide-up as a hidden fallback; otherwise draw the tarot card.
+  if (new URLSearchParams(location.search).get('card') !== 'sheet' && window.TDTrailTarot) {
     window.TDTrailTarot.open(p, { pinSvg, catOf, hoursTable, stateLine, communityBlock, ownerBlock, ownerOf, passportBox, api });
     return;
   }

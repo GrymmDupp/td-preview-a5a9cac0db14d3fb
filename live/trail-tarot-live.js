@@ -1,5 +1,5 @@
-// Preview tarot-card popup for Twisted Trails stops (t436u).
-// On only when /live/?card=tarot (optional &stop=<id>). The default slide-up sheet stays otherwise.
+// Tarot-card popup for Twisted Trails stops (t436u). Default on /live/.
+// Hidden fallback: /live/?card=sheet restores the old slide-up. Share links (live/?stop=<id>) open the card.
 import * as P from '../js/passport.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -21,7 +21,7 @@ const ARCANA = {
 let ctx = null, openPlace = null, flipped = false, prevFocus = null, sheetWatch = null;
 
 function previewOn() {
-  return new URLSearchParams(location.search).get('card') === 'tarot';
+  return new URLSearchParams(location.search).get('card') !== 'sheet';
 }
 function calm() {
   try { if (localStorage.getItem('td-rm') === '1' || localStorage.getItem('td-fx') === '0') return true; } catch { /* */ }
