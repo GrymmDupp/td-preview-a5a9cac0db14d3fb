@@ -1,7 +1,9 @@
-// Twisted Trails on the live map (2026-11-27, Grymm t296u-t300u; public launch t408u): metaphysical and occult shops, oddities, dark museums,
-// spiritual places and haunted eats. The layer is on when public.trails_access() is true (app_settings 'trails_public' = 'true',
-// or the signed-in account is staff / on the trails_allowlist). Places come from public.twisted_trails behind row level security:
-// live stops are public; staged/draft stops stay staff-only. If access is false this file draws nothing and adds no chip.
+// Twisted Trails on the live map (2026-11-27, Grymm t296u-t300u; public launch t408u; category pins t424u):
+// metaphysical and occult shops, oddities, dark museums, spiritual places, haunted eats, haunted venues,
+// crime and mayhem sites, cemeteries and cryptid sites. The layer is on when public.trails_access() is true
+// (app_settings 'trails_public' = 'true', or the signed-in account is staff / on the trails_allowlist).
+// Places come from public.twisted_trails behind row level security: live stops are public; staged/draft
+// stops stay staff-only. If access is false this file draws nothing and adds no chip.
 import * as P from '../js/passport.js';
 const $ = (s) => document.querySelector(s);
 const esc = P.esc;
@@ -9,13 +11,19 @@ const SHOW = 'td-trails-show', CACHE = 'td-trails-cache';
 const NEAR_M = 3219;          // nudge within 2 mi when open
 const STAMP_M = 120;          // Curiosity stamp when you pass within ~400 ft
 const GAP_MS = 45000;
+// Shared ornate lantern frame; the glyph in the glass marks the stop's kind. Distinct silhouettes, not just color.
 const CAT = {
-  metaphysical: { label: 'Metaphysical & occult', short: 'metaphysical shop', col: '#7b4fa6' },
-  oddities: { label: 'Oddities & curiosities', short: 'oddities shop', col: '#a3742c' },
-  dark_museum: { label: 'Dark museum', short: 'dark museum', col: '#8e1b22' },
-  spiritual: { label: 'Spiritual place', short: 'spiritual place', col: '#3f6f7a' },
-  haunted_eats: { label: 'Haunted eats & drinks', short: 'haunted haunt for a drink or a meal', col: '#5e5a2a' },
+  metaphysical: { label: 'Metaphysical & occult', short: 'metaphysical shop', legend: 'Metaphysical', col: '#7b4fa6', glyph: 'crystal' },
+  oddities: { label: 'Oddities & curiosities', short: 'oddities shop', legend: 'Oddities', col: '#a3742c', glyph: 'jar' },
+  dark_museum: { label: 'Dark museum', short: 'dark museum', legend: 'Museum', col: '#8e1b22', glyph: 'column' },
+  spiritual: { label: 'Spiritual place', short: 'spiritual place', legend: 'Spiritual', col: '#3f6f7a', glyph: 'candle' },
+  haunted_eats: { label: 'Haunted eats & drinks', short: 'haunted haunt for a drink or a meal', legend: 'Haunted eats', col: '#5e5a2a', glyph: 'goblet' },
+  haunted_venue: { label: 'Haunted venue', short: 'haunted venue', legend: 'Haunted venue', col: '#6a3d7a', glyph: 'ghost' },
+  crime_mayhem: { label: 'Crime & mayhem', short: 'crime and mayhem site', legend: 'Crime', col: '#8a2a22', glyph: 'dagger' },
+  cemetery: { label: 'Cemetery', short: 'cemetery', legend: 'Cemetery', col: '#5a675c', glyph: 'stone' },
+  cryptid: { label: 'Cryptid site', short: 'cryptid site', legend: 'Cryptid', col: '#3d5a3a', glyph: 'print' },
 };
+const LEGEND = ['metaphysical', 'oddities', 'dark_museum', 'spiritual', 'haunted_eats', 'haunted_venue', 'crime_mayhem', 'cemetery', 'cryptid'];
 const DAYS = ['su', 'mo', 'tu', 'we', 'th', 'fr', 'sa'], DAYN = { mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat', su: 'Sun' };
 let api = null, lyr = null, on = true, places = [], uid = null, lastNudge = 0, queue = [], last = null;
 const told = new Set(JSON.parse(sessionStorage.getItem('td-trails-told') || '[]'));
@@ -23,7 +31,34 @@ try { const v = localStorage.getItem(SHOW); if (v === '0') on = false; else if (
 const R = 6371000;
 function meters(a, b, c, d) { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
 function bearing(a, b, c, d) { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r); return (Math.atan2(y, x) / r + 360) % 360; }
-const LANTERN = (c, s) => '<svg viewBox="0 0 20 24" width="' + s + '" height="' + Math.round(s * 1.2) + '" aria-hidden="true"><path d="M7 3h6M10 1v2" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round"/><path d="M5 6h10l-1 2v9l1 2H5l1-2V8z" fill="#1a1416" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 10c1.6 1.6 1.6 3.6 0 5-1.6-1.4-1.6-3.4 0-5z" fill="#f2c55c"/><path d="M4 21h12" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const INK = '#1a1416', GOLD = '#f2d27a';
+const GLYPH = {
+  crystal: '<path d="M12 10.4l3.5 4.8-3.5 6.4-3.5-6.4z" fill="none" stroke="' + GOLD + '" stroke-width="1.35" stroke-linejoin="round"/><path d="M8.5 15.2h7M12 10.4v11.2" stroke="' + GOLD + '" stroke-width="1.05"/>',
+  jar: '<path d="M9.3 11h5.4v1.3H9.3z" fill="' + GOLD + '"/><path d="M8.6 12.3h6.8v8.4c0 .7-.7 1.2-1.3 1.2h-4.2c-.6 0-1.3-.5-1.3-1.2z" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="16.6" r="1.25" fill="' + GOLD + '"/>',
+  column: '<path d="M8.1 11.2h7.8M8.7 12.5h6.6" stroke="' + GOLD + '" stroke-width="1.3" stroke-linecap="round"/><path d="M9.7 12.5v8M14.3 12.5v8" stroke="' + GOLD + '" stroke-width="1.45"/><path d="M8.7 20.5h6.6M8.2 21.8h7.6" stroke="' + GOLD + '" stroke-width="1.3" stroke-linecap="round"/>',
+  candle: '<path d="M12 10.2c1.35 1.45 1.35 3.15 0 4.15-1.35-1-1.35-2.7 0-4.15z" fill="' + GOLD + '"/><rect x="10.55" y="14.4" width="2.9" height="6.6" rx=".35" fill="' + GOLD + '"/><path d="M8.8 21.5h6.4" stroke="' + GOLD + '" stroke-width="1.3" stroke-linecap="round"/>',
+  goblet: '<path d="M8.7 11.2h6.6s.15 5.2-3.3 5.2-3.3-5.2-3.3-5.2z" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 16.4v4" stroke="' + GOLD + '" stroke-width="1.3"/><path d="M9.4 21.4h5.2" stroke="' + GOLD + '" stroke-width="1.35" stroke-linecap="round"/>',
+  ghost: '<path d="M8.3 21.4v-7.1a3.7 3.7 0 0 1 7.4 0v7.1l-1.85-1.25-1.85 1.45-1.85-1.45z" fill="' + GOLD + '" stroke="' + GOLD + '" stroke-width=".4" stroke-linejoin="round"/><circle cx="10.55" cy="14.85" r=".7" fill="' + INK + '"/><circle cx="13.45" cy="14.85" r=".7" fill="' + INK + '"/>',
+  dagger: '<path d="M12 10.3v2.2M9.5 12.5h5" stroke="' + GOLD + '" stroke-width="1.35" stroke-linecap="round"/><path d="M10.85 12.6h2.3v6.4L12 21.5 10.85 19z" fill="' + GOLD + '"/>',
+  stone: '<path d="M8.3 21.6V14.4a3.7 3.7 0 0 1 7.4 0v7.2z" fill="none" stroke="' + GOLD + '" stroke-width="1.35" stroke-linejoin="round"/><path d="M12 13.5v5.4M10.3 15.4h3.4" stroke="' + GOLD + '" stroke-width="1.2" stroke-linecap="round"/>',
+  print: '<ellipse cx="11.4" cy="18.7" rx="2.35" ry="2.7" fill="none" stroke="' + GOLD + '" stroke-width="1.25"/><circle cx="8.7" cy="14.2" r=".8" fill="' + GOLD + '"/><circle cx="10.35" cy="13.05" r=".9" fill="' + GOLD + '"/><circle cx="12.25" cy="12.85" r=".95" fill="' + GOLD + '"/><circle cx="13.95" cy="13.55" r=".85" fill="' + GOLD + '"/><circle cx="15.1" cy="14.9" r=".7" fill="' + GOLD + '"/>',
+  flame: '<path d="M12 10.6c1.7 1.7 1.7 3.8 0 5.3-1.7-1.5-1.7-3.6 0-5.3z" fill="' + GOLD + '"/>',
+};
+function catOf(key) { return CAT[key] || CAT.oddities; }
+function pinSvg(key, s) {
+  const c = catOf(key), w = Math.round(s * 24 / 20), h = Math.round(s * 28 / 20);
+  const glyph = GLYPH[c.glyph] || GLYPH.flame;
+  return '<svg viewBox="0 0 24 28" width="' + w + '" height="' + h + '" aria-hidden="true">'
+    + '<path d="M8.2 3.5h7.6M12 1.3v2.2" stroke="' + c.col + '" stroke-width="1.5" stroke-linecap="round"/>'
+    + '<path d="M5.4 6.6h13.2l-1.35 2.2v13.4l1.35 2.2H5.4l1.35-2.2V8.8z" fill="' + INK + '" stroke="' + c.col + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + glyph
+    + '<path d="M4.3 25.6h15.4" stroke="' + c.col + '" stroke-width="1.5" stroke-linecap="round"/>'
+    + '</svg>';
+}
+function lanternSvg(col, s) {
+  // Generic Trails lantern (flame in the glass) for the layer chip.
+  return pinSvg('dark_museum', s).replaceAll(catOf('dark_museum').col, col).replace(GLYPH.column, GLYPH.flame);
+}
 
 /* ------------------------------------------------ hours (in the place's own time zone) */
 function localNow(tz) {
@@ -85,15 +120,15 @@ function draw() {
   lyr.clearLayers();
   if (!on) return;
   for (const p of places) {
-    const c = (CAT[p.category] || CAT.oddities).col, s = P.showOnMap() ? P.stampOf(p.id) : null;
-    const html = s ? '<div class="tdp-pin">' + P.stampSvg(s, { mini: true, size: 36 }) + '</div>' : '<div class="trl-pin" style="--c:' + c + '">' + LANTERN('#f2d27a', 16) + '</div>';
-    const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: '', html, iconSize: [30, 30], iconAnchor: [15, 15] }), keyboard: false, title: p.name, zIndexOffset: -100 });
+    const c = catOf(p.category), s = P.showOnMap() ? P.stampOf(p.id) : null;
+    const html = s ? '<div class="tdp-pin">' + P.stampSvg(s, { mini: true, size: 36 }) + '</div>' : '<div class="trl-pin" style="--c:' + c.col + '">' + pinSvg(p.category, 22) + '</div>';
+    const m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: '', html, iconSize: [32, 40], iconAnchor: [16, 38] }), keyboard: false, title: p.name + ' · ' + c.label, zIndexOffset: -100 });
     m.on('click', () => card(p)); lyr.addLayer(m);
   }
 }
 function card(p) {
-  const c = CAT[p.category] || CAT.oddities;
-  api.openSheet('trail', 'Twisted Trails', '<div><span class="tag trl-tag" style="--c:' + c.col + '">' + esc(c.label) + '</span></div>'
+  const c = catOf(p.category);
+  api.openSheet('trail', 'Twisted Trails', '<div class="trl-type">' + pinSvg(p.category, 18) + '<span class="tag trl-tag" style="--c:' + c.col + '">' + esc(c.label) + '</span></div>'
     + '<div class="addr" style="margin-top:8px">' + esc(p.name) + '</div>'
     + (p.kind ? '<p class="muted" style="margin:2px 0">' + esc(p.kind) + '</p>' : '')
     + '<p class="muted" style="margin:2px 0">' + esc(p.address || [p.town, p.state].filter(Boolean).join(', ')) + '</p>'
@@ -127,7 +162,7 @@ function onFix(pos) {
       const st = openState(p); if (!st.open) continue;           // only nudge when they're open
       told.add(p.id); sessionStorage.setItem('td-trails-told', JSON.stringify([...told]));
       const b = bearing(here[0], here[1], p.lat, p.lon), ahead = head != null && Math.abs(((b - head + 540) % 360) - 180) < 50;
-      const what = (CAT[p.category] || CAT.oddities).short;
+      const what = catOf(p.category).short;
       queue.push({ p, t: 'A ' + what + ' is ' + miles(d) + (d > 300 ? (ahead ? ' ahead' : ' from here') : '') + ': ' + p.name + ', open until ' + clock(st.until) + '.' });
     }
   }
@@ -143,18 +178,35 @@ function flush() {
 }
 
 /* ------------------------------------------------ chip + boot */
+function legend() {
+  const host = $('#lyr-trails'); if (!host) return;
+  let ul = host.parentElement && host.parentElement.querySelector('.trl-legend');
+  if (!ul) {
+    ul = document.createElement('ul');
+    ul.className = 'trl-legend';
+    ul.setAttribute('aria-label', 'Trail stop icons');
+    ul.innerHTML = LEGEND.map((k) => { const c = CAT[k]; return '<li style="--c:' + c.col + '">' + pinSvg(k, 15) + '<span>' + esc(c.legend) + '</span></li>'; }).join('');
+    host.after(ul);
+  }
+  ul.hidden = !on;
+}
 function chip() {
   const row = $('#lyr-trails') || $('#chips') || $('#lyrs'); if (!row || document.querySelector('[data-k="trails"]')) return;
   const b = document.createElement('button'); b.id = 'trl-chip'; b.dataset.k = 'trails'; b.className = 'chip lchip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Twisted Trails');
-  b.innerHTML = LANTERN('#d9a6ff', 16) + '<span>Trails</span>';
-  b.onclick = () => { on = !on; try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); draw(); api.toast(on ? 'Twisted Trails on: oddities, occult shops, dark museums' : 'Twisted Trails hidden', 1800); };
+  b.innerHTML = lanternSvg('#d9a6ff', 16) + '<span>Trails</span>';
+  b.onclick = () => { on = !on; try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); draw(); legend(); api.toast(on ? 'Twisted Trails on: oddities, occult shops, dark museums' : 'Twisted Trails hidden', 1800); };
   row.appendChild(b);
+  legend();
 }
 function css() {
   if ($('style#trl-css')) return;
   const s = document.createElement('style'); s.id = 'trl-css';
-  s.textContent = '.trl-pin{width:28px;height:28px;border-radius:50%;background:#140f14;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 10px var(--c)}'
+  s.textContent = '.trl-pin{width:32px;height:40px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 6px var(--c))}'
     + '#trl-chip svg{margin-right:2px}#trl-chip.on{border-color:#9b6cc4}.trl-tag{background:var(--c)!important;color:#f6ecd9}'
+    + '.trl-type{display:flex;align-items:center;gap:8px}.trl-type svg{flex:0 0 auto;filter:drop-shadow(0 0 4px var(--c, #7b4fa6))}'
+    + '.trl-legend{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;list-style:none;margin:4px 0 8px;padding:8px 2px 2px;border-top:1px solid var(--line,#3d3033)}'
+    + '.trl-legend li{display:flex;align-items:center;gap:6px;min-height:24px;color:var(--parch,#d9c9a8);font-size:.72rem;font-weight:650;line-height:1.15}'
+    + '.trl-legend svg{flex:0 0 auto;filter:drop-shadow(0 0 3px var(--c))}'
     + '.trl-st{display:inline-block;font-size:.85em;padding:2px 8px;border-radius:10px;border:1px solid #3a2f30}.trl-st.open{color:#9fe0a0;border-color:#3d6b3e}.trl-st.shut{color:#e7a3a3;border-color:#6b3d3d}.trl-st.unk{color:#cbbf9f}'
     + '.trl-blurb{font-style:italic;line-height:1.45}.trl-h{border-collapse:collapse;margin:6px 0}.trl-h th{text-align:left;padding:2px 12px 2px 0;color:#a3967f;font-weight:normal}.trl-h td{padding:2px 0}.trl-hd summary{cursor:pointer;color:#e6c352}.trl-chk{font-size:.82em}';
   document.head.appendChild(s);
@@ -188,4 +240,4 @@ async function boot() {
   window.addEventListener('td-passport', () => draw());
 }
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });
-window.__tdTrailsDebug = { get state() { return { n: places.length, on, uid: !!uid, told: told.size }; }, openState, onFix };
+window.__tdTrailsDebug = { get state() { return { n: places.length, on, uid: !!uid, told: told.size }; }, openState, onFix, pinSvg, CAT };
