@@ -60,7 +60,7 @@ window.LAB_DATA = [
   "id": "farrand-hall",
   "name": "Farrand Hall",
   "fullName": "Farrand Hall (1854 Greek Revival homestead)",
-  "label": "Strong Story · Heritage",
+  "label": "Twisted Tale · Heritage",
   "tier": 2,
   "address": "58522 Farrand Rd, Colon, MI 49040",
   "place": "Colon, St. Joseph, MI",

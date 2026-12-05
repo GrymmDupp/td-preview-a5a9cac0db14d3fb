@@ -226,7 +226,7 @@ function previewTimeline(l) {
   if (l.lastChecked) arch.push({ d: fmtDate(l.lastChecked), t: `Listing last checked: ${l.status}.` });
   return { hist: hist.slice(0, 6), arch, era: hist.length ? (hist[0].y === hist[hist.length - 1].y ? hist[0].d : `${hist[0].d} – ${hist[hist.length - 1].d}`) : '' };
 }
-export const sealFor = (l, size) => statusSeal({ top: l.searchOnly ? 'Researched place' : isArchiveShelf(l) ? 'From the Archive' : l.collection === 'heritage' ? 'Heritage Home' : l.tier === 1 ? 'Twisted Deed' : 'Strong Story',
+export const sealFor = (l, size) => statusSeal({ top: l.searchOnly ? 'Researched place' : isArchiveShelf(l) ? 'From the Archive' : l.collection === 'heritage' ? 'Heritage Home' : l.tier === 1 ? 'Twisted Deed' : 'Twisted Tale',
   bottom: `${isArchiveShelf(l) ? 'Not for sale' : l.status} · checked ${fmtDate(l.lastChecked) || 'n/a'}`, mid: 'TD', era: previewTimeline(l).era, label: `${ratingLabel(l)}, ${l.status}${l.lastChecked ? ', last checked ' + fmtDate(l.lastChecked) : ''}` }, size);
 const credText = (i) => String(photoCredit(i)).replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function plateHTML(l, i) {

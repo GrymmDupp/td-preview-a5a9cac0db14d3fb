@@ -11,7 +11,7 @@
   "grade": [
    {
     "id": "story",
-    "label": "Strong Story (Tier 2)"
+    "label": "Twisted Tale (Tier 2)"
    },
    {
     "id": "heritage",
@@ -50,7 +50,7 @@
    },
    {
     "id": 2,
-    "label": "Tier 2 - Strong Story"
+    "label": "Tier 2 - Twisted Tale"
    },
    {
     "id": 3,

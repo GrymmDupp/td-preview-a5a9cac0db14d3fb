@@ -122,8 +122,8 @@ function inArea(a) {
   if (/^(the\s+)?(north|south|east|west|northeast|northwest|southeast|southwest)(\s+|-)(side|end|edge)\b/i.test(a) || /^(the\s+)?[\w-]+\s+side\b/i.test(a)) return 'on the ' + a.replace(/^the\s+/i, '');
   return 'in ' + a;
 }
-const KIND = { deed: 'a Twisted Deed', story: 'a Strong Story', lead: 'a stigmatized lead', unverified: 'an unverified lead' };
-const TITLE = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified lead' };
+const KIND = { deed: 'a Twisted Deed', story: 'a Twisted Tale', lead: 'a stigmatized lead', unverified: 'an unverified lead' };
+const TITLE = { deed: 'Twisted Deed', story: 'Twisted Tale', lead: 'Stigmatized lead', unverified: 'Unverified lead' };
 function kindPhrase(p) {
   if (p.arch) return 'an Archive place';
   if (p.lyr) { const s = (A.LSAY[p.t] || 'Historical marker'); return (/^[AEIOU]/.test(s) ? 'an ' : 'a ') + (s.startsWith('Michigan') ? s : s.toLowerCase()); }

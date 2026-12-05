@@ -28,7 +28,7 @@ export function about(ctx) {
   <p>Twisted Deeds is a project of <b>Twisted History Tours</b> in Horton, Michigan. We track American properties that are <b>actively for sale</b> and carry a documented dark history or a strong story, and we build the record with a community of local historians, former neighbours and archive-divers.</p>
   <h2>Two grades of story</h2>
   <p><span class="badge ddd" style="--c:#c41e32"><b>Twisted Deed</b></span> The darkest files: murder, crime, mayhem and documented tragedy, from public records. Twisted Deeds always rank first.</p>
-  <p><span class="badge story">Strong Story<i>Heritage</i></span> A strong story without the dark record: Architecture &amp; Oddity, Folklore, Failed Attraction, Heritage and Long-Vacant places with lore.</p>
+  <p><span class="badge story">Twisted Tale<i>Heritage</i></span> A Twisted Tale without the dark record: Architecture &amp; Oddity, Folklore, Failed Attraction, Heritage and Long-Vacant places with lore.</p>
   <h2>Photos</h2>
   <p>When the listing has photos, the preview shows them straight from the original listing page, with a credit and a link back; we don’t copy them. Where the listing has none we can use, we look for photos on other listings or for public-domain and Creative Commons images, each labelled with its type, author and license. Drawn images are always labelled “Illustration, not a photo”.</p>
   <h2>The preview and the full file</h2>

@@ -28,7 +28,7 @@ export function sidebar(ctx) {
   <section class="box"><h4>Categories</h4><ul class="cats">
     <li class="cat-tier"><a href="#/browse?tier=1">Twisted Deeds <span>${count((l) => l.tier === 1)}</span></a></li>
     ${layers.map((k) => { const n = count((l) => l.layer === k); const i = layerInfo(k); return html`<li class="${n ? '' : 'empty'}"><a href="#/browse?layer=${k}" style="--c:${i.color}"><span class="dot"></span>${i.label} <span>${n || 'soon'}</span></a></li>`; })}
-    <li class="cat-tier"><a href="#/browse?tier=2">Strong Story <span>${count((l) => l.tier === 2) || 'new tier'}</span></a></li></ul>
+    <li class="cat-tier"><a href="#/browse?tier=2">Twisted Tales <span>${count((l) => l.tier === 2) || 'new tier'}</span></a></li></ul>
     ${CONFIG.show?.heritage || (ctx.feed.heritage || []).length ? html`<p class="small heritage-side"><a href="#/heritage">❦ Heritage Homes</a> <span class="muted">· a separate collection: one family, 100+ years${(ctx.feed.heritage || []).length ? ` (${ctx.feed.heritage.length})` : ''}</span></p>` : ''}</section>
   <section class="box"><h4>By price</h4><ul class="cats">${PRICE_BANDS.map((b) => html`<li><a href="#/browse?price=${b.key}">${b.label}</a></li>`)}</ul></section>
   <section class="box"><h4>Community</h4><p class="small">Comment on any listing, or talk research on the one general board.</p><a class="small" href="#/board">Community board →</a></section>
@@ -184,7 +184,7 @@ export async function home(ctx, q) {
     <div class="hero-intro"><p>Come in, and mind the threshold.</p>
     <p>Every door here opens on a real house or building for sale today, its dark history researched and sourced from the public record.</p>
     <p>${freeMode() ? 'Every Scroll and dossier is open while we test the archive and take community contributions.' : "Read any file's preview free, then unlock the full file when one keeps hold of you."}</p></div>
-    <div class="hero-stats"><span><b>${actT1}</b> ${actT1 === 1 ? 'Twisted Deed' : 'Twisted Deeds'}</span><span><b>${actT2}</b> ${actT2 === 1 ? 'Strong Story' : 'Strong Stories'} on the market now</span>${freeMode() ? html`<span>Full files are <b>open</b></span>` : html`<span>Full files <b>${standardPrice()}</b>${isTrial() ? ' at the founder price' : ''}</span>`}</div></div>
+    <div class="hero-stats"><span><b>${actT1}</b> ${actT1 === 1 ? 'Twisted Deed' : 'Twisted Deeds'}</span><span><b>${actT2}</b> ${actT2 === 1 ? 'Twisted Tale' : 'Twisted Tales'} on the market now</span>${freeMode() ? html`<span>Full files are <b>open</b></span>` : html`<span>Full files <b>${standardPrice()}</b>${isTrial() ? ' at the founder price' : ''}</span>`}</div></div>
   </section>${shelfTabs(ctx, 'sale')}${raw(homeSlot())}${newThisWeekBlock(ctx)}${archiveDoor(ctx)}${sponsorSlots('inline')}${CONFIG.show?.packs ? packsTeaser() : ''}` : ''}
   <div class="with-side"><div class="feed">
     ${page === 1 ? prefsBanner() : ''}

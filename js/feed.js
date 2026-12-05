@@ -18,7 +18,7 @@ export const isOpen = (l) => OPEN_STATUSES.includes(l?.status);
 export const isArchiveShelf = (l) => l?.shelf === 'archive';
 export const isArchived = (l) => !!l && !isOpen(l) && !isArchiveShelf(l);
 
-// listings/catalog/archive = CORE only (Twisted Deeds + Strong Stories). Heritage Homes are a separate
+// listings/catalog/archive = CORE only (Twisted Deeds + Twisted Tales). Heritage Homes are a separate
 // collection: feed.heritage = heritage-only listings (feed/heritage.json) + core listings that also qualify.
 // byId holds both, so listing pages and unlocks work for every id.
 export const feed = { meta: null, listings: [], catalog: [], archive: [], theArchive: [], heritage: [], byId: new Map(), source: '', events: [], fullLocal: new Map() };

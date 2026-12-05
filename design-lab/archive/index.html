@@ -80,7 +80,7 @@ document.querySelector('[data-plates]').innerHTML = `${archivePlate(ex)} ${archi
 const page = (t, body, n) => `${pageHead('Example', t)}<div class="pg-body ink"><h3>${t}</h3><p>${body}</p></div>${folio(n)}`;
 const pages = ['Plate', 'Title', 'Facts', 'Timeline', 'Sources', 'Finis'].map((t, i) => page(t, 'Sample page. No real place.', i + 1));
 document.querySelector('[data-book]').innerHTML = bookShell({ id: 'example-archive', name: 'An Example Place', pages, leather: leatherFor('spectral'), band: '#9aa3ab', fx: 'spectral', shelf: 'archive',
-  cover: bookCover({ kicker: 'Strong Story · Folklore', name: 'An Example Place', place: 'Anytown · MI (sample)', era: '', mark: String(archivePlate(ex, 'on-cover')) }) });
+  cover: bookCover({ kicker: 'Twisted Tale · Folklore', name: 'An Example Place', place: 'Anytown · MI (sample)', era: '', mark: String(archivePlate(ex, 'on-cover')) }) });
 mountTomes(document.querySelector('[data-book]'));
 document.querySelector('[data-case]').innerHTML = glassCase();
 document.addEventListener('click', (e) => { const t = e.target.closest('[data-caselock]'); if (!t) return; t.classList.remove('rattle'); void t.offsetWidth; t.classList.add('rattle'); toast('Locked. The curator is still cataloguing the Archive.'); });

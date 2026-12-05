@@ -4,7 +4,7 @@
 import { STATES } from './taxonomy.js';
 
 export const INTERESTS = [
-  { key: 'deeds', label: 'Homes for sale with a dark past', note: 'Twisted Deeds and Strong Stories on the market now.' },
+  { key: 'deeds', label: 'Homes for sale with a dark past', note: 'Twisted Deeds and Twisted Tales on the market now.' },
   { key: 'legends', label: 'Local legends and leads', note: 'Stigmatized leads on the live map.' },
   { key: 'archive', label: 'The Archive', note: 'Verified places that are not for sale.' },
   { key: 'cemeteries', label: 'Cemeteries', note: 'Cemetery layers and alerts along the road.' },

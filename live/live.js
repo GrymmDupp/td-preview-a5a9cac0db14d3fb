@@ -8,7 +8,7 @@ const FEED_FALLBACK = '../data/listings.snapshot.json';
 const ARCH_URL = 'https://grymmdupp.github.io/twisted-deeds-feed/feed/archive.json';
 const DOSSIER_INDEX = '../data/dossiers.json';
 const JX = [42.2459, -84.4013];
-const CATS = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified', archive: 'The Archive' };
+const CATS = { deed: 'Twisted Deed', story: 'Twisted Tale', lead: 'Stigmatized lead', unverified: 'Unverified', archive: 'The Archive' };
 const LETTER = { deed: 'D', story: 'S', lead: 'L', unverified: '?', archive: 'A' };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -901,7 +901,7 @@ function showDetails(id) {
   if (p.hook) h += '<p>' + esc(p.hook) + '</p>';
   if (p.photo) h += '<div><a href="' + esc(p.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(p.photo_cap || 'Photo') + '</p></div>';
   if (p.field) h += '<div class="fact"><b>Field note:</b> ' + esc(p.field) + '</div>';
-  if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twisted Deed or Strong Story.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
+  if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twisted Deed or Twisted Tale.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
   if (p.asof) h += '<p class="note">Checked ' + esc(p.asof) + '.</p>';
   h += '<div class="row">' + dirBtn(p);
   if (p.cat !== 'unverified') h += '<button class="btn g" type="button" data-share-place="' + esc(p.id) + '" data-share-name="' + esc(p.name) + '">Share</button>';

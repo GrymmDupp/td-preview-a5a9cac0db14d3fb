@@ -7,7 +7,7 @@ import { displayableImages } from './feed.js';
 import { fieldCoverFor } from './field-covers.js';
 import { isNew, isArchived, isArchiveShelf, isOpen, updateLine } from './feed.js';
 
-// Public rating badge. Tier 1 = prominent "Twisted Deed"; tier 2 = muted "Strong Story"
+// Public rating badge. Tier 1 = prominent "Twisted Deed"; tier 2 = muted "Twisted Tale"
 // with its category. The internal grade (and its letters/emoji) is never shown.
 // Heritage Homes tier badge (Century / Sesquicentennial / Bicentennial), gold, separate from the core ratings.
 export const heritageBadge = (h, big = false) => { if (!h) return ''; const t = heritageTierInfo(h.tier);

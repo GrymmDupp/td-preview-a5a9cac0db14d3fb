@@ -28,7 +28,7 @@ const listing = () => DATA.find((l) => l.id === state.id);
 /* ---------- shared bits ---------- */
 const rule = () => '<svg class="orn-rule" viewBox="0 0 200 14" aria-hidden="true"><use href="#rule"/></svg>';
 function sealSVG(l, size = 120) {
-  const top = l.tier === 1 ? 'TWISTED DEED' : 'STRONG STORY';
+  const top = l.tier === 1 ? 'TWISTED DEED' : 'TWISTED TALE';
   const bottom = `${l.status.toUpperCase()} · CHECKED ${fmtDate(l.lastChecked).toUpperCase()}`;
   const uid = 's' + Math.random().toString(36).slice(2, 8);
   return `<svg class="status-seal" width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${esc(l.label)}, ${esc(l.status)}, last checked ${esc(fmtDate(l.lastChecked))}">

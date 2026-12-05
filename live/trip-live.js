@@ -5,7 +5,7 @@
 // built here. The last trip is saved in this browser (localStorage 'td-live-trip').
 const $ = (s) => document.querySelector(s);
 const KEY = 'td-live-trip', RAD = Math.PI / 180;
-const GROUPS = { deeds: 'Deeds', stories: 'Stories', archive: 'Archive', leads: 'Leads', markers: 'Markers', cemeteries: 'Cemeteries', trails: 'Trails', family: 'Family' };
+const GROUPS = { deeds: 'Deeds', stories: 'Twisted Tales', archive: 'Archive', leads: 'Leads', markers: 'Markers', cemeteries: 'Cemeteries', trails: 'Trails', family: 'Family' };
 const PINGRP = { deed: 'deeds', story: 'stories', archive: 'archive', lead: 'leads', unverified: 'leads' };
 const CORR = [1, 2, 5, 10];
 let api, esc, T = null, items = [], routeLayer = null, hi = null, cum = [], seg = [];
@@ -89,7 +89,7 @@ function gather() {
   const s = Math.min(...la) - mx, n = Math.max(...la) + mx, w = Math.min(...lo) - mx * 1.4, e = Math.max(...lo) + mx * 1.4;
   const out = [], add = (o) => { if (o.lat < s || o.lat > n || o.lon < w || o.lon > e) return; const q = near(o.lat, o.lon); o.off = Math.max(0, q.off - (o.edge || 0)); o.at = q.at; if (o.off <= T.corr) out.push(o); };
   for (const p of api.pins) { if (p.cat === 'unverified' && !api.staff) continue; const g = PINGRP[p.cat]; if (!g) continue; const priv = !!p.privateHome; add({ id: p.id, g, name: p.name.replace(/\s*\(\d+[^)]*\)\s*$/, ''), lat: p.lat, lon: p.lon, priv, edge: priv ? (Number(p.radiusM) || 201.17) / 1609.344 : 0,
-    tag: priv ? 'Neighborhood circle · ' + (p.area || p.areaLabel || 'area of town') : (g === 'deeds' ? 'Twisted Deed' : g === 'stories' ? 'Strong Story' : g === 'archive' ? 'Archive' : 'Lead') + (p.approx ? ' · approximate' : ''),
+    tag: priv ? 'Neighborhood circle · ' + (p.area || p.areaLabel || 'area of town') : (g === 'deeds' ? 'Twisted Deed' : g === 'stories' ? 'Twisted Tale' : g === 'archive' ? 'Archive' : 'Lead') + (p.approx ? ' · approximate' : ''),
     open: () => api.showDetails(p.id) }); }
   for (const x of api.items.values()) { if (x.r < 1) continue; add({ id: x.id, g: x.kind === 'cem' ? 'cemeteries' : 'markers', name: x.name, lat: x.lat, lon: x.lon, edge: (x.rad || 0) / 1609.34, tag: api.LTYPE[x.t] || 'Marker', open: () => api.showLyr(x.id) }); }
   const tr = window.TDTrails && window.TDTrails.places; if (tr) for (const p of tr) add({ id: 'T:' + p.id, g: 'trails', name: p.name, lat: p.lat, lon: p.lon, tag: 'Twisted Trails', open: () => window.TDTrails.card(p) });

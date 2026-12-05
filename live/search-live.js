@@ -6,7 +6,7 @@ import { client } from '../js/passport.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CAT = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Lead', unverified: 'Unverified', context: 'Context', archive: 'The Archive' };
+const CAT = { deed: 'Twisted Deed', story: 'Twisted Tale', lead: 'Lead', unverified: 'Unverified', context: 'Context', archive: 'The Archive' };
 const LTYPE = { M: 'Michigan historical marker', S: 'State historical marker', N: 'National Register site', U: 'Museum', K: 'Historical marker', P: 'Plaque', B: 'History board', C: 'Cemetery' };
 
 const MAX = 8;

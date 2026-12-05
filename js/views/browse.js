@@ -79,7 +79,7 @@ export async function browse(ctx, q) {
     <div class="f-more" id="f-panel">
     ${sel('state', [...(curStates.length > 1 ? [[curStates.join(','), stateName(curStates)]] : []), ...states.map((s) => [s, STATES[s] || s])], 'State')}
     ${sel('new', [['week', `New this week${nNew ? ` (${nNew})` : ''}`], ...(nUpd ? [['updated', `Recently updated (${nUpd})`]] : [])], 'Added')}
-    ${sel('tier', [['1', 'Twisted Deed'], ['2', 'Strong Story']], 'Tier')}
+    ${sel('tier', [['1', 'Twisted Deed'], ['2', 'Twisted Tale']], 'Tier')}
     ${sel('layer', layers.map((k) => [k, layerInfo(k).label]), 'Category')}
     ${sel('price', PRICE_BANDS.map((b) => [b.key, b.label]), 'Price')}
     ${sel('kind', kinds.map((k) => [k, kindLabel(k)]), 'Type')}
