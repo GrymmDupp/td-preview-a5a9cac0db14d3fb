@@ -47,3 +47,44 @@ YouTube "oldies in another room" video, and no copyrighted recording, is used.
 
 Note: "public domain" here is US public domain. Some pre-1926 recordings may still be protected in
 other countries.
+
+## Twisted Tales radio (live Drive view), added 2026-12-04
+
+Every track below is a **US sound recording published 1925 or earlier**, which is public domain in the US from 1 Jan 2026 (95-year term, Music Modernization Act), and each sits on Wikimedia Commons with a public-domain tag. Nothing from 1926 on is used. The ten `radio-*.mp3` files above are reused where they fit (except the three 2020 Air Force Band carols, which the live radio does not use). Source and license per track also live in the `radio_tracks` table (Supabase), which is what the app reads.
+
+Files are 105-second loudness-normalised mono excerpts, played through Web Audio with a warm low-pass and faint hiss, ducked under every spoken line.
+
+| File | Title | Performer / label | Year | Original archive | Commons file page | License |
+|---|---|---|---|---|---|---|
+| td-bonnie.mp3 | My Bonnie Lies over the Ocean | Haydn Quartet (Victor) | 1901 | Library of Congress National Jukebox | https://commons.wikimedia.org/wiki/File%3AMy_Bonnie_lies_over_the_ocean_%28Haydn_Quartet%2C_1901%29.mp3 | Public domain |
+| td-clock.mp3 | Grandfather’s Clock | Edison Quartet | 1905 | Edison cylinder/disc | https://commons.wikimedia.org/wiki/File%3A%22Grandfather%27s_Clock%22_by_Henry_C._Work_%E2%80%93_sung_by_the_Edison_Quartet_%281905%29.ogg | Public domain |
+| td-mayor.mp3 | The Ghost of the Mayor (overture) | Edison Gold Moulded (UCSB Cylinder Archive) | 1906 | UCSB Cylinder Archive | https://commons.wikimedia.org/wiki/File%3AThe_ghost_of_the_mayor_overture_%281906_sound_recording%29.mp3 | Public domain |
+| td-battlehymn.mp3 | Battle Hymn of the Republic | Frank C. Stanley & Elise Stevenson (Edison) | 1908 | Edison | https://commons.wikimedia.org/wiki/File%3ABattle_Hymn_of_the_Republic%2C_Frank_C._Stanley%2C_Elise_Stevenson.ogg | Public domain |
+| td-goldenslippers.mp3 | Golden Slippers | Fisk University Jubilee Singers (Victor) | 1909 | Library of Congress National Jukebox | https://commons.wikimedia.org/wiki/File%3AGolden_Slippers_%281909%2C_Fisk_University_Jubilee_Singers%29.mp3 | Public domain |
+| td-awearyin.mp3 | Just Awearyin’ for You | Elizabeth Spencer (Edison) | 1911 | Edison | https://commons.wikimedia.org/wiki/File%3AJust_Awearyin_for_You_Elizabeth_Spencer_1911.ogg | Public domain |
+| td-haunting.mp3 | That Haunting Melody | Al Jolson (Victor) | 1911 | Victor | https://commons.wikimedia.org/wiki/File%3AAl_Jolson_-_That_Haunting_Melody.ogg | Public domain |
+| td-moonlightbay.mp3 | Moonlight Bay | American Quartet (Victor 17034) | 1911 | Library of Congress National Jukebox | https://commons.wikimedia.org/wiki/File%3AMoonlight_Bay_%281911_sound_recording%29.mp3 | Public domain |
+| td-lostchord.mp3 | The Lost Chord | Reed Miller (Edison) | 1913 | Edison | https://commons.wikimedia.org/wiki/File%3AArthur_Sullivan%2C_The_Lost_Chord%2C_Reed_Miller_1913_%28restored_1%29.ogg | Public domain |
+| td-rockages.mp3 | Rock of Ages | Edison Mixed Quartet | 1913 | Edison cylinder | https://commons.wikimedia.org/wiki/File%3AEdisonMixedQuartet_RockOfAges1913.ogg | Public domain |
+| td-hallelujah.mp3 | Hallelujah Chorus (Messiah) | Edison, 1916 | 1916 | Edison | https://commons.wikimedia.org/wiki/File%3AMessiah_Hallelujah_Chorus_1916.ogg | Public domain |
+| td-hesitation.mp3 | Hesitation Blues | Victor Military Band | 1916 | Victor | https://commons.wikimedia.org/wiki/File%3AHesitation_blues_-_Victor_Military_Band.ogg | Public domain |
+| td-homefires.mp3 | Keep the Home Fires Burning | Frederick Wheeler et al. (Edison Diamond Disc 80283) | 1916 | Edison | https://commons.wikimedia.org/wiki/File%3AKeep_the_Home_Fires_Burning_-_Frederick_Wheeler.ogg | Public domain |
+| td-redeemer.mp3 | I Know That My Redeemer Liveth | Julia Heinrich (Edison) | 1916 | Edison | https://commons.wikimedia.org/wiki/File%3AIKnowThatMyRedeemerLiveth-Julia_Heinrich.-1916.ogg | Public domain |
+| td-livery.mp3 | Livery Stable Blues | Original Dixieland Jass Band (Victor) | 1917 | Victor | https://commons.wikimedia.org/wiki/File%3AOriginal_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg | Public domain |
+| td-afteryou.mp3 | After You’ve Gone | Marion Harris (Victor) | 1918 | Victor | https://commons.wikimedia.org/wiki/File%3AAfter_You%27ve_Gone_%28Harris_1918_recording%29.wav | Public domain |
+| td-jazzball.mp3 | At the Jazz Band Ball | Original Dixieland Jazz Band (Victor 18457) | 1918 | Library of Congress | https://commons.wikimedia.org/wiki/File%3AAt_the_jazz_band_ball_%281918_sound_recording%29.mp3 | Public domain |
+| td-dry.mp3 | Every Day Will Be Sunday When the Town Goes Dry | Edward Meeker (Edison Blue Amberol 3727) | 1919 | Edison | https://commons.wikimedia.org/wiki/File%3AEvery_Day_Will_Be_Sunday_When_the_Town_Goes_Dry_-_Edward_Meeker_%281919%29.ogg | Public domain |
+| td-crazy.mp3 | Crazy Blues | Mamie Smith & Her Jazz Hounds (Okeh) | 1920 | Okeh | https://commons.wikimedia.org/wiki/File%3AMamie_Smith%2C_Crazy_Blues.ogg | Public domain |
+| td-yelping.mp3 | Yelping Hound Blues | Louisiana Five (Edison Blue Amberol) | 1920 | UCSB Cylinder Archive | https://commons.wikimedia.org/wiki/File%3AYelping_Hound_Blues_%281920_sound_recording%29.mp3 | Public domain |
+| td-homeagain.mp3 | Home Again Blues | Victor 18760 (Library of Congress National Jukebox) | 1921 | Library of Congress National Jukebox | https://commons.wikimedia.org/wiki/File%3AHome_again_blues_%281921_sound_recording%29.mp3 | Public domain |
+| td-alberta.mp3 | Downhearted Blues | Alberta Hunter | 1922 | Paramount | https://commons.wikimedia.org/wiki/File%3ADownhearted_Blues_-_Alberta_Hunter.ogg | Public domain |
+| td-panama.mp3 | Panama | New Orleans Rhythm Kings (Gennett) | 1922 | Gennett | https://commons.wikimedia.org/wiki/File%3APanama_-_New_Orleans_Rhythm_Kings_%281922%29.mp3 | Public domain |
+| td-runnin.mp3 | Runnin’ Wild | The Virginians (Victor 19027) | 1922 | Library of Congress National Jukebox | https://commons.wikimedia.org/wiki/File%3ARunnin%27_Wild_%281922%29_The_Virginians.mp3 | Public domain |
+| td-tain.mp3 | ’Tain’t Nobody’s Bus’ness If I Do | Sara Martin with Fats Waller (Okeh) | 1922 | Okeh | https://commons.wikimedia.org/wiki/File%3A%27tain%27t_Nobody%27s_Bus%27ness_If_I_Do.ogg | Public domain |
+| td-dipper.mp3 | Dippermouth Blues | King Oliver’s Creole Jazz Band | 1923 | Gennett | https://commons.wikimedia.org/wiki/File%3ADippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac | Public domain |
+| td-downhearted.mp3 | Downhearted Blues | Bessie Smith (Columbia) | 1923 | Columbia | https://commons.wikimedia.org/wiki/File%3ABessie_Smith_-_Downhearted_Blues_%281923%29.ogg | Public domain |
+| td-krooked.mp3 | Krooked Blues | King Oliver’s Creole Jazz Band | 1923 | Gennett | https://commons.wikimedia.org/wiki/File%3AKing_Oliver%27s_Creole_Jazz_Band--_%22Krooked_Blues%22_%281923%29.ogg | Public domain |
+| td-somebody.mp3 | Somebody Loves Me | Paul Whiteman Orchestra (Victor 19414) | 1924 | Victor | https://commons.wikimedia.org/wiki/File%3ASomebody_Loves_Me-Victor_19414-Paul_Whiteman_Orchestra.mp3 | Public domain |
+
+**Stations** (`radio_stations`): *Twisted Tales Radio* (free default, 18 tracks across every flavor, follows the road and, via `js/radio.js playlist()`, the calendar), *Midnight Parlor* (Curio Cabinet, 350 points), *Crossroads Blues* (Curio Cabinet, 450 points, Seeker rank), *Speakeasy Static*, *The Vestry* and *The Hollow Hour* (built, not yet in the Cabinet: one `cosmetic_items` row each opens them).
+
