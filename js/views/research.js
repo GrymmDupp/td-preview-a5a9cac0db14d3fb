@@ -7,8 +7,10 @@ import { scrollShell, wordmark, rule } from '../tome.js';
 import { money, product } from '../pricing.js';
 
 export const RESEARCH_STATUS = {
-  requested: 'Requested', paid: 'Paid', in_progress: 'In progress', delivered: 'Delivered', declined: 'Declined',
+  requested: 'Requested', paid: 'Paid', authorized: 'Authorized', in_research: 'In research', in_progress: 'In research',
+  ready: 'Ready', delivered: 'Delivered', declined: 'Declined',
 };
+export const PAYMENT_STATUS = { unpaid: 'Unpaid', deposit: 'Deposit in', paid: 'Paid', comped: 'Comped' };
 
 const SECTIONS = [
   ['Ownership & title', 'The chain of conveyances in the deed books, with owner names exactly as they are recorded.'],
@@ -54,7 +56,7 @@ function requestForm(ctx) {
 // The customer's commissioned files, each as a scroll. A delivered file's scroll breaks open to its
 // delivery record (reference, address, dates, what the file holds); undelivered ones stay sealed.
 // Nothing here is research data: the dossier itself is a standalone PDF made in the private archive.
-const OPEN = ['requested', 'paid', 'in_progress'];
+const OPEN = ['requested', 'paid', 'authorized', 'in_research', 'in_progress'];
 function deliveredContent(r) {
   return `<div class="sc-in">
     ${wordmark('line sc-brand')}
@@ -81,7 +83,8 @@ export function researchScrolls(rows, { emptyShell = true } = {}) {
   if (!live.length && !emptyShell) return '';
   return html`<div class="rf-scrolls">
     ${live.length ? live.map((r) => html`<div><p class="rf-scroll-meta"><span class="kind rf-st rf-${r.status}">${RESEARCH_STATUS[r.status] || r.status}</span> <code>${r.reference}</code> · requested ${ago(r.created_at)}</p>
-      ${raw(r.status === 'delivered'
+      ${r.status === 'ready' && r.place_id ? html`<p class="rf-ready" role="status"><b>Your research file is ready.</b> <a class="btn sm" href="#/l/${encodeURIComponent(r.place_id)}">Open the file</a> <span class="small muted">The basics are free. The deep-dive dossier and full Scroll unseal with the research pack unlock.</span></p>` : ''}
+      ${raw(r.status === 'ready' ? '' : r.status === 'delivered'
         ? scrollShell({ id: r.id, kind: 'research', name: 'Research File', label: `Research File ${r.reference}: the scroll`, content: deliveredContent(r), hint: 'Tap the seal' })
         : scrollShell({ id: r.id, kind: 'research', name: 'Research File', label: `Research File ${r.reference}, still sealed`, locked: true,
             lockedNote: OPEN.includes(r.status) ? `Sealed until your file is delivered · ${RESEARCH_STATUS[r.status]}` : 'Sealed', hint: 'Sealed' }))}</div>`)
@@ -135,16 +138,28 @@ export async function research(ctx) {
   </section>`;
 }
 
-// Moderator section for #/moderate: every request, newest first, with status updates.
-export function researchModSection(rows) {
+// Moderator section for #/moderate: every request, newest first. Authorize / Decline, payment gate, status override.
+// Work happens in the private archive via _build/research/run_authorized.py, which polls the research_queue view.
+export function researchModSection(rows, places = []) {
   if (!rows) return '';
-  const open = rows.filter((r) => ['requested', 'paid', 'in_progress'].includes(r.status)).length;
+  const OPENS = ['requested', 'paid', 'authorized', 'in_research', 'in_progress'];
+  const open = rows.filter((r) => OPENS.includes(r.status)).length;
+  const pl = new Map((places || []).map((p) => [p.id, p]));
   return html`<section class="rf-queue"><h2>Research requests <small>${open} open</small></h2>
-    <p class="small muted">Paid Research Pack intake (separate service). Screen each request against the research terms: property-focused and public sources only; decline anything aimed at locating or harassing a person. Work happens offline in the private archive under the same reference; nothing here ever touches the listings.</p>
-    ${rows.length ? rows.map((r) => html`<div class="mod-item"><div class="post-meta"><span class="kind rf-st rf-${r.status}">${RESEARCH_STATUS[r.status] || r.status}</span> <code>${r.reference}</code> · ${r.email || 'no email'} · ${ago(r.created_at)}</div>
+    <p class="small muted">Paid Research Pack intake (separate service). Screen each request against the research terms: property-focused and public sources only; decline anything aimed at locating or harassing a person. <b>Authorize research</b> queues the free basics; the deep dive starts only after a deposit or payment (or your override). Researched places stay search-only until you promote them.</p>
+    ${rows.length ? rows.map((r) => { const p = r.place_id ? pl.get(r.place_id) : null; const canAuth = ['requested', 'paid', 'declined'].includes(r.status);
+      return html`<div class="mod-item" data-research-row="${r.reference}"><div class="post-meta"><span class="kind rf-st rf-${r.status}">${RESEARCH_STATUS[r.status] || r.status}</span>
+        <span class="kind rf-pay rf-pay-${r.payment_status || 'unpaid'}">${PAYMENT_STATUS[r.payment_status || 'unpaid']}</span> <code>${r.reference}</code> · ${r.email || 'no email'} · ${ago(r.created_at)}${r.authorized_at ? html` · authorized ${ago(r.authorized_at)}` : ''}</div>
       <p><b>${r.address}</b></p>${r.purpose ? html`<blockquote>${r.purpose}</blockquote>` : ''}
       ${r.notes ? html`<p class="small muted rf-notes">${r.notes}</p>` : ''}
-      <form class="mod-actions" data-research-status="${r.id}"><select name="status">${Object.entries(RESEARCH_STATUS).map(([k, t]) => html`<option value="${k}" ${k === r.status ? 'selected' : ''}>${t}</option>`)}</select>
-        <input name="note" placeholder="Internal note (optional)" maxlength="300"><button class="btn sm">Update</button></form></div>`)
+      ${p ? html`<p class="small">Place file: <a href="#/l/${encodeURIComponent(p.id)}">${p.name}</a> · <span class="kind">${p.visibility === 'public' ? 'Promoted (normal visibility)' : 'Search-only'}</span>
+        ${p.visibility === 'search_only' ? html`<button class="btn sm ghost" type="button" data-research-promote="${p.id}">Promote to normal visibility</button>` : ''}</p>` : ''}
+      <div class="mod-actions rf-actions">
+        ${canAuth ? html`<button class="btn sm" type="button" data-research-authorize="${r.id}">Authorize research</button>` : ''}
+        ${!['ready', 'delivered', 'declined'].includes(r.status) ? html`<button class="btn sm ghost" type="button" data-research-decline="${r.id}">Decline</button>` : ''}
+        <form class="rf-pay-form" data-research-pay="${r.id}"><select name="payment" aria-label="Payment status">${Object.entries(PAYMENT_STATUS).map(([k, t]) => html`<option value="${k}" ${k === (r.payment_status || 'unpaid') ? 'selected' : ''}>${t}</option>`)}</select><button class="btn sm ghost">Set payment</button></form>
+      </div>
+      <form class="mod-actions" data-research-status="${r.id}"><select name="status" aria-label="Override status">${Object.entries(RESEARCH_STATUS).filter(([k]) => k !== 'in_progress').map(([k, t]) => html`<option value="${k}" ${k === r.status ? 'selected' : ''}>${t}</option>`)}</select>
+        <input name="note" placeholder="Internal note (optional)" maxlength="300"><button class="btn sm">Update</button></form></div>`; })
     : html`<p class="muted">No research requests yet.</p>`}</section>`;
 }

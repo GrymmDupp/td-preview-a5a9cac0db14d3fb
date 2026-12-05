@@ -302,10 +302,13 @@ export function dossierBody(d) {
 export async function dossier(ctx, q, id) {
   id = decodeURIComponent(id || '');
   await loadDossierIndex(); await loadAlbums(); const alb = albumForDossier(id);
-  const e = dossierEntry(id), l = ctx.feed.byId.get(id) || (ctx.feed.theArchive || []).find((x) => x.id === id);
+  let e = dossierEntry(id); const l = ctx.feed.byId.get(id) || (ctx.feed.theArchive || []).find((x) => x.id === id);
+  const so = !e && !!l?.searchOnly;   // researched search-only place: no public index entry; text unseals after the research unlock
+  if (so) e = { name: l.name, place: l.place || '', counts: {} };
   if (!e) return html`<div class="empty-state"><h1>No dossier yet</h1><p>We haven't finished a research dossier for this place.</p><p><a class="btn" href="#/archive">The Archive</a></p></div>`;
   let d = null, err = '';
-  if (ctx.me && ctx.be.getDossier) { try { d = await ctx.be.getDossier(id); } catch (x) { err = x.message; } }
+  if (so) { if (ctx.me && ctx.be.researchDossier) { try { d = await ctx.be.researchDossier(id); } catch (x) { err = x.message; } } }
+  else if (ctx.me && ctx.be.getDossier) { try { d = await ctx.be.getDossier(id); } catch (x) { err = x.message; } }
   const reports = d && ctx.be.listFieldReports ? await ctx.be.listFieldReports(id).catch(() => []) : [];
   const cph = l && ctx.be.listCommunityPhotos ? await ctx.be.listCommunityPhotos(id).catch(() => null) : null;
   document.title = `${e.name} · Dossier · ${ctx.config.siteName}`;
@@ -314,7 +317,7 @@ export async function dossier(ctx, q, id) {
     <header class="dz-head"><p class="dz-kicker">Twisted Deeds research dossier</p><h1>${e.name}</h1><p class="muted">${e.place}</p></header>
     ${e.hero ? fig({ ...e.hero, origin: e.hero.origin || (/wikimedia\.org/i.test(e.hero.source_url || '') ? 'Wikimedia Commons' : '') }, 'dz-hero') : ''}
     ${alb ? html`<p class="small"><a href="#/album/${alb.slug}">More photos from ${alb.name} →</a></p>` : ''}
-    ${d ? dossierBody(d) : gate(ctx, e)}
+    ${d ? dossierBody(d) : so ? html`<section class="dz-gate" role="note"><h2>The dossier is sealed</h2><p>The deep-dive dossier unseals with the research pack unlock. <a href="#/l/${encodeURIComponent(id)}#file">Unlock it from the place page</a>.</p></section>` : gate(ctx, e)}
     ${d && reports.length ? raw(fieldReportsHtml(reports)) : ''}
     ${l && ctx.be.listCommunityPhotos ? raw(communityGalleryHtml(l, cph)) : ''}
     ${err ? html`<p class="small muted">Couldn't load the dossier: ${err}</p>` : ''}

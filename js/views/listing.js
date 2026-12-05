@@ -1,6 +1,8 @@
 import { html, raw, esc, fmtDate, ago, plural, safeUrl, host } from '../util.js';
 import { heritageCrossLink, forSaleSeal, archivePlate, mediaCredit, mediaLine, crewLine } from '../components.js';
 import { newTag, updatedTag, gradeBadge, layerChip, statusPill, plate, photoCredit, imageType, imgAlt, authorName, pendingTag, reportBtn, sourceLinks, listingCard, kindLabel, unlockPrice, readerLabel, membersLine, viewerTier, TIER_LABEL, trialNote, isTrial, unlockBar, publicUrl, findListingUrl } from '../components.js';
+import { money, product, isOpen as productOpen } from '../pricing.js';
+const researchPrice = () => money(product('pack_record').price);
 import { STATES, ratingLabel, leatherFor, layerInfo } from '../taxonomy.js';
 import { displayableImages, updateLine, isArchived, isArchiveShelf } from '../feed.js';
 import { isPrivateHome, publicAreaLabel } from '../privacy.js';
@@ -173,6 +175,19 @@ function missingFilePanel(l, staff) {
     ${staff ? raw(staffScrollEntry(l.id)) : ''}</div></section>`;
 }
 
+// Search-only researched place: the Book above is free; the Scroll and dossier unseal with the research pack unlock (existing Stripe flow).
+function researchLock(ctx, l, signedIn) {
+  const enc = encodeURIComponent(l.id), req = ctx.unlockRequests?.get(l.id), pend = req?.status === 'pending';
+  const open = productOpen('pack_record');
+  return `<section class="locked" id="file"><div class="lock-card dossier-lock"><div class="lock-ic" aria-hidden="true">🔒</div><h2>The deep dive is sealed</h2>
+    <p class="price-line">The full Scroll and research dossier hold:</p>
+    <ul class="incl">${['Dated timeline from the record, each item marked confirmed or reported', 'Ownership and use history as the public record shows it', 'Source citations with links', 'What was searched and not found'].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <p>${!signedIn ? '<button class="btn big" type="button" data-signin>Sign in to unlock</button>'
+      : !open ? `<a class="btn big" href="#/research">Opening soon · ${esc(researchPrice())}</a>`
+      : `<button class="btn big" type="button" data-checkout="${enc}">${pend ? 'Open the payment page again' : 'Unlock the deep dive'} · ${esc(researchPrice())}</button>`}</p>
+    <p class="small muted">One time, yours for good. Payment is handled by Stripe and the file unseals on its own when it clears.</p></div></section>`;
+}
+
 function lockedPanel(ctx, l, counts, signedIn) {
   return html`<section class="locked" id="file"><div class="lock-fade" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="lock-card dossier-lock"><div class="lock-ic" aria-hidden="true">🔒</div><h2>Full Dossier Locked · Members Only</h2>
@@ -210,7 +225,7 @@ function previewTimeline(l) {
   if (l.lastChecked) arch.push({ d: fmtDate(l.lastChecked), t: `Listing last checked: ${l.status}.` });
   return { hist: hist.slice(0, 6), arch, era: hist.length ? (hist[0].y === hist[hist.length - 1].y ? hist[0].d : `${hist[0].d} – ${hist[hist.length - 1].d}`) : '' };
 }
-export const sealFor = (l, size) => statusSeal({ top: isArchiveShelf(l) ? 'From the Archive' : l.collection === 'heritage' ? 'Heritage Home' : l.tier === 1 ? 'Twisted Deed' : 'Strong Story',
+export const sealFor = (l, size) => statusSeal({ top: l.searchOnly ? 'Researched place' : isArchiveShelf(l) ? 'From the Archive' : l.collection === 'heritage' ? 'Heritage Home' : l.tier === 1 ? 'Twisted Deed' : 'Strong Story',
   bottom: `${isArchiveShelf(l) ? 'Not for sale' : l.status} · checked ${fmtDate(l.lastChecked) || 'n/a'}`, mid: 'TD', era: previewTimeline(l).era, label: `${ratingLabel(l)}, ${l.status}${l.lastChecked ? ', last checked ' + fmtDate(l.lastChecked) : ''}` }, size);
 const credText = (i) => String(photoCredit(i)).replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function plateHTML(l, i) {
@@ -306,17 +321,19 @@ export async function listing(ctx, q, id) {
   const mapLink = l.lat != null ? `#/map?focus=${enc}` : '';
   const orig = publicUrl(l.url);
   const onShelf = isArchiveShelf(l);
+  const so = !!l.searchOnly;   // researched place, search-only (t402u): free Book, sealed Scroll + dossier behind the research unlock
   await Promise.all([loadDossierIndex(), loadVisited(), loadAlbums()]);
   const dz = dossierEntry(l.id);
   const vis = visitFor(l.id);
   const fileBtn = (full || (vis && canOpen)) ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
     : vis ? '' : onShelf ? '' : canOpen ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>`
     : `<a class="ink bk-btn gold" href="#/unlock/${enc}" data-unlock-link>Unlock the full file · ${esc(unlockPrice(ctx))}</a>`;
-  const finis = `${fileBtn}
-    ${onShelf ? '<p class="ink fin-arch">Not for sale. Kept in the Archive for its story.</p>' : `<a class="ink bk-btn" href="${esc(findListingUrl(l))}" target="_blank" rel="noopener">Find listing</a>`}
+  const fileBtnSO = (full || canOpen) ? `<a class="ink bk-btn gold" href="#/l/${enc}?at=file">Open the sealed full file</a>` : `<button class="ink bk-btn gold" type="button" data-checkout="${enc}">Unlock the deep dive · ${esc(researchPrice())}</button>`;
+  const finis = `${so ? fileBtnSO : fileBtn}
+    ${so ? '<p class="ink fin-arch">A researched place. Free basics; the deep dive is sealed.</p>' : onShelf ? '<p class="ink fin-arch">Not for sale. Kept in the Archive for its story.</p>' : `<a class="ink bk-btn" href="${esc(findListingUrl(l))}" target="_blank" rel="noopener">Find listing</a>`}
     <div class="ink fin-row">${mapLink ? `<a class="bk-btn sm" href="${mapLink}">Map</a>` : ''}<button class="bk-btn sm" type="button" data-share="${esc(l.id)}">Share</button><button class="bk-btn sm" type="button" data-save="${esc(l.id)}" aria-pressed="${isSaved(l.id)}"><span class="sv-t">${isSaved(l.id) ? 'Saved' : 'Save'}</span></button><a class="bk-btn sm" href="#/l/${enc}?at=comments">Comments</a></div>`;
   const extra = [...imgs.slice(1), ...samples];
-  return html`<nav class="crumbs">${isArchiveShelf(l) ? html`<a href="#/archive">The Archive</a> › ` : arch ? html`<a href="#/archive?at=sold">Sold & Off market archive</a> › ` : html`<a href="#/">Listings</a> › `}${l.state ? html`<a href="#/browse?state=${l.state}">${STATES[l.state] || l.state}</a> › ` : ''}<span>${l.name}</span></nav>
+  return html`<nav class="crumbs">${so ? html`<a href="#/research">Research files</a> › ` : isArchiveShelf(l) ? html`<a href="#/archive">The Archive</a> › ` : arch ? html`<a href="#/archive?at=sold">Sold & Off market archive</a> › ` : html`<a href="#/">Listings</a> › `}${l.state ? html`<a href="#/browse?state=${l.state}">${STATES[l.state] || l.state}</a> › ` : ''}<span>${l.name}</span></nav>
   <div class="detail-shell">
   <header class="detail-head book-head" style="--c:${l.layerI.color}">
     <h1 class="sr-only">${l.name}</h1>
@@ -324,12 +341,12 @@ export async function listing(ctx, q, id) {
     ${l.collection === 'heritage' ? html`<p class="small heritage-crumb"><a href="#/heritage">❦ Heritage Homes</a> · a separate collection: one family, ${l.heritage?.years || '100+'} years${l.heritage?.since ? html` (since ${l.heritage.since})` : ''}</p>` : heritageCrossLink(l) ? html`<p class="small book-badges">${heritageCrossLink(l)}</p>` : ''}
     ${mediaCredit(l)}${crewLine(l)}
   </header>
-  ${isArchiveShelf(l) ? html`<div class="arch-note" role="note"><b>${l.status === 'Sold' ? 'Sold, and no longer on the market.' : 'Not for sale.'}</b> This place is kept in <a href="#/archive">the Archive</a> for its story.${isPrivateHome(l) ? ' It is a private home, so only the neighborhood or area of town is shown on the map, and the address is withheld.' : ''}${l.roadOnly ? ' View it from the public road only.' : ''}</div>` : ''}
+  ${so ? html`<div class="arch-note so-note" role="note"><b>A researched place.</b> Not part of the Twisted Deeds collection. It is shown here only to people who searched for it or were sent the link. The basics are free; the deep-dive dossier and full Scroll are sealed${productOpen('pack_record') ? '' : ' (unlock opening soon)'}.</div>` : isArchiveShelf(l) ? html`<div class="arch-note" role="note"><b>${l.status === 'Sold' ? 'Sold, and no longer on the market.' : 'Not for sale.'}</b> This place is kept in <a href="#/archive">the Archive</a> for its story.${isPrivateHome(l) ? ' It is a private home, so only the neighborhood or area of town is shown on the map, and the address is withheld.' : ''}${l.roadOnly ? ' View it from the public road only.' : ''}</div>` : ''}
   ${arch ? html`<div class="no-longer" role="note"><b>No longer for sale.</b> This property is marked <b>${l.status}</b>${l.statusChangedAt ? html` since ${fmtDate(l.statusChangedAt)}` : ''}${l.lastChecked ? html` (last checked ${fmtDate(l.lastChecked)})` : ''}. The price shown is the last known asking price, not an offer. It stays on the <a href="#/archive?at=sold">Once for sale</a> list for its story; the original listing may be gone.</div>` : ''}
   ${isUnwritten(l) ? unwrittenCard(l) : raw(bookFor(ctx, l, imgs, finis))}
   <div class="book-quick">
     <button class="btn" type="button" data-capture-place="${enc}">Add photo or info</button>
-    ${dz ? html`<a class="btn" href="#/dossier/${enc}">Research dossier</a>` : ''}
+    ${dz ? html`<a class="btn" href="#/dossier/${enc}">Research dossier</a>` : so ? html`<a class="btn" href="#/dossier/${enc}">Deep-dive dossier</a>` : ''}
     ${dz && !isPrivateHome(l) && albumForDossier(l.id) ? html`<a class="btn" href="#/album/${albumForDossier(l.id).slug}">Photo album</a>` : ''}
     ${full || vis ? html`<a class="btn" href="#/l/${enc}?at=file">${full ? (unlocked ? 'Your full file' : 'Full file (moderator)') : 'The sealed scroll'} ↓</a>` : isArchiveShelf(l) ? '' : canOpen ? html`<a class="btn" href="#/l/${enc}?at=file">Your full file ↓</a>` : html`<a class="btn" href="#/unlock/${enc}" data-unlock-link>Unlock full file · ${unlockPrice(ctx)}</a>`}
     ${isArchiveShelf(l) ? '' : html`<a class="btn ghost" href="${findListingUrl(l)}" target="_blank" rel="noopener">Find listing</a>`}
@@ -356,7 +373,7 @@ export async function listing(ctx, q, id) {
 
   <div class="with-side detail">
   <div class="detail-main">
-    ${full ? fullFile(l, full, unlocked, vis, ctx.canMod) : vis ? visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) : isArchiveShelf(l) ? '' : canOpen ? missingFilePanel(l, ctx.canMod) : lockedPanel(ctx, l, counts, signedIn)}
+    ${full ? fullFile(l, full, unlocked, vis, ctx.canMod) : so ? raw(researchLock(ctx, l, signedIn)) : vis ? visitedFile(l, { canOpen, unlocked, vis, ctx, counts, signedIn }) : isArchiveShelf(l) ? '' : canOpen ? missingFilePanel(l, ctx.canMod) : lockedPanel(ctx, l, counts, signedIn)}
 
     ${reports?.length && !isPrivateHome(l) ? raw(fieldReportsHtml(reports)) : (reports?.length ? html`<section class="td-fr" id="field-reports"><h2>Field reports</h2><p class="muted small">Field notes for this private home are in the full file, so the house is not shown on the public card.</p></section>` : '')}
 

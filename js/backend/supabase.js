@@ -194,7 +194,7 @@ export class SupabaseBackend {
   async startCheckout(listingId) {
     if (await this.hasUnlock(listingId)) return { unlocked: true };
     if (this.paymentLinkCheckout) {
-      if (!isOpen('unlock')) throw new Error('Unlocks at this price open soon.');   // no link yet: never create a request that cannot be paid
+      if (!isOpen('unlock') && !(await this.isResearchPlace(listingId) && isOpen('pack_record'))) throw new Error('Unlocks at this price open soon.');   // no link yet: never create a request that cannot be paid
       // Payment Link mode: no fake unlock. Record a PENDING request server-side (amount and
       // reference decided by the server), then hand back the Stripe Payment Link carrying the
       // reference. The Edge Function verify-unlock grants the unlock the moment Stripe shows the
@@ -206,10 +206,11 @@ export class SupabaseBackend {
     if (this.mockCheckout) { this.need(); this.ok(await this.sb.rpc('preview_mock_unlock', { lid: listingId })); return { unlocked: true }; }
     return this._checkout({ product: 'unlock', listing_id: listingId });
   }
+  async isResearchPlace(id) { return !!(await this.researchPlaceGet(id).catch(() => null)); }
   async paymentUrl(req) {
     if (!req) return null;
     // The link must match the amount the server recorded ($5 founder link or $7 standard link), or the payment would not auto-confirm.
-    const base = linkForAmount('unlock', req.amount);
+    const base = linkForAmount('unlock', req.amount) || linkForAmount('pack_record', req.amount);   // research places use the research pack price
     if (!base) return null;
     const { data } = await this.sb.auth.getSession();
     return withReference(base, req.client_reference_id, data.session?.user?.email);   // client_reference_id: letters, digits, - and _ only (server-built)
@@ -231,9 +232,22 @@ export class SupabaseBackend {
   async requestResearch({ address, purpose, ack }) { this.need(); return this.ok(await this.sb.rpc('request_research', { p_address: address || '', p_purpose: purpose || '', p_ack: !!ack })); }
   async myResearchRequests() {
     if (!this.uid) return [];
-    return this.ok(await this.sb.from('research_requests').select('id,reference,address,status,created_at,delivered_at').eq('user_id', this.uid).order('created_at', { ascending: false })) || [];
+    return this.ok(await this.sb.from('research_requests').select('id,reference,address,status,payment_status,place_id,created_at,delivered_at,ready_at').eq('user_id', this.uid).order('created_at', { ascending: false })) || [];
   }
   async listResearchRequests() { this.need(); return this.ok(await this.sb.from('research_requests').select('*').order('created_at', { ascending: false }).limit(200)) || []; }
+  // Authorization pipeline (t401u): staff-only RPCs (moderators/admins), never direct table writes.
+  async listResearchPlaces() { this.need(); return this.ok(await this.sb.from('research_places').select('id,name,visibility,created_at')) || []; }
+  async authorizeResearch(id, note) { this.need(); return this.ok(await this.sb.rpc('authorize_research', { rid: id, p_note: note || null })); }
+  async declineResearch(id, note) { this.need(); return this.ok(await this.sb.rpc('decline_research', { rid: id, p_note: note || null })); }
+  async setResearchPayment(id, payment, note) { this.need(); return this.ok(await this.sb.rpc('set_research_payment', { rid: id, p_payment: payment, p_note: note || null })); }
+  async promoteResearchPlace(pid) { this.need(); return this.ok(await this.sb.rpc('promote_research_place', { pid })); }
+  // Search-only researched places (t402u): reachable only by exact name/address or a direct link.
+  async researchPlaceLookup(text) {
+    const t = String(text || '').trim(); if (t.length < 5) return [];
+    return this.ok(await this.sb.rpc('research_place_lookup', { q: t })) || [];
+  }
+  async researchPlaceGet(id) { const r = this.ok(await this.sb.rpc('research_place_get', { pid: id })); return Array.isArray(r) ? (r[0] || null) : r || null; }
+  async researchDossier(id) { if (!this.uid) return null; return this.ok(await this.sb.rpc('research_dossier', { pid: id })) || null; }
   async setResearchStatus(id, status, note) { return this.ok(await this.sb.rpc('set_research_status', { rid: id, p_status: status, p_note: note || null })); }
   // ---- Stories & Corrections form (insert: anyone; read/update: admins only, RLS)
   async submitCorrection({ kind, page, message, reply_to, relation, listing_id }) {

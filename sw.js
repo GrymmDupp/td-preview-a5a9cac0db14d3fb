@@ -3,9 +3,9 @@
  * Bump VERSION on every deploy (the preview deploy script stamps it automatically); the old
  * caches are deleted when the new worker activates. See _build/PWA_NOTES.md. */
 <<<<<<< HEAD
-const VERSION = 'td-pwa-20261204-2002-trails-public';
+const VERSION = 'td-pwa-20261204-200226-research-authorize';
 =======
-const VERSION = 'td-pwa-20261204-2015-darksyde';
+const VERSION = 'td-pwa-20261204-200226-research-authorize';
 >>>>>>> e0577688 (Dossier hero credit: don't label every public card 'Wikimedia Commons' (t399u). The sealed-card hero now keeps a supplied origin, and only uses Wikimedia Commons when the source URL is actually on Commons. DarkSyde's official facade is credited to the venue. sw td-pwa-20261204-2015-darksyde)
 const SHELL = `${VERSION}-shell`;      // precached app shell
 const RUNTIME = `${VERSION}-runtime`;  // static assets + data seen while browsing

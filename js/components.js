@@ -38,7 +38,7 @@ export function forSaleSeal(l, cls = '') {
     <ellipse cx="42" cy="34" rx="14" ry="5.5" fill="#fff" opacity=".13" transform="rotate(-30 42 34)"/></svg></span>`);
 }
 // Archive bookplate: a pasted paper label (ex libris style) that marks a place as not for sale.
-export const archivePlate = (l, cls = '') => !isArchiveShelf(l) ? '' : html`<span class="bookplate ${cls}" role="note" aria-label="From the Archive. Not for sale."><i aria-hidden="true">❦</i><b>From the Archive</b><small>${l.status === 'Sold' ? 'Sold · no longer on the market' : 'Not for sale'}</small></span>`;
+export const archivePlate = (l, cls = '') => !isArchiveShelf(l) ? '' : html`<span class="bookplate ${cls}" role="note" aria-label="${l.searchOnly ? 'A researched place' : 'From the Archive. Not for sale.'}"><i aria-hidden="true">❦</i><b>${l.searchOnly ? 'Researched place' : 'From the Archive'}</b><small>${l.status === 'Sold' ? 'Sold · no longer on the market' : 'Not for sale'}</small></span>`;
 
 // "As seen on": credit lines for the shows a place appeared in. Names the episode and links to where to watch it. No footage.
 export const mediaLine = (m) => {

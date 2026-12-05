@@ -665,3 +665,10 @@ body.pwa-standalone [data-install-entry],body.pwa-installed [data-install-entry]
 .tabbar a[href="live/"]{color:var(--gold)}
 .nav a[href="live/"]{color:var(--gold)}
 .live-head~.who{margin-left:0}
+/* research authorization (t401u/t402u) */
+.rf-st.rf-authorized{color:#d9b55a}.rf-st.rf-in_research,.rf-st.rf-in_progress{color:#e0a060}.rf-st.rf-ready{color:#9fd18a;font-weight:600}
+.rf-pay{opacity:.9}.rf-pay-unpaid{color:var(--muted)}.rf-pay-deposit{color:#d9b55a}.rf-pay-paid,.rf-pay-comped{color:#9fd18a}
+.rf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.rf-pay-form{display:inline-flex;gap:6px;align-items:center}
+.rf-ready{border:1px solid #6b8f5a;border-radius:8px;padding:8px 10px;margin:6px 0}
+.rf-hit{margin:10px 0;padding:10px 12px;border:1px solid var(--line,#444);border-radius:8px}.so-note{border-color:#8a6d2a}
+.rf-pay-form select{min-width:104px}

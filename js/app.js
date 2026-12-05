@@ -4,7 +4,7 @@ import { initWorld, syncWorld, keepBook, pullRandom, readAloud, pauseReading, st
 import { initReveals, afterRender, candle, torn, toggleSave, sealBook, soundOn, setSound, visitorView, setVisitorView } from './reveals.js';
 import { initRadio, radioToggle, radioOff, onRadio, state as radioState } from './radio.js';
 import { CONFIG } from './config.js';
-import { loadFeed, feed, updatesMap } from './feed.js';
+import { loadFeed, feed, updatesMap, normalize } from './feed.js';
 import { getBackend } from './backend/adapter.js';
 import { $, toast, esc } from './util.js';
 import { home, resetHomeMix } from './views/home.js';
@@ -81,6 +81,12 @@ async function refreshCtx() {
   }
   await bootPrefs(ctx.be).catch(() => {});
   await refreshModCounts();
+  // In-app notice when a commissioned research file turns Ready (once per file per session).
+  try {
+    const mine = ctx.me && ctx.be.myResearchRequests ? await ctx.be.myResearchRequests().catch(() => []) : [];
+    const rdy = (mine || []).find((r) => r.status === 'ready' && r.place_id && sessionStorage.getItem('td-rr-' + r.reference) !== '1');
+    if (rdy) { sessionStorage.setItem('td-rr-' + rdy.reference, '1'); setTimeout(() => toast('Your research file is ready. Find it under Commission a Research File.'), 800); }
+  } catch { /* ignore */ }
 }
 
 // Instant unlock (Payment Link mode): ask the server whether pending payments have landed. It runs on
@@ -156,9 +162,19 @@ function renderChrome(path) {
 const currentResults = () => { const ids = [...new Set([...document.querySelectorAll('#main .grid a[href^="#/l/"]')].map((a) => decodeURIComponent(a.getAttribute('href').slice(4).split(/[?#]/)[0])))]; const L = ids.map((i) => feed.byId.get(i)).filter(Boolean); return L.length ? L : feed.catalog; };
 let shareIds = new Set();   // listings with a static share page (s/<id>/: og tags + cover), built by design_lab/build_share_cards.py
 let refocusFilter = null;   // a filter dropdown that just changed: keep focus on it after the re-render
+// Search-only researched places (t402u) are not in the feed. A direct link (#/l/, #/unlock/, #/dossier/) fetches
+// the one place by id and adds it to feed.byId ONLY (never the catalog, shelves, map, counts or search lists).
+async function loadSearchOnly(path) {
+  const m = path.match(/^\/(?:l|unlock|dossier)\/([^/]+)$/); if (!m) return;
+  const id = decodeURIComponent(m[1]);
+  if (feed.byId.has(id) || !ctx.be?.researchPlaceGet) return;
+  const rp = await ctx.be.researchPlaceGet(id).catch(() => null);
+  if (rp?.card) feed.byId.set(id, normalize({ ...rp.card, id }));
+}
 async function route() {
   const raw = location.hash.replace(/^#/, '') || '/';
   const [path, qs] = raw.split('?');
+  await loadSearchOnly(path);
   const q = new URLSearchParams(qs || '');
   const main = $('#main');
   renderChrome(path);
@@ -272,6 +288,9 @@ document.addEventListener('click', async (e) => {
     else if ('signin' in ds) { e.preventDefault(); signInModal(); }
     else if ('exportSuggestions' in ds) { const n = await exportSuggestions(ctx); toast(n ? `Downloaded ${n} approved place${n === 1 ? '' : 's'} for research.` : 'Nothing approved yet.'); }
     else if ('signout' in ds) { await ctx.be.signOut(); await refreshCtx(); route(); }
+    else if (ds.researchAuthorize) { e.preventDefault(); t.disabled = true; await ctx.be.authorizeResearch(ds.researchAuthorize, ''); toast('Authorized. The basics are queued; the deep dive waits for payment or a deposit.'); route(); }
+    else if (ds.researchDecline) { e.preventDefault(); if (!confirm('Decline this research request?')) return; await ctx.be.declineResearch(ds.researchDecline, ''); toast('Declined.'); route(); }
+    else if (ds.researchPromote) { e.preventDefault(); if (!confirm('Promote this place to normal visibility? It still needs a normal feed entry to appear on the map and shelves.')) return; await ctx.be.promoteResearchPlace(ds.researchPromote); toast('Promoted. Search-only is off for this place.'); route(); }
     else if (ds.checkout) { e.preventDefault(); if (!needMe()) return;
       if (ctx.adminBypass || (ctx.unlocks || []).includes(ds.checkout)) { location.hash = `#/l/${encodeURIComponent(ds.checkout)}?at=file`; return; }
       t.disabled = true;
@@ -361,6 +380,7 @@ document.addEventListener('submit', async (e) => {
       await ctx.be.setDisplayName(name);
       await refreshCtx(); toast(name ? 'Display name saved.' : 'Display name cleared. The default name is shown again.'); route();
     }
+    else if (ds.researchPay) { e.preventDefault(); await ctx.be.setResearchPayment(ds.researchPay, data().payment, ''); toast('Payment status saved.'); route(); }
     else if (ds.researchStatus) { e.preventDefault(); const d = data(); await ctx.be.setResearchStatus(ds.researchStatus, d.status, d.note || ''); toast('Research request updated.'); route(); }
     else if (ds.moderate) { e.preventDefault(); const [table, id] = ds.moderate.split(':'); const decision = e.submitter?.value;
       const autoSample = table === 'submissions' && decision === 'approved' && !!data().field_capture && data().field_priv !== '1';

@@ -232,6 +232,15 @@ export class LocalBackend {
   async setCorrectionStatus(id, status, note) { const r = (this.db.corrections || []).find((x) => x.id === id); if (r) { r.status = status; r.admin_note = note || null; this.save(); } }
   async analyticsSummary() { return []; }
   async listResearchRequests() { if (!this.isMod()) return null; return [...(this.db.research || [])].sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+  // Authorization pipeline + search-only places: server-backed only (Supabase). Local preview has none.
+  async listResearchPlaces() { return []; }
+  async authorizeResearch(id, note) { return this.setResearchStatus(id, 'authorized', note); }
+  async declineResearch(id, note) { return this.setResearchStatus(id, 'declined', note); }
+  async setResearchPayment() { throw new Error('Payment status needs the live backend.'); }
+  async promoteResearchPlace() { throw new Error('Promote needs the live backend.'); }
+  async researchPlaceLookup() { return []; }
+  async researchPlaceGet() { return null; }
+  async researchDossier() { return null; }
   async setResearchStatus(id, status, note) {
     if (!this.isMod()) throw new Error('Moderators only'); const r = (this.db.research || []).find((x) => x.id === id); if (!r) throw new Error('Unknown request');
     r.status = status; r.delivered_at = status === 'delivered' ? (r.delivered_at || nowIso()) : null;

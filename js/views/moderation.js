@@ -110,7 +110,8 @@ export async function moderation(ctx, q) {
     if (!isAdmin) body = html`<p class="muted">Corrections and research requests are for the administrator.</p>`;
     else {
       const rreq = ctx.be.listResearchRequests ? await ctx.be.listResearchRequests().catch((e) => { console.warn(e.message); return null; }) : null;
-      body = html`${await correctionsPanel(ctx)}${researchModSection(rreq)}`;
+      const rpl = ctx.be.listResearchPlaces ? await ctx.be.listResearchPlaces().catch(() => []) : [];
+      body = html`${await correctionsPanel(ctx)}${researchModSection(rreq, rpl)}`;
     }
   }
   else if (tab === 'stats') {
