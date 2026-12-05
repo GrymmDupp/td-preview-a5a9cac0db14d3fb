@@ -8,8 +8,8 @@ const FEED_FALLBACK = '../data/listings.snapshot.json';
 const ARCH_URL = 'https://grymmdupp.github.io/twisted-deeds-feed/feed/archive.json';
 const DOSSIER_INDEX = '../data/dossiers.json';
 const JX = [42.2459, -84.4013];
-const CATS = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified', context: 'Context', archive: 'The Archive' };
-const LETTER = { deed: 'D', story: 'S', lead: 'L', unverified: '?', context: 'C', archive: 'A' };
+const CATS = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified', archive: 'The Archive' };
+const LETTER = { deed: 'D', story: 'S', lead: 'L', unverified: '?', archive: 'A' };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
@@ -25,8 +25,8 @@ const sess = {
 // First open / no saved live prefs: every layer chip starts off so testers pick what they want.
 // Returning visitors who already saved td-live-settings keep those picks; missing keys keep the
 // former on-by-default so a layer they never toggled does not silently vanish.
-const SHOW_OFF = { deed: false, story: false, lead: false, unverified: false, context: false, archive: false, hmark: false, cem: false };
-const SHOW_LEGACY = { deed: true, story: true, lead: true, unverified: true, context: false, archive: true, hmark: true, cem: true };
+const SHOW_OFF = { deed: false, story: false, lead: false, unverified: false, archive: false, hmark: false, cem: false };
+const SHOW_LEGACY = { deed: true, story: true, lead: true, unverified: true, archive: true, hmark: true, cem: true };
 const savedS = store.get('td-live-settings', null);
 const RAD_MIN = 1, RAD_MAX = 25;
 function clampRad(v) { const n = Number(v); if (!Number.isFinite(n)) return RAD_MIN; return Math.min(RAD_MAX, Math.max(RAD_MIN, Math.round(n))); }
@@ -120,8 +120,8 @@ function pinIcon(p) {
   if (sh) return L.divIcon({ className: '', html: sh, iconSize: [40, 40], iconAnchor: [20, 20] });
   if (passed.has(p.id)) return L.divIcon({ className: '', html: '<div class="pin grave ' + p.cat + (calm() ? '' : ' fade') + '" title="Passed">' + GRAVE + '</div>', iconSize: [22, 26], iconAnchor: [11, 22] });
   const cls = 'pin ' + p.cat + (inactive(p) ? ' off' : '') + (p.approx ? ' approx' : '') + (tp ? tp.pinClass(p) : '');
-  const sz = p.cat === 'context' ? 24 : 34;
-  return L.divIcon({ className: '', html: '<div class="' + cls + '">' + LETTER[p.cat] + '</div>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
+  const sz = 34;
+  return L.divIcon({ className: '', html: '<div class="' + cls + '">' + (LETTER[p.cat] || '') + '</div>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
 }
 const DEED_GRADES = ['sovereign', 'death', 'diseased', 'split'];
 const PHOTO_RIGHTS = { permission: 1, cleared: 1, hotlink: 1, 'public-domain': 1, cc: 1, illustration: 1 };
@@ -210,7 +210,7 @@ function drawPins() {
   layer.clearLayers(); markers.clear();
   for (const p of PINS) {
     if (!visible(p)) continue;
-    const m = L.marker([p.lat, p.lon], { icon: pinIcon(p), keyboard: false, zIndexOffset: p.cat === 'context' ? -500 : 0 });
+    const m = L.marker([p.lat, p.lon], { icon: pinIcon(p), keyboard: false, zIndexOffset: 0 });
     m.on('click', () => showDetails(p.id));
     layer.addLayer(m); markers.set(p.id, m);
     if (isPriv(p)) {
@@ -841,7 +841,7 @@ paintSound();
 function openSheet(kind, title, html) { const s = $('#sheet'); s.hidden = false; if (showing) renderAlert(); s.dataset.kind = kind; $('#sh-title').textContent = title; $('#sh-body').innerHTML = html; $('#sh-body').scrollTop = 0; }
 function closeSheet() { $('#sheet').hidden = true; $('#sheet').dataset.kind = ''; if (pickMode) endPick(); if (showing) renderAlert(); else $('#stage').classList.remove('has-alert'); }
 $('#sh-close').onclick = closeSheet;
-function tagHtml(p) { return '<span class="tag ' + p.cat + '">' + esc(CATS[p.cat]) + '</span>' + (inactive(p) ? ' <span class="tag off">Not currently listed</span>' : '') + (p.approx ? ' <span class="tag off">Area only</span>' : ''); }
+function tagHtml(p) { return '<span class="tag ' + p.cat + '">' + esc(CATS[p.cat] || p.label || p.cat) + '</span>' + (inactive(p) ? ' <span class="tag off">Not currently listed</span>' : '') + (p.approx ? ' <span class="tag off">Area only</span>' : ''); }
 function renderNearby() {
   const list = nearbyList().slice(0, 40);
   const o = me || origin();
@@ -870,7 +870,6 @@ function showDetails(id) {
   if (p.photo) h += '<div><a href="' + esc(p.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(p.photo_cap || 'Photo') + '</p></div>';
   if (p.field) h += '<div class="fact"><b>Field note:</b> ' + esc(p.field) + '</div>';
   if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twisted Deed or Strong Story.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
-  if (p.cat === 'context') h += '<p class="note">Context only: not for sale and not part of the archive.</p>';
   if (p.asof) h += '<p class="note">Checked ' + esc(p.asof) + '.</p>';
   h += '<div class="row">' + dirBtn(p);
   if (p.app) h += '<a class="btn g" href="../#/l/' + encodeURIComponent(p.id) + '">Open in app</a>' + (p.cat === 'archive' && !isPriv(p) ? '<a class="btn g" href="../#/dossier/' + encodeURIComponent(p.id) + '">Research dossier</a>' : '');

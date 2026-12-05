@@ -1,23 +1,5 @@
 [
  {
-  "id": "wetherby-theodore",
-  "cat": "context",
-  "label": "Context",
-  "name": "The Theodore (former Wetherby Funeral Home)",
-  "addr": "402 W Michigan Ave, Jackson, MI 49201",
-  "lat": 42.2475248,
-  "lon": -84.4126735,
-  "status": "Not for sale",
-  "price": "",
-  "hook": "Funeral home from 1923 until 2022 in an 1890s mansion; now an event venue. Not for sale.",
-  "src": [
-   "https://www.mlive.com/news/jackson/2024/02/this-former-jackson-funeral-home-is-being-transformed-into-an-event-space.html"
-  ],
-  "conf": "",
-  "asof": "Nov 11, 2026",
-  "jackson": true
- },
- {
   "id": "east-intermediate-new-tribes-jackson",
   "cat": "unverified",
   "label": "Unverified",
@@ -39,24 +21,6 @@
   ],
   "conf": "Medium",
   "asof": "Dec 4, 2026",
-  "jackson": true
- },
- {
-  "id": "old-prison-armory-arts",
-  "cat": "context",
-  "label": "Context",
-  "name": "Old Prison / Armory Arts Village",
-  "addr": "Armory Ct, Jackson, MI 49202",
-  "lat": 42.2562567,
-  "lon": -84.4049796,
-  "status": "Not for sale",
-  "price": "",
-  "hook": "Site of Michigan's first state prison (1839); by 1882 the largest walled prison in the world. Now apartments; tours offered.",
-  "src": [
-   "https://www.experiencejackson.com/things-to-do/prison-history/"
-  ],
-  "conf": "",
-  "asof": "Nov 11, 2026",
   "jackson": true
  },
  {
@@ -100,24 +64,6 @@
   "field": "Field-visited 11/11/2026, auction sign confirmed Dec 8 no reserve",
   "photo": "field/withington_side_20261111.jpg",
   "photo_cap": "Field photo, 11/11/2026"
- },
- {
-  "id": "little-mary-hillcrest",
-  "cat": "context",
-  "label": "Context",
-  "name": "Little Mary McNaughton legend (Hillcrest Memorial Park)",
-  "addr": "Hillcrest Memorial Park, Blackman Twp, MI",
-  "lat": 42.2714948,
-  "lon": -84.3806986,
-  "status": "Not for sale",
-  "price": "",
-  "hook": "Jackson ghost story of a girl said to be buried alive; reporting says she died of peritonitis in 1892 and the burial claim is legend. Pin is the cemetery, not the grave.",
-  "src": [
-   "https://www.mlive.com/news/jackson/2012/10/peek_through_time_legend_of_li.html"
-  ],
-  "conf": "",
-  "asof": "Nov 11, 2026",
-  "jackson": true
  },
  {
   "id": "osseo-farm",

@@ -122,8 +122,8 @@ function inArea(a) {
   if (/^(the\s+)?(north|south|east|west|northeast|northwest|southeast|southwest)(\s+|-)(side|end|edge)\b/i.test(a) || /^(the\s+)?[\w-]+\s+side\b/i.test(a)) return 'on the ' + a.replace(/^the\s+/i, '');
   return 'in ' + a;
 }
-const KIND = { deed: 'a Twisted Deed', story: 'a Strong Story', lead: 'a stigmatized lead', unverified: 'an unverified lead', context: 'a context spot' };
-const TITLE = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified lead', context: 'Context spot' };
+const KIND = { deed: 'a Twisted Deed', story: 'a Strong Story', lead: 'a stigmatized lead', unverified: 'an unverified lead' };
+const TITLE = { deed: 'Twisted Deed', story: 'Strong Story', lead: 'Stigmatized lead', unverified: 'Unverified lead' };
 function kindPhrase(p) {
   if (p.arch) return 'an Archive place';
   if (p.lyr) { const s = (A.LSAY[p.t] || 'Historical marker'); return (/^[AEIOU]/.test(s) ? 'an ' : 'a ') + (s.startsWith('Michigan') ? s : s.toLowerCase()); }
@@ -412,7 +412,7 @@ function storyParts(p) {
   if (!parts.length && p.hook) sentences(p.hook).forEach((s) => parts.push(s));
   return parts;
 }
-const paidNote = (p) => (isArch(p) || p.lyr || p.cat === 'context') ? '' : ' The full file is in the app; open or unlock it when you’re parked.';
+const paidNote = (p) => (isArch(p) || p.lyr) ? '' : ' The full file is in the app; open or unlock it when you’re parked.';
 const R = {
   what() {
     const near = nearest(0.12, 0.12)[0];          // something right beside you beats the last thing we talked about

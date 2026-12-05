@@ -25,7 +25,7 @@ function catalog() {
       townOnly: p.townOnly, geo_precision: p.geo_precision,
     });
   };
-  for (const p of api.pins || []) add(p, { layer: p.cat === 'context' ? 'place' : (p.arch ? 'archive' : 'listing'), kindLabel: p.cat });
+  for (const p of api.pins || []) add(p, { layer: p.arch ? 'archive' : 'listing', kindLabel: p.cat });
   if (api.lyr) for (const x of api.lyr.values()) add(x, { layer: x.kind === 'cem' || x.lyr === 'cem' ? 'cemetery' : 'marker', kindLabel: x.kind === 'cem' ? 'Cemetery' : 'Historical marker' });
   const cat = window.__tdPassportDebug?.catalog;
   if (cat && cat.values) for (const m of cat.values()) add(m, { layer: m.layer, kindLabel: m.layer === 'archive' ? 'The Archive' : m.layer });
