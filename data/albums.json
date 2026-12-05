@@ -594,7 +594,16 @@
    "lat": 39.5,
    "lon": -98.0,
    "blurb": "Cemeteries Gussy and Grymm have walked, from Hood Canal firs to a Kentucky national cemetery. Each group is named only where a sign, plaque or marker in the photos names the place; wide shots and old stones only.",
-   "dossiers": [],
+   "dossiers": [
+    "cemetery:union-pioneer",
+    "cemetery:laurel-grove",
+    "cemetery:astoria-pioneer",
+    "cemetery:greenwood-astoria",
+    "cemetery:mount-evergreen-soldiers",
+    "cemetery:riverside-clinton",
+    "cemetery:oak-hill-battle-creek",
+    "cemetery:cave-hill-national"
+   ],
    "groups": [
     {
      "id": "union-pioneer",
@@ -605,7 +614,8 @@
      "pin": true,
      "blurb": "A small pioneer burying ground in the firs above Hood Canal, kept by the Masonic lodge; a Masonic memorial stands among stones from the 1800s.",
      "count": 5,
-     "year": "2018"
+     "year": "2018",
+     "dossier": "cemetery:union-pioneer"
     },
     {
      "id": "laurel-grove",
@@ -616,7 +626,8 @@
      "pin": true,
      "blurb": "Port Townsend's town cemetery, with a Civil War section and the 1895 'Our Country's Defenders' memorial raised by the Farragut Corps No. 38, Woman's Relief Corps.",
      "count": 1,
-     "year": "2018"
+     "year": "2018",
+     "dossier": "cemetery:laurel-grove"
     },
     {
      "id": "astoria-pioneer",
@@ -627,7 +638,8 @@
      "pin": true,
      "blurb": "Deeded to Astoria in 1865 and used until about 1900. Bodies from abandoned cemeteries were moved here, and many markers were later removed by families.",
      "count": 1,
-     "year": "2021"
+     "year": "2021",
+     "dossier": "cemetery:astoria-pioneer"
     },
     {
      "id": "greenwood-astoria",
@@ -638,7 +650,8 @@
      "pin": true,
      "blurb": "A country cemetery on Highway 202 south of Astoria, near the Walluski River.",
      "count": 2,
-     "year": "2021"
+     "year": "2021",
+     "dossier": "cemetery:greenwood-astoria"
     },
     {
      "id": "astoria-area",
@@ -658,7 +671,8 @@
      "pin": true,
      "blurb": "A section of Mount Evergreen Cemetery for Civil War soldiers, most of whom died at Camp Blair in 1864 and 1865. Austin Blair Camp No. 7, Sons of Union Veterans, restored the graves.",
      "count": 2,
-     "year": "2021"
+     "year": "2021",
+     "dossier": "cemetery:mount-evergreen-soldiers"
     },
     {
      "id": "riverside-clinton",
@@ -669,7 +683,8 @@
      "pin": true,
      "blurb": "Home of the Riverside Mortuary Chapel, finished in 1913 and designed by Clinton-born architect Wirt Rowland.",
      "count": 1,
-     "year": "2022"
+     "year": "2022",
+     "dossier": "cemetery:riverside-clinton"
     },
     {
      "id": "oak-hill-battle-creek",
@@ -680,7 +695,8 @@
      "pin": true,
      "blurb": "The burial place of Sojourner Truth, who died in Battle Creek in 1883.",
      "count": 1,
-     "year": "2022"
+     "year": "2022",
+     "dossier": "cemetery:oak-hill-battle-creek"
     },
     {
      "id": "cave-hill-national",
@@ -691,7 +707,8 @@
      "pin": true,
      "blurb": "A national cemetery on the slopes beside Cave Hill Cemetery in Louisville, with Civil War and later military burials.",
      "count": 3,
-     "year": "2022"
+     "year": "2022",
+     "dossier": "cemetery:cave-hill-national"
     }
    ],
    "photos": [

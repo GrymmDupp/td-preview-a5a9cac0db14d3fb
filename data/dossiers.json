@@ -486,6 +486,328 @@
     "documents": 4,
     "timeline": 16
    }
+  },
+  {
+   "id": "jefferson-county-courthouse-port-townsend",
+   "name": "Jefferson County Courthouse, Port Townsend",
+   "place": "Jefferson Street, Port Townsend, WA 98368",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/jefferson-county-courthouse-port-townsend/grymm-gussy-courthouse-tower.webp",
+    "w": 1100,
+    "h": 825,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 452,
+    "images": 1,
+    "news": 2,
+    "documents": 2,
+    "timeline": 8
+   }
+  },
+  {
+   "id": "lewis-building-clarendon-hotel-port-townsend",
+   "name": "Lewis Building (Fowler & Caines Building, Clarendon Hotel), Port Townsend",
+   "place": "628 Water Street, Port Townsend, WA 98368",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/lewis-building-clarendon-hotel-port-townsend/grymm-gussy-lewis-pediment.webp",
+    "w": 825,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 446,
+    "images": 3,
+    "news": 0,
+    "documents": 2,
+    "timeline": 6
+   }
+  },
+  {
+   "id": "alexanders-castle-fort-worden-port-townsend",
+   "name": "Alexander's Castle, Fort Worden, Port Townsend",
+   "place": "Madrona Hill, Fort Worden State Park, Port Townsend, WA",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/alexanders-castle-fort-worden-port-townsend/grymm-gussy-alexanders-castle.webp",
+    "w": 1100,
+    "h": 825,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 459,
+    "images": 1,
+    "news": 1,
+    "documents": 1,
+    "timeline": 6
+   }
+  },
+  {
+   "id": "point-wilson-lighthouse-port-townsend",
+   "name": "Point Wilson Lighthouse, Port Townsend",
+   "place": "Fort Worden State Park, Port Townsend, WA 98368",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/point-wilson-lighthouse-port-townsend/grymm-gussy-point-wilson.webp",
+    "w": 1100,
+    "h": 603,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 516,
+    "images": 1,
+    "news": 0,
+    "documents": 2,
+    "timeline": 7
+   }
+  },
+  {
+   "id": "fire-bell-tower-port-townsend",
+   "name": "Fire Bell Tower, Port Townsend",
+   "place": "Tyler and Jefferson Streets, Port Townsend, WA 98368",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/fire-bell-tower-port-townsend/grymm-gussy-fire-bell-tower.webp",
+    "w": 619,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 512,
+    "images": 2,
+    "news": 2,
+    "documents": 2,
+    "timeline": 8
+   }
+  },
+  {
+   "id": "st-pauls-episcopal-church-port-townsend",
+   "name": "St. Paul's Episcopal Church, Port Townsend",
+   "place": "Jefferson and Tyler Streets, Port Townsend, WA 98368",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/st-pauls-episcopal-church-port-townsend/grymm-gussy-st-pauls-corner.webp",
+    "w": 619,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 507,
+    "images": 3,
+    "news": 1,
+    "documents": 2,
+    "timeline": 8
+   }
+  },
+  {
+   "id": "cemetery:union-pioneer",
+   "name": "Union Pioneer Cemetery (Union City Masonic Cemetery)",
+   "place": "Union, Mason County, Washington",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-union-pioneer/grymm-gussy-union-memorial.webp",
+    "w": 1100,
+    "h": 660,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 320,
+    "images": 3,
+    "news": 1,
+    "documents": 1,
+    "timeline": 4
+   }
+  },
+  {
+   "id": "cemetery:laurel-grove",
+   "name": "Laurel Grove Cemetery, Port Townsend",
+   "place": "550 Discovery Road, Port Townsend, WA 98368",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-laurel-grove/grymm-gussy-laurel-grove-memorial.webp",
+    "w": 660,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 354,
+    "images": 1,
+    "news": 1,
+    "documents": 2,
+    "timeline": 5
+   }
+  },
+  {
+   "id": "cemetery:astoria-pioneer",
+   "name": "Astoria Pioneer Cemetery (Hillside Cemetery)",
+   "place": "14th and Madison, Astoria, Oregon",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-astoria-pioneer/grymm-gussy-astoria-pioneer-plaque.webp",
+    "w": 1080,
+    "h": 918,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 374,
+    "images": 1,
+    "news": 2,
+    "documents": 1,
+    "timeline": 5
+   }
+  },
+  {
+   "id": "cemetery:greenwood-astoria",
+   "name": "Greenwood Cemetery, Astoria",
+   "place": "Highway 202 south of Astoria, near the Walluski River, Clatsop County, Oregon",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-greenwood-astoria/grymm-gussy-greenwood-sign.webp",
+    "w": 825,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 276,
+    "images": 2,
+    "news": 0,
+    "documents": 1,
+    "timeline": 3
+   }
+  },
+  {
+   "id": "cemetery:mount-evergreen-soldiers",
+   "name": "Soldier's Cemetery, Mount Evergreen Cemetery, Jackson",
+   "place": "1047 Greenwood Avenue, Jackson, Michigan",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-mount-evergreen-soldiers/grymm-gussy-soldiers-cemetery-boulder.webp",
+    "w": 825,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 432,
+    "images": 2,
+    "news": 2,
+    "documents": 2,
+    "timeline": 9
+   }
+  },
+  {
+   "id": "cemetery:riverside-clinton",
+   "name": "Riverside Cemetery and Mortuary Chapel, Clinton",
+   "place": "Clinton, Lenawee County, Michigan",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-riverside-clinton/grymm-gussy-riverside-chapel-marker.webp",
+    "w": 825,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 275,
+    "images": 1,
+    "news": 0,
+    "documents": 1,
+    "timeline": 4
+   }
+  },
+  {
+   "id": "cemetery:oak-hill-battle-creek",
+   "name": "Oak Hill Cemetery, Battle Creek (grave of Sojourner Truth)",
+   "place": "Battle Creek, Calhoun County, Michigan",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-oak-hill-battle-creek/grymm-gussy-sojourner-truth-stone.webp",
+    "w": 825,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 303,
+    "images": 1,
+    "news": 0,
+    "documents": 1,
+    "timeline": 4
+   }
+  },
+  {
+   "id": "cemetery:cave-hill-national",
+   "name": "Cave Hill National Cemetery, Louisville",
+   "place": "Louisville, Kentucky",
+   "status": "complete",
+   "updated": "2026-12-04",
+   "hero": {
+    "src": "assets/dossier/cemetery-cave-hill-national/grymm-gussy-cave-hill-rows.webp",
+    "w": 825,
+    "h": 1100,
+    "author": "Photo: Gussy & Grymm",
+    "license": "Photo © Gussy & Grymm, used with permission",
+    "license_url": "",
+    "source_url": ""
+   },
+   "counts": {
+    "words": 354,
+    "images": 3,
+    "news": 0,
+    "documents": 2,
+    "timeline": 8
+   }
   }
  ]
 }

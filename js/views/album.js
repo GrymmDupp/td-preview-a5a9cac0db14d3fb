@@ -37,7 +37,7 @@ export async function album(ctx, q, slug) {
     ${ds.length ? html`<section class="dz-sec"><h2>Research dossiers from here</h2><ul class="alb-links">${ds.map((e) => html`<li><a href="#/dossier/${encodeURIComponent(e.id)}">${e.name}</a></li>`)}</ul></section>` : ''}
     ${(a.groups || []).length ? a.groups.map((g) => {
       const items = a.photos.filter((p) => p.g === g.id);
-      return html`<section class="dz-sec alb-group" id="g-${g.id}"><h2>${g.name}</h2><p class="muted small">${g.place} · ${tally(items)} · ${g.year}</p><p>${g.blurb}</p>
+      return html`<section class="dz-sec alb-group" id="g-${g.id}"><h2>${g.name}</h2><p class="muted small">${g.place} · ${tally(items)} · ${g.year}</p><p>${g.blurb}</p>${g.dossier && dossierEntry(g.dossier) ? html`<p><a class="btn sm" href="#/dossier/${encodeURIComponent(g.dossier)}">Research dossier</a></p>` : ''}
       <div class="dz-gal alb-gal">${items.map((p) => fig(J, p, g))}</div></section>`;
     })
       : html`<section class="dz-sec"><h2>Photographs</h2><div class="dz-gal alb-gal">${a.photos.map((p) => fig(J, p, a))}</div></section>`}
