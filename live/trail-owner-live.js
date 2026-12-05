@@ -294,7 +294,7 @@ async function boot() {
   api = window.__tdLiveApi;
   css();
   await refreshMine();
-  window.TDTrailOwner = { decorate: decorateSheet, openClaim, openEditor, refresh: refreshMine, get mine() { return ownerIds; } };
+  window.TDTrailOwner = { decorate: decorateSheet, openClaim, openEditor, refresh: refreshMine, get mine() { return ownerIds; }, sealHtml };
   window.addEventListener('td-passport', () => { refreshMine(); });
 }
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });

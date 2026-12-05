@@ -148,6 +148,10 @@ function ownerBlock(own) {
   return h;
 }
 function card(p) {
+  if (new URLSearchParams(location.search).get('card') === 'tarot' && window.TDTrailTarot) {
+    window.TDTrailTarot.open(p, { pinSvg, catOf, hoursTable, stateLine, communityBlock, ownerBlock, ownerOf, passportBox, api });
+    return;
+  }
   const c = catOf(p.category);
   const own = ownerOf(p.id);
   const hoursSrc = (own && own.hours) ? Object.assign({}, p, { hours: own.hours, hours_text: own.hours_text != null ? own.hours_text : p.hours_text }) : p;
