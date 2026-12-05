@@ -227,7 +227,7 @@ function frontHtml(p, c) {
   const art = ctx.pinSvg(p.category, 160);
   const title = ARCANA[p.category] || c.label;
   const town = [p.town, p.state].filter(Boolean).join(', ');
-  const seal = p.claimed ? '<div class="trl-tarot-seal">' + (window.TDTrailOwner && window.TDTrailOwner.sealHtml ? window.TDTrailOwner.sealHtml() : '<span class="trl-kept-seal">Kept by the owner</span>') + '</div>' : '';
+  const seal = p.claimed ? '<div class="trl-tarot-seal">' + (window.TDTrailOwner && window.TDTrailOwner.sealHtml ? window.TDTrailOwner.sealHtml(p.keeper_role) : '<span class="trl-kept-seal">' + (window.TDTrailOwner && window.TDTrailOwner.sealLabel ? window.TDTrailOwner.sealLabel(p.keeper_role) : 'Kept by the owner') + '</span>') + '</div>' : '';
   return '<div class="trl-tarot-in" aria-hidden="true"></div>'
     + '<div class="trl-tarot-front">'
     + '<p class="trl-tarot-arcana" id="trl-tarot-arcana">' + P.esc(title) + '</p>'
@@ -256,7 +256,7 @@ function backHtml(p, c, hoursSrc, own) {
     + '<p>' + ctx.stateLine(hoursSrc) + (p.seasonal ? ' <span class="trl-st unk">Seasonal</span>' : '') + '</p>'
     + (where ? '<p class="trl-tarot-where">' + where + '</p>' : '')
     + '<details class="trl-hd"><summary>The hours</summary>' + ctx.hoursTable(hoursSrc)
-    + (p.claimed ? '<p class="muted trl-chk">Hours kept by the owner, when they have written them.</p>' : '')
+    + (p.claimed ? '<p class="muted trl-chk">Hours kept by the ' + (!(p.keeper_role) || String(p.keeper_role).toLowerCase() === 'owner' ? 'owner' : 'caretaker') + ', when they have written them.</p>' : '')
     + (p.last_checked ? '<p class="muted trl-chk">Hours last checked ' + P.esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>' : '')
     + '</details>'
     + (tale ? '<p class="trl-tarot-k">The tale</p>' + tale : '')

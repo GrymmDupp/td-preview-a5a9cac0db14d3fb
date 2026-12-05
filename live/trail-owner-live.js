@@ -1,15 +1,38 @@
-// Owner claims and keeper tools for Twisted Trails business stops (t428u). Claims are free.
+// Owner and caretaker claims for every live Twisted Trails stop (t428u, t439u).
 import * as P from '../js/passport.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = P.esc;
-const BUSINESS = new Set(['metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'haunted_eats', 'dark_museum', 'haunted_venue']);
+const SHOP = new Set(['metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'haunted_eats']);
 const DAYS = ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su'];
 const DAYN = { mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat', su: 'Sun' };
 let api = null, ownerIds = new Set(), mineClaims = [];
 
 function signedIn() { return P.remote.status === 'on' && !!P.remote.uid; }
-const isBiz = (p) => p && BUSINESS.has(p.category);
+const isShop = (p) => p && SHOP.has(p.category);
+function isOwnerRole(role) {
+  const r = String(role || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return !r || r === 'owner';
+}
+function sealLabel(role) { return isOwnerRole(role) ? 'Kept by the owner' : 'Kept by the caretaker'; }
+function roleOptions(p) {
+  if (isShop(p)) {
+    return [['owner', 'Owner'], ['manager', 'Manager'], ['caretaker', 'Caretaker'], ['other', 'Other']];
+  }
+  return [['', 'Choose a role'], ['pastor', 'Pastor'], ['sexton', 'Sexton'], ['site_manager', 'Site manager'],
+    ['volunteer_steward', 'Volunteer steward'], ['caretaker', 'Caretaker'], ['owner', 'Owner'], ['other', 'Other']];
+}
+function roleField(p) {
+  const opts = roleOptions(p).map(([v, l]) => '<option value="' + v + '"' + (v === 'owner' && isShop(p) ? ' selected' : '') + '>' + l + '</option>').join('');
+  const req = isShop(p) ? '' : ' required';
+  return '<label>Your role at this place<select name="keeper_role"' + req + '>' + opts + '</select></label>'
+    + '<label class="trl-role-other" hidden>If other, a short title<input name="keeper_role_other" maxlength="80" placeholder="Your role"></label>';
+}
+function pickRole(d) {
+  let role = String(d.keeper_role || '').trim();
+  if (role === 'other') role = String(d.keeper_role_other || '').trim();
+  return role;
+}
 function toast(m, ms) { api && api.toast(m, ms || 4000); }
 
 async function sb() { return P.client(); }
@@ -25,12 +48,13 @@ async function refreshMine() {
   } catch { /* */ }
 }
 
-function sealHtml() {
-  return '<span class="trl-kept-seal" title="Kept by the owner"><svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#3a2010" stroke="#e6c352" stroke-width="2"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="#c9a227" stroke-width="1"/><path d="M14 8.2v11.6M10.4 11.2h7.2" stroke="#f2d27a" stroke-width="1.4" stroke-linecap="round"/></svg><span>Kept by the owner</span></span>';
+function sealHtml(role) {
+  const label = sealLabel(role);
+  return '<span class="trl-kept-seal" title="' + label + '"><svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#3a2010" stroke="#e6c352" stroke-width="2"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="#c9a227" stroke-width="1"/><path d="M14 8.2v11.6M10.4 11.2h7.2" stroke="#f2d27a" stroke-width="1.4" stroke-linecap="round"/></svg><span>' + label + '</span></span>';
 }
 
 function decorateSheet(p, body) {
-  if (!body || !p || !isBiz(p)) return;
+  if (!body || !p) return;
   if (body.querySelector('.trl-own-actions')) return;
   const claimed = !!p.claimed;
   const iOwn = ownerIds.has(p.id);
@@ -42,7 +66,7 @@ function decorateSheet(p, body) {
     if (head && !body.querySelector('.trl-kept-seal')) {
       const wrap = document.createElement('div');
       wrap.className = 'trl-kept-mark';
-      wrap.innerHTML = sealHtml();
+      wrap.innerHTML = sealHtml(p.keeper_role);
       (body.querySelector('.trl-type') || head).after(wrap);
     }
     body.classList.add('trl-kept-card');
@@ -83,11 +107,11 @@ function decorateSheet(p, body) {
   }
   if (signedIn()) {
     box.innerHTML = '<div class="row"><button type="button" class="btn g" id="trl-claim">Claim this place</button></div>'
-      + '<p class="muted trl-chk">If you keep this public shop, you can claim it at no cost. A keeper will confirm it.</p>';
+      + '<p class="muted trl-chk">If you own or care for this place, you can claim it. A keeper will confirm it.</p>';
     body.appendChild(box);
     $('#trl-claim', box).onclick = () => openClaim(p);
   } else if (P.remote.status === 'signed-out') {
-    box.innerHTML = '<p class="muted trl-chk">Keep this shop? <a href="../#/account">Sign in</a> to claim it. Claims are free.</p>';
+    box.innerHTML = '<p class="muted trl-chk">Own or care for this place? <a href="../#/account">Sign in</a> to claim it.</p>';
     body.appendChild(box);
   }
 }
@@ -96,21 +120,28 @@ function openClaim(p) {
   if (!signedIn()) { toast('Sign in to claim a place.'); return; }
   const host = (p.website || '').replace(/^https?:\/\//i, '').split('/')[0].replace(/^www\./, '');
   api.openSheet('trail-claim', 'Claim this place',
-    '<p class="note">If you own or keep <b>' + esc(p.name) + '</b>, you may claim it at no cost. A keeper will confirm you, usually by a one-time code to an address on the shop’s own website' + (host ? ' (<b>' + esc(host) + '</b>)' : '') + '. Until mail is set up, a keeper can also confirm you by hand.</p>'
-    + '<p class="note">Only public businesses. One verified keeper per place. You will be able to edit hours, photos, your own description, and events. Community notes and our verified history cannot be removed.</p>'
+    '<p class="note">If you own or care for <b>' + esc(p.name) + '</b>, you may claim it. A keeper will confirm you, usually by a one-time code to an address on the place’s own website' + (host ? ' (<b>' + esc(host) + '</b>)' : '') + '. Until mail is set up, a keeper can also confirm you by hand.</p>'
+    + '<p class="note">One verified keeper per place — an owner or a caretaker. You will be able to edit hours, photos, your own description, and events. Community notes and our verified history cannot be removed.</p>'
     + '<form id="trl-claim-form" class="tdp-form">'
-    + '<label>A contact email on the shop’s site or listed contact (optional)<input name="contact_email" type="email" maxlength="200" placeholder="you@the-shop.example"></label>'
-    + '<label>How you keep this place<textarea name="claimant_note" maxlength="700" rows="3" placeholder="Owner, manager, or the person who keeps the counter…"></textarea></label>'
-    + '<label class="check"><input type="checkbox" name="ok" required> I am authorized to represent this public business, and this is not a private home.</label>'
+    + roleField(p)
+    + '<label>A contact email on the place’s site or listed contact (optional)<input name="contact_email" type="email" maxlength="200" placeholder="you@the-place.example"></label>'
+    + '<label>How you keep this place<textarea name="claimant_note" maxlength="700" rows="3" placeholder="' + (isShop(p) ? 'Owner, manager, or the person who keeps the counter…' : 'Pastor, sexton, site manager, volunteer steward…') + '"></textarea></label>'
+    + '<label class="check"><input type="checkbox" name="ok" required> I am authorized to represent this place as an owner or caretaker, and this is not a private home.</label>'
     + '<div class="row"><button class="btn p g">Send the claim</button></div></form>');
   const form = $('#trl-claim-form');
+  const roleSel = form.keeper_role, otherLab = form.querySelector('.trl-role-other');
+  const syncOther = () => { if (otherLab) otherLab.hidden = roleSel.value !== 'other'; };
+  if (roleSel) roleSel.addEventListener('change', syncOther);
+  syncOther();
   form.onsubmit = async (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     const btn = form.querySelector('button.p'); btn.disabled = true;
     try {
+      const role = pickRole(d);
+      if (!role) { toast('Choose how you keep this place.'); btn.disabled = false; return; }
       const c = await sb();
-      const row = { user_id: P.remote.uid, trail_id: p.id, contact_email: String(d.contact_email || '').trim(), claimant_note: String(d.claimant_note || '').trim() };
+      const row = { user_id: P.remote.uid, trail_id: p.id, contact_email: String(d.contact_email || '').trim(), claimant_note: String(d.claimant_note || '').trim(), keeper_role: role };
       const r = await c.from('trail_claims').insert(row).select('id').single();
       if (r.error) throw new Error(r.error.message);
       await refreshMine();
@@ -294,7 +325,7 @@ async function boot() {
   api = window.__tdLiveApi;
   css();
   await refreshMine();
-  window.TDTrailOwner = { decorate: decorateSheet, openClaim, openEditor, refresh: refreshMine, get mine() { return ownerIds; }, sealHtml };
+  window.TDTrailOwner = { decorate: decorateSheet, openClaim, openEditor, refresh: refreshMine, get mine() { return ownerIds; }, sealHtml, sealLabel, isOwnerRole };
   window.addEventListener('td-passport', () => { refreshMine(); });
 }
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });

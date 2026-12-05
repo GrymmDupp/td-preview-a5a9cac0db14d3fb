@@ -1,6 +1,15 @@
 // Keeper's Desk: Twisted Trails community shop submissions and owner claims (t428u).
 import { html, ago } from '../util.js';
 
+const ROLES = {
+  owner: 'Owner', pastor: 'Pastor', sexton: 'Sexton', site_manager: 'Site manager',
+  volunteer_steward: 'Volunteer steward', caretaker: 'Caretaker', manager: 'Manager',
+};
+function roleLabel(r) {
+  const k = String(r || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return ROLES[k] || (r ? String(r) : '');
+}
+
 const CATL = {
   metaphysical: 'Metaphysical & occult',
   bookstore: 'Bookstore',
@@ -56,11 +65,12 @@ function claimCard(c) {
     ${site}
     ${c.contact_email ? html`<p class="small">Address they gave: <code>${c.contact_email}</code></p>` : html`<p class="small muted">They did not offer a contact email.</p>`}
     ${c.staff_email ? html`<p class="small">Keeper-confirmed address: <code>${c.staff_email}</code>${c.code_sent_at ? html` · code prepared ${ago(c.code_sent_at)}` : ''}</p>` : ''}
+    ${c.keeper_role ? html`<p class="small">Role: <b>${roleLabel(c.keeper_role)}</b></p>` : ''}
     ${c.claimant_note ? html`<blockquote>${c.claimant_note}</blockquote>` : ''}
-    <p class="small muted">Claims are free. Confirm the person keeps this public business. A one-time email code can go to an address on the shop’s own domain once mail is configured; until then, verify by hand.</p>
+    <p class="small muted">Confirm the person keeps this place as an owner or caretaker. A one-time email code can go to an address on the place’s own domain once mail is configured; until then, verify by hand.</p>
     ${maps}
     <form class="mod-actions trl-desk-form" data-trail-claim="${c.id}">
-      <label>Contact email on the shop’s site or listed contact<input name="staff_email" type="email" value="${c.staff_email || c.contact_email || ''}" maxlength="200" placeholder="keeper@the-shop.example"></label>
+      <label>Contact email on the place’s site or listed contact<input name="staff_email" type="email" value="${c.staff_email || c.contact_email || ''}" maxlength="200" placeholder="keeper@the-place.example"></label>
       <button class="btn ghost" name="d" value="save_email">Save address</button>
       <button class="btn ghost" name="d" value="send_code">Prepare email code</button>
       <button class="btn ok mod-big" name="d" value="verify_manual">Verify by hand</button>
@@ -74,8 +84,8 @@ export function trailDeskPanel({ submissions = [], claims = [], counts = {} }) {
   const pendS = submissions.filter((s) => s.status === 'pending' || !s.status);
   const pendC = claims.filter((c) => c.status === 'pending' || !c.status);
   if (!pendS.length && !pendC.length) return trailDeskClear();
-  return html`<p class="small muted">Nothing is public until you approve it. Shop notes are community picks, not verified history. Private homes are not accepted. Owner claims are free; one verified keeper per place.</p>
+  return html`<p class="small muted">Nothing is public until you approve it. Shop notes are community picks, not verified history. Private homes are not accepted. One verified keeper per place — an owner or a caretaker.</p>
     ${pendS.length ? html`<h3 class="mod-sub">Shop submissions <small>${pendS.length}</small></h3>${pendS.map(subCard)}` : ''}
-    ${pendC.length ? html`<h3 class="mod-sub">Owner claims <small>${pendC.length}</small></h3>${pendC.map(claimCard)}` : ''}
-    ${counts.claims_verified ? html`<p class="small muted">${counts.claims_verified} place${counts.claims_verified === 1 ? ' is' : 's are'} kept by a verified owner.</p>` : ''}`;
+    ${pendC.length ? html`<h3 class="mod-sub">Place claims <small>${pendC.length}</small></h3>${pendC.map(claimCard)}` : ''}
+    ${counts.claims_verified ? html`<p class="small muted">${counts.claims_verified} place${counts.claims_verified === 1 ? ' is' : 's are'} kept by a verified keeper.</p>` : ''}`;
 }

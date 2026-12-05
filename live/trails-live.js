@@ -163,7 +163,7 @@ function card(p) {
     + '<p>' + stateLine(hoursSrc) + (p.seasonal ? ' <span class="trl-st unk">Seasonal</span>' : '') + '</p>'
     + ownerBlock(own)
     + (p.community || p.community_note ? communityBlock(p) : '<p class="trl-blurb">' + esc(p.blurb) + '</p>')
-    + '<details class="trl-hd"><summary>Hours</summary>' + hoursTable(hoursSrc) + (p.claimed ? '<p class="muted trl-chk">Hours kept by the owner, when they have written them.</p>' : '') + '</details>'
+    + '<details class="trl-hd"><summary>Hours</summary>' + hoursTable(hoursSrc) + (p.claimed ? '<p class="muted trl-chk">Hours kept by the ' + (!(p.keeper_role) || String(p.keeper_role).toLowerCase() === 'owner' ? 'owner' : 'caretaker') + ', when they have written them.</p>' : '') + '</details>'
     + '<p class="muted trl-chk">Hours last checked ' + esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>'
     + '<div class="row"><a class="btn p g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon + '&travelmode=driving">Directions</a>'
     + (p.website ? '<a class="btn g" target="_blank" rel="noopener" href="' + esc(p.website) + '">Their site</a>' : '')
@@ -253,7 +253,7 @@ async function load() {
     const acc = await sb.rpc('trails_access');
     if (acc.error) throw acc.error;
     if (acc.data !== true) { try { localStorage.removeItem(CACHE); } catch { /* */ } return false; }
-    const r = await sb.from('twisted_trails').select('id,name,category,kind,address,town,state,lat,lon,hours,hours_text,seasonal,website,blurb,last_checked,tz,community,credit,community_note,claimed').limit(2000);
+    const r = await sb.from('twisted_trails').select('id,name,category,kind,address,town,state,lat,lon,hours,hours_text,seasonal,website,blurb,last_checked,tz,community,credit,community_note,claimed,keeper_role').limit(2000);
     if (r.error) throw r.error;
     places = r.data || [];
     await loadOwner();
