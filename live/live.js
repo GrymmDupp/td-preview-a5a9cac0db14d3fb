@@ -27,10 +27,13 @@ const sess = {
 // former on-by-default so a layer they never toggled does not silently vanish.
 const SHOW_OFF = { deed: false, story: false, lead: false, unverified: false, archive: false, hmark: false, cem: false };
 const SHOW_LEGACY = { deed: true, story: true, lead: true, unverified: true, archive: true, hmark: true, cem: true };
+// t514u: one-time reset to td_live_map_state_v2. v1 could hold every layer ON because the saved interests
+// (td-user-prefs, synced to the account) switched the chips on after load, and that got saved. Start everyone empty once.
+(() => { try { if (localStorage.getItem('td_live_map_state_v2')) return; ['td_live_map_state_v1', 'td-live-settings', 'td-trails-show', 'td-passport-show', 'td-albums-show', 'td-anc-show'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* */ } })();
 const savedS = store.get('td-live-settings', null);
-// Fresh Live Map (t506u): with no saved td_live_map_state_v1 (first open, or after Reset view) and no deep link to a
+// Fresh Live Map (t506u): with no saved td_live_map_state_v2 (first open, or after Reset view) and no deep link to a
 // specific place, every layer starts OFF so the map opens empty. Saved state (t503u) restores the user's own picks.
-const LMS_FRESH = (() => { try { const q = new URLSearchParams(location.search); const deep = ['tw', 'place', 'weekly', 'stop', 'lat', 'lon', 'q', 'find'].some((k) => q.has(k)) || /^#(suggest|add-)/.test(location.hash || ''); const v = JSON.parse(localStorage.getItem('td_live_map_state_v1') || 'null'); return !deep && !(v && v.v === 1); } catch (e) { return false; } })();
+const LMS_FRESH = (() => { try { const q = new URLSearchParams(location.search); const deep = ['tw', 'place', 'weekly', 'stop', 'lat', 'lon', 'q', 'find'].some((k) => q.has(k)) || /^#(suggest|add-)/.test(location.hash || ''); const v = JSON.parse(localStorage.getItem('td_live_map_state_v2') || 'null'); return !deep && !(v && v.v === 2); } catch (e) { return false; } })();
 window.__tdLiveFresh = LMS_FRESH;
 const RAD_MIN = 1, RAD_MAX = 25;
 function clampRad(v) { const n = Number(v); if (!Number.isFinite(n)) return RAD_MIN; return Math.min(RAD_MAX, Math.max(RAD_MIN, Math.round(n))); }
@@ -136,11 +139,11 @@ const markers = new Map();
 
 // ---------- map
 const map = L.map('map', { zoomControl: false, attributionControl: true, tap: true }).setView(...(function () { try { const l = JSON.parse(localStorage.getItem('td_live_last') || 'null'); if (l && isFinite(l[0]) && isFinite(l[1])) return [[l[0], l[1]], 12]; } catch (e) {} return [[39.5, -98.35], 4]; })());   // last place this phone was, else all of the US
-// ---------- Live Map memory (t503u): remember center, zoom, layers and radius in td_live_map_state_v1 so returning
+// ---------- Live Map memory (t503u): remember center, zoom, layers and radius in td_live_map_state_v2 so returning
 // from a Dossier (live/?return=1) or reopening live/ lands on the same spot with the same layers.
-const LMS_KEY = 'td_live_map_state_v1';
+const LMS_KEY = 'td_live_map_state_v2';
 const LMSQ = new URLSearchParams(location.search);
-const lmsRead = () => { try { const v = JSON.parse(localStorage.getItem(LMS_KEY) || 'null'); return v && v.v === 1 ? v : null; } catch (e) { return null; } };
+const lmsRead = () => { try { const v = JSON.parse(localStorage.getItem(LMS_KEY) || 'null'); return v && v.v === 2 ? v : null; } catch (e) { return null; } };
 const lmsExplicit = ['tw', 'place', 'weekly', 'stop', 'lat', 'lon', 'q', 'find'].some((k) => LMSQ.has(k)) || /^#(suggest|add-)/.test(location.hash || '');
 const LMS0 = lmsRead();
 const LMS_HAS = !!LMS0;   // t506u: deep links still restore the saved layers (not the viewport)
@@ -155,7 +158,7 @@ function lmsSave() {
     const layers = {};
     document.querySelectorAll('#chips .chip').forEach((b) => { if (b.dataset.tw) return; const k = b.dataset.k || b.id; if (k) layers[k] = b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on'); });
     const tw = window.__tdTwysted;
-    const next = Object.assign({}, prev, { v: 1, center: [+c.lat.toFixed(6), +c.lng.toFixed(6)], zoom: map.getZoom(), layers: Object.assign({}, prev.layers || {}, layers), radius: S.radius, ts: Date.now() });
+    const next = Object.assign({}, prev, { v: 2, center: [+c.lat.toFixed(6), +c.lng.toFixed(6)], zoom: map.getZoom(), layers: Object.assign({}, prev.layers || {}, layers), radius: S.radius, ts: Date.now() });
     if (tw && tw.admin) { next.sandusky = !!tw.on; next.tourFilter = tw.filter || 'all'; }
     localStorage.setItem(LMS_KEY, JSON.stringify(next));
   } catch (e) { /* private mode */ }

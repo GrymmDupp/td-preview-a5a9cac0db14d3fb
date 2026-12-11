@@ -67,11 +67,12 @@ async function boot() {
   css();
   try { const { getBackend } = await import('../js/backend/adapter.js'); const be = await getBackend(); await bootPrefs(be); } catch { /* signed out or local */ }
   syncStaff();
-  if (hasSoftFilter() || current().seen) applyChips();
+  // t514u: do NOT apply interest defaults to the Live map chips on load. The Live map opens empty (t506u);
+  // the reader's own layer picks are restored from td_live_map_state_v2. Interests still shape the shelf and alerts.
   moreButton();
   maybeCenter();
   onPrefsChange(() => { applyChips(); moreButton(); });
-  window.addEventListener('td-staff', () => { syncStaff(); if (hasSoftFilter() || current().seen) applyChips(); });
+  window.addEventListener('td-staff', () => { syncStaff(); });
 }
 
 if (window.__tdLiveApi) boot(); else window.addEventListener('td-live-api', boot, { once: true });

@@ -144,9 +144,9 @@ function setOn(v) {
   saveSoon();
 }
 // Live Map memory (t503u): remember whether the Sandusky layer and which tour filter were on (admin only, this device).
-const SK = 'td_live_map_state_v1';
+const SK = 'td_live_map_state_v2';
 let adminOk = false, restoredOnce = false;
-function savedState() { try { const v = JSON.parse(localStorage.getItem(SK) || 'null'); return v && v.v === 1 ? v : null; } catch (e) { return null; } }
+function savedState() { try { const v = JSON.parse(localStorage.getItem(SK) || 'null'); return v && v.v === 2 ? v : null; } catch (e) { return null; } }
 function saveSoon() { if (!adminOk) return; const m = window.__tdLiveMapState; if (m && m.save) m.save(); }
 function restoreSandusky() {
   if (restoredOnce || pendingDeep || !window.__tdLiveMapState || !window.__tdLiveMapState.restoring) return;
