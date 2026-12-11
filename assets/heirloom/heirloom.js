@@ -165,9 +165,11 @@
     'boats-bastards':       ['Boats & Bastards', '#4D6B63', '<circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.6v4.2M12 17.2v4.2M2.6 12h4.2M17.2 12h4.2M5.4 5.4l3 3M15.6 15.6l3 3M18.6 5.4l-3 3M8.4 15.6l-3 3"/>'],
     'ashes-alibis':         ['Ashes & Alibis', '#6C6F82', '<circle cx="12" cy="3.6" r="1"/><path d="M12 4.6v14.6M8.4 20h7.2M5.6 7h12.8"/><path d="M5.6 7L3.2 12.4M5.6 7L8 12.4M18.4 7l-2.4 5.4M18.4 7l2.4 5.4"/><path d="M2.9 12.4c.6 1.7 4.8 1.7 5.4 0zM15.7 12.4c.6 1.7 4.8 1.7 5.4 0z"/>'],
     'deeds-dead-men':       ['Deeds & Dead Men', '#8B5E3C', '<path d="M5.6 3.4h9l3 3v8.2M5.6 3.4v17.2h7"/><path d="M14.6 3.4v3h3"/><path d="M8 8.6h6.6M8 11h6.6M8 13.4h4"/><circle cx="16" cy="17.2" r="2.4"/><path d="M14.8 19.2l-.8 2.4M17.2 19.2l.8 2.4"/>'],
+    'depot-town-dark':      ['Depot Town: Tracks, Tunnels & the River', '#5E6B4E', '<path d="M7 21L10 3M17 21L14 3"/><path d="M6.2 17.4h11.6M7.2 12.6h9.6M8 8.4h8M8.6 5h6.8"/><circle cx="12" cy="2.6" r=".9"/>'],
+    'uptown-haunts':        ['Uptown Haunts', '#5B4A6E', '<path d="M9 5.4h6M10 3h4l1 2.4H9z"/><path d="M8.4 5.4h7.2v10.4H8.4z"/><path d="M7 15.8h10v2.4H7zM12 18.2v2.6"/><path d="M12 8.2c-1 1.2-1.2 2.4 0 3.8 1.2-1.4 1-2.6 0-3.8z"/>'],
     'tales-and-ales':       ['Tales & Ales', '#6B7856', '<path d="M6 7.4h9v12a1.2 1.2 0 0 1-1.2 1.2H7.2A1.2 1.2 0 0 1 6 19.4z"/><path d="M15 9.6h2.2a1.8 1.8 0 0 1 1.8 1.8v3.4a1.8 1.8 0 0 1-1.8 1.8H15"/><path d="M5.6 7.4c-.4-1.7 1-3 2.4-2.6.5-1.4 2.7-1.8 3.7-.6 1.3-.8 3.3 0 3.4 1.7.9.3 1 1.1.6 1.5"/><path d="M9 10.4v7.4M12 10.4v7.4"/>']
   };
-  var OFF_ORDER = ['downtown-dare', 'brothels-bootleggers', 'boats-bastards', 'ashes-alibis', 'deeds-dead-men', 'tales-and-ales'];
+  var OFF_ORDER = ['downtown-dare', 'brothels-bootleggers', 'boats-bastards', 'ashes-alibis', 'deeds-dead-men', 'depot-town-dark', 'uptown-haunts', 'tales-and-ales'];
   function offKey(k) { return OFF[k] ? k : 'tales-and-ales'; }
   function offIcon(k, size, color) {
     k = offKey(k); size = size || 18;

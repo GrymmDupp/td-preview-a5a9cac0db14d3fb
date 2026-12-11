@@ -4,7 +4,12 @@
 // admin_project_records_list RPC (strict RLS, admin_emails only) is the gate: only when it returns
 // rows is the chip created in the DOM. Records stay in memory on their own Leaflet layer: never in
 // PINS, nearby lists, drive alerts, trips, counts or storage. Turning the chip on isolates them.
-const KEY = 'twysted_sandusky', LABEL = 'Twysted History (Sandusky)', COLOR = '#6E1E24';   // Faded Heirloom: oxblood tags; pins are the brass teardrop with the double-ring TH seal
+const KEY = 'twysted_sandusky', LABEL = 'Twysted History Tours', COLOR = '#6E1E24';
+// t523u: Ypsilanti (Depot Town) joins Sandusky. Each record is tagged with its city in memory only.
+const PROJECTS = [['twysted_sandusky', 'sandusky'], ['twysted_ypsilanti', 'ypsilanti']];
+const CITIES = { sandusky: { label: 'Sandusky', offs: ['downtown-dare', 'brothels-bootleggers', 'boats-bastards', 'ashes-alibis', 'deeds-dead-men', 'tales-and-ales'] }, ypsilanti: { label: 'Ypsilanti', offs: ['depot-town-dark', 'uptown-haunts', 'tales-and-ales'] } };
+const cityOf = (r) => (r && r._city) || 'sandusky';
+const cityLabel = (r) => (CITIES[cityOf(r)] || CITIES.sandusky).label;   // Faded Heirloom: oxblood tags; pins are the brass teardrop with the double-ring TH seal
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let api = null, recs = [], lay = null, chip = null, on = false, pendingDeep = null;
 const params = new URLSearchParams(location.search);
@@ -13,8 +18,12 @@ const visitorView = () => { try { return localStorage.getItem('td-visitor') === 
 
 function waitApi() { return new Promise((res) => { if (window.__tdLiveApi) return res(window.__tdLiveApi); window.addEventListener('td-live-api', () => res(window.__tdLiveApi), { once: true }); }); }
 // Tour offerings (t493u): each pin carries its offering medallion; a stop on 2+ offerings gets the split pin.
-const OFFS = ['downtown-dare', 'brothels-bootleggers', 'boats-bastards', 'ashes-alibis', 'deeds-dead-men', 'tales-and-ales'];
-const OFFL = { 'downtown-dare': 'Downtown Dare', 'brothels-bootleggers': 'Brothels & Bootleggers', 'boats-bastards': 'Boats & Bastards', 'ashes-alibis': 'Ashes & Alibis', 'deeds-dead-men': 'Deeds & Dead Men', 'tales-and-ales': 'Tales & Ales' };
+const OFFS = ['downtown-dare', 'brothels-bootleggers', 'boats-bastards', 'ashes-alibis', 'deeds-dead-men', 'depot-town-dark', 'uptown-haunts', 'tales-and-ales'];
+const OFFL = { 'downtown-dare': 'Downtown Dare', 'brothels-bootleggers': 'Brothels & Bootleggers', 'boats-bastards': 'Boats & Bastards', 'ashes-alibis': 'Ashes & Alibis', 'deeds-dead-men': 'Deeds & Dead Men', 'depot-town-dark': 'Depot Town: Tracks, Tunnels & the River', 'uptown-haunts': 'Uptown Haunts', 'tales-and-ales': 'Tales & Ales' };
+// Filter value: '' (all tours) | '<city>:' (one city) | '<city>:<offering>'. Legacy plain offering keys mean Sandusky.
+const normF = (f) => { f = String(f || ''); if (!f || f === 'all') return ''; if (!/:/.test(f)) f = 'sandusky:' + f; const [c, k] = f.split(':'); return CITIES[c] && (!k || CITIES[c].offs.includes(k)) ? c + ':' + (k || '') : ''; };
+const matchF = (r, f) => { if (!f) return true; const [c, k] = f.split(':'); return cityOf(r) === c && (!k || themesOf(r).includes(k)); };
+const fLabel = (f) => { if (!f) return 'Tours'; const [c, k] = f.split(':'); return CITIES[c].label + (k ? ' · ' + (k === 'tales-and-ales' ? 'Tales & Ales' : OFFL[k]) : ''); };
 const themesOf = (r) => { const t = (Array.isArray(r.tour_themes) ? r.tour_themes : []).filter((x) => OFFL[x]); return t.length ? t : ['tales-and-ales']; };
 let offF = '';
 function icon(r) {
@@ -34,21 +43,26 @@ function offerHead(r) {
 let tbtn = null, tpop = null, tOpen = false;
 function menuHtml() {
   const T = window.TDH; if (!T || !T.offeringPin) return '';
-  const row = (k, pinSvg, name) => '<button type="button" class="tw-tm-row" role="menuitemradio" data-off="' + k + '" aria-checked="' + (offF === k ? 'true' : 'false') + '"><span class="tw-tm-pin">' + pinSvg + '</span><span class="tw-tm-name">' + name + '</span><span class="tw-tm-n">' + countOf(k) + '</span></button>';
-  return '<div class="tw-tm-h">' + T.thSeal(16) + ' <b>Sandusky tours</b> <span class="tw-lg-adm">admin</span></div>'
-    + '<div class="tw-tm-list" role="group" aria-label="Tour offering filter">'
-    + row('', '<span class="tw-tm-seal">' + T.thSeal(20) + '</span>', 'All Sandusky')
-    + OFFS.map((k) => row(k, T.offeringPin([k], 22), esc(OFFL[k]) + (k === 'tales-and-ales' ? ' <small>pub series, beyond the loop</small>' : ''))).join('')
-    + '</div>'
+  const row = (f, pinSvg, name) => '<button type="button" class="tw-tm-row" role="menuitemradio" data-off="' + f + '" aria-checked="' + (offF === f ? 'true' : 'false') + '"><span class="tw-tm-pin">' + pinSvg + '</span><span class="tw-tm-name">' + name + '</span><span class="tw-tm-n">' + countOf(f) + '</span></button>';
+  const groups = Object.keys(CITIES).filter((c) => recs.some((r) => cityOf(r) === c)).map((c) => {
+    const C = CITIES[c];
+    return '<div class="tw-tm-h">' + T.thSeal(16) + ' <b>' + C.label + ' tours</b> <span class="tw-lg-adm">admin</span></div>'
+      + '<div class="tw-tm-list" role="group" aria-label="' + C.label + ' tour filter">'
+      + row(c + ':', '<span class="tw-tm-seal">' + T.thSeal(20) + '</span>', 'All ' + C.label + ' <small>zoom there</small>')
+      + C.offs.map((k) => row(c + ':' + k, T.offeringPin([k], 22), (k === 'tales-and-ales' ? esc(C.label + ' Tales & Ales') + ' <small>pub series, beyond the loop</small>' : esc(OFFL[k])))).join('')
+      + '</div>';
+  }).join('');
+  return (groups.indexOf('tw-tm-h') !== groups.lastIndexOf('tw-tm-h') ? '<div class="tw-tm-list" role="group" aria-label="All tours">' + row('', '<span class="tw-tm-seal">' + T.thSeal(20) + '</span>', 'All tour cities') + '</div>' : '') + groups
     + '<p class="tw-tm-note"><span class="tw-tm-pin">' + T.offeringPin(['downtown-dare', 'tales-and-ales'], 18) + '</span><span>Split pin: a stop on 2+ tours, one wedge each; the oxblood seal counts them.</span></p>';
 }
 const pinned = (r) => r.lat != null && r.lon != null && isFinite(Number(r.lat)) && isFinite(Number(r.lon));
-const countOf = (k) => recs.filter((r) => pinned(r) && (!k || themesOf(r).includes(k))).length;
+const countOf = (f) => recs.filter((r) => pinned(r) && matchF(r, f)).length;
+function fitTo(f) { if (!api || !api.map) return; const pts = recs.filter((r) => pinned(r) && matchF(r, f)).map((r) => [Number(r.lat), Number(r.lon)]); if (pts.length) api.map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 }); }
 function paintBtn() {
   if (!tbtn) return;
-  const lbl = offF ? OFFL[offF] : 'Tours';
+  const lbl = fLabel(offF);
   tbtn.innerHTML = '<span class="tw-tb-lbl">' + esc(lbl) + '</span><span class="tw-tb-car" aria-hidden="true">\u25be</span>';
-  tbtn.setAttribute('aria-label', 'Tours' + (offF ? ', showing ' + OFFL[offF] : ', all Sandusky') + ' (admin only)');
+  tbtn.setAttribute('aria-label', 'Tours' + (offF ? ', showing ' + fLabel(offF) : ', all tour cities') + ' (admin only)');
   tbtn.classList.toggle('filtered', !!offF);
 }
 function placePop() {
@@ -72,7 +86,7 @@ function closeMenu(refocus) {
   tOpen = false; tpop.hidden = true; if (tbtn) { tbtn.setAttribute('aria-expanded', 'false'); if (refocus) tbtn.focus(); }
 }
 function bindRows() {
-  tpop.querySelectorAll('[data-off]').forEach((b) => b.addEventListener('click', () => { const k = b.getAttribute('data-off'); offF = offF === k && k ? '' : k; draw(); paintBtn(); closeMenu(true); saveSoon(); }));
+  tpop.querySelectorAll('[data-off]').forEach((b) => b.addEventListener('click', () => { const k = normF(b.getAttribute('data-off')); offF = offF === k && k ? '' : k; draw(); paintBtn(); closeMenu(true); fitTo(offF); saveSoon(); }));
 }
 function onDocDown(e) { if (!tOpen) return; if (tpop.contains(e.target) || (tbtn && tbtn.contains(e.target))) return; closeMenu(false); }
 function onKey(e) { if (tOpen && e.key === 'Escape') { e.preventDefault(); closeMenu(true); } }
@@ -86,7 +100,7 @@ function mountBar() {
   tbtn.addEventListener('click', (e) => { e.stopPropagation(); if (tOpen) closeMenu(false); else openMenu(); });
   if (lb && lb.parentNode === bar) lb.insertAdjacentElement('afterend', tbtn); else bar.appendChild(tbtn);
   tpop = document.createElement('div');
-  tpop.id = 'tours-pop'; tpop.className = 'tw-tmenu'; tpop.hidden = true; tpop.setAttribute('role', 'menu'); tpop.setAttribute('aria-label', 'Sandusky tour offerings (admin only)');
+  tpop.id = 'tours-pop'; tpop.className = 'tw-tmenu'; tpop.hidden = true; tpop.setAttribute('role', 'menu'); tpop.setAttribute('aria-label', 'Twysted History tour offerings (admin only)');
   document.body.appendChild(tpop);
   document.addEventListener('pointerdown', onDocDown, true);
   document.addEventListener('keydown', onKey);
@@ -117,7 +131,7 @@ function details(r) {
   const pill = I.length > 1 ? '<span class="tw-pcount" style="position:absolute;top:8px;right:8px;z-index:2;background:rgba(12,12,14,.85);color:#A6894A;border:1px solid #A6894A;border-radius:999px;padding:2px 9px;font-size:12px;letter-spacing:.04em">' + I.length + ' photos</span>' : '';
   const dossier = '../#/twysted/' + encodeURIComponent(r.id) + '?from=live';
   return '<div class="tw-banner" style="position:relative">' + pill + (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '</div>'
-    + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">' + LABEL + '</span> <span class="tag off">Admin only</span>' + (tier ? ' <span class="tag" style="background:#141417;color:#A6894A;border:1px solid #A6894A">' + tier + '</span>' : '') + '</div>'
+    + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">Twysted History · ' + esc(cityLabel(r)) + '</span> <span class="tag off">Admin only</span>' + (tier ? ' <span class="tag" style="background:#141417;color:#A6894A;border:1px solid #A6894A">' + tier + '</span>' : '') + '</div>'
     + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(r.address || r.place || '') + '</p>'
     + '<a class="tw-dossier-btn" href="' + dossier + '" style="display:block;text-align:center;margin:8px 0 10px;padding:11px 14px;border-radius:999px;background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;letter-spacing:.03em;text-decoration:none">Open Full Twysted Dossier \u2192</a>'
     + offerHead(r)
@@ -130,8 +144,8 @@ function draw() {
   for (const r of recs) {
     if (r.lat == null || r.lon == null) continue;
     const la = Number(r.lat), lo = Number(r.lon); if (!isFinite(la) || !isFinite(lo)) continue;
-    if (offF && !themesOf(r).includes(offF)) continue;
-    L.marker([la, lo], { icon: icon(r), keyboard: false, title: r.name }).on('click', () => api.openSheet('details', LABEL, details(r))).addTo(lay);
+    if (!matchF(r, offF)) continue;
+    L.marker([la, lo], { icon: icon(r), keyboard: false, title: r.name }).on('click', () => api.openSheet('details', 'Twysted History · ' + cityLabel(r), details(r))).addTo(lay);
   }
 }
 let keepView = false;
@@ -139,7 +153,7 @@ function setOn(v) {
   on = !!v && recs.length > 0;
   if (chip) { chip.classList.toggle('on', on); chip.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   if (api && api.setIsolate) api.setIsolate(on);
-  if (on) { draw(); lay.addTo(api.map); mountBar(); if (keepView) { saveSoon(); return; } const pts = recs.filter((r) => r.lat != null && r.lon != null && isFinite(Number(r.lat))).map((r) => [Number(r.lat), Number(r.lon)]); if (pts.length) api.map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 }); }
+  if (on) { draw(); lay.addTo(api.map); mountBar(); if (keepView) { saveSoon(); return; } fitTo(offF); }
   else { if (lay) api.map.removeLayer(lay); dropBar(); offF = ''; }
   saveSoon();
 }
@@ -152,7 +166,7 @@ function restoreSandusky() {
   if (restoredOnce || pendingDeep || !window.__tdLiveMapState || !window.__tdLiveMapState.restoring) return;
   restoredOnce = true;
   const st = savedState(); if (!st || !st.sandusky) return;
-  offF = OFFL[st.tourFilter] ? st.tourFilter : '';
+  offF = normF(st.tourFilter);
   keepView = true; setOn(true); keepView = false; paintBtn();
   const c = st.center; if (Array.isArray(c) && isFinite(st.zoom)) api.map.setView(c, st.zoom, { animate: false });
 }
@@ -172,13 +186,14 @@ async function check(sb) {
     if (visitorView()) { drop(); return; }
     const s = await sb.auth.getSession();
     if (!s || !s.data || !s.data.session) { drop(); return; }
-    const r = await sb.rpc('admin_project_records_list', { p_project: KEY });
-    if (r.error || !Array.isArray(r.data) || !r.data.length) { drop(); return; }
-    recs = r.data; adminOk = true; mountChip(); restoreSandusky();
+    const rs = await Promise.all(PROJECTS.map(([p]) => sb.rpc('admin_project_records_list', { p_project: p })));
+    const all = []; rs.forEach((r, i) => { if (!r.error && Array.isArray(r.data)) r.data.forEach((x) => { x._city = PROJECTS[i][1]; all.push(x); }); });
+    if (!all.length) { drop(); return; }
+    recs = all; adminOk = true; mountChip(); restoreSandusky();
     if (pendingDeep) {
       const id = pendingDeep; pendingDeep = null; setOn(true);
       const r1 = recs.find((x) => x.id === id);
-      if (r1) { if (r1.lat != null && r1.lon != null && isFinite(Number(r1.lat)) && isFinite(Number(r1.lon))) api.map.setView([Number(r1.lat), Number(r1.lon)], 16); api.openSheet('details', LABEL, details(r1)); }
+      if (r1) { if (r1.lat != null && r1.lon != null && isFinite(Number(r1.lat)) && isFinite(Number(r1.lon))) api.map.setView([Number(r1.lat), Number(r1.lon)], 16); api.openSheet('details', 'Twysted History · ' + cityLabel(r1), details(r1)); }
     } else if (on) { draw(); paintBar(); }
   } catch (e) { drop(); }
 }
@@ -191,4 +206,4 @@ async function check(sb) {
     sb.auth.onAuthStateChange(() => { check(sb); });
   } catch (e) { drop(); }
 })();
-window.__tdTwysted = { get admin() { return adminOk; }, get count() { return chip ? recs.length : 0; }, get on() { return on; }, get filter() { return offF; }, setFilter(k) { offF = OFFL[k] ? k : ''; if (on) { draw(); paintBar(); } saveSoon(); } };
+window.__tdTwysted = { get admin() { return adminOk; }, get count() { return chip ? recs.length : 0; }, get on() { return on; }, get filter() { return offF; }, setFilter(k) { offF = normF(k); if (on) { draw(); paintBar(); } saveSoon(); } };

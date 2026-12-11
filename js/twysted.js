@@ -7,7 +7,10 @@ import { html, raw, esc } from './util.js';
 import { plate } from './components.js';
 import { scrollShell, wordmark, rule } from './tome.js';
 
-export const TWYSTED = { key: 'twysted_sandusky', label: 'Twysted History (Sandusky)', color: '#A6894A' };
+export const TWYSTED = { key: 'twysted_sandusky', label: 'Twysted History Tours', color: '#A6894A' };
+// t523u: the admin shelf + Dossier read every Twysted city project (route keys unchanged).
+export const TWYSTED_PROJECTS = [['twysted_sandusky', 'Sandusky'], ['twysted_ypsilanti', 'Ypsilanti']];
+const cityOf = (r) => (r && (r._city || r.town)) || 'Sandusky';
 
 export const twystedAdmin = (ctx) => !!(ctx && ctx.me && ctx.me.is_admin && !ctx.visitor && ctx.be && typeof ctx.be.adminProjectRecords === 'function');
 
@@ -15,7 +18,7 @@ let cache = null, cacheUid = null;
 export async function twystedRecords(ctx) {
   if (!twystedAdmin(ctx)) { cache = null; cacheUid = null; return []; }
   if (cache && cacheUid === ctx.me.id) return cache;
-  try { cache = await ctx.be.adminProjectRecords(TWYSTED.key); cacheUid = ctx.me.id; }
+  try { const parts = await Promise.all(TWYSTED_PROJECTS.map(([p, c]) => ctx.be.adminProjectRecords(p).then((rows) => rows.map((x) => Object.assign(x, { _city: c }))).catch(() => []))); cache = parts.flat(); cacheUid = ctx.me.id; }
   catch { cache = null; cacheUid = null; return []; }
   return cache;
 }
@@ -24,7 +27,7 @@ const asPlate = (r) => ({ id: r.id, name: r.name, kind: /cemetery/i.test(r.kind 
 const basisCls = (b) => /lore/i.test(b || '') ? 'lore' : /oral|lead/i.test(b || '') ? 'lead' : 'doc';
 const basisTag = (b) => html`<span class="tw-basis ${basisCls(b)}">${b || 'Documented record'}</span>`;
 // Tour offerings (t491u-t493u): the five titled downtown walking tours + the Tales & Ales pub series.
-export const OFFERINGS = [['downtown-dare', 'Downtown Dare'], ['brothels-bootleggers', 'Brothels & Bootleggers'], ['boats-bastards', 'Boats & Bastards'], ['ashes-alibis', 'Ashes & Alibis'], ['deeds-dead-men', 'Deeds & Dead Men'], ['tales-and-ales', 'Tales & Ales']];
+export const OFFERINGS = [['downtown-dare', 'Downtown Dare'], ['brothels-bootleggers', 'Brothels & Bootleggers'], ['boats-bastards', 'Boats & Bastards'], ['ashes-alibis', 'Ashes & Alibis'], ['deeds-dead-men', 'Deeds & Dead Men'], ['depot-town-dark', 'Depot Town: Tracks, Tunnels & the River'], ['uptown-haunts', 'Uptown Haunts'], ['tales-and-ales', 'Tales & Ales']];
 const OFFL = Object.fromEntries(OFFERINGS);
 export const themesOf = (r) => { const t = (Array.isArray(r.tour_themes) ? r.tour_themes : []).filter((x) => OFFL[x]); return t.length ? t : ['tales-and-ales']; };
 const offIc = (k) => (typeof window !== 'undefined' && window.TDH && window.TDH.offIcon) ? raw(window.TDH.offIcon(k, 14)) : '';
@@ -67,7 +70,7 @@ export async function twystedBrowse(ctx, q) {
   <div class="tw-fitbar" role="group" aria-label="Tour offering">${fl('', 'All', ALLR.length)} ${OFFERINGS.map(([k, t]) => fl(k, t, ALLR.filter((r) => has(r, k)).length))}</div>
   <p class="small muted tw-offnote">The five titled tours are tight, walkable 1.5–2 hour downtown loops; Tales &amp; Ales gathers the pub series and the far-flung Erie County tales. Crossover stops appear under every offering they belong to.</p>
   <div class="result-bar" id="results"><strong>${R.length} ${R.length === 1 ? 'research record' : 'research records'}</strong></div>
-  ${R.length ? html`<div class="grid tw-grid">${R.map(twystedCard)}</div>` : html`<div class="empty-state"><p class="se-h">Nothing filed yet</p><p>The Sandusky research shelf is empty.</p></div>`}`;
+  ${R.length ? html`<div class="grid tw-grid">${R.map(twystedCard)}</div>` : html`<div class="empty-state"><p class="se-h">Nothing filed yet</p><p>The Twysted History research shelf is empty.</p></div>`}`;
 }
 
 const lines = (t) => String(t || '').split(/\n{2,}|\n/).filter(Boolean).map((x) => '<p class="line">' + esc(x) + '</p>').join('');
@@ -77,7 +80,7 @@ function scrollContent(r) {
   const lore = Array.isArray(r.lore) ? r.lore : [];
   const src = Array.isArray(r.sources) ? r.sources : [];
   return '<div class="sc-in">' + wordmark('line sc-brand')
-    + '<div class="line sc-kick">Twysted History Tours · Sandusky · Admin research</div>'
+    + '<div class="line sc-kick">Twysted History Tours · Sandusky & Ypsilanti · Admin research</div>'
     + '<h2 class="line">' + esc(r.name) + '</h2><div class="line sc-place">' + esc(r.address || r.place || '') + '</div>' + rule('line')
     + ((r.tour_fit || []).length ? '<p class="line">' + String(fitTags(r)) + '</p>' + (r.tour_fit_note ? '<p class="line sc-small">' + esc(r.tour_fit_note) + '</p>' : '') : '')
     + (first ? '<h3 class="line">The Story</h3><p class="line sc-hook"><span class="drop">' + esc(first[0]) + '</span>' + esc(first.slice(1)) + '</p>' + story.map((x) => '<p class="line">' + esc(x) + '</p>').join('') : '')
@@ -87,7 +90,7 @@ function scrollContent(r) {
     + (r.tour_notes ? '<h3 class="line">On the walk</h3>' + lines(r.tour_notes) : '')
     + '<h3 class="line">Citations &amp; sources</h3><ul class="sc-src">' + src.map((s) => '<li class="line">' + String(basisTag(s.basis)) + ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.label) + '</a></li>').join('') + '</ul>'
     + '<p class="line sc-note">View from public ground only. Never trespass, and ask before bringing a group inside a working business, library or museum.</p>'
-    + '<div class="line sc-btns"><a class="bk-btn gold" href="#/browse?project=' + TWYSTED.key + '">Back to the Sandusky shelf</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div></div>';
+    + '<div class="line sc-btns"><a class="bk-btn gold" href="#/browse?project=' + TWYSTED.key + '">Back to the Twysted History shelf</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div></div>';
 }
 
 // ---- Full Twysted Dossier (t496u, t497u): #/twysted/<id>[?from=live]. Admin-only; same gate as everything above.
@@ -112,7 +115,12 @@ function ensureCss() { if (typeof document === 'undefined' || document.getElemen
 const imgsOf = (r) => (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || ''));
 const srcOf = (m) => m.source_url || m.source_page || '';
 const capHtml = (m) => esc(m.caption || '') + '<small>' + esc([m.credit, m.license].filter(Boolean).join(' · ')) + (srcOf(m) ? ' · <a href="' + esc(srcOf(m)) + '" target="_blank" rel="noopener nofollow">Source</a>' : '') + '</small>';
-const LOOKUPS = (n) => { const qs = encodeURIComponent(String(n || '').split(/[:(]/)[0].replace(/['"‘’“”]/g, ' ').replace(/\s+/g, ' ').trim() + ' Sandusky'); return [
+const LOOKUPS = (n, city) => { const ypsi = /ypsilanti/i.test(city || ''); const qs = encodeURIComponent(String(n || '').split(/[:(]/)[0].replace(/['"‘’“”]/g, ' ').replace(/\s+/g, ' ').trim() + (ypsi ? ' Ypsilanti' : ' Sandusky')); return ypsi ? [
+  ['AADL Old News', 'https://aadl.org/search/community/' + qs],
+  ['Ypsilanti Historical Society', 'https://www.google.com/search?q=site%3Aypsihistory.org+' + qs],
+  ['Chronicling America (LOC)', 'https://chroniclingamerica.loc.gov/search/pages/results/?state=Michigan&proxtext=' + qs],
+  ['Wikimedia Commons', 'https://commons.wikimedia.org/w/index.php?search=' + qs + '&title=Special:MediaSearch&type=image'],
+  ['DPLA', 'https://dp.la/search?q=' + qs]] : [
   ['Sandusky Library Archives', 'https://www.google.com/search?q=site%3Asanduskylib.org+' + qs],
   ['Chronicling America (LOC)', 'https://chroniclingamerica.loc.gov/search/pages/results/?state=Ohio&proxtext=' + qs],
   ['Wikimedia Commons', 'https://commons.wikimedia.org/w/index.php?search=' + qs + '&title=Special:MediaSearch&type=image'],
@@ -179,14 +187,14 @@ function dossierHtml(r) {
   const liveHref = 'live/?return=1';   // t503u: return to the saved map spot, zoom, layers and tour filter
   const para = (x) => String(x || '').split(/\n{2,}|\n/).filter(Boolean).map((p) => '<p>' + esc(p) + '</p>').join('');
   const tierTag = (String(r.tour_notes || '').match(/Story class:\s*(Anchor Tale|Twysted Tidbit)/i) || [])[1] || (/anchor/i.test(r.status || '') ? 'Anchor Tale' : /tidbit/i.test(r.status || '') ? 'Twysted Tidbit' : '');
-  const nav = '<nav class="twd-bar twd-top" aria-label="Dossier navigation"><a class="live" href="' + liveHref + '">← Back to Live Map</a><a href="#/browse?project=' + TWYSTED.key + '">← Sandusky Shelf</a></nav>';
+  const nav = '<nav class="twd-bar twd-top" aria-label="Dossier navigation"><a class="live" href="' + liveHref + '">← Back to Live Map</a><a href="#/browse?project=' + TWYSTED.key + '">← Twysted History Shelf</a></nav>';
   return '<div class="twd">' + nav
-   + '<div class="twd-kick">Twysted Dossier · Twysted History Tours · Sandusky · Admin only</div>'
+   + '<div class="twd-kick">Twysted Dossier · Twysted History Tours · ' + esc(cityOf(r)) + ' · Admin only</div>'
    + '<h1>' + esc(r.name) + '</h1><p class="twd-place">' + esc(r.address || r.place || '') + '</p>'
    + '<p>' + String(fitTags(r)) + (tierTag ? ' <span class="tw-fit" style="--off:#A6894A">' + tierTag + '</span>' : '') + '</p>'
    + gallery(r)
    + '<section class="twd-cue" id="twd-cue" aria-label="Opening script">' + cueView(r, false) + '</section>'
-   + '<section class="twd-card"><div class="twd-meta"><span>' + (walk ? '🚶 Walkable downtown loop (1.5–2 hr offering)' : '🍺 Tales &amp; Ales (beyond the walkable loop)') + '</span>'
+   + '<section class="twd-card"><div class="twd-meta"><span>' + (walk ? '🚶 Walkable ' + esc(cityOf(r)) + ' loop (1.5–2 hr offering)' : '🍺 Tales &amp; Ales (beyond the walkable loop)') + '</span>'
      + (hasPin ? '<span>' + Number(r.lat).toFixed(5) + ', ' + Number(r.lon).toFixed(5) + '</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions ↗</a>' : '<span>Not pinned: a storytelling stop with no single site.</span>')
      + '</div>' + (r.tour_fit_note ? '<p class="twd-msg" style="margin-top:.5em">' + esc(r.tour_fit_note) + '</p>' : '') + (r.summary ? '<p><i>' + esc(r.summary) + '</i></p>' : '') + '</section>'
    + (r.story ? '<section class="twd-card"><h2>The Story</h2>' + para(r.story) + '</section>' : '')
@@ -195,7 +203,7 @@ function dossierHtml(r) {
    + '<section class="twd-card"><h2>Local Ghost Lore &amp; Tour Leads</h2>' + (lore.length ? '<ul>' + lore.map((x) => '<li>' + String(basisTag(x.basis)) + ' ' + esc(x.text) + (x.source ? ' <span class="twd-msg">(' + esc(x.source) + ')</span>' : '') + '</li>').join('') + '</ul><p class="twd-msg">Lore, sightings and tour leads are stories and claims, not fact. Only the documented history is drawn from the written record.</p>' : '<p class="twd-msg">No lore gathered for this place yet.</p>') + '</section>'
    + '<section class="twd-card"><h2>Gussy\u2019s Field Notes &amp; Script</h2><textarea id="twd-notes" aria-label="Field notes" placeholder="Delivery hooks, timing, contacts, new leads…">' + esc(r.tour_notes || '') + '</textarea><div class="twd-btns"><button class="twd-btn" type="button" data-twd-save="notes">Save Notes</button><span class="twd-msg" id="twd-notes-msg" role="status"></span></div></section>'
    + '<section class="twd-card"><h2>Sources &amp; Citations</h2>' + (src.length ? '<ul>' + src.map((s) => '<li>' + String(basisTag(s.basis)) + ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.label || s.url) + '</a></li>').join('') + '</ul>' : '<p class="twd-msg">No sources listed yet.</p>') + (r.citations ? '<p class="twd-msg">' + esc(r.citations) + '</p>' : '')
-     + '<h3>Quick Archive Lookups</h3><div class="twd-look">' + LOOKUPS(r.name).map(([l, u]) => '<a href="' + u + '" target="_blank" rel="noopener nofollow">' + l + ' ↗</a>').join('') + '</div></section>'
+     + '<h3>Quick Archive Lookups</h3><div class="twd-look">' + LOOKUPS(r.name, cityOf(r)).map(([l, u]) => '<a href="' + u + '" target="_blank" rel="noopener nofollow">' + l + ' ↗</a>').join('') + '</div></section>'
    + '<p class="twd-msg">View from public ground only. Never trespass, and ask before bringing a group inside a working business, library or museum.</p>'
    + nav.replace('twd-bar twd-top', 'twd-bar') + '</div>';
 }
