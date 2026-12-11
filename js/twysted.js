@@ -23,8 +23,13 @@ export async function twystedRecords(ctx) {
 const asPlate = (r) => ({ id: r.id, name: r.name, kind: /cemetery/i.test(r.kind || '') ? 'church' : (r.kind === 'saloon' || r.kind === 'theater') ? 'commercial' : r.kind, city: r.town || 'Sandusky', state: r.state || 'OH', layerI: { color: TWYSTED.color } });
 const basisCls = (b) => /lore/i.test(b || '') ? 'lore' : /oral|lead/i.test(b || '') ? 'lead' : 'doc';
 const basisTag = (b) => html`<span class="tw-basis ${basisCls(b)}">${b || 'Documented record'}</span>`;
-const fitCls = (t) => /walk/i.test(t) ? 'walk' : 'ales';
-const fitTags = (r) => html`<span class="tw-fits">${(r.tour_fit || []).map((t) => html`<span class="tw-fit ${fitCls(t)}">${/walk/i.test(t) ? '🚶 ' : '🍺 '}${t}</span>`)}</span>`;
+// Tour offerings (t491u-t493u): the five titled downtown walking tours + the Tales & Ales pub series.
+export const OFFERINGS = [['downtown-dare', 'Downtown Dare'], ['brothels-bootleggers', 'Brothels & Bootleggers'], ['boats-bastards', 'Boats & Bastards'], ['ashes-alibis', 'Ashes & Alibis'], ['deeds-dead-men', 'Deeds & Dead Men'], ['tales-and-ales', 'Tales & Ales']];
+const OFFL = Object.fromEntries(OFFERINGS);
+export const themesOf = (r) => { const t = (Array.isArray(r.tour_themes) ? r.tour_themes : []).filter((x) => OFFL[x]); return t.length ? t : ['tales-and-ales']; };
+const offIc = (k) => (typeof window !== 'undefined' && window.TDH && window.TDH.offIcon) ? raw(window.TDH.offIcon(k, 14)) : '';
+const offTint = (k) => (typeof window !== 'undefined' && window.TDH && window.TDH.offTint) ? window.TDH.offTint(k) : '#A6894A';
+const fitTags = (r) => { const t = themesOf(r); return html`<span class="tw-fits">${t.length > 1 ? html`<span class="tw-fit tw-split">Crossover · ${t.length}</span>` : ''}${t.map((k) => html`<span class="tw-fit tw-off" data-off="${k}" style="--off:${offTint(k)}">${offIc(k)} ${OFFL[k]}</span>`)}</span>`; };
 const adminNote = () => html`<p class="tw-admin-note small" role="note"><b>Admin only.</b> Twysted History Tours research. Not part of the public collection, never shown to visitors or members, and kept out of every count.</p>`;
 
 const cardPhoto = (r) => {
@@ -51,15 +56,16 @@ export function twystedCard(r) {
 }
 
 export async function twystedBrowse(ctx, q) {
-  const ALLR = await twystedRecords(ctx), fit = (q && q.get('fit')) || '';
-  const R = fit === 'walk' ? ALLR.filter((r) => (r.tour_fit || []).some((t) => /walk/i.test(t))) : fit === 'ales' ? ALLR.filter((r) => (r.tour_fit || []).some((t) => /ales/i.test(t))) : ALLR;
-  const nW = ALLR.filter((r) => (r.tour_fit || []).some((t) => /walk/i.test(t))).length, nA = ALLR.filter((r) => (r.tour_fit || []).some((t) => /ales/i.test(t))).length;
-  const fl = (k, t) => html`<a class="btn sm ${fit === k ? '' : 'ghost'}" href="#/browse?project=${TWYSTED.key}${k ? '&fit=' + k : ''}" aria-pressed="${fit === k ? 'true' : 'false'}">${t}</a>`;
+  const ALLR = await twystedRecords(ctx); let fit = (q && q.get('fit')) || ''; if (!OFFL[fit]) fit = '';
+  const has = (r, k) => themesOf(r).includes(k);
+  const R = fit ? ALLR.filter((r) => has(r, fit)) : ALLR;
+  const fl = (k, t, n) => html`<a class="btn sm tw-offchip ${fit === k ? '' : 'ghost'}" data-off="${k || 'all'}" href="#/browse?project=${TWYSTED.key}${k ? '&fit=' + k : ''}" aria-pressed="${fit === k ? 'true' : 'false'}">${k ? offIc(k) : ''} ${t} (${n})</a>`;
   return html`<div class="page-head tw-head"><h1>${TWYSTED.label}</h1>
-    <p class="muted">Downtown walking-tour and Tales &amp; Ales research for Twysted History Tours. Each Scroll keeps the documented record apart from local ghost lore and oral tradition.</p>
+    <p class="muted">Downtown walking-tour offerings and Tales &amp; Ales research for Twysted History Tours. Each Scroll keeps the documented record apart from local ghost lore and oral tradition.</p>
     ${adminNote()}
     <p class="small"><a href="#/browse">← Back to Browse</a> · <a href="live/?tw=1">See these on the Live map →</a></p></div>
-  <div class="tw-fitbar" role="group" aria-label="Fit">${fl('', 'All (' + ALLR.length + ')')} ${fl('walk', '🚶 Walking Tour (1.5–2 hr) (' + nW + ')')} ${fl('ales', '🍺 Tales & Ales (' + nA + ')')}</div>
+  <div class="tw-fitbar" role="group" aria-label="Tour offering">${fl('', 'All', ALLR.length)} ${OFFERINGS.map(([k, t]) => fl(k, t, ALLR.filter((r) => has(r, k)).length))}</div>
+  <p class="small muted tw-offnote">The five titled tours are tight, walkable 1.5–2 hour downtown loops; Tales &amp; Ales gathers the pub series and the far-flung Erie County tales. Crossover stops appear under every offering they belong to.</p>
   <div class="result-bar" id="results"><strong>${R.length} ${R.length === 1 ? 'research record' : 'research records'}</strong></div>
   ${R.length ? html`<div class="grid tw-grid">${R.map(twystedCard)}</div>` : html`<div class="empty-state"><p class="se-h">Nothing filed yet</p><p>The Sandusky research shelf is empty.</p></div>`}`;
 }

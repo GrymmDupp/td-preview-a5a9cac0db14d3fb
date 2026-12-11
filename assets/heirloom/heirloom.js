@@ -157,5 +157,52 @@
     if (safe && href !== false) inner = '<a class="hl-banner-a" href="' + escA(safe) + '" target="_blank" rel="noopener">' + inner + '</a>';
     return '<figure class="hl-banner' + (safe ? '' : ' hl-noimg') + '">' + inner + (safe && cap ? '<figcaption>' + escA(cap) + '</figcaption>' : '') + '</figure>';
   }
-  window.TDH = { banner: banner, CAT: CAT, PATHS: P, icon: icon, glyph: glyph, thSeal: thSeal, pin: pin, cobweb: cobweb, tint: tint, label: label, paths: paths, enhance: enhance };
+
+  // Twysted History Tours offerings (admin-only Sandusky, t493u): engraved medallion motifs + patina tints.
+  var OFF = {
+    'downtown-dare':        ['Downtown Dare', '#7D6285', '<path d="M12 21V10.6"/><path d="M9 21h6M10.4 21v-1.4h3.2V21"/><path d="M8.6 4.6h6.8M12 2.4v2.2"/><path d="M9 4.6l1 5h4l1-5"/><path d="M12 6.1c-.7.7-.7 1.5 0 2 .7-.5.7-1.3 0-2z"/><path d="M9.2 12.6h5.6M9.2 12.6c-1 0-1.4-1-.8-1.6M14.8 12.6c1 0 1.4-1 .8-1.6"/>'],
+    'brothels-bootleggers': ['Brothels & Bootleggers', '#7A2E34', '<path d="M5 5.6h14c0 3.8-3.1 6.4-7 6.4S5 9.4 5 5.6z"/><path d="M6.6 8h10.8"/><path d="M12 12v7.2M8.4 20.2h7.2"/><path d="M15.6 4.2l1.8-2"/><circle cx="14.4" cy="6.4" r=".9"/>'],
+    'boats-bastards':       ['Boats & Bastards', '#4D6B63', '<circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.6v4.2M12 17.2v4.2M2.6 12h4.2M17.2 12h4.2M5.4 5.4l3 3M15.6 15.6l3 3M18.6 5.4l-3 3M8.4 15.6l-3 3"/>'],
+    'ashes-alibis':         ['Ashes & Alibis', '#6C6F82', '<circle cx="12" cy="3.6" r="1"/><path d="M12 4.6v14.6M8.4 20h7.2M5.6 7h12.8"/><path d="M5.6 7L3.2 12.4M5.6 7L8 12.4M18.4 7l-2.4 5.4M18.4 7l2.4 5.4"/><path d="M2.9 12.4c.6 1.7 4.8 1.7 5.4 0zM15.7 12.4c.6 1.7 4.8 1.7 5.4 0z"/>'],
+    'deeds-dead-men':       ['Deeds & Dead Men', '#8B5E3C', '<path d="M5.6 3.4h9l3 3v8.2M5.6 3.4v17.2h7"/><path d="M14.6 3.4v3h3"/><path d="M8 8.6h6.6M8 11h6.6M8 13.4h4"/><circle cx="16" cy="17.2" r="2.4"/><path d="M14.8 19.2l-.8 2.4M17.2 19.2l.8 2.4"/>'],
+    'tales-and-ales':       ['Tales & Ales', '#6B7856', '<path d="M6 7.4h9v12a1.2 1.2 0 0 1-1.2 1.2H7.2A1.2 1.2 0 0 1 6 19.4z"/><path d="M15 9.6h2.2a1.8 1.8 0 0 1 1.8 1.8v3.4a1.8 1.8 0 0 1-1.8 1.8H15"/><path d="M5.6 7.4c-.4-1.7 1-3 2.4-2.6.5-1.4 2.7-1.8 3.7-.6 1.3-.8 3.3 0 3.4 1.7.9.3 1 1.1.6 1.5"/><path d="M9 10.4v7.4M12 10.4v7.4"/>']
+  };
+  var OFF_ORDER = ['downtown-dare', 'brothels-bootleggers', 'boats-bastards', 'ashes-alibis', 'deeds-dead-men', 'tales-and-ales'];
+  function offKey(k) { return OFF[k] ? k : 'tales-and-ales'; }
+  function offIcon(k, size, color) {
+    k = offKey(k); size = size || 18;
+    return '<svg class="tdh-ic tdh-off" width="' + size + '" height="' + size + '" ' + ATTR + ' style="color:' + (color || OFF[k][1]) + '" aria-hidden="true" focusable="false">' + OFF[k][2] + '</svg>';
+  }
+  // The engraved antique-brass teardrop with a tour-offering medallion. Two or more offerings -> a split medallion:
+  // one patina wedge per offering (diagonal for two), each with its own mini emblem, a brass engraved divider,
+  // and a small oxblood split-badge with the offering count on the pin's shoulder.
+  function offeringPin(themes, size) {
+    var t = (themes || []).filter(function (x) { return OFF[x]; }); if (!t.length) t = ['tales-and-ales'];
+    var w = size || 38, h = Math.round(w * 40 / 30);
+    var cx = 15, cy = 13.8, r = 8.2, n = t.length, med = '';
+    if (n === 1) {
+      med = '<circle cx="15" cy="13.8" r="8.2" fill="' + OFF[t[0]][1] + '" stroke="#A6894A" stroke-width="1.4"/>'
+        + '<g transform="translate(8.4 7.2) scale(.55)" fill="none" stroke="#E5D9C3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + OFF[t[0]][2] + '</g>';
+    } else {
+      var a0 = -Math.PI / 4, step = 2 * Math.PI / n, divs = '';
+      for (var i = 0; i < n; i++) {
+        var s1 = a0 + i * step, s2 = s1 + step, m = (s1 + s2) / 2;
+        var x1 = cx + r * Math.cos(s1), y1 = cy + r * Math.sin(s1), x2 = cx + r * Math.cos(s2), y2 = cy + r * Math.sin(s2);
+        med += '<path d="M' + cx + ' ' + cy + 'L' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + (step > Math.PI ? 1 : 0) + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) + 'Z" fill="' + OFF[t[i]][1] + '"/>';
+        var ex = cx + r * .48 * Math.cos(m), ey = cy + r * .48 * Math.sin(m), sc = n === 2 ? .27 : .23;
+        med += '<g transform="translate(' + (ex - 12 * sc).toFixed(2) + ' ' + (ey - 12 * sc).toFixed(2) + ') scale(' + sc + ')" fill="none" stroke="#E5D9C3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + OFF[t[i]][2] + '</g>';
+        divs += '<path d="M' + cx + ' ' + cy + 'L' + x1.toFixed(2) + ' ' + y1.toFixed(2) + '" stroke="#A6894A" stroke-width="1"/>';
+      }
+      med += divs + '<circle cx="15" cy="13.8" r="8.2" fill="none" stroke="#A6894A" stroke-width="1.4"/><circle cx="15" cy="13.8" r="1" fill="#A6894A"/>';
+    }
+    var badge = n > 1 ? '<circle cx="25.4" cy="4.6" r="3.9" fill="#6E1E24" stroke="#D9C38C" stroke-width=".9"/><text x="25.4" y="6.3" text-anchor="middle" font-size="5" font-family="Georgia,serif" font-weight="700" fill="#E5D9C3">' + n + '</text>' : '';
+    return '<svg class="tdh-pin tdh-off-pin' + (n > 1 ? ' tdh-split' : '') + '" width="' + w + '" height="' + h + '" viewBox="0 0 30 40" aria-hidden="true" focusable="false">'
+      + '<path d="M15 39.2s-12.4-15.6-12.4-24.6C2.6 7.4 8.1 1.6 15 1.6s12.4 5.8 12.4 13c0 9-12.4 24.6-12.4 24.6z" fill="#A6894A" stroke="#2B2118" stroke-width="1.1"/>'
+      + '<path d="M15 35.4S5.2 22.6 5.2 14.8C5.2 9 9.6 4.3 15 4.3S24.8 9 24.8 14.8c0 7.8-9.8 20.6-9.8 20.6z" fill="none" stroke="#5E4B25" stroke-width=".7" opacity=".85"/>'
+      + '<path d="M7.6 9.4c1.5-2.6 4.2-4.1 7.4-4.1" fill="none" stroke="#F1DFAE" stroke-width="1" stroke-linecap="round" opacity=".55"/>'
+      + '<circle cx="15" cy="13.8" r="9.4" fill="#141417" stroke="#3A2F1A" stroke-width=".6"/>' + med + badge + '</svg>';
+  }
+  function offLabel(k) { return OFF[k] ? OFF[k][0] : k; }
+  function offTint(k) { return OFF[k] ? OFF[k][1] : '#6B7856'; }
+  window.TDH = { banner: banner, CAT: CAT, PATHS: P, icon: icon, glyph: glyph, thSeal: thSeal, pin: pin, cobweb: cobweb, tint: tint, label: label, paths: paths, enhance: enhance, OFF: OFF, OFF_ORDER: OFF_ORDER, offIcon: offIcon, offeringPin: offeringPin, offLabel: offLabel, offTint: offTint };
 })();

@@ -144,3 +144,29 @@ input[type=checkbox]{accent-color:var(--accent-oxblood)}
 .big.go{background:linear-gradient(180deg,#56786F,var(--accent-verdigris));border-color:#8FAFA5;color:var(--text-vellum)}
 .big.go.running{background:linear-gradient(180deg,#7A262C,var(--accent-oxblood));border-color:var(--accent-brass)}
 .big.here{background:linear-gradient(180deg,var(--hl-brass-hi),var(--accent-brass));color:#1E1810;border-color:#C9AE6E}
+/* Twysted History (Sandusky) tour offerings (t493u): offering chips, split crossover tags, Live map legend (admin only) */
+.tw-fit.tw-off{background:#141417;color:#E5D9C3;border-color:var(--off,#A6894A);display:inline-flex;align-items:center;gap:.3em}
+.tw-fit.tw-off .tdh-off{flex:none}
+.tw-fit.tw-split{background:#2A1A1D;color:#E5D9C3;border-color:#A6894A;font-style:italic}
+.tw-offchip{display:inline-flex;align-items:center;gap:.35em}
+.tw-offnote{margin:.1em 0 .6em}
+.pin.tw-off{background:none!important;border:0!important;box-shadow:none!important;width:38px;height:51px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+.pin.tw-split .tdh-pin{filter:drop-shadow(0 0 2px rgba(166,137,74,.55))}
+.tw-legend{background:#141417;color:#E5D9C3;border:1px solid #2B2621;outline:1px solid rgba(166,137,74,.35);outline-offset:-4px;border-radius:8px;padding:8px 10px;max-width:270px;font:13px/1.35 Georgia,'Times New Roman',serif;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.tw-legend .tw-lg-h{display:flex;align-items:center;gap:6px;color:#A6894A;letter-spacing:.04em;margin-bottom:6px}
+.tw-legend .tw-lg-adm{margin-left:auto;font:600 10px/1.4 system-ui,sans-serif;text-transform:uppercase;border:1px solid #6E1E24;color:#E5D9C3;background:rgba(110,30,36,.25);border-radius:999px;padding:0 6px}
+.tw-legend .tw-lg-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tw-legend .tw-chip{display:inline-flex;align-items:center;gap:4px;background:#0C0C0E;color:#E5D9C3;border:1px solid #2B2621;border-radius:999px;padding:2px 8px;font:12px/1.4 Georgia,serif;cursor:pointer}
+.tw-legend .tw-chip i{font-style:normal;color:#9B8F7E;font-size:11px}
+.tw-legend .tw-chip.on{border-color:#A6894A;background:#2A2216;box-shadow:inset 0 0 0 1px rgba(166,137,74,.4)}
+.tw-legend details summary{cursor:pointer;color:#9B8F7E;font-size:12px;margin:2px 0}
+.tw-legend .tw-lg-row{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:#E5D9C3;text-align:left;padding:1px 0;font:12.5px/1.3 Georgia,serif;cursor:pointer}
+.tw-legend .tw-lg-row[aria-pressed=true]{color:#D9C38C}
+.tw-legend .tw-lg-row small{color:#9B8F7E}
+.tw-legend .tw-lg-split{border-top:1px solid #2B2621;margin-top:4px;padding-top:5px;cursor:default}
+.tw-legend .tw-lg-pin{flex:none;width:20px;height:27px;display:inline-flex}
+.tw-offhead{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.tw-offtag{display:inline-flex;align-items:center;gap:4px}
+.tw-splittag{background:#2A1A1D!important;color:#E5D9C3!important;border:1px solid #A6894A;font-style:italic}
+@media (max-width:600px){.tw-legend{max-width:200px;padding:6px 8px;font-size:12px}.tw-legend .tw-chip{font-size:11px;padding:1px 6px}.tw-legend details:not([open]) + *{display:none}}
+@media (max-width:600px){.leaflet-control.tw-legend{max-width:190px}.tw-legend .tw-lg-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tw-legend .tw-chip{flex:none;white-space:nowrap}}
