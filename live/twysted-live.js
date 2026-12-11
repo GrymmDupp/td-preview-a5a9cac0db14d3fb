@@ -143,10 +143,11 @@ function stopPill(r) {
     : 'background:#141417;border:1.5px solid #A6894A;color:#A6894A';
   return '<p class="tw-stoprow" style="margin:0 0 8px"><span class="tw-stop tw-stop-' + s.kind + '" style="' + STOP_PILL + sty + '">' + esc(s.text) + '</span></p>';
 }
-// Beyond the Veil (t535u): a compact button beside "Open Full Twysted Dossier" on every Twysted History card that has a photo.
+// Twyst Back Time (t535u): a compact button beside "Open Full Twysted Dossier" on every Twysted History card that has a photo.
 const btvImgs = (r) => (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || '')).map((m) => ({ url: m.url, caption: m.caption || '', credit: [m.credit, m.license].filter(Boolean).join(' \u00b7 ') }));
 const BTV_EYE = '<svg class="btv-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M5 20.2c4.2-1.6 9.8-1.6 14 0" opacity=".7"/></svg>';
-const btvBtn = (r) => (!r.private_home && btvImgs(r).length) ? '<button type="button" class="btv-btn" data-btv-tw="' + esc(r.id) + '" aria-label="Beyond the Veil: layer the old photo over the street with your camera" style="flex:1 1 auto;min-height:44px">' + BTV_EYE + '<span>Beyond the Veil</span></button>' : '';
+const btvBtn = (r) => (!r.private_home && window.BeyondTheVeil && window.BeyondTheVeil.hasVeil && window.BeyondTheVeil.hasVeil(btvImgs(r))) ?   // t549u: historic exterior plates only
+   '<button type="button" class="btv-btn" data-btv-tw="' + esc(r.id) + '" aria-label="Twyst Back Time: layer the old photo over the street with your camera" style="flex:1 1 auto;min-height:44px">' + BTV_EYE + '<span>Twyst Back Time</span></button>' : '';
 document.addEventListener('click', (e) => {
   const b = e.target.closest && e.target.closest('[data-btv-tw]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();

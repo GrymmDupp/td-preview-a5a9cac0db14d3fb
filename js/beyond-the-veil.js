@@ -1,4 +1,4 @@
-/* Twysted Deeds · Beyond the Veil (t535u, t536u)
+/* Twysted Deeds · Twyst Back Time (t535u, t536u, t549u: historic exterior plates only, same-spot aligned Then & Now, torn-photograph seam)
  * A live-camera archival-photo overlay: the old plate floats over the real street, with a Veil opacity slider,
  * pan / pinch alignment, Natural / Sepia Ghost / Spectral blends, a photo switcher and a Then & Now capture.
  * window.openBeyondTheVeil({ title, subtitle, photos })  photos: [{ url, caption }] or plain URL strings.
@@ -9,13 +9,16 @@
   'use strict';
   if (window.__btvLoaded) return; window.__btvLoaded = true;
   var OB = '#0C0C0E', CD = '#141417', HB = '#2B2621', OX = '#6E1E24', BR = '#A6894A', VG = '#4D6B63', VL = '#E5D9C3', ASH = '#9B8F7E';
-  var BRAND = 'TWYSTED DEEDS \u00b7 BEYOND THE VEIL';
+  var BRAND = 'TWYSTED DEEDS \u00b7 TWYST BACK TIME';
   var NOCAM = 'Camera unavailable \u2014 previewing archival plate. Allow camera access on your phone to layer it over the street.';
   var EYE = '<svg class="btv-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M5 20.2c4.2-1.6 9.8-1.6 14 0" opacity=".7"/></svg>';
   var MODES = [['natural', 'Natural'], ['sepia', 'Sepia Ghost'], ['spectral', 'Spectral']];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+  // Paper tooth / speckle and fine print grain for the torn photograph (t549u).
+  var NOISE_PAPER = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%271.1%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .38 0 0 0 0 .30 0 0 0 0 .19 0 0 0 1.1 -.42%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")';
+  var NOISE_GRAIN = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27140%27 height=%27140%27%3E%3Cfilter id=%27g%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix type=%27saturate%27 values=%270%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23g)%27/%3E%3C/svg%3E")';
   var CSS = ''
   + '.btv-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}'
   + '.btv-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid ' + BR + ';background:' + CD + ';color:' + VL + ';font:700 14px/1.1 "Cormorant Garamond","IM Fell English",Georgia,serif;letter-spacing:.06em;cursor:pointer;text-decoration:none;box-shadow:inset 0 0 0 1px ' + HB + ';-webkit-tap-highlight-color:transparent}'
@@ -65,12 +68,23 @@
   + '.btv-hero{position:relative;display:block;width:100%;aspect-ratio:16/10;max-height:520px;margin:0;overflow:hidden;border:1.5px solid ' + BR + ';border-radius:10px;background:' + OB + ';cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}'
   + '.btv-hero:focus-visible{outline:2px solid ' + VG + ';outline-offset:3px}'
   + '.btv-hero img{display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}'
-  + '.btv-hero img.btv-now{filter:none!important;-webkit-filter:none!important;mix-blend-mode:normal!important}'
-  + '.btv-tear{position:absolute;left:0;top:0;right:0;bottom:0;filter:drop-shadow(5px 0 6px rgba(0,0,0,.62)) drop-shadow(1px 0 1px rgba(0,0,0,.5));pointer-events:none}'
-  + '.btv-tear svg{position:absolute;left:0;top:0;width:100%;height:100%}'
-  + '.btv-tear .btv-arch{filter:sepia(.78) contrast(1.06) saturate(.85) brightness(.97)}'
-  + '.btv-lab{position:absolute;bottom:10px;padding:2px 9px;border-radius:999px;background:rgba(12,12,14,.78);border:1px solid rgba(166,137,74,.6);color:' + VL + ';font:700 10px/1.5 "Cormorant Garamond",Georgia,serif;letter-spacing:.18em;text-transform:uppercase;pointer-events:none}'
-  + '.btv-lab.l{left:10px}.btv-lab.r{right:10px;display:none}'
+  + '.btv-st{position:absolute;left:0;top:50%;width:100%;aspect-ratio:16/10;-webkit-transform:translateY(-50%);transform:translateY(-50%)}'
+  + '.btv-hero img.btv-al{height:auto;object-fit:fill}'
+  + '.btv-hero img.btv-now{filter:none!important;-webkit-filter:none!important;mix-blend-mode:normal!important;opacity:1!important}'
+  + '.btv-tear{position:absolute;left:0;top:0;right:0;bottom:0;-webkit-filter:drop-shadow(5px 1px 5px rgba(0,0,0,.62)) drop-shadow(1px 0 1px rgba(0,0,0,.5));filter:drop-shadow(5px 1px 5px rgba(0,0,0,.62)) drop-shadow(1px 0 1px rgba(0,0,0,.5));pointer-events:none}'
+  + '.btv-paper,.btv-rim,.btv-emul{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden}'
+  + '.btv-paper{background:' + NOISE_PAPER + ',linear-gradient(180deg,#E8DEC8 0%,#DCCFB2 18%,#E8DEC8 37%,#CBB994 56%,#E4D9C0 74%,#D2C29E 90%,#E8DEC8 100%);background-size:180px 180px,100% 100%}'
+  + '.btv-rim{background:linear-gradient(180deg,#6d5839,#4b3b27 35%,#7a6443 60%,#4b3b27)}'
+  + '.btv-emul .btv-arch{-webkit-filter:sepia(.62) contrast(1.12) saturate(.75) brightness(.93);filter:sepia(.62) contrast(1.12) saturate(.75) brightness(.93)}'
+  + '.btv-age{position:absolute;left:0;top:0;right:0;bottom:0;mix-blend-mode:multiply;background:'
+  +   'radial-gradient(circle at 46% 18%,rgba(128,82,30,.42) 0,rgba(128,82,30,0) 1.1%),radial-gradient(circle at 44% 61%,rgba(128,82,30,.36) 0,rgba(128,82,30,0) .8%),radial-gradient(circle at 48.5% 83%,rgba(118,74,26,.4) 0,rgba(118,74,26,0) 1.4%),'
+  +   'radial-gradient(circle at 41% 39%,rgba(128,82,30,.28) 0,rgba(128,82,30,0) .6%),radial-gradient(circle at 6% 9%,rgba(120,78,30,.35) 0,rgba(120,78,30,0) 1.6%),radial-gradient(circle at 3% 92%,rgba(120,78,30,.32) 0,rgba(120,78,30,0) 2%),radial-gradient(circle at 23% 95%,rgba(120,78,30,.25) 0,rgba(120,78,30,0) 1%),'
+  +   'linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(184,136,62,.1) 41%,rgba(168,116,48,.24) 48%,rgba(138,92,38,.42) 56%),'
+  +   'linear-gradient(180deg,rgba(150,104,44,.30) 0,rgba(0,0,0,0) 9%,rgba(0,0,0,0) 91%,rgba(150,104,44,.34) 100%),'
+  +   'radial-gradient(ellipse 80% 78% at 30% 50%,rgba(0,0,0,0) 56%,rgba(80,54,26,.52) 100%)}'
+  + '.btv-grain{position:absolute;left:0;top:0;right:0;bottom:0;opacity:.38;mix-blend-mode:overlay;background:' + NOISE_GRAIN + ';background-size:140px 140px}'
+  + '.btv-lab{position:absolute;bottom:10px;padding:2px 9px;border-radius:999px;background:rgba(12,12,14,.72);border:1px solid rgba(166,137,74,.55);color:' + VL + ';font:700 10px/1.5 "Cormorant Garamond",Georgia,serif;letter-spacing:.18em;text-transform:uppercase;pointer-events:none;z-index:2}'
+  + '.btv-lab.l{left:10px}.btv-lab.r{right:10px}'
   + '.btv-pill{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;background:rgba(12,12,14,.84);border:1.5px solid ' + BR + ';color:' + VL + ';font:700 11px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.6)}'
   + '.btv-pill svg{color:' + BR + '}'
   + '@media (prefers-reduced-motion:no-preference){.btv{animation:btvIn .22s ease-out}@keyframes btvIn{from{opacity:0}to{opacity:1}}}';
@@ -107,28 +121,28 @@
   function openVeil(opts) {
     ensureCss(); if (cur) closeVeil();
     opts = opts || {};
-    var photos = normPhotos(opts.photos);
-    var title = String(opts.title || 'Beyond the Veil'), subtitle = String(opts.subtitle || '');
+    var photos = veilPhotos(opts.photos);   // historic exterior plates only (t549u)
+    var title = String(opts.title || 'Twyst Back Time'), subtitle = String(opts.subtitle || '');
     var c = cur = { closed: false, stream: null, idx: 0, photos: photos, x: 0, y: 0, s: 1, op: 52, mode: 0, prevUrl: null, opener: document.activeElement, prevOverflow: document.documentElement.style.overflow, hasCam: false };
     document.documentElement.style.overflow = 'hidden';
     var root = c.root = document.createElement('div');
-    root.className = 'btv'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Beyond the Veil: ' + title);
+    root.className = 'btv'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Twyst Back Time: ' + title);
     root.innerHTML = ''
       + '<div class="btv-stage" data-st><video class="btv-video" playsinline autoplay muted hidden></video>'
-      + '<div class="btv-fb"><b>Beyond the Veil</b>' + esc(NOCAM) + '</div>'
+      + '<div class="btv-fb"><b>Twyst Back Time</b>' + esc(NOCAM) + '</div>'
       + '<img class="btv-img" alt="" draggable="false" referrerpolicy="no-referrer" decoding="async"></div>'
       + '<div class="btv-frame" aria-hidden="true"></div>'
-      + '<div class="btv-top"><div class="btv-ttl"><div class="btv-kick">' + EYE.replace('btv-eye', 'btv-eye" style="vertical-align:-3px;margin-right:6px') + 'Twysted Deeds \u00b7 Beyond the Veil</div><h2>' + esc(title) + '</h2>' + (subtitle ? '<p>' + esc(subtitle) + '</p>' : '') + '</div>'
-      + '<button type="button" class="btv-x" data-x aria-label="Close Beyond the Veil">\u2715</button></div>'
+      + '<div class="btv-top"><div class="btv-ttl"><div class="btv-kick">' + EYE.replace('btv-eye', 'btv-eye" style="vertical-align:-3px;margin-right:6px') + 'Twysted Deeds \u00b7 Twyst Back Time</div><h2>' + esc(title) + '</h2>' + (subtitle ? '<p>' + esc(subtitle) + '</p>' : '') + '</div>'
+      + '<button type="button" class="btv-x" data-x aria-label="Close Twyst Back Time">\u2715</button></div>'
       + '<div class="btv-note" data-note></div>'
       + '<div class="btv-toast" data-toast role="status" aria-live="polite"></div>'
       + '<div class="btv-bot">'
       + '<div class="btv-cap" data-cap></div>'
       + '<div class="btv-sw" data-sw' + (photos.length > 1 ? '' : ' hidden') + '><button type="button" class="btv-sq" data-prev aria-label="Previous photo">\u2039</button><span data-count aria-live="polite"></span><button type="button" class="btv-sq" data-next aria-label="Next photo">\u203a</button></div>'
-      + '<div class="btv-sl"><label for="btv-op">Present <span aria-hidden="true">0%</span></label><input id="btv-op" class="btv-range" type="range" min="0" max="100" step="1" value="52" aria-label="Veil opacity, present to past"><label for="btv-op"><span aria-hidden="true">100%</span> Past</label></div>'
-      + '<div class="btv-sl" style="justify-content:center;margin-top:-4px"><output data-op aria-live="off">Veil 52% past</output></div>'
+      + '<div class="btv-sl"><label for="btv-op">Present <span aria-hidden="true">0%</span></label><input id="btv-op" class="btv-range" type="range" min="0" max="100" step="1" value="52" aria-label="Old photo opacity, present to past"><label for="btv-op"><span aria-hidden="true">100%</span> Past</label></div>'
+      + '<div class="btv-sl" style="justify-content:center;margin-top:-4px"><output data-op aria-live="off">52% past</output></div>'
       + '<div class="btv-ctl"><div class="g"><button type="button" class="btv-sq" data-zo aria-label="Zoom out">\u2212</button><button type="button" class="btv-sq" data-zi aria-label="Zoom in">+</button><button type="button" class="btv-sq txt" data-rs aria-label="Reset alignment">Reset</button></div>'
-      + '<button type="button" class="btv-sq txt" data-mode aria-label="Veil blend mode"></button></div>'
+      + '<button type="button" class="btv-sq txt" data-mode aria-label="Old photo blend mode"></button></div>'
       + '<button type="button" class="btv-cap-btn" data-cap-btn>' + EYE + ' Capture Then &amp; Now</button>'
       + '</div>'
       + '<div class="btv-prev" data-prev-sheet hidden role="dialog" aria-label="Then and Now preview"></div>';
@@ -142,7 +156,7 @@
       img.style.transform = 'translate(-50%,-50%) translate(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px) scale(' + c.s.toFixed(4) + ')';
       img.style.opacity = String(c.op / 100);
       img.className = 'btv-img ' + MODES[c.mode][0];
-      opOut.textContent = 'Veil ' + Math.round(c.op) + '% past'; slider.value = String(c.op); slider.setAttribute('aria-valuetext', Math.round(c.op) + ' percent past');
+      opOut.textContent = Math.round(c.op) + '% past'; slider.value = String(c.op); slider.setAttribute('aria-valuetext', Math.round(c.op) + ' percent past');
       modeBtn.textContent = 'Blend: ' + MODES[c.mode][1];
     }
     function showPhoto(i, keepAlign) {
@@ -253,16 +267,16 @@
     function showPreview(blob) {
       closePrev(); c.prevUrl = URL.createObjectURL(blob);
       var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'place';
-      var fname = 'twysted-deeds-beyond-the-veil-' + slug + '.jpg';
+      var fname = 'twysted-deeds-twyst-back-time-' + slug + '.jpg';
       prevSheet.innerHTML = '<h3>Then &amp; Now</h3><img src="' + c.prevUrl + '" alt="Then and Now composite of ' + esc(title) + '"><p>On iPhone, press and hold the picture to save it to Photos. Elsewhere, tap Save Photo.</p>'
-        + '<div class="row">' + (navigator.share ? '<button type="button" class="btv-cap-btn" data-share>Share</button>' : '') + '<a class="btv-cap-btn ghost" data-save download="' + esc(fname) + '" href="' + c.prevUrl + '">Save Photo</a><button type="button" class="btv-cap-btn ghost" data-back>Back to the Veil</button></div>';
+        + '<div class="row">' + (navigator.share ? '<button type="button" class="btv-cap-btn" data-share>Share</button>' : '') + '<a class="btv-cap-btn ghost" data-save download="' + esc(fname) + '" href="' + c.prevUrl + '">Save Photo</a><button type="button" class="btv-cap-btn ghost" data-back>Back to the camera</button></div>';
       prevSheet.hidden = false;
       var sh = prevSheet.querySelector('[data-share]');
       if (sh) sh.onclick = async function () {
         try {
           var file = new File([blob], fname, { type: 'image/jpeg' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: title + ' \u00b7 Beyond the Veil', text: title + ' \u2014 then & now. Twysted Deeds \u00b7 Beyond the Veil' });
-          else await navigator.share({ title: title + ' \u00b7 Beyond the Veil', text: title + ' \u2014 then & now. Twysted Deeds \u00b7 Beyond the Veil' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: title + ' \u00b7 Twyst Back Time', text: title + ' \u2014 then & now. Twysted Deeds \u00b7 Twyst Back Time' });
+          else await navigator.share({ title: title + ' \u00b7 Twyst Back Time', text: title + ' \u2014 then & now. Twysted Deeds \u00b7 Twyst Back Time' });
         } catch (e) { if (!e || e.name !== 'AbortError') say('Sharing isn\u2019t available here. Use Save Photo instead.'); }
       };
       prevSheet.querySelector('[data-back]').onclick = closePrev;
@@ -270,7 +284,7 @@
     }
 
     showPhoto(0); paint();
-    if (!photos.length) { note.textContent = 'No archival plate on file for this place yet.'; note.classList.add('on'); }
+    if (!photos.length) { note.textContent = 'No historic exterior photograph on file for this place yet.'; note.classList.add('on'); }
     try { $('[data-x]').focus({ preventScroll: true }); } catch (e) { /* ignore */ }
 
     // Camera: rear lens, no audio. Any failure falls back to the dark viewfinder; the slider and alignment still work.
@@ -291,43 +305,114 @@
   window.openBeyondTheVeil = openVeil;
   window.closeBeyondTheVeil = closeVeil;
 
-  /* ---- Paired photos: torn-parchment hero (t538u, t539u). Static header only; the camera overlay stays a smooth ghost fade. */
-  var ARCH = /\b1[5-9]\d\d\b|postcard|habs\b|haer\b|historic american|vintage|archiv|circa|\bca\.|\bc\.\s?\d{3,4}|library of congress|\bloc\b|dpla|undated|sepia|stereograph|tintype|cabinet card|daguerre|old photo|early \d{2}|\bthen\b/i;
-  var MODERN = /\b(19[89]\d|20[0-3]\d)\b|today|modern|current|present|recent|street ?view|drone|\bnow\b/i;
+  /* ---- Which photos may haunt the street (t549u) ---------------------------------------------------------------
+   * Twyst Back Time uses HISTORIC EXTERIOR PHOTOGRAPHS ONLY: never interiors, never signs / plaques / markers / graves,
+   * never portraits, maps, clippings, ads or engravings, and never a modern-only photo. The live-camera button appears only
+   * when a place has at least one qualifying plate, and the camera's switcher only ever loads those plates. */
+  var ARCH = /\b1[5-9]\d\d\b|\b1[5-9]\d0s\b|postcard|habs\b|haer\b|historic american|vintage|archiv|circa|\bca\.|\bc\.\s?\d{3,4}|library of congress|\bloc\b|dpla|undated|sepia|stereograph|tintype|cabinet card|daguerre|old photo|early \d{2}|\bthen\b/i;
+  var MODERN = /\b(19[89]\d|20[0-3]\d)s?\b|today|modern|current|present|recent|street ?view|drone|\bnow\b|highsmith|museum ship|bed (and|&) breakfast/i;
+  var INTERIOR = /\b(interiors?|inside|indoors?|hallways?|rooms?|parlou?rs?|bedrooms?|kitchens?|stairs?|stairways?|staircases?|stairwells?|ballrooms?|ceilings?|fireplaces?|mantel|lobby|lobbies|dining|sanctuary|attics?|basements?|cellars?|vaults?|taprooms?|bar ?rooms?|galler(y|ies)|offices?|corridors?|foyers?|auditoriums?|stage|pulpits?|naves?|pews?|arboretum|conservator(y|ies)|wards?|cell ?blocks?|cells|morgue|autopsy|chandeliers?|altar)\b/i;
+  var NOTPLATE = /\b(plaques?|signs?|signage|markers?|portraits?|headshots?|graves?|gravestones?|headstones?|tombstones?|maps?|sanborn|blueprints?|floor ?plans?|newspapers?|clippings?|ads?|advertisements?|tickets?|brochures?|logos?|engravings?|engraved|lithographs?|illustrations?|illustrated|drawings?|sketch(es)?|paintings?|painted by|woodcuts?|etchings?|letterhead|certificates?|documents?|rendering)\b/i;
+  // Verified by eye on 2026-12-11 (t549u): photos whose captions don't give them away.
+  var BLOCK = [
+    'yuma-territorial-prison/03-91e71c5c3d',      // modern "Prison Cemetery" sign, not an 1875 plate
+    'cedarcroft/02-d9ee16e555',                   // 1877 "Poets' Homes" engraving, not a photograph
+    'emlen-physick-estate-cape-may/02-e8930f5b8e', // modern Highsmith interior (parlor)
+    'emlen-physick-estate-cape-may/03-23e6bb9fca'  // modern eave-bracket detail
+  ];
   function nameOf(u) { try { return decodeURIComponent(String(u).split('?')[0].split('/').pop() || ''); } catch (e) { return String(u); } }
+  function txtOf(p, withCredit) { return (String((p && p.caption) || '') + ' ' + nameOf(p && p.url).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, ' ').replace(/[0-9a-f]{8,}/gi, ' ').replace(/[_+]/g, ' ') + (withCredit ? ' ' + String((p && p.credit) || '') : '')); }
   function kindOf(p) {
-    var t = String((p && p.caption) || '') + ' ' + nameOf(p && p.url).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, ' ').replace(/[0-9a-f]{8,}/gi, ' '), yrs = (t.match(/\b(1[5-9]\d\d|20[0-3]\d)\b/g) || []).map(Number), old = yrs.some(function (y) { return y <= 1969; }), mod = yrs.some(function (y) { return y >= 1990; });
-    if (MODERN.test(t) && !(old && !mod && !/today|modern|current|present|now/i.test(t))) return 'modern';
+    var t = txtOf(p, true), yrs = (t.match(/\b(1[5-9]\d\d|20[0-3]\d)s?\b/g) || []).map(function (y) { return parseInt(y, 10); }), old = yrs.some(function (y) { return y <= 1969; }), mod = yrs.some(function (y) { return y >= 1990; });
+    if (/highsmith/i.test(t)) return 'modern';
+    if (MODERN.test(t) && !(old && !mod && !/today|modern|current|present|\bnow\b/i.test(t))) return 'modern';
     if (old || ARCH.test(t)) return 'arch';
     return 'unknown';
   }
+  function isExterior(p) { var t = txtOf(p, false).replace(/post ?office/gi, ' '); return !INTERIOR.test(t) && !NOTPLATE.test(t) && !/interior/i.test(t); }
+  function isBlocked(p) { var u = String((p && p.url) || ''); return BLOCK.some(function (b) { return u.indexOf(b) >= 0; }); }
+  function isVeil(p) { return !!p && !isBlocked(p) && isExterior(p) && kindOf(p) === 'arch'; }
+  function veilPhotos(photos) { return normPhotos(photos).filter(isVeil); }
+  function hasVeil(photos) { return veilPhotos(photos).length > 0; }
+  function ordered(photos) { return veilPhotos(photos); }
+
+  /* ---- Same-spot Then & Now split heroes (t549u) -------------------------------------------------------------------
+   * Only hand-checked pairs render: the historic exterior and the modern exterior must show the same face of the
+   * building from (nearly) the same spot. Each pair carries an optical-alignment transform so cornices, window rows,
+   * door and foundation meet across the tear. Both photos sit on a fixed 16:10 stage; per photo:
+   *   m = photo path fragment, w = width as % of stage (scale), x / y = left / top as % of stage (translate).
+   * Audit 2026-12-11: PASS lizzie-borden-house-fall-river (1892 vs 2008, both from the Second St front-left corner).
+   * DROPPED: zinc-collar-pad (no modern photo from the c.1890 corner; facade rebuilt), cedar-point-dock-grape-festival-sandusky
+   * (elevated postcard vs ground-level plaza, different direction), magnolia-hotel-seguin (1936 HABS from the north/northeast
+   * vs 2016 from the opposite corner), uss-lexington-museum-ship (at sea 1958 vs docked aerial), emlen-physick-estate-cape-may
+   * (no historic photo: Highsmith interior is modern), cedarcroft (1877 engraving + 1960 HABS, no modern photo),
+   * yuma-territorial-prison ("Then" was a modern cemetery sign). */
+  var ALIGN = {
+    'lizzie-borden-house-fall-river': {
+      seed: 1892,
+      then: { m: 'lizzie-borden-house-fall-river/03-3568f5adea', w: 128.0, x: -27.04, y: -13.48 },
+      now: { m: 'lizzie-borden-house-fall-river/02-8e347150d4', w: 100, x: 0, y: -2.67 }
+    }
+  };
   function pairOf(photos) {
     photos = normPhotos(photos); if (photos.length < 2) return null;
-    var ks = photos.map(kindOf), a = ks.indexOf('arch'); if (a < 0) return null;
-    var n = ks.indexOf('modern'); if (n < 0) n = ks.findIndex(function (k, i) { return k === 'unknown' && i !== a; });
-    return n < 0 ? null : { then: photos[a], now: photos[n] };
+    var find = function (m) { for (var i = 0; i < photos.length; i++) if (photos[i].url.indexOf(m) >= 0) return photos[i]; return null; };
+    for (var id in ALIGN) {
+      if (!Object.prototype.hasOwnProperty.call(ALIGN, id)) continue;
+      var a = ALIGN[id], t = find(a.then.m), n = find(a.now.m);
+      if (t && n && !isBlocked(t) && isExterior(t)) return { id: id, then: t, now: n, al: a };
+    }
+    return null;
   }
-  function ordered(photos) { var rk = { arch: 0, unknown: 1, modern: 2 }; return normPhotos(photos).map(function (p, i) { return { p: p, i: i, r: rk[kindOf(p)] }; }).sort(function (x, y) { return x.r - y.r || x.i - y.i; }).map(function (x) { return x.p; }); }
-  function edge(seed, x0, amp) {
-    var r = seed, pts = [], y; function rnd() { r = (r * 16807) % 2147483647; return r / 2147483647; }
-    for (y = 0; y <= 100; y += 2.2) pts.push([+(x0 + (rnd() - 0.5) * amp * 2 + Math.sin(y / 9) * amp * 0.6).toFixed(2), Math.min(y, 100)]);
-    pts[0][1] = 0; pts[pts.length - 1][1] = 100; return pts;
+
+  /* ---- The torn photograph -----------------------------------------------------------------------------------------
+   * Four layers: crisp full-colour Now underneath; a soft cast shadow along the rip; the exposed cream fibre-paper lip
+   * (3-7px past the emulsion, with stray fibres); the aged Then emulsion on top, recessed to its own hand-torn edge
+   * (slow drift + curve, organic micro-jags, small notches), toned, foxed and grained toward the tear and corners. */
+  function rng(seed) { var r = (seed % 2147483646) + 1; return function () { r = (r * 16807) % 2147483647; return (r - 1) / 2147483646; }; }
+  function tear(seed) {
+    var R = rng(seed), N = 170, pts = [], i, y, walk = 0, base = 51 + (R() - 0.5) * 1.4, tilt = (R() - 0.5) * 3.4, bow = (R() - 0.5) * 3, p1 = R() * 6.3, p2 = R() * 6.3, p3 = R() * 6.3;
+    for (i = 0; i <= N; i++) {
+      y = i / N * 100; walk = (walk + (R() - 0.5) * 0.5) * 0.9;
+      var jag = R(); pts.push(base + tilt * (y / 100 - 0.5) + bow * Math.sin(y / 100 * Math.PI) + 0.85 * Math.sin(y / 14 + p1) + 0.4 * Math.sin(y / 5.1 + p2) + 0.1 * Math.sin(y / 2.3 + p3) + walk + (jag < 0.12 ? (R() - 0.6) * 0.9 : (R() - 0.5) * 0.22));
+    }
+    var nn = 4 + Math.floor(R() * 3), k, c, w, d, j;   // small torn notches bitten into the emulsion
+    for (k = 0; k < nn; k++) { c = 6 + Math.floor(R() * (N - 12)); w = 1 + Math.floor(R() * 3); d = 0.6 + R() * 1.1; for (j = -w; j <= w; j++) pts[c + j] -= d * (1 - Math.abs(j) / (w + 1)); }
+    var lip = [], fib = [], o = 5, lw = 0;
+    for (i = 0; i <= N; i++) { lw = (lw + (R() - 0.5) * 1.6) * 0.8; o = Math.max(3, Math.min(7, 5 + lw + Math.sin(i / 9 + p1) * 1.2)); lip.push(o); fib.push(R() < 0.16 ? 2 + R() * 4 : 0); }
+    return { N: N, x: pts, lip: lip, fib: fib };
   }
+  function f2(v) { return (+v).toFixed(2); }
+  function polyEdge(T, extraPx, withFibres) {
+    var a = ['0 -2%'], i, y, px;
+    for (i = 0; i <= T.N; i++) {
+      y = i / T.N * 100; px = extraPx === 'lip' ? T.lip[i] : extraPx;
+      a.push('calc(' + f2(T.x[i]) + '% + ' + f2(px) + 'px) ' + f2(y) + '%');
+      if (withFibres && T.fib[i] && i < T.N) { a.push('calc(' + f2(T.x[i]) + '% + ' + f2(px + T.fib[i]) + 'px) ' + f2(y + 0.18) + '%'); a.push('calc(' + f2(T.x[i]) + '% + ' + f2(px) + 'px) ' + f2(y + 0.34) + '%'); }
+    }
+    a.push('0 102%'); return 'polygon(' + a.join(',') + ')';
+  }
+  function hashSeed(s) { var h = 7; s = String(s || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 2147483000; return h || 1549; }
+  function alStyle(t) { return 'width:' + t.w + '%;left:' + t.x + '%;top:' + t.y + '%'; }
   function heroHtml(photos, title, attr) {
     var pr = pairOf(photos); if (!pr) return '';
-    var e1 = edge(48271, 51.5, 1.5), e2 = edge(91733, 52.9, 1.8);
-    var clip = 'polygon(0 0,' + e1.map(function (p) { return p[0] + '% ' + p[1] + '%'; }).join(',') + ',0 100%)';
-    var paper = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="0,0 ' + e2.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + ' 0,100" fill="' + VL + '"/><polygon points="0,0 ' + e2.map(function (p) { return (p[0] - 0.5) + ',' + p[1]; }).join(' ') + ' 0,100" fill="#cdbd9d" opacity=".55"/></svg>';
-    return '<div class="btv-hero" role="button" tabindex="0" ' + (attr || 'data-btv-scan') + ' aria-label="Beyond the Veil: ' + esc(title || 'this place') + ', then and now. Tap to layer the old photo over the street with your camera.">'
-      + '<img class="btv-now" src="' + esc(pr.now.url) + '" alt="' + esc(pr.now.caption || (title || 'The place') + ' today') + '" decoding="async" referrerpolicy="no-referrer">'
-      + '<div class="btv-tear" aria-hidden="true">' + paper + '<img class="btv-arch" src="' + esc(pr.then.url) + '" alt="" decoding="async" referrerpolicy="no-referrer" style="clip-path:' + clip + ';-webkit-clip-path:' + clip + '"></div>'
-      + '<span class="btv-lab l" aria-hidden="true">Then</span>'
-      + '<span class="btv-pill" aria-hidden="true">' + EYE.replace('width="18" height="18"', 'width="14" height="14"') + 'Beyond the Veil</span></div>';
+    var T = tear(pr.al.seed || hashSeed(pr.id));
+    var clipE = polyEdge(T, 0, false), clipR = polyEdge(T, 1.3, false), clipP = polyEdge(T, 'lip', true);
+    var cs = function (c) { return 'clip-path:' + c + ';-webkit-clip-path:' + c; };
+    return '<div class="btv-hero" role="button" tabindex="0" ' + (attr || 'data-btv-scan') + ' aria-label="Twyst Back Time: ' + esc(title || 'this place') + ', then and now from the same spot. Tap to layer the old photo over the street with your camera.">'
+      + '<div class="btv-st"><img class="btv-now btv-al" src="' + esc(pr.now.url) + '" style="' + alStyle(pr.al.now) + '" alt="' + esc(pr.now.caption || (title || 'The place') + ' today') + '" decoding="async" referrerpolicy="no-referrer"></div>'
+      + '<div class="btv-tear" aria-hidden="true">'
+      + '<div class="btv-paper" style="' + cs(clipP) + '"></div>'
+      + '<div class="btv-rim" style="' + cs(clipR) + '"></div>'
+      + '<div class="btv-emul" style="' + cs(clipE) + '"><div class="btv-st"><img class="btv-arch btv-al" src="' + esc(pr.then.url) + '" style="' + alStyle(pr.al.then) + '" alt="" decoding="async" referrerpolicy="no-referrer"></div><div class="btv-age"></div><div class="btv-grain"></div></div>'
+      + '</div>'
+      + '<span class="btv-lab l" aria-hidden="true">Then</span><span class="btv-lab r" aria-hidden="true">Now</span>'
+      + '<span class="btv-pill" aria-hidden="true">' + EYE.replace('width="18" height="18"', 'width="14" height="14"') + 'Twyst Back Time</span></div>';
   }
 
   /* ---- Entry points ---------------------------------------------------------------------------------------- */
-  var btnHtml = function (attr) { return '<div class="btv-row"><button type="button" class="btv-btn" ' + (attr || 'data-btv-scan') + ' aria-label="Beyond the Veil: layer the old photo over the street with your camera">' + EYE + '<span>Beyond the Veil</span></button></div>'; };
-  window.BeyondTheVeil = { open: openVeil, close: closeVeil, buttonHtml: btnHtml, heroHtml: heroHtml, pairOf: pairOf, ordered: ordered, eye: EYE };
+  var btnHtml = function (attr) { return '<div class="btv-row"><button type="button" class="btv-btn" ' + (attr || 'data-btv-scan') + ' aria-label="Twyst Back Time: layer the old photo over the street with your camera">' + EYE + '<span>Twyst Back Time</span></button></div>'; };
+  window.BeyondTheVeil = { open: openVeil, close: closeVeil, buttonHtml: btnHtml, heroHtml: heroHtml, pairOf: pairOf, ordered: ordered, veilPhotos: veilPhotos, hasVeil: hasVeil, isVeilPhoto: isVeil, align: ALIGN, eye: EYE };
   var SKIP = /assets\/(th|heirloom|nav)\/|\/icons\/|\.svg(\?|#|$)|\/vendor\/|marker-icon|logo-shield|td-seal/i;
   function collect(scope) {
     var out = [];
@@ -354,7 +439,7 @@
   function scan() {
     pend = 0; var cx = ctxFor(); if (!cx) return; var sc = cx.scope;
     if (sc.querySelector('.btv-btn') || sc.querySelector('.twd')) return;
-    var photos = collect(sc); if (!photos.length) return;
+    var photos = collect(sc); if (!hasVeil(photos)) return;   // no historic exterior plate, no Veil (t549u)
     var bq = !cx.live ? sc.querySelector('.book-quick') : null, a = bq || anchorFor(sc); if (!a || !a.parentNode) return;   // listing pages: sit below the book, never inside its 3D leaves
     ensureCss(); var d = document.createElement('div'); d.innerHTML = (!cx.live ? heroHtml(photos, '', 'data-btv-scan') : '') + btnHtml('data-btv-scan'); var ref = bq ? a : a.nextSibling; while (d.firstChild) a.parentNode.insertBefore(d.firstChild, ref);
   }

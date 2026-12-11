@@ -155,10 +155,10 @@ const LOOKUPS = (n, city) => { const ypsi = /ypsilanti/i.test(city || ''); const
   ['Erie County Historical Society', 'https://www.google.com/search?q=Erie+County+Historical+Society+Ohio+' + qs],
   ['DPLA', 'https://dp.la/search?q=' + qs]]; };
 
-// Beyond the Veil (t535u, t538u): the Dossier hands its photos to the shared camera overlay (js/beyond-the-veil.js).
+// Twyst Back Time (t535u, t538u): the Dossier hands its photos to the shared camera overlay (js/beyond-the-veil.js).
 const btvPhotos = (r) => imgsOf(r).map((m) => ({ url: m.url, caption: m.caption || '', credit: [m.credit, m.license].filter(Boolean).join(' · ') }));
 const btvEye = '<svg class="btv-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M5 20.2c4.2-1.6 9.8-1.6 14 0" opacity=".7"/></svg>';
-const btvRow = () => '<div class="btv-row"><button type="button" class="btv-btn" data-twd-btv aria-label="Beyond the Veil: layer the old photo over the street with your camera">' + btvEye + '<span>Beyond the Veil</span></button></div>';
+const btvRow = () => '<div class="btv-row"><button type="button" class="btv-btn" data-twd-btv aria-label="Twyst Back Time: layer the old photo over the street with your camera">' + btvEye + '<span>Twyst Back Time</span></button></div>';
 function openVeilFor(r) {
   if (!r || typeof window.openBeyondTheVeil !== 'function') return;
   const w = (window.BeyondTheVeil && window.BeyondTheVeil.ordered) ? window.BeyondTheVeil.ordered(btvPhotos(r)) : btvPhotos(r);
@@ -175,7 +175,9 @@ function gallery(r) {
     + '<figcaption id="twd-hero-cap">' + capHtml(I[0]) + '</figcaption></figure>'
     + (I.length > 1 ? '<div class="twd-strip" role="list" aria-label="All photos">' + I.map((m, i) => '<button type="button" role="listitem" data-twd-thumb="' + i + '" aria-current="' + (i ? 'false' : 'true') + '" aria-label="Photo ' + (i + 1) + ' of ' + I.length + '"><img src="' + esc(m.url) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>').join('') + '</div>' : '');
 }
-const galleryWithBtv = (r) => { const g = gallery(r); return g.indexOf('btv-hero') >= 0 || !imgsOf(r).length ? g : g + btvRow(); };
+// t549u: the Twyst Back Time button only when the stop has a historic EXTERIOR photograph (no interiors, signs or modern-only).
+const btvOk = (r) => !!(window.BeyondTheVeil && window.BeyondTheVeil.hasVeil && window.BeyondTheVeil.hasVeil(btvPhotos(r)));
+const galleryWithBtv = (r) => { const g = gallery(r); return g.indexOf('btv-hero') >= 0 || !btvOk(r) ? g : g + btvRow(); };
 function setHero(i) {
   const I = imgsOf(dossierRec || {}); const m = I[i]; if (!m) return;
   const im = document.getElementById('twd-hero-img'), cp = document.getElementById('twd-hero-cap'), fg = document.querySelector('.twd-hero');
