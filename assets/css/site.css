@@ -681,3 +681,20 @@ body.pwa-standalone [data-install-entry],body.pwa-installed [data-install-entry]
 .study-door .sd-a{grid-column:2;grid-row:1/4;font-size:1.6rem;color:var(--gold2,#e6c352);transition:transform .25s}
 .study-door:hover .sd-a,.study-door:focus-visible .sd-a{transform:translateX(4px)}
 .study-door:focus-visible{outline:2px solid var(--gold2,#e6c352);outline-offset:2px}
+
+/* Twysted History (Sandusky): admin-only research shelf (t477u) */
+.tw-admin-note{border:1px dashed #8b6fb3;border-radius:6px;padding:.45em .7em;background:rgba(139,111,179,.08);color:#d9cfe8}
+.tw-basis{display:inline-block;font:600 .68em/1.4 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:.1em .5em;border-radius:999px;vertical-align:.15em;margin-right:.3em}
+.tw-basis.doc{background:#2f3a2c;color:#e8dcc4;border:1px solid #c9a96a}
+.tw-basis.lore{background:#3a2a4a;color:#e7dbf5;border:1px solid #8b6fb3}
+.tw-basis.lead{background:#3a3226;color:#f0e2c2;border:1px dashed #c9a96a}
+.tw-cat .tw-adm,.tw-f span{font-size:.75em;opacity:.75}
+.tw-one{max-width:520px}
+.tw-teaser{font-style:italic}
+.tw-fits{display:inline-flex;flex-wrap:wrap;gap:.3em}
+.tw-fit{display:inline-block;font:600 .72em/1.5 system-ui,sans-serif;padding:.1em .55em;border-radius:999px;border:1px solid}
+.tw-fit.walk{background:#22301f;color:#dfeccf;border-color:#7fa36a}
+.tw-fit.ales{background:#3a2716;color:#f3dfbf;border-color:#c98a3a}
+.tw-fitrow{margin:.25em 0}
+.tw-fitnote{opacity:.85;margin:.2em 0}
+.tw-fitbar{display:flex;flex-wrap:wrap;gap:.4em;margin:.6em 0}

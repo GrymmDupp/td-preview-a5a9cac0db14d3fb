@@ -33,6 +33,7 @@ import { heritage } from './views/heritage.js';
 import { research } from './views/research.js';
 import { dossier } from './views/dossier.js';
 import { album } from './views/album.js';
+import { twystedView } from './twysted.js';
 import { initPwa, showFirstRun } from './install.js';
 import { standardPrice, readerLabel } from './components.js';
 import { freeMode } from './pricing.js';
@@ -58,6 +59,7 @@ const ROUTES = [
   [/^\/research$/, research, 'Request a Research File'],
   [/^\/dossier\/(.+)$/, dossier, null],
   [/^\/album\/(.+)$/, album, null],
+  [/^\/twysted\/(.+)$/, twystedView, null],   // admin-only (t477u); renders nothing for anyone else
   [/^\/rules$/, rules, 'Community rules'], [/^\/about$/, about, 'About'],
 ];
 
@@ -225,7 +227,7 @@ async function route() {
       wirePlacePickers(main, ctx);
       wireScrollEdit(main, ctx, { toast, route });
       if (l) { keepBook(l); rememberViewed(l.id); }
-      track('view', routeName(path)); if (l) track('listing_open', l.id); if (view === patronage) track('pricing_view', 'patronage'); if (view === unlock) track('pricing_view', 'unlock-page');
+      if (!/^\/twysted\//.test(path) && q.get('project') !== 'twysted_sandusky') track('view', routeName(path)); if (l) track('listing_open', l.id); if (view === patronage) track('pricing_view', 'patronage'); if (view === unlock) track('pricing_view', 'unlock-page');
       window.TD_ATMO_SYNC?.();
       if (view === moderation) { const h = document.querySelector('.site-head'); if (h) document.documentElement.style.setProperty('--head-h', Math.round(h.getBoundingClientRect().height) + 'px'); main.querySelector('.mod-tab.on')?.scrollIntoView({ inline: 'center', block: 'nearest' }); }
       if (view === account && hasPending()) checkPayments();

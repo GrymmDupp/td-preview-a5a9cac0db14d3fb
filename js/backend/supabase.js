@@ -157,6 +157,15 @@ export class SupabaseBackend {
     return { opted_in: !!optedIn, tier1_only: true };
   }
 
+  // ---- Admin-only project records (t477u): the RPC raises 'forbidden' for anyone not in public.admin_emails.
+  // Kept in memory by js/twysted.js only; never cached, synced, tracked or merged into the public feed.
+  async adminProjectRecords(project) {
+    if (!this.uid) throw new Error('forbidden');
+    const r = await this.sb.rpc('admin_project_records_list', { p_project: project });
+    if (r.error) throw new Error(r.error.message || 'forbidden');
+    return Array.isArray(r.data) ? r.data : [];
+  }
+
   // ---- unlocks + memberships (RLS: caller reads only their own rows)
   async listUnlocks() {
     if (!this.uid) return [];

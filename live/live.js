@@ -44,6 +44,8 @@ if (savedS && typeof savedS === 'object' && Number(savedS.radius) !== S.radius) 
 // A saved unverified-on pref is kept but not applied until staff is confirmed, so a late sign-in
 // can restore it without writing a forced-off value.
 let STAFF = false;
+// Admin-only isolation (live/twysted-live.js, t477u): while on, every public pin and layer steps aside.
+let ISO = false;
 S.show.unverified = false;
 function staffOk(p) { return !p || p.cat !== 'unverified' || STAFF; }
 function unvChip() { return document.querySelector('#chips [data-k="unverified"], [data-k="unverified"]'); }
@@ -233,7 +235,7 @@ async function loadPins() {
   return src;
 }
 function prefAreaOk(p) { const P = window.TDPrefs; if (!P || P.showMoreArea()) return true; return P.inArea(p.lat, p.lon, P.placeState(p)); }
-function visible(p) { return staffOk(p) && (!!S.show[p.cat] || tripSet.has(p.id)) && prefAreaOk(p); }
+function visible(p) { if (ISO) return false; return staffOk(p) && (!!S.show[p.cat] || tripSet.has(p.id)) && prefAreaOk(p); }
 const isLyr = (id) => typeof id === 'string' && id.startsWith('L:');
 function findAny(id) { return isLyr(id) ? LYR.items.get(id) : PINS.find((x) => x.id === id); }
 function alertable(p) { return visible(p) && !inactive(p) && (!p.approx || isPriv(p)); }
@@ -1095,7 +1097,9 @@ function setShowChip(k, on) {
   return !!S.show[k];
 }
 window.__tdLiveApi = { map, get pins() { return PINS; }, get lyr() { return LYR.items; }, get me() { return me; }, get meAcc() { return meAcc; }, get running() { return running; },
-  get show() { return S.show; }, get staff() { return STAFF; }, setStaff, isPriv, inPrivArea, locLabel, radMi,
+  get show() { return S.show; }, get staff() { return STAFF; }, setStaff,
+  get isolated() { return ISO; }, setIsolate(on) { ISO = !!on; if (ISO) { map.removeLayer(lyrLayer); map.removeLayer(mineLayer); } else { lyrLayer.addTo(map); mineLayer.addTo(map); } drawPins(); try { lyrDraw(); } catch (e) { /* */ } },
+  isPriv, inPrivArea, locLabel, radMi,
   redraw() { drawPins(); lyrDraw(); }, refreshNearby, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace,
   unfollow() { follow = false; if (running) { const r = document.getElementById('recenter'); if (r) r.hidden = false; } },
   // Plan a Trip (live/trip-live.js)

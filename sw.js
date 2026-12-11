@@ -2,7 +2,7 @@
  * Scope is the folder this file is served from ('./'), so it works on a GitHub Pages subpath.
  * Bump VERSION on every deploy (the preview deploy script stamps it automatically); the old
  * caches are deleted when the new worker activates. See _build/PWA_NOTES.md. */
-const VERSION = 'td-pwa-20261205-0048-polish';
+const VERSION = 'td-pwa-20261211-1400-twysted';
 const SHELL = `${VERSION}-shell`;      // precached app shell
 const RUNTIME = `${VERSION}-runtime`;  // static assets + data seen while browsing
 const OFFLINE = 'offline.html';
@@ -27,11 +27,11 @@ const PRECACHE = [
   'js/backend/adapter.js', 'js/backend/local.js', 'js/backend/supabase.js',
   'js/views/home.js', 'js/views/browse.js', 'js/views/listing.js', 'js/views/map.js', 'js/views/board.js', 'js/views/unlock.js',
   'js/views/membership.js', 'js/views/account.js', 'js/views/contribute.js', 'js/views/moderation.js', 'js/views/trail-desk.js', 'js/views/pages.js',
-  'js/views/packs.js', 'js/views/archive.js', 'js/weekly.js', 'js/views/weekly.js', 'assets/css/weekly.css', 'js/views/heritage.js', 'js/views/research.js', 'js/views/dossier.js', 'js/dossiers.js', 'js/views/album.js', 'js/albums.js',
+  'js/views/packs.js', 'js/views/archive.js', 'js/weekly.js', 'js/views/weekly.js', 'assets/css/weekly.css', 'js/views/heritage.js', 'js/views/research.js', 'js/views/dossier.js', 'js/dossiers.js', 'js/views/album.js', 'js/albums.js', 'js/twysted.js',
   'js/pricing.js', 'js/analytics.js', 'js/sync.js', 'js/views/patronage.js', 'js/views/legal.js', 'js/views/admin_panels.js', 'assets/css/launch.css',
   'data/listings.snapshot.json', 'data/packs.json', 'data/visited.json', 'assets/logo-shield.png',
   'jackson/', 'jackson/index.html',
-  'live/', 'live/index.html', 'live/live.js', 'live/live.css', 'live/polish-live.css', 'live/drive.js', 'live/drive.css', 'live/tales-live.js', 'live/tales.css', 'live/twisted-tales.json', 'live/jackson_pins.json', 'live/layers/index.json', 'live/vendor/leaflet.js', 'live/vendor/leaflet.css',
+  'live/', 'live/index.html', 'live/live.js', 'live/live.css', 'live/polish-live.css', 'live/drive.js', 'live/drive.css', 'live/tales-live.js', 'live/twysted-live.js', 'live/tales.css', 'live/twisted-tales.json', 'live/jackson_pins.json', 'live/layers/index.json', 'live/vendor/leaflet.js', 'live/vendor/leaflet.css',
   'js/passport.js', 'js/points.js', 'live/points-live.js', 'points/', 'points/index.html', 'points/page.js', 'points/points.css', 'js/cosmetics.js', 'study/', 'study/index.html', 'study/study.js', 'study/study.css', 'study/ambient.js', 'study/tv.js', 'study/town.js', 'study/img/overview-960.webp', 'study/img/window-1280.webp', 'study/img/town/church.webp', 'study/img/town/chapel.webp', 'study/img/town/mansion.webp', 'study/img/town/inn.webp', 'study/img/town/lighthouse.webp', 'study/img/town/school.webp', 'study/img/town/jail.webp', 'study/img/town/depot.webp', 'study/img/town/cemetery.webp', 'study/img/town/shop.webp', 'study/img/town/cabin.webp', 'study/img/town/farmhouse.webp', 'study/img/town/house.webp', 'study/img/town/tower.webp', 'study/img/town/mill.webp', 'study/img/town/street.webp', 'study/img/town/fig-tophat.webp', 'study/img/town/fig-parasol.webp', 'study/img/town/fig-child.webp', 'study/img/town/fig-veiled.webp', 'study/img/town/fig-lamplighter.webp', 'js/unwritten.js', 'js/capture.js', 'js/field-covers.js', 'js/community-photos.js', 'js/prefs.js', 'assets/css/capture.css', 'assets/css/prefs.css', 'assets/css/moddash.css', 'assets/css/scroll-edit.css', 'js/places.js', 'js/views/scroll-edit.js', 'live/passport-live.js', 'live/trip-live.js', 'live/nudge-live.js', 'live/nudge.css', 'live/passport.css', 'live/capture-live.js', 'live/prefs-live.js', 'passport/', 'passport/index.html', 'passport/book.js', 'passport/passport.css',
   'js/ancestors.js', 'js/ancestors-core.js', 'live/ancestors-live.js', 'live/trails-live.js', 'live/weekly-live.js', 'live/trail-tarot-live.js', 'live/trail-submit-live.js', 'live/trail-owner-live.js', 'live/albums-live.js', 'ancestors/', 'ancestors/index.html', 'ancestors/ancestors.js', 'ancestors/ancestors.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png',
