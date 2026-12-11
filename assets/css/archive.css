@@ -63,10 +63,10 @@
 .arch-note{background:#1b1d1f;border:1px solid #4a4f54;border-left:3px solid #9aa3ab;border-radius:3px;padding:10px 14px;margin:0 0 12px;color:var(--parch);font-size:.95rem}
 .status.arch{color:#cfd5db;border-color:#6a7077}
 
-/* in-archive cards: cooler, photos grayscale */
+/* in-archive cards: cooler; t545u photos keep original full color */
 .card.in-archive{border-color:#43484d}
 .card.in-archive .card-media{overflow:hidden}
-.card.in-archive .card-media img{filter:grayscale(1) contrast(1.1) brightness(.88)}
+.card.in-archive .card-media img{filter:none}
 
 /* ---- shelf tabs (two bookmarks) ---- */
 .shelf-tabs{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}

@@ -129,7 +129,7 @@ input[type=checkbox]{accent-color:var(--accent-oxblood)}
 /* Live map card photo banner, with the Faded Heirloom plate when there is no photograph */
 .hl-banner{position:relative;margin:-2px 0 10px;border:1px solid var(--accent-brass);border-radius:3px;background:var(--bg-obsidian);overflow:hidden;box-shadow:inset 0 0 0 3px var(--bg-obsidian),inset 0 0 0 4px rgba(166,137,74,.35)}
 .hl-banner-a{display:block;position:relative;line-height:0}
-.hl-banner img{position:relative;z-index:1;display:block;width:100%;height:clamp(150px,34vw,210px);object-fit:cover;filter:sepia(.12) saturate(.92) contrast(1.02)}
+.hl-banner img{position:relative;z-index:1;display:block;width:100%;height:clamp(150px,34vw,210px);object-fit:cover;filter:none}
 .hl-plate{display:none;height:clamp(120px,30vw,160px);flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-vellum);
   background:radial-gradient(ellipse at 50% 40%,rgba(166,137,74,.10),transparent 65%),var(--bg-obsidian)}
 .hl-noimg .hl-plate{display:flex}

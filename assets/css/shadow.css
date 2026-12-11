@@ -147,8 +147,9 @@ html.rm *,html.rm *::before,html.rm *::after{scroll-behavior:auto!important}
 .card-foot{font-family:var(--sans);border-top-color:#2c2b29}
 .ribbon{background:#8d2012;color:#fff;font-family:var(--th-sc)}
 .tag-new{background:#8d2012;color:#fff}.tag-upd{border-color:#6b6863;color:#d9d5cc}
-/* photos are always grayscale; plates too */
-.ph img,.card-media img,.g-main img,.g-item img,.mc-photo img,.co-item img,.media-card img,.plate svg,.mod-img{filter:grayscale(1) contrast(1.15) brightness(.92)}
+/* t545u: listing, card, gallery and dossier photos show in their original full color (was grayscale) */
+.ph img,.card-media img,.g-main img,.g-item img,.mc-photo img,.co-item img,.media-card img,.mod-img{filter:none}
+.plate svg{filter:grayscale(1) contrast(1.15) brightness(.92)}
 .plate{background:#121211}
 .plate-cap{font-family:var(--th-type);color:#a8a49c}
 .ph-credit,.ph-note{font-family:var(--sans)}
@@ -283,7 +284,7 @@ html.rm *,html.rm *::before,html.rm *::after{scroll-behavior:auto!important}
 .tome.th .sheet .sc-item b{font-family:'IM Fell English SC',serif;font-weight:400}
 .tome.th .sheet .sc-by{display:block;font:.78em 'Special Elite',monospace;color:#5b5750;margin-top:.2em}
 .tome.th .sheet .sc-host{font:.78em 'Special Elite',monospace;color:#5b5750}
-.tome.th .sheet .sc-fig img{filter:grayscale(1) contrast(1.15) brightness(.92)}
+.tome.th .sheet .sc-fig img{filter:none}
 .tome.th .sheet a{color:#5a0f08;text-decoration-color:rgba(90,15,8,.4)}
 .tome.th .sheet .sc-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
 .tome .sealed-note{font:400 .95rem var(--th-sc,serif);color:#c9c5bc;letter-spacing:.04em}

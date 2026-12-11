@@ -65,6 +65,7 @@
   + '.btv-hero{position:relative;display:block;width:100%;aspect-ratio:16/10;max-height:520px;margin:0;overflow:hidden;border:1.5px solid ' + BR + ';border-radius:10px;background:' + OB + ';cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}'
   + '.btv-hero:focus-visible{outline:2px solid ' + VG + ';outline-offset:3px}'
   + '.btv-hero img{display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}'
+  + '.btv-hero img.btv-now{filter:none!important;-webkit-filter:none!important;mix-blend-mode:normal!important}'
   + '.btv-tear{position:absolute;left:0;top:0;right:0;bottom:0;filter:drop-shadow(5px 0 6px rgba(0,0,0,.62)) drop-shadow(1px 0 1px rgba(0,0,0,.5));pointer-events:none}'
   + '.btv-tear svg{position:absolute;left:0;top:0;width:100%;height:100%}'
   + '.btv-tear .btv-arch{filter:sepia(.78) contrast(1.06) saturate(.85) brightness(.97)}'
