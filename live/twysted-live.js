@@ -16,12 +16,15 @@ const tag = (b) => '<span class="tag" style="background:' + (/lore/i.test(b || '
 function details(r) {
   const paras = (t) => String(t || '').split(/\n{2,}|\n/).filter(Boolean).map((x) => '<p>' + esc(x) + '</p>').join('');
   const ph = r.photo || r.photo_url || r.image_url || r.image || (Array.isArray(r.images) && r.images[0] ? (r.images[0].url || r.images[0].src || (typeof r.images[0] === 'string' ? r.images[0] : '')) : '');
-  let h = (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, r.photo_cap || r.photo_credit || '', 'twysted') : '') + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">' + LABEL + '</span> <span class="tag off">Admin only</span></div>'
+  const im0 = Array.isArray(r.images) && r.images[0] && typeof r.images[0] === 'object' ? r.images[0] : null;
+  const cap = im0 ? [im0.caption, im0.credit].filter(Boolean).join(' \u00b7 ') : (r.photo_cap || r.photo_credit || '');   // credit line travels with the photo (CC BY-SA attribution)
+  const hasPin = r.lat != null && r.lon != null && isFinite(Number(r.lat)) && isFinite(Number(r.lon));
+  let h = (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">' + LABEL + '</span> <span class="tag off">Admin only</span></div>'
     + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(r.address || r.place || '') + '</p>'
     + ((r.tour_fit || []).length ? '<p>' + r.tour_fit.map((t) => '<span class="tag" style="background:' + (/walk/i.test(t) ? '#2f3a2c' : '#5a3a1c') + ';color:#efe6d6">' + (/walk/i.test(t) ? '🚶 ' : '🍺 ') + esc(t) + '</span>').join(' ') + '</p>' + (r.tour_fit_note ? '<p class="note">' + esc(r.tour_fit_note) + '</p>' : '') : '')
     + '<p>' + esc(r.summary || '') + '</p>' + (r.lore_teaser ? '<p class="note"><i>' + esc(r.lore_teaser) + '</i></p>' : '')
     + '<div class="row"><a class="btn g" href="../#/twysted/' + encodeURIComponent(r.id) + '">Open the Scroll</a>'
-    + '<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions</a></div>'
+    + (hasPin ? '<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions</a>' : '') + '</div>' + (hasPin ? '' : '<p class="note">Not pinned: a storytelling stop with no single site on the map.</p>')
     + '<details class="tw-scroll" open><summary><b>The Scroll</b></summary>'
     + '<h4>The Story</h4>' + paras(r.story)
     + (r.history ? '<h4>Documented history ' + tag('Documented record') + '</h4>' + paras(r.history) : '')
@@ -34,6 +37,7 @@ function draw() {
   if (!lay) lay = L.layerGroup();
   lay.clearLayers();
   for (const r of recs) {
+    if (r.lat == null || r.lon == null) continue;
     const la = Number(r.lat), lo = Number(r.lon); if (!isFinite(la) || !isFinite(lo)) continue;
     L.marker([la, lo], { icon: icon(), keyboard: false, title: r.name }).on('click', () => api.openSheet('details', LABEL, details(r))).addTo(lay);
   }
@@ -42,7 +46,7 @@ function setOn(v) {
   on = !!v && recs.length > 0;
   if (chip) { chip.classList.toggle('on', on); chip.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   if (api && api.setIsolate) api.setIsolate(on);
-  if (on) { draw(); lay.addTo(api.map); const pts = recs.filter((r) => isFinite(Number(r.lat))).map((r) => [Number(r.lat), Number(r.lon)]); if (pts.length) api.map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 }); }
+  if (on) { draw(); lay.addTo(api.map); const pts = recs.filter((r) => r.lat != null && r.lon != null && isFinite(Number(r.lat))).map((r) => [Number(r.lat), Number(r.lon)]); if (pts.length) api.map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 }); }
   else if (lay) { api.map.removeLayer(lay); }
 }
 function mountChip() {
@@ -67,7 +71,7 @@ async function check(sb) {
     if (pendingDeep) {
       const id = pendingDeep; pendingDeep = null; setOn(true);
       const r1 = recs.find((x) => x.id === id);
-      if (r1) { api.map.setView([Number(r1.lat), Number(r1.lon)], 16); api.openSheet('details', LABEL, details(r1)); }
+      if (r1) { if (r1.lat != null && r1.lon != null && isFinite(Number(r1.lat)) && isFinite(Number(r1.lon))) api.map.setView([Number(r1.lat), Number(r1.lon)], 16); api.openSheet('details', LABEL, details(r1)); }
     } else if (on) draw();
   } catch (e) { drop(); }
 }

@@ -27,11 +27,16 @@ const fitCls = (t) => /walk/i.test(t) ? 'walk' : 'ales';
 const fitTags = (r) => html`<span class="tw-fits">${(r.tour_fit || []).map((t) => html`<span class="tw-fit ${fitCls(t)}">${/walk/i.test(t) ? '🚶 ' : '🍺 '}${t}</span>`)}</span>`;
 const adminNote = () => html`<p class="tw-admin-note small" role="note"><b>Admin only.</b> Twysted History Tours research. Not part of the public collection, never shown to visitors or members, and kept out of every count.</p>`;
 
+const cardPhoto = (r) => {
+  const m = Array.isArray(r.images) && r.images[0] && typeof r.images[0] === 'object' ? r.images[0] : null;
+  if (!m || !/^https?:\/\//.test(m.url || '')) return null;
+  return raw('<img src="' + esc(m.url) + '" alt="' + esc(m.caption || r.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:100%;height:100%;min-height:200px;max-height:260px;object-fit:cover;display:block">' + (m.credit ? '<span class="small tw-credit" style="display:block;padding:.3em .5em;color:#9B8F7E">' + esc(m.credit) + '</span>' : ''));
+};
 export function twystedCard(r) {
   const href = '#/twysted/' + encodeURIComponent(r.id);
   const nl = (r.lore || []).length;
   return html`<article class="card t1 tw-card" style="--c:${TWYSTED.color}">
-  <a class="card-media" href="${href}" aria-label="${r.name}">${plate(asPlate(r))}</a>
+  <a class="card-media" href="${href}" aria-label="${r.name}">${cardPhoto(r) || plate(asPlate(r))}</a>
   <div class="card-body">
     <div class="card-badges"><span class="layer" style="--c:${TWYSTED.color}" data-hl="twysted"><span class="dot"></span>${TWYSTED.label}</span> <span class="status arch">${r.status || 'Ghost tour research'}</span></div>
     <div class="tw-fitrow">${fitTags(r)}</div>
