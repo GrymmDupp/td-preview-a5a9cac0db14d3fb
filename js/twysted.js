@@ -154,15 +154,28 @@ const LOOKUPS = (n, city) => { const ypsi = /ypsilanti/i.test(city || ''); const
   ['Wikimedia Commons', 'https://commons.wikimedia.org/w/index.php?search=' + qs + '&title=Special:MediaSearch&type=image'],
   ['Erie County Historical Society', 'https://www.google.com/search?q=Erie+County+Historical+Society+Ohio+' + qs],
   ['DPLA', 'https://dp.la/search?q=' + qs]]; };
+
+// Beyond the Veil (t535u, t538u): the Dossier hands its photos to the shared camera overlay (js/beyond-the-veil.js).
+const btvPhotos = (r) => imgsOf(r).map((m) => ({ url: m.url, caption: m.caption || '', credit: [m.credit, m.license].filter(Boolean).join(' · ') }));
+const btvEye = '<svg class="btv-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M5 20.2c4.2-1.6 9.8-1.6 14 0" opacity=".7"/></svg>';
+const btvRow = () => '<div class="btv-row"><button type="button" class="btv-btn" data-twd-btv aria-label="Beyond the Veil: layer the old photo over the street with your camera">' + btvEye + '<span>Beyond the Veil</span></button></div>';
+function openVeilFor(r) {
+  if (!r || typeof window.openBeyondTheVeil !== 'function') return;
+  const w = (window.BeyondTheVeil && window.BeyondTheVeil.ordered) ? window.BeyondTheVeil.ordered(btvPhotos(r)) : btvPhotos(r);
+  window.openBeyondTheVeil({ title: r.name, subtitle: [stopLabel(r).text, r.address || r.place].filter(Boolean).join(' \u00b7 '), photos: w });
+}
 let dossierCtx = null, dossierRec = null, lbIdx = 0;
 function gallery(r) {
   const I = imgsOf(r);
   if (!I.length) return '<div class="twd-nophoto" role="img" aria-label="No photograph on file"><span style="font-size:1.6em;color:#A6894A">✦</span>No photograph on file</div>';
+  const pairHero = (window.BeyondTheVeil && window.BeyondTheVeil.heroHtml) ? window.BeyondTheVeil.heroHtml(btvPhotos(r), r.name, 'data-twd-btv') : '';
+  if (pairHero) return pairHero + btvRow() + (I.length > 2 || I.length === 2 ? '<div class="twd-strip" role="list" aria-label="All photos">' + I.map((m, i) => '<button type="button" role="listitem" data-twd-thumb="' + i + '" aria-label="Photo ' + (i + 1) + ' of ' + I.length + '"><img src="' + esc(m.url) + '" alt="' + esc(m.caption || '') + '" loading="lazy" referrerpolicy="no-referrer"></button>').join('') + '</div>' : '');
   return '<figure class="twd-hero" data-twd-open="0"><img id="twd-hero-img" src="' + esc(I[0].url) + '" alt="' + esc(I[0].caption || r.name) + '" decoding="async" referrerpolicy="no-referrer">'
     + (I.length > 1 ? '<span class="twd-count">' + I.length + ' photos</span>' : '')
     + '<figcaption id="twd-hero-cap">' + capHtml(I[0]) + '</figcaption></figure>'
     + (I.length > 1 ? '<div class="twd-strip" role="list" aria-label="All photos">' + I.map((m, i) => '<button type="button" role="listitem" data-twd-thumb="' + i + '" aria-current="' + (i ? 'false' : 'true') + '" aria-label="Photo ' + (i + 1) + ' of ' + I.length + '"><img src="' + esc(m.url) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>').join('') + '</div>' : '');
 }
+const galleryWithBtv = (r) => { const g = gallery(r); return g.indexOf('btv-hero') >= 0 || !imgsOf(r).length ? g : g + btvRow(); };
 function setHero(i) {
   const I = imgsOf(dossierRec || {}); const m = I[i]; if (!m) return;
   const im = document.getElementById('twd-hero-img'), cp = document.getElementById('twd-hero-cap'), fg = document.querySelector('.twd-hero');
@@ -200,8 +213,9 @@ if (typeof document !== 'undefined' && !window.__twdBound) {
   window.__twdBound = true;
   document.addEventListener('click', (e) => {
     if (!dossierRec || !document.querySelector('.twd')) return;
+    const bv = e.target.closest('[data-twd-btv]'); if (bv) { e.preventDefault(); openVeilFor(dossierRec); return; }
     const t = e.target.closest('[data-twd-thumb],[data-twd-open],[data-twd-lb],[data-twd-save],[data-twd-edit]'); if (!t) { const lb = document.getElementById('twd-lb'); if (lb && e.target === lb) lb.remove(); return; }
-    if (t.dataset.twdThumb != null) { setHero(Number(t.dataset.twdThumb)); return; }
+    if (t.dataset.twdThumb != null) { if (document.querySelector('.twd .btv-hero')) lightbox(Number(t.dataset.twdThumb)); else setHero(Number(t.dataset.twdThumb)); return; }
     if (t.dataset.twdLb) { const a = t.dataset.twdLb; if (a === 'close') document.getElementById('twd-lb').remove(); else lightbox(lbIdx + (a === 'next' ? 1 : -1)); return; }
     if (t.dataset.twdOpen != null && !e.target.closest('a')) { lightbox(Number(t.dataset.twdOpen)); return; }
     if (t.dataset.twdSave) { saveField(t.dataset.twdSave); return; }
@@ -223,7 +237,7 @@ function dossierHtml(r) {
    + '<p class="twd-stoprow">' + String(stopPill(r)) + '</p>'
    + '<h1>' + esc(r.name) + '</h1><p class="twd-place">' + esc(r.address || r.place || '') + '</p>'
    + '<p>' + String(fitTags(r)) + (tierTag ? ' <span class="tw-fit" style="--off:#A6894A">' + tierTag + '</span>' : '') + '</p>'
-   + gallery(r)
+   + galleryWithBtv(r)
    + '<section class="twd-cue" id="twd-cue" aria-label="Opening script">' + cueView(r, false) + '</section>'
    + '<section class="twd-card"><div class="twd-meta"><span>' + (walk ? '🚶 Walkable ' + esc(cityOf(r)) + ' loop (1.5–2 hr offering)' : '🍺 Tales &amp; Ales (beyond the walkable loop)') + '</span>'
      + (hasPin ? '<span>' + Number(r.lat).toFixed(5) + ', ' + Number(r.lon).toFixed(5) + '</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions ↗</a>' : '<span>Not pinned: a storytelling stop with no single site.</span>')

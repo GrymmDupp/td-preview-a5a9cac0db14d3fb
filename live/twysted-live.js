@@ -143,6 +143,17 @@ function stopPill(r) {
     : 'background:#141417;border:1.5px solid #A6894A;color:#A6894A';
   return '<p class="tw-stoprow" style="margin:0 0 8px"><span class="tw-stop tw-stop-' + s.kind + '" style="' + STOP_PILL + sty + '">' + esc(s.text) + '</span></p>';
 }
+// Beyond the Veil (t535u): a compact button beside "Open Full Twysted Dossier" on every Twysted History card that has a photo.
+const btvImgs = (r) => (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || '')).map((m) => ({ url: m.url, caption: m.caption || '', credit: [m.credit, m.license].filter(Boolean).join(' \u00b7 ') }));
+const BTV_EYE = '<svg class="btv-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M5 20.2c4.2-1.6 9.8-1.6 14 0" opacity=".7"/></svg>';
+const btvBtn = (r) => (!r.private_home && btvImgs(r).length) ? '<button type="button" class="btv-btn" data-btv-tw="' + esc(r.id) + '" aria-label="Beyond the Veil: layer the old photo over the street with your camera" style="flex:1 1 auto;min-height:44px">' + BTV_EYE + '<span>Beyond the Veil</span></button>' : '';
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-btv-tw]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const r = recs.find((x) => x.id === b.getAttribute('data-btv-tw')); if (!r || typeof window.openBeyondTheVeil !== 'function') return;
+  const ph = btvImgs(r), ord = (window.BeyondTheVeil && window.BeyondTheVeil.ordered) ? window.BeyondTheVeil.ordered(ph) : ph;
+  window.openBeyondTheVeil({ title: r.name, subtitle: [stopLabel(r).text, r.address || r.place].filter(Boolean).join(' \u00b7 '), photos: ord });
+}, true);
 const tag = (b) => '<span class="tag" style="background:' + (/lore/i.test(b || '') ? '#3a2a4a' : /oral|lead/i.test(b || '') ? '#3a3226' : '#2f3a2c') + ';color:#efe6d6">' + esc(b || 'Documented record') + '</span>';
 // Pin card = the basics (t496u): lead photo + photo-count pill, offerings, tier, teaser, and a click-through
 // to the Full Twysted Dossier (../#/twysted/<id>?from=live). The long Scroll lives in the Dossier, not the map.
@@ -159,7 +170,7 @@ function details(r) {
     + '<div class="tw-banner" style="position:relative">' + pill + (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '</div>'
     + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">Twysted History · ' + esc(cityLabel(r)) + '</span> <span class="tag off">Admin only</span>' + (tier ? ' <span class="tag" style="background:#141417;color:#A6894A;border:1px solid #A6894A">' + tier + '</span>' : '') + '</div>'
     + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(r.address || r.place || '') + '</p>'
-    + '<a class="tw-dossier-btn" href="' + dossier + '" style="display:block;text-align:center;margin:8px 0 10px;padding:11px 14px;border-radius:999px;background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;letter-spacing:.03em;text-decoration:none">Open Full Twysted Dossier \u2192</a>'
+    + '<div class="tw-actrow" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px">' + '<a class="tw-dossier-btn" href="' + dossier + '" style="display:block;flex:1 1 auto;text-align:center;margin:0;padding:11px 14px;border-radius:999px;background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;letter-spacing:.03em;text-decoration:none">Open Full Twysted Dossier \u2192</a>' + btvBtn(r) + '</div>'
     + offerHead(r)
     + '<p>' + esc(teaser) + '</p>' + (r.lore_teaser ? '<p class="note"><i>' + esc(r.lore_teaser) + '</i></p>' : '')
     + (hasPin ? '<div class="row"><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions</a></div>' : '<p class="note">Not pinned: a storytelling stop with no single site on the map.</p>');
