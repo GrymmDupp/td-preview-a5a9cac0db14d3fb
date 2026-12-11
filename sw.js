@@ -2,7 +2,7 @@
  * Scope is the folder this file is served from ('./'), so it works on a GitHub Pages subpath.
  * Bump VERSION on every deploy (the preview deploy script stamps it automatically); the old
  * caches are deleted when the new worker activates. See _build/PWA_NOTES.md. */
-const VERSION = 'td-pwa-20261211-1700-beyond-the-veil';
+const VERSION = 'td-pwa-20261211-1800-whos-going';
 const SHELL = `${VERSION}-shell`;      // precached app shell
 const RUNTIME = `${VERSION}-runtime`;  // static assets + data seen while browsing
 const OFFLINE = 'offline.html';
@@ -33,7 +33,7 @@ const PRECACHE = [
   'jackson/', 'jackson/index.html',
   'live/', 'live/index.html', 'live/live.js', 'live/live.css', 'live/polish-live.css', 'live/drive.js', 'live/drive.css', 'live/tales-live.js', 'live/twysted-live.js', 'live/tales.css', 'live/twisted-tales.json', 'live/jackson_pins.json', 'live/layers/index.json', 'live/vendor/leaflet.js', 'live/vendor/leaflet.css',
   'js/passport.js', 'js/points.js', 'live/points-live.js', 'points/', 'points/index.html', 'points/page.js', 'points/points.css', 'js/cosmetics.js', 'study/', 'study/index.html', 'study/study.js', 'study/study.css', 'study/ambient.js', 'study/tv.js', 'study/town.js', 'study/img/overview-960.webp', 'study/img/window-1280.webp', 'study/img/town/church.webp', 'study/img/town/chapel.webp', 'study/img/town/mansion.webp', 'study/img/town/inn.webp', 'study/img/town/lighthouse.webp', 'study/img/town/school.webp', 'study/img/town/jail.webp', 'study/img/town/depot.webp', 'study/img/town/cemetery.webp', 'study/img/town/shop.webp', 'study/img/town/cabin.webp', 'study/img/town/farmhouse.webp', 'study/img/town/house.webp', 'study/img/town/tower.webp', 'study/img/town/mill.webp', 'study/img/town/street.webp', 'study/img/town/fig-tophat.webp', 'study/img/town/fig-parasol.webp', 'study/img/town/fig-child.webp', 'study/img/town/fig-veiled.webp', 'study/img/town/fig-lamplighter.webp', 'js/unwritten.js', 'js/capture.js', 'js/field-covers.js', 'js/community-photos.js', 'js/prefs.js', 'assets/css/capture.css', 'assets/css/prefs.css', 'assets/css/moddash.css', 'assets/css/scroll-edit.css', 'js/places.js', 'js/views/scroll-edit.js', 'live/passport-live.js', 'live/trip-live.js', 'live/nudge-live.js', 'live/nudge.css', 'live/passport.css', 'live/capture-live.js', 'live/prefs-live.js', 'passport/', 'passport/index.html', 'passport/book.js', 'passport/passport.css',
-  'js/ancestors.js', 'js/ancestors-core.js', 'live/ancestors-live.js', 'live/trails-live.js', 'live/events-2027.json', 'live/weekly-live.js', 'live/trail-tarot-live.js', 'live/trail-submit-live.js', 'live/trail-owner-live.js', 'live/albums-live.js', 'ancestors/', 'ancestors/index.html', 'ancestors/ancestors.js', 'ancestors/ancestors.css',
+  'js/ancestors.js', 'js/ancestors-core.js', 'live/ancestors-live.js', 'live/trails-live.js', 'live/events-2027.json', 'live/weekly-live.js', 'live/trail-tarot-live.js', 'live/trail-submit-live.js', 'live/trail-owner-live.js', 'live/event-going-live.js', 'live/albums-live.js', 'ancestors/', 'ancestors/index.html', 'ancestors/ancestors.js', 'ancestors/ancestors.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon.ico',
   'assets/td-seal-48.png', 'assets/td-seal-96.png', 'assets/td-seal-144.png',

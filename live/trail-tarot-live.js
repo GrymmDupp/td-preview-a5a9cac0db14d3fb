@@ -267,6 +267,7 @@ function backHtml(p, c, hoursSrc, own) {
     + (p.website ? '<a class="btn g" target="_blank" rel="noopener" href="' + P.esc(p.website) + '">Their site</a>' : '')
     + share
     + '</div>'
+    + (p.category === 'event' ? '<div id="trl-tarot-going"></div>' : '')
     + '<div id="trl-tarot-passport"></div>'
     + '</div>'
     + NYX;
@@ -283,6 +284,8 @@ function fill(p) {
   back.innerHTML = backHtml(p, c, hoursSrc, own);
   const pass = $('#trl-tarot-passport', back);
   if (pass) ctx.passportBox(p, pass);
+  const going = $('#trl-tarot-going', back);   // t544u: Who's Going on Twysted Events
+  if (going) { const go = (n) => { if (window.TDEventGoing) window.TDEventGoing.mount(p, going); else if (n < 20) setTimeout(() => go(n + 1), 250); }; go(0); }
   const ownMount = $('#trl-tarot-owner', back);
   if (ownMount && window.TDTrailOwner && window.TDTrailOwner.decorate) window.TDTrailOwner.decorate(p, ownMount);
   const stage = $('.trl-tarot-stage', root);

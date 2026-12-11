@@ -228,6 +228,10 @@ function card(p) {
     + (p.website ? '<a class="btn g" target="_blank" rel="noopener" href="' + esc(p.website) + '">Their site</a>' : '')
     + (p.status !== 'staged' && p.status !== 'retired' ? '<button class="btn g" type="button" data-share-place="' + esc(p.id) + '" data-share-name="' + esc(p.name) + '">Share</button>' : '') + '</div>');
   passportBox(p, $('#sh-body'));
+  if (p.category === 'event') {   // t544u: Who's Going (fallback sheet card)
+    const gm = document.createElement('div'); $('#sh-body').appendChild(gm);
+    const go = (n) => { if (window.TDEventGoing) window.TDEventGoing.mount(p, gm); else if (n < 20) setTimeout(() => go(n + 1), 250); }; go(0);
+  }
   if (window.TDTrailOwner && window.TDTrailOwner.decorate) window.TDTrailOwner.decorate(p, $('#sh-body'));
 }
 
