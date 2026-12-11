@@ -146,5 +146,16 @@
     } catch (e) { /* old browser: icons stay as dots */ }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.TDH = { CAT: CAT, PATHS: P, icon: icon, glyph: glyph, thSeal: thSeal, pin: pin, cobweb: cobweb, tint: tint, label: label, paths: paths, enhance: enhance };
+  // Live map card banner (Grymm, Dec 11 call): the property's own approved photo, or, with no photo or a failed load,
+  // a framed Faded Heirloom plate with the category's engraved icon. Never a stand-in photograph.
+  function escA(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function banner(photo, cap, k, href) {
+    var safe = photo && /^https?:\/\//.test(photo) ? photo : '';
+    var plate = '<div class="hl-plate" aria-hidden="true"><span class="hl-plate-ic">' + (k === 'twysted' ? thSeal(34) : icon(CAT[k] ? k : 'record', 34, '#A6894A')) + '</span><span class="hl-plate-rule"></span><span class="hl-plate-t">No photograph on file</span></div>';
+    var img = safe ? '<img src="' + escA(safe) + '" alt="' + escA(cap || 'Photo of the property') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.hl-banner\').classList.add(\'hl-noimg\');this.remove()">' : '';
+    var inner = plate + img;
+    if (safe && href !== false) inner = '<a class="hl-banner-a" href="' + escA(safe) + '" target="_blank" rel="noopener">' + inner + '</a>';
+    return '<figure class="hl-banner' + (safe ? '' : ' hl-noimg') + '">' + inner + (safe && cap ? '<figcaption>' + escA(cap) + '</figcaption>' : '') + '</figure>';
+  }
+  window.TDH = { banner: banner, CAT: CAT, PATHS: P, icon: icon, glyph: glyph, thSeal: thSeal, pin: pin, cobweb: cobweb, tint: tint, label: label, paths: paths, enhance: enhance };
 })();

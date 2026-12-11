@@ -7,7 +7,7 @@ import { html, raw, esc } from './util.js';
 import { plate } from './components.js';
 import { scrollShell, wordmark, rule } from './tome.js';
 
-export const TWYSTED = { key: 'twysted_sandusky', label: 'Twysted History (Sandusky)', color: '#8b6fb3' };
+export const TWYSTED = { key: 'twysted_sandusky', label: 'Twysted History (Sandusky)', color: '#A6894A' };
 
 export const twystedAdmin = (ctx) => !!(ctx && ctx.me && ctx.me.is_admin && !ctx.visitor && ctx.be && typeof ctx.be.adminProjectRecords === 'function');
 
@@ -33,7 +33,7 @@ export function twystedCard(r) {
   return html`<article class="card t1 tw-card" style="--c:${TWYSTED.color}">
   <a class="card-media" href="${href}" aria-label="${r.name}">${plate(asPlate(r))}</a>
   <div class="card-body">
-    <div class="card-badges"><span class="layer" style="--c:${TWYSTED.color}"><span class="dot"></span>${TWYSTED.label}</span> <span class="status arch">${r.status || 'Ghost tour research'}</span></div>
+    <div class="card-badges"><span class="layer" style="--c:${TWYSTED.color}" data-hl="twysted"><span class="dot"></span>${TWYSTED.label}</span> <span class="status arch">${r.status || 'Ghost tour research'}</span></div>
     <div class="tw-fitrow">${fitTags(r)}</div>
     <h3><a href="${href}">${r.name}</a></h3>
     <div class="card-place">${r.address || r.place || ''}</div>

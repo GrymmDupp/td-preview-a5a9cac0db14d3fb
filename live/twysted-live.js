@@ -3,7 +3,7 @@
 // admin_project_records_list RPC (strict RLS, admin_emails only) is the gate: only when it returns
 // rows is the chip created in the DOM. Records stay in memory on their own Leaflet layer: never in
 // PINS, nearby lists, drive alerts, trips, counts or storage. Turning the chip on isolates them.
-const KEY = 'twysted_sandusky', LABEL = 'Twysted History (Sandusky)', COLOR = '#8b6fb3';
+const KEY = 'twysted_sandusky', LABEL = 'Twysted History (Sandusky)', COLOR = '#6E1E24';   // Faded Heirloom: oxblood tags; pins are the brass teardrop with the double-ring TH seal
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let api = null, recs = [], lay = null, chip = null, on = false, pendingDeep = null;
 const params = new URLSearchParams(location.search);
@@ -11,11 +11,12 @@ if (params.get('tw')) pendingDeep = params.get('tw');
 const visitorView = () => { try { return localStorage.getItem('td-visitor') === '1'; } catch (e) { return false; } };
 
 function waitApi() { return new Promise((res) => { if (window.__tdLiveApi) return res(window.__tdLiveApi); window.addEventListener('td-live-api', () => res(window.__tdLiveApi), { once: true }); }); }
-function icon() { return L.divIcon({ className: '', html: '<div class="pin tw" style="background:' + COLOR + ';border-color:#e7dbf5;color:#fff">T</div>', iconSize: [34, 34], iconAnchor: [17, 17] }); }
+function icon() { if (window.TDH) return L.divIcon({ className: '', html: '<div class="pin tw hl" title="' + LABEL + '">' + window.TDH.pin('twysted', 'twysted') + '</div>', iconSize: [30, 40], iconAnchor: [15, 39] }); return L.divIcon({ className: '', html: '<div class="pin tw" style="background:' + COLOR + ';border-color:#A6894A;color:#E5D9C3">T</div>', iconSize: [34, 34], iconAnchor: [17, 17] }); }
 const tag = (b) => '<span class="tag" style="background:' + (/lore/i.test(b || '') ? '#3a2a4a' : /oral|lead/i.test(b || '') ? '#3a3226' : '#2f3a2c') + ';color:#efe6d6">' + esc(b || 'Documented record') + '</span>';
 function details(r) {
   const paras = (t) => String(t || '').split(/\n{2,}|\n/).filter(Boolean).map((x) => '<p>' + esc(x) + '</p>').join('');
-  let h = '<div><span class="tag" style="background:' + COLOR + ';color:#fff">' + LABEL + '</span> <span class="tag off">Admin only</span></div>'
+  const ph = r.photo || r.photo_url || r.image_url || r.image || (Array.isArray(r.images) && r.images[0] ? (r.images[0].url || r.images[0].src || (typeof r.images[0] === 'string' ? r.images[0] : '')) : '');
+  let h = (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, r.photo_cap || r.photo_credit || '', 'twysted') : '') + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">' + LABEL + '</span> <span class="tag off">Admin only</span></div>'
     + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(r.address || r.place || '') + '</p>'
     + ((r.tour_fit || []).length ? '<p>' + r.tour_fit.map((t) => '<span class="tag" style="background:' + (/walk/i.test(t) ? '#2f3a2c' : '#5a3a1c') + ';color:#efe6d6">' + (/walk/i.test(t) ? '🚶 ' : '🍺 ') + esc(t) + '</span>').join(' ') + '</p>' + (r.tour_fit_note ? '<p class="note">' + esc(r.tour_fit_note) + '</p>' : '') : '')
     + '<p>' + esc(r.summary || '') + '</p>' + (r.lore_teaser ? '<p class="note"><i>' + esc(r.lore_teaser) + '</i></p>' : '')
@@ -50,7 +51,7 @@ function mountChip() {
   chip = document.createElement('button');
   chip.type = 'button'; chip.className = 'chip c-tw'; chip.dataset.tw = KEY;
   chip.setAttribute('aria-label', LABEL + ' (admin only)'); chip.setAttribute('aria-pressed', 'false');
-  chip.innerHTML = '<i style="background:' + COLOR + ';color:#fff">T</i><span>' + LABEL + '</span>';
+  chip.innerHTML = (window.TDH ? '<i class="legend-ic tw-seal">' + window.TDH.thSeal(18) + '</i>' : '<i style="background:' + COLOR + ';color:#fff">T</i>') + '<span>' + LABEL + '</span>';
   chip.addEventListener('click', () => setOn(!on));
   row.appendChild(chip);
 }

@@ -901,12 +901,13 @@ $('#nearby').onclick = () => { openSheet('nearby', 'Nearby', ''); renderNearby()
 function showDetails(id) {
   if (isLyr(id)) { showLyr(id); return; }
   const p = PINS.find((x) => x.id === id); if (!p || !staffOk(p)) return;
-  let h = '<div>' + tagHtml(p) + '</div><div class="addr" style="margin-top:8px">' + esc(p.name) + '</div><p class="muted">' + esc(locLabel(p)) + '</p>';
+  const H = window.TDH;
+  let h = (H ? H.banner(isPriv(p) ? '' : p.photo, p.photo_cap, p.layer || (p.cat === 'story' ? 'folklore' : 'record')) : '') + '<div>' + tagHtml(p) + '</div><div class="addr" style="margin-top:8px">' + esc(p.name) + '</div><p class="muted">' + esc(locLabel(p)) + '</p>';
   if (isPriv(p)) h += '<p class="note">A private home: shown as a neighborhood area about a quarter mile across, not an exact pin or street address.</p>';
   if (p.price) h += '<p><b>' + esc(p.price) + '</b></p>';
   h += '<p class="muted">Status: ' + esc(p.status) + '</p>';
   if (p.hook) h += '<p>' + esc(p.hook) + '</p>';
-  if (p.photo) h += '<div><a href="' + esc(p.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(p.photo_cap || 'Photo') + '</p></div>';
+  if (p.photo && !H) h += '<div><a href="' + esc(p.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(p.photo_cap || 'Photo') + '</p></div>';
   if (p.field) h += '<div class="fact"><b>Field note:</b> ' + esc(p.field) + '</div>';
   if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twysted Deed or Twysted Tale.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
   if (p.asof) h += '<p class="note">Checked ' + esc(p.asof) + '.</p>';

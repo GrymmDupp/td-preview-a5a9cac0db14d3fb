@@ -115,3 +115,32 @@ input[type=checkbox]{accent-color:var(--accent-oxblood)}
 .me{background:var(--accent-verdigris)!important;border-color:var(--text-vellum)!important}
 .tdp-stamp{shape-rendering:geometricPrecision}
 
+
+/* Twysted History (Sandusky), admin only: TH seal, heirloom ink instead of the old violet */
+.chip i.legend-ic.tw-seal{width:18px;height:18px}
+.tw-admin-note{border-color:#6E1E24;background:rgba(110,30,36,.10);color:var(--text-vellum)}
+.tw-basis.doc{background:#1E2A26;color:var(--text-vellum);border-color:#A6894A}
+.tw-basis.lore{background:#2A1A1D;color:var(--text-vellum);border-color:#6E1E24}
+.tw-basis.lead{background:#231F19;color:var(--text-vellum);border-color:#8F7A4A}
+.tw-fit.walk{background:#1E2A26;color:#D3C6AD;border-color:#4D6B63}
+.tw-fit.ales{background:#2A2216;color:#E5D9C3;border-color:#A6894A}
+.tw-card{border-color:#3A332B}
+
+/* Live map card photo banner, with the Faded Heirloom plate when there is no photograph */
+.hl-banner{position:relative;margin:-2px 0 10px;border:1px solid var(--accent-brass);border-radius:3px;background:var(--bg-obsidian);overflow:hidden;box-shadow:inset 0 0 0 3px var(--bg-obsidian),inset 0 0 0 4px rgba(166,137,74,.35)}
+.hl-banner-a{display:block;position:relative;line-height:0}
+.hl-banner img{position:relative;z-index:1;display:block;width:100%;height:clamp(150px,34vw,210px);object-fit:cover;filter:sepia(.12) saturate(.92) contrast(1.02)}
+.hl-plate{display:none;height:clamp(120px,30vw,160px);flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-vellum);
+  background:radial-gradient(ellipse at 50% 40%,rgba(166,137,74,.10),transparent 65%),var(--bg-obsidian)}
+.hl-noimg .hl-plate{display:flex}
+.hl-plate-ic{opacity:.85;line-height:0}
+.hl-plate-rule{width:84px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-brass),transparent)}
+.hl-plate-t{font:italic .8rem var(--serif,Georgia,serif);color:var(--text-ash);letter-spacing:.04em}
+.hl-banner figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:14px 10px 5px;font:.68rem/1.3 var(--sans,system-ui);color:var(--text-vellum);background:linear-gradient(transparent,rgba(12,12,14,.85));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand i,.tdn-brand i,.brand b+i{color:var(--accent-brass)!important}
+.hero-h em{color:#A8434B}
+.pin.hl.unstamped{opacity:.85;filter:saturate(.8)!important;box-shadow:none!important}
+.hl-banner img{object-position:50% 42%}
+.big.go{background:linear-gradient(180deg,#56786F,var(--accent-verdigris));border-color:#8FAFA5;color:var(--text-vellum)}
+.big.go.running{background:linear-gradient(180deg,#7A262C,var(--accent-oxblood));border-color:var(--accent-brass)}
+.big.here{background:linear-gradient(180deg,var(--hl-brass-hi),var(--accent-brass));color:#1E1810;border-color:#C9AE6E}

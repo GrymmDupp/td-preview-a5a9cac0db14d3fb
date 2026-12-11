@@ -92,7 +92,7 @@ export async function browse(ctx, q) {
       ${statuses.map((s) => html`<option value="${s}" ${stQ === s ? 'selected' : ''}>${statusInfo(s).label} (${ALL.filter((l) => l.status === s).length})</option>`)}
       <option value="archive" ${stQ === 'archive' ? 'selected' : ''}>Sold & Off market (${nArch})</option>
       <option value="all" ${stQ === 'all' ? 'selected' : ''}>Everything, archive included (${ALL.length})</option></select></label>
-    ${twystedAdmin(ctx) ? html`<label class="f tw-f"><span>Research (admin)</span><select name="project"><option value="">Public collection</option><option value="${TWYSTED.key}">${TWYSTED.label}</option></select></label>` : ''}
+    ${twystedAdmin(ctx) ? html`<label class="f tw-f" data-hl="twysted"><span><span class="dot"></span> Research (admin)</span><select name="project"><option value="">Public collection</option><option value="${TWYSTED.key}">${TWYSTED.label}</option></select></label>` : ''}
     <label class="f"><span>Sort</span><select name="sort">${[['featured', 'Most twisted first'], ['newest', 'Newest added'], ['priceAsc', 'Price: low to high'], ['priceDesc', 'Price: high to low'], ['name', 'Name']].map(([v, t]) => html`<option value="${v}" ${(q.get('sort') || 'featured') === v ? 'selected' : ''}>${t}</option>`)}</select></label>
     <div class="f-actions"><a class="btn ghost" href="#/browse${q.get('q') ? '?' + new URLSearchParams({ q: q.get('q') }) : ''}" data-filters-clear>Clear${nAct ? ` (${nAct})` : ''}</a><button type="button" class="btn" data-filters-done>Show ${plural(list.length, 'result')}</button></div>
     </div>

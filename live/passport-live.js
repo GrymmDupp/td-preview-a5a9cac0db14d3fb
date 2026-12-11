@@ -111,10 +111,11 @@ function archPhoto(m) {
 }
 function archDetails(m) {
   const ph = archPhoto(m);
-  let h = '<div><span class="tag archive">The Archive</span>' + (m.unwritten ? ' <span class="tag off">Unwritten story</span>' : '') + '</div><div class="addr" style="margin-top:8px">' + esc(m.name) + '</div><p class="muted">' + esc([m.town, m.county, m.state].filter(Boolean).join(', ')) + '</p>'
+  const H = window.TDH;
+  let h = (H ? H.banner(m.priv ? '' : ph.photo, ph.photo_cap, m.layer || 'record') : '') + '<div><span class="tag archive">The Archive</span>' + (m.unwritten ? ' <span class="tag off">Unwritten story</span>' : '') + '</div><div class="addr" style="margin-top:8px">' + esc(m.name) + '</div><p class="muted">' + esc([m.town, m.county, m.state].filter(Boolean).join(', ')) + '</p>'
     + (m.unwritten ? '<p><b>We haven’t found this place’s story yet.</b></p><div class="row"><button class="btn p g" id="tdp-tell">Know this place? Tell us</button></div>' : '')
     + (m.priv ? '<p class="muted">' + esc(m.areaLabel || '') + (m.areaLabel ? '. ' : '') + 'Shown as an area, not a pin: the exact spot is private land or unknown. View from public roads only; you can collect the stamp anywhere inside the area.</p>' : '')
-    + (ph.photo ? '<div><a href="' + esc(ph.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(ph.photo) + '" alt="' + esc(ph.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(ph.photo_cap || 'Photo') + '</p></div>' : '')
+    + (ph.photo && !H ? '<div><a href="' + esc(ph.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(ph.photo) + '" alt="' + esc(ph.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(ph.photo_cap || 'Photo') + '</p></div>' : '')
     + '<div class="row">' + (m.priv ? '' : '<a class="btn p g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lon + '&travelmode=driving">Directions</a>') + '<a class="btn g" href="../#/l/' + encodeURIComponent(m.id) + '">Open in app</a>' + (m.priv ? '' : '<a class="btn g" href="../#/dossier/' + encodeURIComponent(m.id) + '">Research dossier</a>') + '</div>';
   api.openSheet('details', 'Details', h); details({ id: m.id, arch: true, meta: m }, $('#sh-body'));
   const t = $('#tdp-tell'); if (t) t.onclick = () => suggestForm(m);
