@@ -312,7 +312,7 @@ function goDoc(d) {
   if (api.unfollow) api.unfollow();
   if (d.kind === 'pin' && d.cat) api.setShowChip && api.setShowChip(d.cat, true);
   if (d.kind === 'lyr') api.setShowChip && api.setShowChip(d.ref && d.ref.kind === 'cem' ? 'cem' : 'hmark', true);
-  if (d.kind === 'trail') clickChip('[data-k="trails"], #trl-chip');
+  if (d.kind === 'trail') { if (window.TDTrails && window.TDTrails.reveal) window.TDTrails.reveal(d.ref); else clickChip('[data-k="trails"], #trl-chip'); }   // t528u
   if (d.kind === 'album') clickChip('[data-k="albums"], #alb-chip');
   const z = d.priv ? 15 : 17;
   api.map.setView([d.lat, d.lon], z);

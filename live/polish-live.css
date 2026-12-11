@@ -19,7 +19,8 @@
   #modes button{min-height:34px;border-radius:9px;border-width:1.5px;font-size:.86rem}
   #modes button small{font-size:.62rem}
   .lyrbar{gap:6px;padding:4px 8px}
-  #layers-btn,#tours-btn{height:34px;padding:0 8px;font-size:.72rem;gap:5px}
+  #layers-btn,#tours-btn,#trails-btn{height:34px;padding:0 8px;font-size:.72rem;gap:5px}
+  #tours-btn{max-width:38vw}
   .tripbtn{width:34px;height:34px}
   .leaflet-top.leaflet-right{margin-top:6px}
   .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;font-size:19px!important}

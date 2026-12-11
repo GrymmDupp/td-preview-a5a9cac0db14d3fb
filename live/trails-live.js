@@ -1,3 +1,5 @@
+// t528u: the Trails filter is its own "Trails ▾" button beside Layers, with a category dropdown (All Trails, or one or several
+// categories incl. the dedicated Twysted Events category). The selection lives in td_live_map_state_v2.trails.
 // Twisted Trails on the live map (2026-11-27, Grymm t296u-t300u; public launch t408u; category pins t424u):
 // metaphysical and occult shops, oddities, dark museums, spiritual places, haunted eats, haunted venues,
 // crime and mayhem sites, cemeteries, cryptid sites, bookstores and spiritual supply shops. Community picks and owner claims (t428u). The layer is on when public.trails_access() is true
@@ -24,13 +26,30 @@ const CAT = {
   cryptid: { label: 'Cryptid site', short: 'cryptid site', legend: 'Cryptid', col: '#3d5a3a', glyph: 'print' },
   bookstore: { label: 'Bookstore', short: 'occult or used bookstore', legend: 'Bookstore', col: '#6a4a28', glyph: 'book' },
   spiritual_supply: { label: 'Spiritual supply', short: 'spiritual supply shop', legend: 'Spiritual supply', col: '#4a6a52', glyph: 'vial' },
+  event: { label: 'Twysted Events', short: 'Twysted Event', legend: 'Twysted Events', col: '#c2a25a', glyph: 'pennant' },
 };
-const LEGEND = ['metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'dark_museum', 'spiritual', 'haunted_eats', 'haunted_venue', 'crime_mayhem', 'cemetery', 'cryptid'];
+const LEGEND = ['event', 'metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'dark_museum', 'spiritual', 'haunted_eats', 'haunted_venue', 'crime_mayhem', 'cemetery', 'cryptid'];
 const DAYS = ['su', 'mo', 'tu', 'we', 'th', 'fr', 'sa'], DAYN = { mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat', su: 'Sun' };
 let api = null, lyr = null, on = false, places = [], uid = null, lastNudge = 0, queue = [], last = null;
 const told = new Set(JSON.parse(sessionStorage.getItem('td-trails-told') || '[]'));
-try { const v = localStorage.getItem(SHOW); if (v === '1') on = true; else if (v === '0') on = false; } catch { /* */ }
-if (window.__tdLiveFresh) on = false;   // t506u: fresh Live Map opens with every layer off
+// t528u: Trails selection {all, cats[]} is restored from td_live_map_state_v2.trails (same pattern as Layers and Tours).
+// A fresh Live Map (t506u) opens with nothing selected: 0 layers, 0 pins.
+let sel = { all: false, cats: [] };
+(function initSel() {
+  if (window.__tdLiveFresh) return;
+  try {
+    const m = window.__tdLiveMapState, st = m && m.initial;
+    if (!st) return;
+    if (st.trails && typeof st.trails === 'object') { sel = { all: !!st.trails.all, cats: Array.isArray(st.trails.cats) ? st.trails.cats.filter((k) => typeof k === 'string') : [] }; }
+    else if (st.layers && st.layers.trails === true) sel = { all: true, cats: [] };   // saved before the Trails button existed
+  } catch { /* */ }
+})();
+on = sel.all || sel.cats.length > 0;
+const shown = (p) => {
+  const k = p && p.category;
+  if (!(sel.all || sel.cats.includes(k))) return false;
+  return !(k === 'event' && eventPast(p));          // a finished show rolls off the map by itself
+};
 const R = 6371000;
 function meters(a, b, c, d) { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
 function bearing(a, b, c, d) { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r); return (Math.atan2(y, x) / r + 360) % 360; }
@@ -47,6 +66,7 @@ const GLYPH = {
   print: '<ellipse cx="11.4" cy="18.7" rx="2.35" ry="2.7" fill="none" stroke="' + GOLD + '" stroke-width="1.25"/><circle cx="8.7" cy="14.2" r=".8" fill="' + GOLD + '"/><circle cx="10.35" cy="13.05" r=".9" fill="' + GOLD + '"/><circle cx="12.25" cy="12.85" r=".95" fill="' + GOLD + '"/><circle cx="13.95" cy="13.55" r=".85" fill="' + GOLD + '"/><circle cx="15.1" cy="14.9" r=".7" fill="' + GOLD + '"/>',
   book: '<path d="M12 12.2c-1.5-1-3.4-1.2-4-1.2v8.4c.8 0 2.6.3 4 1.2 1.5-.9 3.2-1.2 4-1.2v-8.4c-.7 0-2.5.2-4 1.2z" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 12.2v8.4" stroke="' + GOLD + '" stroke-width="1.15"/>',
   vial: '<path d="M10.7 11.2h2.6v1.2h-2.6z" fill="' + GOLD + '"/><path d="M10.3 12.4h3.4v8c0 .6-.6 1-1.1 1h-1.2c-.5 0-1.1-.4-1.1-1z" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="16.6" r="1.05" fill="' + GOLD + '"/>',
+  pennant: '<path d="M9.4 10.4v11.2" stroke="' + GOLD + '" stroke-width="1.35" stroke-linecap="round"/><path d="M9.4 10.9h6.4l-1.7 2.5 1.7 2.5H9.4z" fill="' + GOLD + '" stroke="' + GOLD + '" stroke-width=".5" stroke-linejoin="round"/><path d="M7.6 21.7h3.6" stroke="' + GOLD + '" stroke-width="1.3" stroke-linecap="round"/>',
   flame: '<path d="M12 10.6c1.7 1.7 1.7 3.8 0 5.3-1.7-1.5-1.7-3.6 0-5.3z" fill="' + GOLD + '"/>',
 };
 function catOf(key) { return CAT[key] || CAT.oddities; }
@@ -63,6 +83,42 @@ function pinSvg(key, s) {
 function lanternSvg(col, s) {
   // Generic Trails lantern (flame in the glass) for the layer chip.
   return pinSvg('dark_museum', s).replaceAll(catOf('dark_museum').col, col).replace(GLYPH.column, GLYPH.flame);
+}
+
+/* ------------------------------------------------ Twysted Events: dates (t528u) */
+// Windows come from live/events-2027.json (organizer-confirmed dates) and, for any event not listed there, from the
+// date printed in its kind ("... · Jul 10-11, 2027"). An event with no window (date TBA) has none.
+const evWin = new Map();
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const iso = (y, m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+function parseWin(p) {
+  const t = String((p && p.kind) || '').split('\u00b7').slice(1).join(' ');
+  const m = /([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2})(?:\s*[-\u2013]\s*(?:([A-Z][a-z]{2})[a-z]*\.?\s+)?(\d{1,2}))?,?\s+(20\d\d)/.exec(t);
+  if (!m) return null;
+  const m1 = MON[m[1].toLowerCase()], m2 = m[3] ? MON[m[3].toLowerCase()] : m1, y = +m[5];
+  if (!m1 || !m2) return null;
+  return { s: iso(y, m1, +m[2]), e: iso(y, m2, +(m[4] || m[2])) };
+}
+function eventWindow(p) { return (p && evWin.get(p.id)) || parseWin(p); }
+function todayIn(tz) { try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || 'America/Detroit', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch { return new Date().toISOString().slice(0, 10); } }
+function eventPast(p) { const w = eventWindow(p); return !!w && todayIn(p.tz) > w.e; }
+function eventActive(p) { const w = eventWindow(p); if (!w) return false; const t = todayIn(p.tz); return t >= w.s && t <= w.e; }
+const MONN = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortD = (s) => { const [y, m, d] = s.split('-').map(Number); return MONN[m] + ' ' + d + ', ' + y; };
+function eventLine(p) {
+  const w = eventWindow(p);
+  if (!w) return '<span class="trl-st unk">Date to be announced</span>';
+  const t = todayIn(p.tz);
+  if (t > w.e) return '<span class="trl-st shut">This year\u2019s dates have passed</span>';
+  if (t >= w.s) return '<span class="trl-st open">Happening now \u00b7 through ' + esc(shortD(w.e)) + '</span>';
+  return '<span class="trl-st unk">Upcoming \u00b7 ' + esc(w.s === w.e ? shortD(w.s) : shortD(w.s) + ' \u2013 ' + shortD(w.e)) + '</span>';
+}
+async function loadEventWindows() {
+  try {
+    const r = await fetch('events-2027.json?v=t528', { cache: 'no-cache' }); if (!r.ok) return;
+    const j = await r.json();
+    for (const e of (Array.isArray(j) ? j : [])) if (e && e.id && e.start_date && e.end_date) evWin.set(e.id, { s: e.start_date, e: e.end_date });
+  } catch { /* the printed date is the fallback */ }
 }
 
 /* ------------------------------------------------ hours (in the place's own time zone) */
@@ -93,6 +149,7 @@ function hoursTable(p) {
   return '<table class="trl-h">' + rows + '</table>' + (p.hours_text ? '<p class="muted">' + esc(p.hours_text) + '</p>' : '');
 }
 function stateLine(p) {
+  if (p && p.category === 'event') return eventLine(p);
   const s = openState(p);
   if (!s.known) return '<span class="trl-st unk">Hours not published</span>';
   return s.open ? '<span class="trl-st open">Open now · until ' + esc(clock(s.until)) + '</span>' : '<span class="trl-st shut">Closed now' + (s.next ? ' · opens ' + esc(s.next) : '') + '</span>';
@@ -125,6 +182,7 @@ function draw() {
   lyr.clearLayers();
   if (!on) return;
   for (const p of places) {
+    if (!shown(p)) continue;
     const c = catOf(p.category), s = P.showOnMap() ? P.stampOf(p.id) : null;
     const pin = '<div class="trl-pin' + (p.claimed ? ' trl-kept' : '') + '" style="--c:' + c.col + '">' + pinSvg(p.category, 22) + '</div>';
     const html = s ? '<div class="tdp-pin">' + P.stampSvg(s, { mini: true, size: 36 }) + '</div>' : (p.claimed ? '<div class="trl-kept-wrap">' + pin + '</div>' : pin);
@@ -165,7 +223,7 @@ function card(p) {
     + ownerBlock(own)
     + (p.community || p.community_note ? communityBlock(p) : '<p class="trl-blurb">' + esc(p.blurb) + '</p>')
     + '<details class="trl-hd"><summary>Hours</summary>' + hoursTable(hoursSrc) + (p.claimed ? '<p class="muted trl-chk">Hours kept by the ' + (!(p.keeper_role) || String(p.keeper_role).toLowerCase() === 'owner' ? 'owner' : 'caretaker') + ', when they have written them.</p>' : '') + '</details>'
-    + '<p class="muted trl-chk">Hours last checked ' + esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>'
+    + (p.category === 'event' ? '<p class="muted trl-chk">Dates last checked ' + esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Organizers move dates, hours and tickets, so confirm on their site before you travel.</p>' : '<p class="muted trl-chk">Hours last checked ' + esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>')
     + '<div class="row"><a class="btn p g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon + '&travelmode=driving">Directions</a>'
     + (p.website ? '<a class="btn g" target="_blank" rel="noopener" href="' + esc(p.website) + '">Their site</a>' : '')
     + (p.status !== 'staged' && p.status !== 'retired' ? '<button class="btn g" type="button" data-share-place="' + esc(p.id) + '" data-share-name="' + esc(p.name) + '">Share</button>' : '') + '</div>');
@@ -189,8 +247,8 @@ function onFix(pos) {
   for (const p of places) {
     if (Math.abs(p.lat - here[0]) > 0.05 || Math.abs(p.lon - here[1]) > 0.07) continue;
     const d = meters(here[0], here[1], p.lat, p.lon);
-    if (d <= STAMP_M && on) stamp(p);
-    if (d <= NEAR_M && wanted() && !told.has(p.id) && !(window.TDNudge && window.TDNudge.on())) {   // the On your way card (nudge-live.js) takes over this job when it is on
+    if (d <= STAMP_M && shown(p) && (p.category !== 'event' || eventActive(p))) stamp(p);
+    if (d <= NEAR_M && wanted() && shown(p) && !told.has(p.id) && !(window.TDNudge && window.TDNudge.on())) {   // the On your way card (nudge-live.js) takes over this job when it is on
       const st = openState(p); if (!st.open) continue;           // only nudge when they're open
       told.add(p.id); sessionStorage.setItem('td-trails-told', JSON.stringify([...told]));
       const b = bearing(here[0], here[1], p.lat, p.lon), ahead = head != null && Math.abs(((b - head + 540) % 360) - 180) < 50;
@@ -209,32 +267,98 @@ function flush() {
   if (speak && 'speechSynthesis' in window) { try { const u = new SpeechSynthesisUtterance(t.replace(/ mi\b/g, ' miles')); u.lang = 'en-US'; speechSynthesis.speak(u); } catch { /* */ } }
 }
 
-/* ------------------------------------------------ chip + boot */
-function legend() {
-  const host = $('#lyr-trails'); if (!host) return;
-  let ul = host.parentElement && host.parentElement.querySelector('.trl-legend');
-  if (!ul) {
-    ul = document.createElement('ul');
-    ul.className = 'trl-legend';
-    ul.setAttribute('aria-label', 'Trail stop icons');
-    ul.innerHTML = LEGEND.map((k) => { const c = CAT[k]; return '<li style="--c:' + c.col + '">' + pinSvg(k, 15) + '<span>' + esc(c.legend) + '</span></li>'; }).join('');
-    host.after(ul);
-  }
-  ul.hidden = !on;
+/* ------------------------------------------------ Trails button + category dropdown (t528u) */
+let tbtn = null, tpop = null, tOpen = false;
+const visiblePlaces = () => places.filter((p) => !(p.category === 'event' && eventPast(p)));
+const catCounts = () => { const m = new Map(); for (const p of visiblePlaces()) m.set(p.category, (m.get(p.category) || 0) + 1); return m; };
+const catOrder = (m) => [...LEGEND.filter((k) => m.has(k)), ...[...m.keys()].filter((k) => !LEGEND.includes(k)).sort()];
+function persist() {
+  try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ }
+  const st = window.__tdLiveMapState; if (st && st.save) st.save();
 }
-function chip() {
-  const row = $('#lyr-trails') || $('#chips') || $('#lyrs'); if (!row || document.querySelector('[data-k="trails"]')) return;
-  const b = document.createElement('button'); b.id = 'trl-chip'; b.dataset.k = 'trails'; b.className = 'chip lchip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Twisted Trails');
-  b.innerHTML = lanternSvg('#d9a6ff', 16) + '<span>Trails</span>';
-  b.onclick = () => { on = !on; try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch { /* */ } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); draw(); legend(); api.toast(on ? 'Twisted Trails on: oddities, occult shops, dark museums' : 'Twisted Trails hidden', 1800); };
-  row.appendChild(b);
-  legend();
+function normSel() {
+  const have = [...catCounts().keys()];
+  if (sel.all) sel.cats = [];
+  else if (have.length && have.every((k) => sel.cats.includes(k))) sel = { all: true, cats: [] };
+  on = sel.all || sel.cats.length > 0;
+}
+function applySel() { normSel(); persist(); draw(); paintBtn(); if (tOpen && tpop) { tpop.innerHTML = menuHtml(); bindRows(); placePop(); } }
+function setAll(v) { sel = v ? { all: true, cats: [] } : { all: false, cats: [] }; applySel(); }
+function toggleCat(k) {
+  if (sel.all) sel = { all: false, cats: [...catCounts().keys()].filter((x) => x !== k) };
+  else sel = { all: false, cats: sel.cats.includes(k) ? sel.cats.filter((x) => x !== k) : sel.cats.concat(k) };
+  applySel();
+}
+function reveal(p) {   // a deep link or search hit opens just the category it needs
+  const k = p && p.category; if (!k || shown(p)) return;
+  if (sel.all) return;
+  sel = { all: false, cats: sel.cats.concat(k) }; applySel();
+}
+function menuHtml() {
+  const cc = catCounts(), total = [...cc.values()].reduce((a, b) => a + b, 0);
+  const row = (k, pin, name, n, chk) => '<button type="button" class="tw-tm-row" role="menuitemcheckbox" data-cat="' + k + '" aria-checked="' + (chk ? 'true' : 'false') + '"><span class="tw-tm-pin">' + pin + '</span><span class="tw-tm-name">' + name + '</span><span class="tw-tm-n">' + n + '</span></button>';
+  return '<div class="tw-tm-h"><b>Twisted Trails</b></div>'
+    + '<div class="tw-tm-list" role="group" aria-label="Trails categories">'
+    + row('*', lanternSvg('#d9a6ff', 18), 'All Trails', total, sel.all)
+    + catOrder(cc).map((k) => { const c = catOf(k); return row(k, pinSvg(k, 18), esc(c.label) + (k === 'event' ? ' <small>fairs, balls, expos, cons \u00b7 dates on each card</small>' : ''), cc.get(k), sel.all || sel.cats.includes(k)); }).join('')
+    + '</div>';
+}
+function paintBtn() {
+  if (!tbtn) return;
+  const n = sel.all ? catCounts().size : sel.cats.length;
+  tbtn.classList.toggle('on', on);
+  tbtn.innerHTML = '<span class="tw-tb-lbl">Trails</span><span class="tw-tb-car" aria-hidden="true">\u25be</span>';
+  tbtn.setAttribute('aria-label', 'Twisted Trails' + (on ? (sel.all ? ', all categories showing' : ', ' + n + (n === 1 ? ' category' : ' categories') + ' showing') : ', off'));
+}
+function placePop() {
+  if (!tpop || !tbtn) return;
+  const b = tbtn.getBoundingClientRect(), bar = document.querySelector('.lyrbar');
+  const top = Math.round((bar ? bar.getBoundingClientRect().bottom : b.bottom) + 4);
+  const w = tpop.offsetWidth || 280;
+  const left = Math.max(6, Math.min(Math.round(b.left), window.innerWidth - w - 6));
+  tpop.style.top = top + 'px'; tpop.style.left = left + 'px';
+  tpop.style.maxHeight = Math.max(200, window.innerHeight - top - 12) + 'px';
+}
+function openMenu() {
+  if (!tpop || tOpen) return;
+  const lp = document.getElementById('lyr-panel');
+  if (lp && !lp.hidden) { const c = document.getElementById('lyr-close'); if (c) c.click(); }
+  tpop.innerHTML = menuHtml(); bindRows(); tpop.hidden = false; tOpen = true; tbtn.setAttribute('aria-expanded', 'true'); placePop();
+}
+function closeMenu(refocus) {
+  if (!tpop || !tOpen) return;
+  tOpen = false; tpop.hidden = true; if (tbtn) { tbtn.setAttribute('aria-expanded', 'false'); if (refocus) tbtn.focus(); }
+}
+function bindRows() {
+  tpop.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.getAttribute('data-cat');
+    if (k === '*') { setAll(!sel.all); if (api) api.toast(sel.all ? 'Twisted Trails: all categories on' : 'Twisted Trails hidden', 1600); }
+    else toggleCat(k);
+  }));
+}
+function onDocDown(e) { if (!tOpen) return; if (tpop.contains(e.target) || (tbtn && tbtn.contains(e.target))) return; closeMenu(false); }
+function onKey(e) { if (tOpen && e.key === 'Escape') { e.preventDefault(); closeMenu(true); } }
+function mountBtn() {
+  if (tbtn) return;
+  const bar = document.querySelector('.lyrbar'), lb = document.getElementById('layers-btn'); if (!bar) return;
+  tbtn = document.createElement('button');
+  tbtn.type = 'button'; tbtn.id = 'trails-btn'; tbtn.className = 'trails-btn';
+  tbtn.setAttribute('aria-expanded', 'false'); tbtn.setAttribute('aria-haspopup', 'true'); tbtn.setAttribute('aria-controls', 'trails-pop');
+  tbtn.addEventListener('click', (e) => { e.stopPropagation(); if (tOpen) closeMenu(false); else openMenu(); });
+  if (lb && lb.parentNode === bar) lb.insertAdjacentElement('afterend', tbtn); else bar.appendChild(tbtn);
+  tpop = document.createElement('div');
+  tpop.id = 'trails-pop'; tpop.className = 'tw-tmenu trl-tmenu'; tpop.hidden = true; tpop.setAttribute('role', 'menu'); tpop.setAttribute('aria-label', 'Twisted Trails categories');
+  document.body.appendChild(tpop);
+  document.addEventListener('pointerdown', onDocDown, true);
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('resize', placePop);
+  paintBtn();
 }
 function css() {
   if ($('style#trl-css')) return;
   const s = document.createElement('style'); s.id = 'trl-css';
   s.textContent = '.trl-pin{width:32px;height:40px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 6px var(--c))}'
-    + '#trl-chip svg{margin-right:2px}#trl-chip.on{border-color:#9b6cc4}.trl-tag{background:var(--c)!important;color:#f6ecd9}'
+    + '.trl-tag{background:var(--c)!important;color:#f6ecd9}'
     + '.trl-type{display:flex;align-items:center;gap:8px}.trl-type svg{flex:0 0 auto;filter:drop-shadow(0 0 4px var(--c, #7b4fa6))}'
     + '.trl-legend{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;list-style:none;margin:4px 0 8px;padding:8px 2px 2px;border-top:1px solid var(--line,#3d3033)}'
     + '.trl-legend li{display:flex;align-items:center;gap:6px;min-height:24px;color:var(--parch,#d9c9a8);font-size:.72rem;font-weight:650;line-height:1.15}'
@@ -277,19 +401,21 @@ async function loadOwner() {
 }
 async function reload() {
   await load().catch(() => false);
-  draw();
+  normSel(); draw(); paintBtn();
 }
 async function boot() {
   api = window.__tdLiveApi;
   if (!(await load().catch(() => false))) return;      // no access: nothing at all
-  window.TDTrails = { onFix, onStop() { last = null; }, card, reload, openState, get places() { return places; } };
-  css(); chip(); draw();
+  window.TDTrails = { onFix, onStop() { last = null; }, card, reload, openState, eventActive, eventWindow, reveal, setAll, get on() { return on; }, get places() { return places; } };
+  window.__tdTrailsState = { get() { return { all: !!sel.all, cats: sel.all ? [] : sel.cats.slice() }; } };
+  css(); mountBtn(); normSel(); paintBtn(); draw();
+  loadEventWindows().then(() => { draw(); paintBtn(); });
   window.addEventListener('td-passport', () => draw());
   const stop = new URLSearchParams(location.search).get('stop');
   if (stop) {
     const p = places.find((x) => x.id === stop);
     if (p && p.status !== 'retired' && (p.status !== 'staged' || (api && api.staff))) {
-      if (!on) { const c = document.getElementById('trl-chip'); if (c) c.click(); }   // t506u: deep link turns on just the Trails layer
+      reveal(p);   // t506u/t528u: a deep link turns on just the category it needs
       try { api.map.setView([p.lat, p.lon], 16); } catch { /* */ }
       card(p);
     }

@@ -1,0 +1,102 @@
+[
+ {
+  "id": "trail:event-michigan-renaissance-festival",
+  "start_date": "2027-08-21",
+  "end_date": "2027-10-03"
+ },
+ {
+  "id": "trail:event-michigan-witches-ball-and-bazaar",
+  "start_date": "2027-10-23",
+  "end_date": "2027-10-23"
+ },
+ {
+  "id": "trail:event-detroit-oddities-and-curiosities-expo",
+  "start_date": "2027-07-10",
+  "end_date": "2027-07-11"
+ },
+ {
+  "id": "trail:event-grand-rapids-oddities-and-curiosities-expo",
+  "start_date": "2027-07-17",
+  "end_date": "2027-07-18"
+ },
+ {
+  "id": "trail:event-greater-detroit-gem-mineral-and-fossil-show",
+  "start_date": "2027-10-08",
+  "end_date": "2027-10-10"
+ },
+ {
+  "id": "trail:event-kalamazoo-rock-gem-fossil-and-mineral-show",
+  "start_date": "2027-04-30",
+  "end_date": "2027-05-02"
+ },
+ {
+  "id": "trail:event-michigan-gem-and-mineral-society-annual-show",
+  "start_date": "2027-03-19",
+  "end_date": "2027-03-21"
+ },
+ {
+  "id": "trail:event-ghostly-great-lakes-weekend",
+  "start_date": "2027-08-27",
+  "end_date": "2027-08-28"
+ },
+ {
+  "id": "trail:event-pawtographs-parafest-8",
+  "start_date": "2027-04-23",
+  "end_date": "2027-04-24"
+ },
+ {
+  "id": "trail:event-ohio-renaissance-festival",
+  "start_date": "2027-09-04",
+  "end_date": "2027-10-31"
+ },
+ {
+  "id": "trail:event-great-lakes-medieval-faire-and-marketplace",
+  "start_date": "2027-07-10",
+  "end_date": "2027-08-22"
+ },
+ {
+  "id": "trail:event-outer-realms-market-season-of-suitors",
+  "start_date": "2027-04-18",
+  "end_date": "2027-04-18"
+ },
+ {
+  "id": "trail:event-oddities-and-curiosities-expo-columbus",
+  "start_date": "2027-04-17",
+  "end_date": "2027-04-18"
+ },
+ {
+  "id": "trail:event-geofair-gem-mineral-fossil-and-jewelry-show-of-greater-cinci",
+  "start_date": "2027-05-01",
+  "end_date": "2027-05-02"
+ },
+ {
+  "id": "trail:event-parapsycon-8",
+  "start_date": "2027-05-14",
+  "end_date": "2027-05-16"
+ },
+ {
+  "id": "trail:event-ohio-bigfoot-conference",
+  "start_date": "2027-05-01",
+  "end_date": "2027-05-02"
+ },
+ {
+  "id": "trail:event-indiana-renaissance-faire",
+  "start_date": "2027-06-12",
+  "end_date": "2027-06-20"
+ },
+ {
+  "id": "trail:event-the-gothic-market",
+  "start_date": "2027-06-05",
+  "end_date": "2027-06-06"
+ },
+ {
+  "id": "trail:event-oddities-and-curiosities-expo-indianapolis",
+  "start_date": "2027-04-24",
+  "end_date": "2027-04-25"
+ },
+ {
+  "id": "trail:event-indianapolis-gem-mineral-and-jewelry-show",
+  "start_date": "2027-04-16",
+  "end_date": "2027-04-18"
+ }
+]

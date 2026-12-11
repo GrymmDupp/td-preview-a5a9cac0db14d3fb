@@ -33,7 +33,7 @@ function candidates(here) {
   };
   const tp = window.TDPassport;
   for (const m of (tp && tp.targets ? tp.targets() : [])) consider(m);
-  for (const p of ((window.TDTrails && window.TDTrails.places) || [])) consider({ id: p.id, name: p.name, layer: 'trail', lat: +p.lat, lon: +p.lon, rad: 0 });
+  for (const p of ((window.TDTrails && window.TDTrails.places) || [])) if (p.category !== 'event' || (window.TDTrails.eventActive && window.TDTrails.eventActive(p))) consider({ id: p.id, name: p.name, layer: 'trail', lat: +p.lat, lon: +p.lon, rad: 0 });
   return out;
 }
 function onFix(pos) {

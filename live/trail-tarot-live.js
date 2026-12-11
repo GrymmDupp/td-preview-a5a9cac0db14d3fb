@@ -3,7 +3,7 @@
 import * as P from '../js/passport.js';
 
 const $ = (s, r = document) => r.querySelector(s);
-const BUSINESS = new Set(['metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'haunted_eats', 'dark_museum', 'haunted_venue']);
+const BUSINESS = new Set(['metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'haunted_eats', 'dark_museum', 'haunted_venue', 'event']);
 const ARCANA = {
   metaphysical: 'The Metaphysical',
   oddities: 'Oddities & Curiosities',
@@ -16,6 +16,7 @@ const ARCANA = {
   cryptid: 'The Cryptid',
   bookstore: 'The Bookstore',
   spiritual_supply: 'Spiritual Supply',
+  event: 'The Twysted Event',
 };
 
 let ctx = null, openPlace = null, flipped = false, prevFocus = null, sheetWatch = null;
@@ -255,9 +256,9 @@ function backHtml(p, c, hoursSrc, own) {
     + '<p class="trl-tarot-k">' + P.esc(c.label) + '</p>'
     + '<p>' + ctx.stateLine(hoursSrc) + (p.seasonal ? ' <span class="trl-st unk">Seasonal</span>' : '') + '</p>'
     + (where ? '<p class="trl-tarot-where">' + where + '</p>' : '')
-    + '<details class="trl-hd"><summary>The hours</summary>' + ctx.hoursTable(hoursSrc)
+    + '<details class="trl-hd"><summary>' + (p.category === 'event' ? 'The dates' : 'The hours') + '</summary>' + ctx.hoursTable(hoursSrc)
     + (p.claimed ? '<p class="muted trl-chk">Hours kept by the ' + (!(p.keeper_role) || String(p.keeper_role).toLowerCase() === 'owner' ? 'owner' : 'caretaker') + ', when they have written them.</p>' : '')
-    + (p.last_checked ? '<p class="muted trl-chk">Hours last checked ' + P.esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>' : '')
+    + (p.last_checked ? (p.category === 'event' ? '<p class="muted trl-chk">Dates last checked ' + P.esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Organizers move dates, hours and tickets, so confirm on their site before you travel.</p>' : '<p class="muted trl-chk">Hours last checked ' + P.esc(P.fmtDate(p.last_checked + 'T12:00:00')) + '. Shops change their hours often, so check before a long drive.</p>') : '')
     + '</details>'
     + (tale ? '<p class="trl-tarot-k">The tale</p>' + tale : '')
     + '<div id="trl-tarot-owner">' + ctx.ownerBlock(own) + '</div>'

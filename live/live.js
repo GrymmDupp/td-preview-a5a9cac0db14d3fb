@@ -160,6 +160,7 @@ function lmsSave() {
     const tw = window.__tdTwysted;
     const next = Object.assign({}, prev, { v: 2, center: [+c.lat.toFixed(6), +c.lng.toFixed(6)], zoom: map.getZoom(), layers: Object.assign({}, prev.layers || {}, layers), radius: S.radius, ts: Date.now() });
     if (tw && tw.admin) { next.sandusky = !!tw.on; next.tourFilter = tw.filter || 'all'; }
+    const trs = window.__tdTrailsState; if (trs && trs.get) next.trails = trs.get();   // t528u: Trails ▾ category picks
     localStorage.setItem(LMS_KEY, JSON.stringify(next));
   } catch (e) { /* private mode */ }
 }

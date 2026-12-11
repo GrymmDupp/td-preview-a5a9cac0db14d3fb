@@ -55,6 +55,7 @@ function sealHtml(role) {
 
 function decorateSheet(p, body) {
   if (!body || !p) return;
+  if (p.category === 'event') return;   // t528u: Twysted Events are not shops or sites to claim
   if (body.querySelector('.trl-own-actions')) return;
   const claimed = !!p.claimed;
   const iOwn = ownerIds.has(p.id);

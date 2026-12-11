@@ -114,6 +114,7 @@ function candidates() {
     const T = window.TDTrails;
     for (const p of T.places) {
       if (p.status && p.status !== 'live') continue;                   // staged / retired stops are never offered
+      if (p.category === 'event' && !(T.eventActive && T.eventActive(p))) continue;   // t528u: a Twysted Event is only suggested on its own dates (never a summer faire in January)
       let st = { known: false }; try { st = T.openState ? T.openState(p) : st; } catch { /* */ }
       if (st.known && !st.open) continue;                              // they are shut: not worth the detour
       add({ id: p.id, name: p.name, lat: +p.lat, lon: +p.lon, src: 'trail', label: p.kind || prettyCat(p.category), text: p.blurb, pt: { id: p.id, layer: 'trail' }, open: st.known ? 'Open now' : '' });

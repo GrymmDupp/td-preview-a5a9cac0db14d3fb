@@ -17,8 +17,8 @@ function applyChips() {
   api.redraw();
   const fam = $('#anc-chip');
   if (fam && !!fam.classList.contains('on') !== !!d.ancestors) fam.click();
-  const trl = $('#trl-chip');   // Twisted Trails preview chip (only exists for accounts with access)
-  if (trl && !!trl.classList.contains('on') !== !!d.trails) trl.click();
+  const TT = window.TDTrails;   // Twisted Trails (t528u: the Trails ▾ button; only exists for accounts with access)
+  if (TT && TT.setAll && !!TT.on !== !!d.trails) TT.setAll(!!d.trails);
 }
 
 function moreButton() {

@@ -98,7 +98,8 @@ function mountBar() {
   tbtn.type = 'button'; tbtn.id = 'tours-btn'; tbtn.className = 'tours-btn';
   tbtn.setAttribute('aria-expanded', 'false'); tbtn.setAttribute('aria-haspopup', 'true'); tbtn.setAttribute('aria-controls', 'tours-pop');
   tbtn.addEventListener('click', (e) => { e.stopPropagation(); if (tOpen) closeMenu(false); else openMenu(); });
-  if (lb && lb.parentNode === bar) lb.insertAdjacentElement('afterend', tbtn); else bar.appendChild(tbtn);
+  const trb = document.getElementById('trails-btn');   // t528u: Layers, Trails ▾, then Tours ▾
+  if (trb && trb.parentNode === bar) trb.insertAdjacentElement('afterend', tbtn); else if (lb && lb.parentNode === bar) lb.insertAdjacentElement('afterend', tbtn); else bar.appendChild(tbtn);
   tpop = document.createElement('div');
   tpop.id = 'tours-pop'; tpop.className = 'tw-tmenu'; tpop.hidden = true; tpop.setAttribute('role', 'menu'); tpop.setAttribute('aria-label', 'Twysted History tour offerings (admin only)');
   document.body.appendChild(tpop);
