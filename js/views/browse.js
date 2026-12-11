@@ -73,7 +73,7 @@ export async function browse(ctx, q) {
   const rpHits = qtext.length >= 5 && ctx.be.researchPlaceLookup ? await ctx.be.researchPlaceLookup(qtext).catch(() => []) : [];
   const rpHtml = rpHits.length ? html`<section class="rf-hit" aria-label="Researched place"><p class="small muted">Exact match, researched place (not part of the collection)</p>
     ${rpHits.map((h) => html`<a class="btn" href="#/l/${encodeURIComponent(h.id)}">${h.name}${h.card?.place ? ' · ' + h.card.place : ''} →</a>`)}</section>` : '';
-  return html`<div class="page-head"><h1>Browse</h1><p class="muted">Every house on the market with a past, by state, story and price. The darkest records, the Twisted Deeds, rise to the top. Places that are <b>not for sale</b> are on the other shelf, <a href="#/archive">the Archive</a>${ctx.feed.theArchive?.length ? ` (${ctx.feed.theArchive.length})` : ''}; sold and off-market listings are in <a href="#/archive?at=sold">Once for sale</a>.</p>
+  return html`<div class="page-head"><h1>Browse</h1><p class="muted">Every house on the market with a past, by state, story and price. The darkest records, the Twysted Deeds, rise to the top. Places that are <b>not for sale</b> are on the other shelf, <a href="#/archive">the Archive</a>${ctx.feed.theArchive?.length ? ` (${ctx.feed.theArchive.length})` : ''}; sold and off-market listings are in <a href="#/archive?at=sold">Once for sale</a>.</p>
     ${shelfTabs(ctx, 'sale')}
     ${sc ? html`<p class="scouting small">Currently scouting: <b>${sc.label}</b> · ${scOn ? html`<span class="muted">showing ${plural(scN, 'listing')}</span> · <a href="#/browse">all states</a>`
       : html`<a href="#/browse?state=${sc.focus.join(',')}">See ${sc.label} (${scN})</a>`}</p>` : ''}</div>
@@ -83,7 +83,7 @@ export async function browse(ctx, q) {
     <div class="f-more" id="f-panel">
     ${sel('state', [...(curStates.length > 1 ? [[curStates.join(','), stateName(curStates)]] : []), ...states.map((s) => [s, STATES[s] || s])], 'State')}
     ${sel('new', [['week', `New this week${nNew ? ` (${nNew})` : ''}`], ...(nUpd ? [['updated', `Recently updated (${nUpd})`]] : [])], 'Added')}
-    ${sel('tier', [['1', 'Twisted Deed'], ['2', 'Twisted Tale']], 'Tier')}
+    ${sel('tier', [['1', 'Twysted Deed'], ['2', 'Twysted Tale']], 'Tier')}
     ${sel('layer', layers.map((k) => [k, layerInfo(k).label]), 'Category')}
     ${sel('price', PRICE_BANDS.map((b) => [b.key, b.label]), 'Price')}
     ${sel('kind', kinds.map((k) => [k, kindLabel(k)]), 'Type')}

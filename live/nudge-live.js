@@ -1,7 +1,7 @@
 // "On your way" detour nudges on the live map (2026-12-04, Gussy & Grymm, t452u).
 // While the live map is open with location ON (Start / Driving mode), this watches where you are and which way you are heading
 // (and the Plan a Trip route, if one is planned) and suggests ONE place at a time that is about 5 minutes or less off the road
-// ahead and that you have not stamped yet: Twisted Trails stops, Archive places and public Twisted Deeds.
+// ahead and that you have not stamped yet: Twisted Trails stops, Archive places and public Twysted Deeds.
 // Rules it keeps:
 //  - Private homes are NEVER candidates (they only give neighborhood stamps). Their location and distance are never read here.
 //  - A few per drive, a cooldown between them, a place you waved off is not offered again that drive, nothing while turning.
@@ -127,7 +127,7 @@ function candidates() {
     const dd = tags && tags._deed && tags._deed.get(p.id); if (dd && (dd.private_home || !dd.on_market)) continue;
     if (Pf && Pf.pinWanted && !Pf.pinWanted(p)) continue;
     const t = teaser.get(p.id) || {};
-    add({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, src: p.cat, label: p.cat === 'archive' ? 'From the Archive' : p.cat === 'story' ? 'A Strong Story' : 'A Twisted Deed', text: t.tease || t.sum || p.hook, pt: { id: p.id, cat: p.cat } });
+    add({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, src: p.cat, label: p.cat === 'archive' ? 'From the Archive' : p.cat === 'story' ? 'A Strong Story' : 'A Twysted Deed', text: t.tease || t.sum || p.hook, pt: { id: p.id, cat: p.cat } });
   }
   return out;
 }

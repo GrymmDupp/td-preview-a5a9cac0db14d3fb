@@ -1,6 +1,6 @@
-/* Twisted Tales radio · Live navigator Drive view (2026-12-04, Grymm t452u / t453u / t454u).
+/* Twysted Tales radio · Live navigator Drive view (2026-12-04, Grymm t452u / t453u / t454u).
  * While Driving mode is open, a late-night radio plays old public-domain records and, as you pass a place that has a
- * verified Scroll (Twisted Trails stops, Archive entries, public Twisted Deeds), a short spoken tale about it. The tale
+ * verified Scroll (Twisted Trails stops, Archive entries, public Twysted Deeds), a short spoken tale about it. The tale
  * text lives in public.drive_tales (staff-editable; approved rows only reach this page, via the twisted_tales_pack()
  * RPC, with live/twisted-tales.json as the offline copy). Tales are written only from facts already in the place's
  * Scroll. Private homes never get a tale and are never named or measured: at most a neighborhood-level DJ line.
@@ -26,7 +26,7 @@ const FEED_URL = 'https://grymmdupp.github.io/twisted-deeds-feed/feed/listings.j
 const FEED_FALLBACK = '../data/listings.snapshot.json';
 const PACK_CACHE = 'td-tales-pack-v1';
 
-// ---------------------------------------------------------------- settings: Twisted Tales is ON by default; sound only after a tap
+// ---------------------------------------------------------------- settings: Twysted Tales is ON by default; sound only after a tap
 const DEFAULT_STATION = 'twisted-tales-radio';
 const P = Object.assign({ on: true, music: true, station: DEFAULT_STATION, vol: 0.3 }, ls.get('td-tales', {}));
 const saveP = () => ls.set('td-tales', P);
@@ -64,12 +64,12 @@ let taleMap = null;
 const tales = () => (taleMap && taleMap.size === pack.tales.length ? taleMap : (taleMap = TALE()));
 
 // ---------------------------------------------------------------- stations and track choice (era- and place-matched)
-const defStation = () => pack.stations.find((s) => s.is_default) || pack.stations.find((s) => s.free) || { id: DEFAULT_STATION, name: 'Twisted Tales Radio', adaptive: true, free: true, is_default: true };
+const defStation = () => pack.stations.find((s) => s.is_default) || pack.stations.find((s) => s.free) || { id: DEFAULT_STATION, name: 'Twysted Tales Radio', adaptive: true, free: true, is_default: true };
 // Free default station always opens. Paid stations open from the Curio Cabinet (js/cosmetics.js sets window.TDCabinet from the server's answer).
 const owns = (s) => !!(s && (s.free || s.is_default || pack.all_open || (window.TDCabinet && typeof window.TDCabinet.stationUnlocked === 'function' && window.TDCabinet.stationUnlocked(s.id))));
 const station = () => { const s = pack.stations.find((x) => x.id === P.station); return s && owns(s) ? s : defStation(); };
 const DJ = {
-  'twisted-tales-radio': ['You’re listening to Twisted Tales Radio. Keep your eyes on the road.', 'Twisted Tales Radio, for the long way home.'],
+  'twisted-tales-radio': ['You’re listening to Twysted Tales Radio. Keep your eyes on the road.', 'Twysted Tales Radio, for the long way home.'],
   'midnight-parlor': ['This is Midnight Parlor. Old songs for the long way home.', 'Midnight Parlor, still on the air.'],
   'speakeasy-static': ['You’re tuned to Speakeasy Static. Knock twice.', 'Speakeasy Static. Keep your voice down and your foot easy.'],
   'crossroads-blues': ['Crossroads Blues. The road’s long and the night’s longer.', 'You’re listening to Crossroads Blues.'],
@@ -250,7 +250,7 @@ function talk(text, opts) {
 }
 function tellTale(t) {
   told.add(t.id); toldSave(); setContext(t);
-  const text = 'Twisted Tales. ' + (t.title || t.name) + '. ' + t.text;
+  const text = 'Twysted Tales. ' + (t.title || t.name) + '. ' + t.text;
   const opts = { id: t.id, onstart: () => { speaking = { kind: 'tale', title: t.title || t.name }; paint(); }, onend: () => { speaking = null; lastTaleEnd = Date.now(); paint(); } };
   if (t.audio) opts.play = (done) => { const a = new Audio(t.audio); a.onended = done; a.onerror = done; a.play().catch(done); return () => { try { a.pause(); } catch (e) { /* ignore */ } }; };
   talk(text, opts);
@@ -299,12 +299,12 @@ function css() { /* tales.css is linked from index.html */ }
 function build_ui() {
   const dv = $('#drive'); if (!dv || $('#tt-bar')) return !!$('#tt-bar');
   css();
-  const bar = document.createElement('div'); bar.id = 'tt-bar'; bar.className = 'tt-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Twisted Tales radio');
+  const bar = document.createElement('div'); bar.id = 'tt-bar'; bar.className = 'tt-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Twysted Tales radio');
   bar.innerHTML = '<div class="tt-row"><button type="button" id="tt-on" class="tt-b" aria-pressed="true"></button><button type="button" id="tt-skip" class="tt-b">Skip tale</button><button type="button" id="tt-st" class="tt-b" aria-haspopup="dialog">Station</button></div>'
     + '<div class="tt-now" id="tt-now" role="status" aria-live="polite"></div>';
   const anchor = dv.querySelector('.dv-btns'); if (anchor) dv.insertBefore(bar, anchor); else dv.appendChild(bar);
   const ov = document.createElement('div'); ov.className = 'dv-over'; ov.id = 'tt-stations'; ov.hidden = true;
-  ov.innerHTML = '<div class="dv-box dv-setbox"><h2>Twisted Tales radio</h2><p class="dv-support" id="tt-note"></p><div id="tt-list" role="radiogroup" aria-label="Stations"></div>'
+  ov.innerHTML = '<div class="dv-box dv-setbox"><h2>Twysted Tales radio</h2><p class="dv-support" id="tt-note"></p><div id="tt-list" role="radiogroup" aria-label="Stations"></div>'
     + '<label class="dv-tg"><input type="checkbox" id="tt-music"> <span>Play music between tales<small>Old public-domain records from before 1926, ducked under every spoken line.</small></span></label>'
     + '<div class="dv-rate" role="group" aria-label="Music volume"><span>Music</span><button data-v="0.14">Low</button><button data-v="0.3">Medium</button><button data-v="0.5">High</button></div>'
     + '<div class="dv-row"><button class="dv-ok" id="tt-done">Done</button></div></div>';
@@ -329,7 +329,7 @@ function paintStations() {
     return '<button type="button" role="radio" aria-checked="' + cur + '" class="tt-st' + (cur ? ' on' : '') + '" data-s="' + esc(s.id) + '"' + (open ? '' : ' disabled') + '><b>' + esc(s.name) + (s.is_default ? ' <em>default</em>' : '') + '</b><small>' + esc(s.tagline) + (open ? '' : lockText(s)) + '</small></button>';
   }).join('') || '<p>Stations are loading…</p>';
   list.querySelectorAll('[data-s]').forEach((b) => { b.onclick = async () => { if (b.disabled) return; const sel = pack.stations.find((x) => x.id === b.dataset.s); if (sel && !(sel.free || sel.is_default || pack.all_open) && !(await serverOk(sel.id))) { paintStations(); return; } P.station = b.dataset.s; saveP(); recent = []; ctxUntil = 0; paintStations(); if (gesture && wantPlay && P.music) { stationId(); nextTrack(); } paint(); }; });
-  const note = $('#tt-note'); if (note) note.innerHTML = (pack.all_open ? 'Every station is open right now. ' : 'Twisted Tales Radio is free. The other stations open in the <a href="../study/#cabinet">Curio Cabinet</a>. ') + 'Tales are told only from each place’s verified Scroll.';
+  const note = $('#tt-note'); if (note) note.innerHTML = (pack.all_open ? 'Every station is open right now. ' : 'Twysted Tales Radio is free. The other stations open in the <a href="../study/#cabinet">Curio Cabinet</a>. ') + 'Tales are told only from each place’s verified Scroll.';
   const m = $('#tt-music'); if (m) m.checked = !!P.music;
   document.querySelectorAll('#tt-stations [data-v]').forEach((b) => b.classList.toggle('on', Math.abs(Number(b.dataset.v) - P.vol) < 0.01));
 }
@@ -337,7 +337,7 @@ function paint() {
   if (!build_ui()) return;
   const on = $('#tt-on'); if (!on) return;
   const enabledNow = pack.enabled !== false && P.on;
-  on.textContent = 'Twisted Tales: ' + (enabledNow ? 'On' : 'Off'); on.setAttribute('aria-pressed', String(enabledNow));
+  on.textContent = 'Twysted Tales: ' + (enabledNow ? 'On' : 'Off'); on.setAttribute('aria-pressed', String(enabledNow));
   $('#tt-st').textContent = station().name;
   const sk = $('#tt-skip'); sk.disabled = !enabledNow;
   let line = '';

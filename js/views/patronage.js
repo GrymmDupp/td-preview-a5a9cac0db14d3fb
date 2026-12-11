@@ -30,7 +30,7 @@ export async function patronage(ctx) {
       ${raw(rule('pt-rule'))}
     </section>
     <p><a class="btn" href="#/browse">Browse the listings</a> <a class="btn ghost" href="#/research">Request a research file</a> <a class="btn ghost" href="#/contribute">Contribute</a></p>
-    <p class="small muted pt-foot">Twisted Deeds, a Twisted History Tours production · Horton, Michigan.</p>`;
+    <p class="small muted pt-foot">Twysted Deeds, a Twisted History Tours production · Horton, Michigan.</p>`;
   }
   const u = product('unlock');
   const unlockCta = html`<a class="btn" href="#/browse" data-pricing-click="unlock_browse">Choose a file to unlock</a>`;
@@ -79,6 +79,6 @@ export async function patronage(ctx) {
     </div>
   </section>` : ''}
 
-  <p class="small muted pt-foot">Prices in US dollars. Payments are taken by Stripe; we never see or store your card. Read the <a href="#/refunds">refund policy</a> and the <a href="#/terms">terms</a>. Twisted Deeds, a Twisted History Tours production · Horton, Michigan.</p>
+  <p class="small muted pt-foot">Prices in US dollars. Payments are taken by Stripe; we never see or store your card. Read the <a href="#/refunds">refund policy</a> and the <a href="#/terms">terms</a>. Twysted Deeds, a Twisted History Tours production · Horton, Michigan.</p>
   <p class="small muted pt-foot pt-scope">Patronage supports historical research and storytelling. It is not licensed real-estate brokerage or legal title services.</p>`;
 }

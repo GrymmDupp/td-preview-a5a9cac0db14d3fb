@@ -1,4 +1,4 @@
-// Twisted Deeds points (2026-12-04, Gussy & Grymm). Shared by the live map (live/points-live.js), the points page (points/) and the passport book.
+// Twysted Deeds points (2026-12-04, Gussy & Grymm). Shared by the live map (live/points-live.js), the points page (points/) and the passport book.
 // The browser NEVER writes points: it asks the server (points_ping, a SECURITY DEFINER function) and shows what comes back.
 // Rules, distances and dwell times are decided on the server from its own place list and clock; see _build/migrations/20261204_points_system.sql.
 // Reuses the passport's Supabase client, session and "off" switch (js/passport.js), so one sign-in covers stamps and points.

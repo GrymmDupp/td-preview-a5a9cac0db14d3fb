@@ -1,4 +1,4 @@
-/* Twisted Passport on the live map (2026-11-21): stamped pins, unstamped fade, stamp pop, drive summary, suggest form.
+/* Twysted Passport on the live map (2026-11-21): stamped pins, unstamped fade, stamp pop, drive summary, suggest form.
    Loaded by live/passport-live.js. */
 .tdp-pin{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#f3e8cc 0 58%,rgba(243,232,204,.85) 66%,rgba(243,232,204,0) 72%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
 .tdp-pin.sm{width:30px;height:30px}

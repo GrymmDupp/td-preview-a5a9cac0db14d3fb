@@ -1,6 +1,6 @@
 // Notification hook: STRUCTURE ONLY. Nothing here sends anything, asks for push
 // permission, or shows badges/counters. It computes what a digest WOULD contain:
-// new ACTIVE Twisted Deed (Tier 1) listings first added to the feed since the last check.
+// new ACTIVE Twysted Deed (Tier 1) listings first added to the feed since the last check.
 // The real sender is a Supabase scheduled function (see NOTIFICATIONS.md); this
 // module is the shared shape so the site and that function agree.
 import { CONFIG } from './config.js';

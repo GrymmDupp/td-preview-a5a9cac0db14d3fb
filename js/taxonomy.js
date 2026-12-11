@@ -2,23 +2,23 @@
 // to a neutral label made from the raw value, so new feed values render on day one.
 
 // Internal grade keys (from the feed). Never rendered: the public site shows only the
-// rating badge (Twisted Deed / Twisted Tale), see PUBLIC_TIER1 / storyLabel below.
+// rating badge (Twysted Deed / Twysted Tale), see PUBLIC_TIER1 / storyLabel below.
 export const GRADES = {
-  death:     { label: 'Twisted Deed', icon: '', color: '#c41e32', tier: 1 },
-  diseased:  { label: 'Twisted Deed', icon: '', color: '#8fb33a', tier: 1 },
-  split:     { label: 'Twisted Deed', icon: '', color: '#d2457a', tier: 1 },
-  sovereign: { label: 'Twisted Deed', icon: '', color: '#ff4a4a', tier: 1 },
-  story:     { label: 'Twisted Tale', icon: '', color: '#cbbd9f', tier: 2 },
+  death:     { label: 'Twysted Deed', icon: '', color: '#c41e32', tier: 1 },
+  diseased:  { label: 'Twysted Deed', icon: '', color: '#8fb33a', tier: 1 },
+  split:     { label: 'Twysted Deed', icon: '', color: '#d2457a', tier: 1 },
+  sovereign: { label: 'Twysted Deed', icon: '', color: '#ff4a4a', tier: 1 },
+  story:     { label: 'Twysted Tale', icon: '', color: '#cbbd9f', tier: 2 },
   heritage:  { label: 'Heritage Home', icon: '', color: '#c9a227', tier: 3 },   // separate collection (#/heritage)
 };
 
 export const TIERS = {
-  1: { key: 'triple-d', label: 'Twisted Deed', long: 'Murder, crime, mayhem and the darkest records' },
-  2: { key: 'story', label: 'Twisted Tale', long: 'Architectural oddities, lore-heavy vacancies, folklore, failed attractions, closed institutions, heritage' },
+  1: { key: 'triple-d', label: 'Twysted Deed', long: 'Murder, crime, mayhem and the darkest records' },
+  2: { key: 'story', label: 'Twysted Tale', long: 'Architectural oddities, lore-heavy vacancies, folklore, failed attractions, closed institutions, heritage' },
   3: { key: 'heritage-home', label: 'Heritage Home', long: 'One family, one house, a hundred years or more (separate collection, never in core lists)' },
 };
 
-// Heritage Homes (2026-11-01): a SEPARATE collection, never counted or listed with Twisted Deeds / Twisted Tales.
+// Heritage Homes (2026-11-01): a SEPARATE collection, never counted or listed with Twysted Deeds / Twysted Tales.
 export const PUBLIC_HERITAGE = 'Heritage Home';
 export const HERITAGE_TIERS = {
   century:          { label: 'Century',          min: 100, roman: 'C',  long: 'One family for 100 years or more' },
@@ -30,29 +30,29 @@ export const heritageTierInfo = (t) => HERITAGE_TIERS[t] || HERITAGE_TIERS.centu
 
 // Public display names. The internal keys (grade, tier, storyCategory) are unchanged;
 // the site never shows the internal grade letters or their emoji string.
-export const PUBLIC_TIER1 = 'Twisted Deed';
-export const PUBLIC_TIER2 = 'Twisted Tale';
+export const PUBLIC_TIER1 = 'Twysted Deed';
+export const PUBLIC_TIER2 = 'Twysted Tale';
 const STORY_CATS = { oddity: 'Architecture & Oddity', folklore: 'Folklore', attraction: 'Failed Attraction', heritage: 'Heritage', 'long-vacant': 'Long-Vacant', research: 'Heritage' };
-// Sub-label for a Twisted Tale badge (storyCategory, else the layer). Empty for tier 1.
+// Sub-label for a Twysted Tale badge (storyCategory, else the layer). Empty for tier 1.
 export const storyLabel = (l) => l.tier === 1 ? '' : (STORY_CATS[l.storyCategory] || (LAYERS[l.layer]?.tier === 2 ? { oddity: 'Architecture & Oddity', folklore: 'Folklore', attraction: 'Failed Attraction', heritage: 'Heritage' }[l.layer] : '') || '');
 export const ratingLabel = (l) => l.collection === 'heritage' ? PUBLIC_HERITAGE + ' · ' + heritageTierInfo(l.heritage?.tier).label : l.tier === 1 ? PUBLIC_TIER1 : PUBLIC_TIER2 + (storyLabel(l) ? ' · ' + storyLabel(l) : '');
 // Labels for the contribute form's "what kind of story" choice (values stay internal keys).
-export const CONTRIB_GRADE_LABELS = { death: 'Twisted Deed: a death, murder or violent crime', diseased: 'Twisted Deed: asylum, sanatorium or epidemic history', split: 'Twisted Deed: scandal or stigma', story: 'Twisted Tale: architecture, folklore, failed attraction, heritage or long-vacant' };
+export const CONTRIB_GRADE_LABELS = { death: 'Twysted Deed: a death, murder or violent crime', diseased: 'Twysted Deed: asylum, sanatorium or epidemic history', split: 'Twysted Deed: scandal or stigma', story: 'Twysted Tale: architecture, folklore, failed attraction, heritage or long-vacant' };
 
 // Map/category layers. Colors follow Grymm's brief; media and record keep Field Desk's own.
 export const LAYERS = {
-  spectral:   { label: 'Paranormal',        color: '#9d4dff', tier: 1 },
-  mortuary:   { label: 'Mortuary',          color: '#6a2fa8', tier: 1 },
-  vice:       { label: 'Vice',              color: '#ffbf00', tier: 1 },
-  mayhem:     { label: 'Murder & Mayhem',   color: '#dc143c', tier: 1 },
-  blight:     { label: 'Blight',            color: '#708090', tier: 1 },
-  media:      { label: 'In the Media',      color: '#c6a35a', tier: 1 },
-  record:     { label: 'Historic Record',   color: '#d2bce8', tier: 1 },
-  oddity:     { label: 'Architectural Oddity', color: '#1fa89c', tier: 2 },
-  folklore:   { label: 'Folklore & Legend', color: '#6b8e23', tier: 2 },
-  attraction: { label: 'Failed Attraction', color: '#cc5500', tier: 2 },
-  heritage:   { label: 'Heritage',          color: '#c9a227', tier: 2 },
-  abandoned:  { label: 'Abandoned',         color: '#9b6a7a', tier: 2 },   // 2026-11-16, Grymm: new category (dried-rose); no listings tagged yet
+  spectral:   { label: 'Paranormal',        color: '#7D6285', tier: 1 },
+  mortuary:   { label: 'Mortuary',          color: '#6C6F82', tier: 1 },
+  vice:       { label: 'Vice',              color: '#A6894A', tier: 1 },
+  mayhem:     { label: 'Murder & Mayhem',   color: '#8A3A36', tier: 1 },
+  blight:     { label: 'Blight',            color: '#6F7468', tier: 1 },
+  media:      { label: 'In the Media',      color: '#8C7A5B', tier: 1 },
+  record:     { label: 'Historic Record',   color: '#C4B393', tier: 1 },
+  oddity:     { label: 'Architectural Oddity', color: '#4D6B63', tier: 2 },
+  folklore:   { label: 'Folklore & Legend', color: '#6B7856', tier: 2 },
+  attraction: { label: 'Failed Attraction', color: '#9E5842', tier: 2 },
+  heritage:   { label: 'Heritage',          color: '#7A2E34', tier: 2 },
+  abandoned:  { label: 'Abandoned',         color: '#8A6670', tier: 2 },   // 2026-11-16, Grymm: new category (dried-rose); no listings tagged yet
 };
 
 // Leather bindings (2026-11-16, dark-academia shelf): each category's book is bound in its own aged leather.

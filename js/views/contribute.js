@@ -55,7 +55,7 @@ export async function contribute(ctx, q) {
     <label>Credit line<input name="credit" maxlength="120" placeholder="How you’d like to be credited"></label>
     <label>File (JPG, PNG, WEBP or PDF, up to 10 MB)<input type="file" name="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
     <div class="rights"><b>Rights (required)</b>
-      <label class="check"><input type="checkbox" name="rights_confirmed" required> <span>I took this photo myself, or the item is public domain, or I have written permission to share it. I grant Twisted Deeds a non-exclusive, revocable licence to display it with credit.</span></label>
+      <label class="check"><input type="checkbox" name="rights_confirmed" required> <span>I took this photo myself, or the item is public domain, or I have written permission to share it. I grant Twysted Deeds a non-exclusive, revocable licence to display it with credit.</span></label>
       <label class="check"><input type="checkbox" name="public_ground" required> <span>If it’s a photo of the property, I took it from a public place. No trespassing, no shots into windows, no identifiable occupants, faces or licence plates.</span></label>
       <label class="check"><input type="checkbox" name="not_listing" required> <span>It is <b>not</b> copied from a real-estate listing or news site (those stay on the original page).</span></label></div>
     ${queueNote}${send(ctx)}</form>` : ''}

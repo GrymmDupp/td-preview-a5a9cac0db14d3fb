@@ -19,6 +19,6 @@ export function unwrittenCard(l, { base = '', compact = false } = {}) {
     <p class="uw-line">We haven’t found this place’s story yet.</p>
     ${priv ? html`<p class="uw-road"><b>This is a private home.</b> Only its area is shown. Stay on the public road: please don’t stop, park, knock or go onto the property.</p>` : ''}
     <p><a class="btn uw-tell" href="${tellUsHref(l, base)}">Know this place? Tell us</a></p>
-    <p class="uw-note small muted">Tips are checked against public records before anything is written here. If yours is approved, you get a Scout stamp in your Twisted Passport.</p>
+    <p class="uw-note small muted">Tips are checked against public records before anything is written here. If yours is approved, you get a Scout stamp in your Twysted Passport.</p>
   </article>`;
 }

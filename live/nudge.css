@@ -1,4 +1,4 @@
-/* "On your way" detour card: Twisted Deeds dark ornate tone. Big tap targets, no typing. */
+/* "On your way" detour card: Twysted Deeds dark ornate tone. Big tap targets, no typing. */
 #tdn{position:absolute;z-index:1090;left:8px;right:8px;bottom:8px;max-width:520px;margin:0 auto;box-sizing:border-box;padding:12px 14px 14px;color:#f0e6d0;
   background:linear-gradient(180deg,#241619,#130d0f);border:2px solid #c9a227;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.75),inset 0 0 0 1px rgba(230,195,82,.18)}
 #tdn[hidden]{display:none}

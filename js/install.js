@@ -48,11 +48,11 @@ const head = (title) => `<div class="install-head-row"><img src="icons/icon-192.
 
 function iosSheet() {
   const ipad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  sheet(`${head('Add Twisted Deeds to your Home Screen')}
+  sheet(`${head('Add Twysted Deeds to your Home Screen')}
     <ol class="install-steps">
       <li>Tap the <b>Share</b> button ${SHARE_ICON} ${ipad ? 'at the top of Safari' : 'in Safari’s toolbar at the bottom of the screen'}.</li>
       <li>Scroll down and choose <b>Add to Home Screen</b> ${ADD_ICON}.</li>
-      <li>Tap <b>Add</b>. Twisted Deeds appears on your Home Screen.</li>
+      <li>Tap <b>Add</b>. Twysted Deeds appears on your Home Screen.</li>
     </ol>
     <p class="small muted">In Chrome or another browser on ${ipad ? 'iPad' : 'iPhone'}, the Share button is in the address bar; the steps are the same. Don’t see “Add to Home Screen”? Open this page in Safari.</p>
     <div class="row"><button class="btn" data-close>Got it</button></div>`);
@@ -68,7 +68,7 @@ function otherSheet() {
   else if (isEdge) main = 'Click the install icon at the right end of the address bar, or open the menu <b>…</b> › <b>Apps</b> › <b>Install this site as an app</b>.';
   else if (isChromium) main = 'Click the install icon <b>⊕</b> at the right end of the address bar, or open the menu <b>⋮</b> › <b>Cast, save and share</b> › <b>Install page as app</b>.';
   else main = 'Open your browser’s menu and look for <b>Install</b>, <b>Add to Home screen</b> or <b>Add to Dock</b>.';
-  sheet(`${head('Install Twisted Deeds')}
+  sheet(`${head('Install Twysted Deeds')}
     <p>${main}</p>
     <details class="small"><summary>Other browsers</summary><ul class="install-other">
       <li><b>iPhone / iPad:</b> Share › Add to Home Screen.</li>
@@ -80,7 +80,7 @@ function otherSheet() {
 }
 
 export async function startInstall() {
-  if (isStandalone()) { toast('You’re already in the Twisted Deeds app.'); return; }
+  if (isStandalone()) { toast('You’re already in the Twysted Deeds app.'); return; }
   if (deferred) {
     const ev = deferred; deferred = null; setState();
     try { await ev.prompt(); const { outcome } = await ev.userChoice; if (outcome !== 'accepted') ls.set(LS_DISMISS, String(Date.now())); }
@@ -99,7 +99,7 @@ function maybeShowCard() {
   if (!deferred && !isIOS) return;
   card = document.createElement('aside'); card.className = 'install-card'; card.setAttribute('aria-label', 'Install the app');
   card.innerHTML = `<img src="icons/icon-192.png" alt="" width="44" height="44">
-    <div class="ic-text"><b>Keep the archive close</b><span>Install Twisted Deeds on your ${isIOS || isAndroid ? 'home screen' : 'computer'}. It opens like an app, and the archive still opens when the signal drops.</span></div>
+    <div class="ic-text"><b>Keep the archive close</b><span>Install Twysted Deeds on your ${isIOS || isAndroid ? 'home screen' : 'computer'}. It opens like an app, and the archive still opens when the signal drops.</span></div>
     <div class="ic-btns"><button class="btn sm" data-install-app>${isIOS ? 'How to install' : 'Install'}</button><button class="link small" data-install-dismiss>Not now</button></div>`;
   document.body.appendChild(card);
   requestAnimationFrame(() => card?.classList.add('show'));
@@ -126,7 +126,7 @@ function updateNotice() {
   if (document.querySelector('.update-bar')) return;
   // A telegram slip: same text and buttons, dressed as a Western Union-style form.
   const bar = document.createElement('div'); bar.className = 'update-bar telegram'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<span class="tg-h" aria-hidden="true">Telegram · Twisted Deeds Archive</span><span class="tg-b">A new version of the archive is ready. <b aria-hidden="true">STOP</b></span><span class="tg-a"><button class="btn sm" data-sw-refresh>Refresh</button><button class="link small" data-sw-later aria-label="Dismiss">Later</button></span>';
+  bar.innerHTML = '<span class="tg-h" aria-hidden="true">Telegram · Twysted Deeds Archive</span><span class="tg-b">A new version of the archive is ready. <b aria-hidden="true">STOP</b></span><span class="tg-a"><button class="btn sm" data-sw-refresh>Refresh</button><button class="link small" data-sw-later aria-label="Dismiss">Later</button></span>';
   document.body.appendChild(bar);
 }
 
@@ -154,7 +154,7 @@ export function initPwa() {
   });
   window.addEventListener('appinstalled', () => {
     ls.set(LS_INSTALLED, '1'); deferred = null; hideCard(); setState(); strip?.querySelector('.fr-install')?.setAttribute('hidden', '');
-    toast('Installed. Twisted Deeds is in your apps.');
+    toast('Installed. Twysted Deeds is in your apps.');
   });
   window.matchMedia?.('(display-mode: standalone)').addEventListener?.('change', setState);
   if (isIOS) setTimeout(maybeShowCard, 4000);

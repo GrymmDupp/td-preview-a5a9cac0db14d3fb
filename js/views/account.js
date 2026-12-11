@@ -64,7 +64,7 @@ const cardNo = (id) => { let h = 2166136261; for (const c of String(id || '')) {
 function libraryCard(ctx) {
   const me = ctx.me, since = me.created_at ? fmtDate(me.created_at) : 'this year';
   return html`<section class="lib-card" aria-label="Your reader’s card">${raw(nyx('card', 'nyx-peek'))}
-    <div class="lc-top"><span>Twisted Deeds Reading Room</span><span class="lc-no">No. ${cardNo(me.id)}</span></div>
+    <div class="lc-top"><span>Twysted Deeds Reading Room</span><span class="lc-no">No. ${cardNo(me.id)}</span></div>
     <div class="lc-row"><span class="lc-k">Reader</span><span class="lc-ink">${readerLabel(me)}</span></div>
     <div class="lc-row"><span class="lc-k">Privileges</span><span class="lc-v">${freeMode() || ctx.adminBypass ? 'Full access' : ctx.membership?.plan === 'lifetime' ? 'Lifetime' : ctx.membership?.plan === 'monthly' ? 'Monthly' : 'Reading room · free previews'}</span></div>
     <div class="lc-stamp" aria-label="Reader since ${since}"><small>Reader since</small><b>${since}</b></div>
@@ -72,7 +72,7 @@ function libraryCard(ctx) {
 }
 function invitation() {
   return html`<section class="lib-card invite" aria-label="An invitation">${raw(nyx('card', 'nyx-peek'))}
-    <div class="lc-top"><span>Twisted Deeds Reading Room</span><span class="lc-no">By invitation</span></div>
+    <div class="lc-top"><span>Twysted Deeds Reading Room</span><span class="lc-no">By invitation</span></div>
     <p class="inv-h">You are cordially invited<br>to take a reader’s card.</p>
     <p class="inv-b">${freeMode() ? 'A card lets you add to the record and remembers you here, on every device you sign in on.' : 'A card keeps the files you unlock on every device, lets you add to the record, and remembers you here. Free to hold.'}</p>
     <p><button class="btn" data-signin>Sign in or take a card</button></p></section>`;
@@ -213,10 +213,10 @@ export async function account(ctx) {
     ${writingDesk(ctx)}
   </div><aside class="sidebar">
     ${nyxBlock()}
-    <section class="box install-box" data-install-entry><h4>The app</h4><p class="small">Install Twisted Deeds on your phone or computer. It opens full screen like an app, and you stay signed in.</p><button class="btn sm ghost" data-install-app>Install the app</button></section>
+    <section class="box install-box" data-install-entry><h4>The app</h4><p class="small">Install Twysted Deeds on your phone or computer. It opens full screen like an app, and you stay signed in.</p><button class="btn sm ghost" data-install-app>Install the app</button></section>
     ${CONFIG.show?.notifications ? html`<section class="box notify-box"><h4>Notifications <span class="soon">Coming soon</span></h4>
-      <label class="check"><input type="checkbox" data-notify-pref ${ctx.notifyPref?.opted_in ? 'checked' : ''}> <span>Get notified about new Twisted Deeds</span></label>
-      <p class="small muted">At most one short email a day, only when a new Twisted Deed is added, with a one-click unsubscribe. Nothing is sent yet; ${ctx.be.mode === 'local' ? 'this choice is saved in this browser only' : 'this choice is saved to your account'}.</p></section>` : ''}
+      <label class="check"><input type="checkbox" data-notify-pref ${ctx.notifyPref?.opted_in ? 'checked' : ''}> <span>Get notified about new Twysted Deeds</span></label>
+      <p class="small muted">At most one short email a day, only when a new Twysted Deed is added, with a one-click unsubscribe. Nothing is sent yet; ${ctx.be.mode === 'local' ? 'this choice is saved in this browser only' : 'this choice is saved to your account'}.</p></section>` : ''}
     <section class="box sync-box"><h4>Saved with your account</h4><p class="small">${ctx.be.mode === 'supabase' ? html`Your saves, reading log and the spiders you have found follow you to every device you sign in on. ${syncLine()}` : 'Preview mode: kept in this browser only.'}</p></section>
     ${freeMode() ? '' : pendingBox(ctx)}${freeMode() ? '' : html`<section class="box"><h4>How unlocks work</h4><p class="small">Each listing’s full file is a one-time unlock: ${standardPrice()}${trialNote()}. Unlocked files never expire and open on every device you sign in on. <a href="#/patronage">Membership and research packs</a>.</p></section>`}
     ${ctx.be.isPreview && !ctx.visitor ? html`<section class="box"><h4>Preview tools</h4><p class="small">Try the moderation queue with this test account.</p>

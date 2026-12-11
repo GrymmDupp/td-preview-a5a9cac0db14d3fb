@@ -102,9 +102,9 @@ export async function research(ctx) {
   const mine = ctx.me && ctx.be.myResearchRequests ? await ctx.be.myResearchRequests().catch(() => []) : [];
   return html`<section class="hero research-hero">
     <div><p class="research-kicker">${freeMode() ? 'A private request' : 'A private commission'}</p>
-    <h1>${freeMode() ? 'Request' : 'Commission'} a <em>Twisted Deeds Research File</em></h1>
+    <h1>${freeMode() ? 'Request' : 'Commission'} a <em>Twysted Deeds Research File</em></h1>
     <div class="hero-intro">
-      <p>Have us dig into the documented history of a specific house, building, or active listing. We pull available public records, historical press mentions, and ownership threads into a structured Twisted Deeds dossier.</p>
+      <p>Have us dig into the documented history of a specific house, building, or active listing. We pull available public records, historical press mentions, and ownership threads into a structured Twysted Deeds dossier.</p>
       <p>Quiet work, done from the archive. We never knock on the door, never call the owner or the neighbors, and never go looking for the people who live there.</p>
     </div>
     <div class="hero-stats">${freeMode() ? html`<span><b>Open</b> to every reader</span><span><b>Read by hand</b> before work begins</span><span><b>Private</b> to your account</span><span><b>Delivered as</b> a standalone PDF</span>` : html`<span><b>Record</b> ${money(product('pack_record').price)} · ${product('pack_record').days} business days</span><span><b>Dossier</b> ${money(product('pack_dossier').price)} · ${product('pack_dossier').days} business days</span><span><b>Rush</b> +${money(product('rush').price)} · 72 hours</span><span><b>Delivered as</b> a standalone PDF</span>`}</div></div>

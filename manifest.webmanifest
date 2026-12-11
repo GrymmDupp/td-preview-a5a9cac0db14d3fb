@@ -1,29 +1,29 @@
 {
   "id": "./",
-  "name": "Twisted Deeds",
-  "short_name": "Twisted Deeds",
+  "name": "Twysted Deeds",
+  "short_name": "Twysted Deeds",
   "description": "Houses for sale with a past. Read the record, add what you know, follow the ones that haunt you.",
   "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b0909",
-  "theme_color": "#0b0909",
+  "background_color": "#0C0C0E",
+  "theme_color": "#0C0C0E",
   "lang": "en-US",
   "dir": "ltr",
   "categories": ["lifestyle", "entertainment", "books"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-192.png?v=hl1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png?v=hl1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png?v=hl1", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png?v=hl1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Live map", "url": "./live/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Passport", "url": "./passport/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Map", "url": "./#/map", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Browse", "url": "./#/browse", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Moderate (staff)", "short_name": "Moderate", "description": "The Keeper's Desk: moderation queue. Staff sign-in required.", "url": "./#/moderate", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Account", "url": "./#/account", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    { "name": "Live map", "url": "./live/", "icons": [{ "src": "icons/icon-192.png?v=hl1", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Passport", "url": "./passport/", "icons": [{ "src": "icons/icon-192.png?v=hl1", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Map", "url": "./#/map", "icons": [{ "src": "icons/icon-192.png?v=hl1", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Browse", "url": "./#/browse", "icons": [{ "src": "icons/icon-192.png?v=hl1", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Moderate (staff)", "short_name": "Moderate", "description": "The Keeper's Desk: moderation queue. Staff sign-in required.", "url": "./#/moderate", "icons": [{ "src": "icons/icon-192.png?v=hl1", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Account", "url": "./#/account", "icons": [{ "src": "icons/icon-192.png?v=hl1", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

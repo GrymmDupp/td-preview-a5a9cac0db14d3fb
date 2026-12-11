@@ -1,4 +1,4 @@
-// Twisted Deeds public site: shell, router and global event handling.
+// Twysted Deeds public site: shell, router and global event handling.
 import { fxOn, setFx } from './effects.js';
 import { initWorld, syncWorld, keepBook, pullRandom, readAloud, pauseReading, stopReading, setReadRate, hapticsOn, setHaptics, buzz } from './world.js';
 import { initReveals, afterRender, candle, torn, toggleSave, sealBook, soundOn, setSound, visitorView, setVisitorView } from './reveals.js';
@@ -218,7 +218,7 @@ async function route() {
       if (view !== browse) filterPanel.open = false;
       const l = path.startsWith('/l/') ? feed.byId.get(decodeURIComponent(m[1])) : null;
       const dz = !l && /^\/dossier\//.test(path) ? feed.byId.get(decodeURIComponent(m[1])) : null;
-      document.title = l ? l.name + ' · Twisted Deeds' : dz ? dz.name + ' · Research dossier · Twisted Deeds' : title ? title + ' · Twisted Deeds' : 'Twisted Deeds · Houses for sale with a past';
+      document.title = l ? l.name + ' · Twysted Deeds' : dz ? dz.name + ' · Research dossier · Twysted Deeds' : title ? title + ' · Twysted Deeds' : 'Twysted Deeds · Houses for sale with a past';
       if (view === mapView) await mountMap(ctx, q, main);
       let paid = false; try { paid = !!l && sessionStorage.getItem('td-paid') === l.id; if (paid) sessionStorage.removeItem('td-paid'); } catch { /* ignore */ }
       mountTomes(main, { openScroll: !!(q.get('unlocked') || q.get('at') === 'file'), paid });
@@ -259,7 +259,7 @@ function wirePrefs(root) {
 
 function signInModal() {
   const local = ctx.be.mode === 'local';
-  const d = modal(`<form method="dialog" class="form" data-signin-form><div class="lc-head" aria-hidden="true"><span>Twisted Deeds Reading Room</span><small>Reader’s card · No. ${String(Math.floor(Date.now() / 1000) % 100000).padStart(5, '0')}</small></div><h2>${local ? 'Sign in (preview)' : 'Sign in'}</h2>
+  const d = modal(`<form method="dialog" class="form" data-signin-form><div class="lc-head" aria-hidden="true"><span>Twysted Deeds Reading Room</span><small>Reader’s card · No. ${String(Math.floor(Date.now() / 1000) % 100000).padStart(5, '0')}</small></div><h2>${local ? 'Sign in (preview)' : 'Sign in'}</h2>
     ${local ? `<p class="notice">Preview mode: this creates a <b>test account in this browser only</b>. No email, nothing is sent anywhere.</p>
       <label>Handle<input name="handle" required maxlength="24" pattern="[A-Za-z0-9 _\\-]+" placeholder="e.g. grymm"></label>`
     : `<p>Sign in with your email and password, or create an account. Your email is never shown or shared. Sign in with the same email on any device and your saves, stamps and study are waiting.</p>
@@ -448,7 +448,7 @@ document.addEventListener('change', (e) => {
   const f = e.target.closest('form[data-filters]');
   if (f) { const p = new URLSearchParams([...new FormData(f)].filter(([, v]) => v)); if (e.target.name && e.target.name !== 'q') refocusFilter = e.target.name; location.hash = '#/browse?' + p; }
   if (e.target.matches('[data-goto-state]') && e.target.value) location.hash = '#/browse?state=' + e.target.value;
-  // "Get notified about new Twisted Deeds": coming soon, saved to your account (live) or this browser (preview); sends nothing.
+  // "Get notified about new Twysted Deeds": coming soon, saved to your account (live) or this browser (preview); sends nothing.
   if (e.target.matches('[data-notify-pref]') && ctx.me) {
     const on = e.target.checked;
     ctx.be.setNotifyPref(on).then((p) => { ctx.notifyPref = p; toast(on ? 'Saved. Nothing is sent yet: notifications are coming soon.' : 'Saved. You won’t be notified.'); })

@@ -1,4 +1,4 @@
-// Twisted Passport on the live map (2026-11-21, Grymm t219u-t221u).
+// Twysted Passport on the live map (2026-11-21, Grymm t219u-t221u).
 // Drive-by stamps: within ~90 m (300 ft) walking, up to 200 m at 45 mph, by closest approach along the track, once per place. Nothing asks you
 // to leave the road. Driving (moving faster than ~15 mph) stamps silently and shows what you collected once you slow or stop.
 // Stamped places turn into their stamp on the map; unvisited ones fade. "Stamps" chip hides them for a clean map.
@@ -71,7 +71,7 @@ function displayStamp(s, p) {
 function pinHtml(p) {
   if (!P.showOnMap() || !stamped.has(p.id)) return null;
   const s = displayStamp(P.stampOf(p.id), p); if (!s) return null;
-  const label = P.isSoldDeedStamp(s) ? 'A Twisted Deed, since sold' : ('Stamped ' + P.fmtDate(s.at));
+  const label = P.isSoldDeedStamp(s) ? 'A Twysted Deed, since sold' : ('Stamped ' + P.fmtDate(s.at));
   return '<div class="tdp-pin' + (p.lyr ? ' sm' : '') + '" title="' + esc(label) + '">' + P.stampSvg(s, { mini: true, size: p.lyr ? 30 : 40 }) + '</div>';
 }
 function pinClass(p) { return P.showOnMap() && stampable(p) && !stamped.has(p.id) ? ' unstamped' : ''; }
@@ -92,8 +92,9 @@ function drawArchive() {
       continue;
     }
     const s = P.showOnMap() && stamped.has(m.id) ? P.stampOf(m.id) : null;
-    const html = s ? '<div class="tdp-pin">' + P.stampSvg(s, { mini: true, size: 40 }) + '</div>' : '<div class="pin archive' + (P.showOnMap() ? ' unstamped' : '') + '" title="The Archive">A</div>';
-    const mk = L.marker([m.lat, m.lon], { icon: L.divIcon({ className: '', html, iconSize: [34, 34], iconAnchor: [17, 17] }), keyboard: false, zIndexOffset: -200, title: m.name });
+    const html = s ? '<div class="tdp-pin">' + P.stampSvg(s, { mini: true, size: 40 }) + '</div>' : (window.TDH ? '<div class="pin archive hl' + (P.showOnMap() ? ' unstamped' : '') + '" title="The Archive">' + window.TDH.pin(m.layer || 'record', 'archive') + '</div>' : '<div class="pin archive' + (P.showOnMap() ? ' unstamped' : '') + '" title="The Archive">A</div>');
+    const hl = !s && !!window.TDH;
+    const mk = L.marker([m.lat, m.lon], { icon: L.divIcon({ className: '', html, iconSize: hl ? [30, 40] : [34, 34], iconAnchor: hl ? [15, 39] : [17, 17] }), keyboard: false, zIndexOffset: -200, title: m.name });
     mk.on('click', () => archDetails(m)); archLayer.addLayer(mk);
   }
 }
@@ -130,11 +131,11 @@ function details(p, el) {
   if (s && sold) { s = Object.assign({}, s, { soldDeed: true, offMarket: true }); }
   const wax = s && s.tier === 'wax' && !sold && !m.deedHome;
   const homeNote = m.deedHome || m.priv;
-  box.innerHTML = '<h4>Twisted Passport</h4>' + (s
-    ? '<div class="tdp-row">' + P.stampSvg(s, { size: 86 }) + '<div><b>' + (sold ? 'A Twisted Deed, since sold' : (wax ? 'Wax seal' : (homeNote ? 'Neighborhood stamp' : 'Ink stamp'))) + ' · ' + esc(P.fmtDate(s.at)) + '</b>'
+  box.innerHTML = '<h4>Twysted Passport</h4>' + (s
+    ? '<div class="tdp-row">' + P.stampSvg(s, { size: 86 }) + '<div><b>' + (sold ? 'A Twysted Deed, since sold' : (wax ? 'Wax seal' : (homeNote ? 'Neighborhood stamp' : 'Ink stamp'))) + ' · ' + esc(P.fmtDate(s.at)) + '</b>'
       + (sold ? '<br><span class="note">This deed is no longer for sale. The stamp stays in your book as the town and a date.</span>' : wax ? '<br><span class="tdp-rare">You stopped here' + (s.sealHow === 'photo' ? ' and took a photo from the road' : '') + '.</span>' : homeNote ? '<br><span class="note">A neighborhood stamp, from passing through the public area circle. Private homes have no wax seal, first-to-find or dwell reward.</span>' : '<br><span class="note">Drive-by ink. Stay for about 3 minutes, or add a photo from the road, for a wax seal.</span>')
       + ((!sold && (s.rare || []).length) ? '<br><span class="tdp-rare">Rare: ' + esc(s.rare.map((r) => P.RARE[r]).join(', ')) + '</span>' : '') + ((!sold && s.first) ? '<br><span class="tdp-rare">First to find</span>' : '') + '</div></div>'
-    : '<p class="note">' + (m.offMarket ? 'This Twisted Deed is no longer for sale, so it cannot be stamped.' : (homeNote ? 'Drive through its neighborhood circle with <b>Start</b> on and a neighborhood stamp lands in your passport. Private homes have no wax seal or first-to-find.' : 'Not stamped yet. ' + (m.area ? 'Drive through its area with <b>Start</b> on and it lands as ink in your passport.' : 'Pass within about 300 ft (farther at driving speed) with <b>Start</b> on and the live map on screen, and it lands as ink in your passport.') + ' Stay about 3 minutes at walking speed, or add a photo from the public road, and the stamp becomes a wax seal. Stamp it from the road or the public grounds.')) + '</p>')
+    : '<p class="note">' + (m.offMarket ? 'This Twysted Deed is no longer for sale, so it cannot be stamped.' : (homeNote ? 'Drive through its neighborhood circle with <b>Start</b> on and a neighborhood stamp lands in your passport. Private homes have no wax seal or first-to-find.' : 'Not stamped yet. ' + (m.area ? 'Drive through its area with <b>Start</b> on and it lands as ink in your passport.' : 'Pass within about 300 ft (farther at driving speed) with <b>Start</b> on and the live map on screen, and it lands as ink in your passport.') + ' Stay about 3 minutes at walking speed, or add a photo from the public road, and the stamp becomes a wax seal. Stamp it from the road or the public grounds.')) + '</p>')
     + '<p class="tdp-cnt" hidden></p>'
     + (m.firstOk && !homeNote && !m.offMarket && P.remote.ready && !s ? '<p class="note tdp-first">The first traveler to stamp this public place gets a rare “first to find” seal.</p>' : '')
     + '<div class="row"><a class="btn sm g" href="../passport/">Open my passport</a></div>';
@@ -313,7 +314,7 @@ function controls() {
 function paintCount() { const c = $('#tdp-count'); if (c) c.textContent = P.stamps().length; }
 function passportSheet() {
   const list = P.stamps().slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
-  api.openSheet('passport', 'Twisted Passport',
+  api.openSheet('passport', 'Twysted Passport',
     '<p class="note">Drive past a place with <b>Start</b> on and it is stamped automatically. Never leave the road for a stamp: many of these are private homes.</p>'
     + (list.length ? '<div class="tdp-grid">' + list.slice(0, 6).map((s) => '<figure>' + P.stampSvg(s, { size: 100 }) + '<figcaption>' + esc(P.noAddr(s.name)) + '</figcaption></figure>').join('') + '</div>' : '<p>No stamps yet.</p>')
     + '<div class="row"><a class="btn p g" href="../passport/">Open my passport</a><button class="btn g" id="tdp-sug">Suggest a place</button></div>');

@@ -1,4 +1,4 @@
-/* Twisted Deeds · Live navigator · Driving mode (2026-11-21, Grymm t226u).
+/* Twysted Deeds · Live navigator · Driving mode (2026-11-21, Grymm t226u).
  * Navigator mode = a passenger holds the phone (the map as before). Driving mode = phone mounted: a big, glanceable
  * card, spoken alerts, and a hands-free voice back-and-forth using only the browser's own Web Speech API
  * (speechSynthesis out, SpeechRecognition in). Nothing is sent to us or to any paid service; the browser's own
@@ -122,8 +122,8 @@ function inArea(a) {
   if (/^(the\s+)?(north|south|east|west|northeast|northwest|southeast|southwest)(\s+|-)(side|end|edge)\b/i.test(a) || /^(the\s+)?[\w-]+\s+side\b/i.test(a)) return 'on the ' + a.replace(/^the\s+/i, '');
   return 'in ' + a;
 }
-const KIND = { deed: 'a Twisted Deed', story: 'a Twisted Tale', lead: 'a stigmatized lead', unverified: 'an unverified lead' };
-const TITLE = { deed: 'Twisted Deed', story: 'Twisted Tale', lead: 'Stigmatized lead', unverified: 'Unverified lead' };
+const KIND = { deed: 'a Twysted Deed', story: 'a Twysted Tale', lead: 'a stigmatized lead', unverified: 'an unverified lead' };
+const TITLE = { deed: 'Twysted Deed', story: 'Twysted Tale', lead: 'Stigmatized lead', unverified: 'Unverified lead' };
 function kindPhrase(p) {
   if (p.arch) return 'an Archive place';
   if (p.lyr) { const s = (A.LSAY[p.t] || 'Historical marker'); return (/^[AEIOU]/.test(s) ? 'an ' : 'a ') + (s.startsWith('Michigan') ? s : s.toLowerCase()); }
@@ -216,12 +216,12 @@ function pickVoice() {
   try { const vs = speechSynthesis.getVoices().filter((v) => /^en(-|_)US/i.test(v.lang)); voice = vs.find((v) => v.localService && /Samantha|Google US English|Aaron|Nicky/i.test(v.name)) || vs.find((v) => v.localService) || vs[0] || null; } catch (e) { /* ignore */ }
 }
 if (canTalk) { try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) { /* ignore */ } }
-// prio: 0 = Twisted Deeds listing / Archive alert, 1 = a reply to you, 2 = marker / cemetery alert
+// prio: 0 = Twysted Deeds listing / Archive alert, 1 = a reply to you, 2 = marker / cemetery alert
 function speak(text, opt) {
   opt = opt || {};
   text = String(text || '').trim(); if (!text) return;
   const it = { text, prio: opt.prio == null ? 1 : opt.prio, listen: !!opt.listen, kind: opt.kind || 'reply', id: opt.id || null,
-    tale: !!opt.tale, voice: opt.voice || null, rate: opt.rate || 1, pitch: opt.pitch || 1, play: opt.play || null, onstart: opt.onstart || null, onend: opt.onend || null, expires: opt.expires || 0 };   // Twisted Tales (tale/voice/play/onstart/onend)
+    tale: !!opt.tale, voice: opt.voice || null, rate: opt.rate || 1, pitch: opt.pitch || 1, play: opt.play || null, onstart: opt.onstart || null, onend: opt.onend || null, expires: opt.expires || 0 };   // Twysted Tales (tale/voice/play/onstart/onend)
   if (it.kind === 'reply') lastSaid = text; else if (it.kind === 'alert') lastSaid = text;
   // a listing alert or a reply cuts a marker alert short rather than waiting behind it
   if (cur && cur.prio >= 2 && it.prio < 2) { cur.listen = false; cut(); }

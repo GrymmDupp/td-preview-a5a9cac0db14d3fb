@@ -2,7 +2,7 @@ import { html } from '../util.js';
 import { PRICING, money, freeMode } from '../pricing.js';
 import { standardPrice, membershipsOn, isTrial, trialNote, soonChip } from '../components.js';
 
-export const DISCLAIMER = 'Twisted Deeds is an information and community project, not a real-estate broker or agent. We don’t represent buyers or sellers, collect leads, or take referral fees. Listing links go to the original public listing. Many properties are occupied: respect occupants and private property, view from public ground only, and never trespass.';
+export const DISCLAIMER = 'Twysted Deeds is an information and community project, not a real-estate broker or agent. We don’t represent buyers or sellers, collect leads, or take referral fees. Listing links go to the original public listing. Many properties are occupied: respect occupants and private property, view from public ground only, and never trespass.';
 
 export function rules() {
   return html`<div class="page-head"><h1>Community rules</h1><p class="muted">Short, and enforced. They keep the archive honest and keep real people safe.</p></div>
@@ -24,11 +24,11 @@ export function rules() {
 }
 
 export function about(ctx) {
-  return html`<div class="page-head"><h1>About Twisted Deeds</h1></div><div class="prose">
-  <p>Twisted Deeds is a project of <b>Twisted History Tours</b> in Horton, Michigan. We track American properties that are <b>actively for sale</b> and carry a documented dark history or a strong story, and we build the record with a community of local historians, former neighbours and archive-divers.</p>
+  return html`<div class="page-head"><h1>About Twysted Deeds</h1></div><div class="prose">
+  <p>Twysted Deeds is a project of <b>Twisted History Tours</b> in Horton, Michigan. We track American properties that are <b>actively for sale</b> and carry a documented dark history or a strong story, and we build the record with a community of local historians, former neighbours and archive-divers.</p>
   <h2>Two grades of story</h2>
-  <p><span class="badge ddd" style="--c:#c41e32"><b>Twisted Deed</b></span> The darkest files: murder, crime, mayhem and documented tragedy, from public records. Twisted Deeds always rank first.</p>
-  <p><span class="badge story">Twisted Tale<i>Heritage</i></span> A Twisted Tale without the dark record: Architecture &amp; Oddity, Folklore, Failed Attraction, Heritage and Long-Vacant places with lore.</p>
+  <p><span class="badge ddd" style="--c:#c41e32"><b>Twysted Deed</b></span> The darkest files: murder, crime, mayhem and documented tragedy, from public records. Twysted Deeds always rank first.</p>
+  <p><span class="badge story">Twysted Tale<i>Heritage</i></span> A Twysted Tale without the dark record: Architecture &amp; Oddity, Folklore, Failed Attraction, Heritage and Long-Vacant places with lore.</p>
   <h2>Photos</h2>
   <p>When the listing has photos, the preview shows them straight from the original listing page, with a credit and a link back; we don’t copy them. Where the listing has none we can use, we look for photos on other listings or for public-domain and Creative Commons images, each labelled with its type, author and license. Drawn images are always labelled “Illustration, not a photo”.</p>
   <h2>The Book and the Scroll</h2>
@@ -38,7 +38,7 @@ export function about(ctx) {
   <p><b>Patronage</b> (membership and research files) has its own page: <a href="#/patronage">see the prices</a>. ${!membershipsOn() ? 'Memberships are not on sale yet.' : ''}</p>`}
   <h2>Submissions and community</h2>
   <p><b>Submissions</b> add data to a file: info, photos, lore and links. <b>Community</b> lives in the comments on each listing and on one general board, both moderated. Travelers earn stamps, wax seals and a rank on the road; the leaderboard shows only those who choose a traveler name, and there are no likes or public profiles.</p>
-  <h2>Where the data comes from</h2><p>Listings come from a public feed (version ${ctx.feed.meta.version}, ${ctx.feed.meta.count} listings) that Twisted Deeds publishes after checking each listing and its sources. ${ctx.feed.source === 'snapshot' ? 'This page is showing the bundled snapshot because the live feed could not be reached.' : 'This page reads the live feed.'}</p>
+  <h2>Where the data comes from</h2><p>Listings come from a public feed (version ${ctx.feed.meta.version}, ${ctx.feed.meta.count} listings) that Twysted Deeds publishes after checking each listing and its sources. ${ctx.feed.source === 'snapshot' ? 'This page is showing the bundled snapshot because the live feed could not be reached.' : 'This page reads the live feed.'}</p>
   <h2>What we are not</h2><p>${DISCLAIMER}</p></div>`;
 }
 

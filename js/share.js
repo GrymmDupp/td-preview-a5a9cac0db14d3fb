@@ -1,7 +1,7 @@
 // Deep-link sharing for a listing, Archive place, Trails stop or dossier (t432u / t434u).
 // Prefer a static /s/<slug>/ page (og tags + noindex) so Facebook can preview it.
 // If that page is not built yet, fall back to our own in-app link — never an external site.
-// Trails stops always share a Twisted Deeds URL (live/?stop=… or /s/…), never the venue's maps link.
+// Trails stops always share a Twysted Deeds URL (live/?stop=… or /s/…), never the venue's maps link.
 
 export function shareSlug(id) {
   return String(id || '').replace(/:/g, '--');
@@ -64,7 +64,7 @@ export async function shareUrl(id) {
 // Share the place link with its name as the text. navigator.share when the
 // device has a share sheet; otherwise copy the URL and return 'copied'.
 export async function sharePlace({ id, name } = {}) {
-  const title = name ? `${name} · Twisted Deeds` : 'Twisted Deeds';
+  const title = name ? `${name} · Twysted Deeds` : 'Twysted Deeds';
   const url = await shareUrl(id);
   const payload = { title, text: name || title, url };
   if (typeof navigator.share === 'function') {

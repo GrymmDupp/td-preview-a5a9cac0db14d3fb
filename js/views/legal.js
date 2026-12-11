@@ -10,15 +10,15 @@ const UPDATED = 'November 16, 2026';
 const draftLine = () => html`<p class="lg-draft">Draft, not yet reviewed by an attorney.</p>`;
 const shell = (title, kicker, body) => html`<article class="legal prose">
   <p class="research-kicker">${kicker}</p><h1>${title}</h1>
-  <p class="small muted">Twisted Deeds, a Twisted History Tours production · Horton, Michigan · Last updated ${UPDATED}</p>
+  <p class="small muted">Twysted Deeds, a Twisted History Tours production · Horton, Michigan · Last updated ${UPDATED}</p>
   ${raw(rule('pt-rule'))}${body}${raw(rule('pt-rule'))}
   <p class="small lg-links"><a href="#/terms">Terms of Service</a> · <a href="#/privacy">Privacy Policy</a> · ${freeMode() ? '' : html`<a href="#/refunds">Refund Policy</a> · `}<a href="#/stories">Stories &amp; Corrections</a></p>
   ${draftLine()}</article>`;
 
 const termsPaid = () => shell('Terms of Service', 'The fine print', html`
-<p>These terms cover your use of Twisted Deeds (the “app”), run by Twisted Deeds, a Twisted History Tours production, in Horton, Michigan (“we”, “us”). By using the app or buying anything in it, you agree to them. If you do not agree, please do not use it.</p>
+<p>These terms cover your use of Twysted Deeds (the “app”), run by Twysted Deeds, a Twisted History Tours production, in Horton, Michigan (“we”, “us”). By using the app or buying anything in it, you agree to them. If you do not agree, please do not use it.</p>
 <h2>What this is</h2>
-<p>Twisted Deeds is an information and community project about American houses with a documented past. It is not a real-estate broker, agent or listing service. We do not represent buyers or sellers, take referral fees, or collect leads. Nothing here is a property disclosure, an appraisal, an inspection, a title search, a consumer report or legal, financial or real-estate advice. Read <a href="#/stories">Stories &amp; Corrections</a> for how our stories are sourced.</p>
+<p>Twysted Deeds is an information and community project about American houses with a documented past. It is not a real-estate broker, agent or listing service. We do not represent buyers or sellers, take referral fees, or collect leads. Nothing here is a property disclosure, an appraisal, an inspection, a title search, a consumer report or legal, financial or real-estate advice. Read <a href="#/stories">Stories &amp; Corrections</a> for how our stories are sourced.</p>
 <h2>Accounts</h2>
 <p>You need an account to unlock files, save to your account, comment and commission research. Keep your password private. You are responsible for what happens under your account. You must be old enough to form a binding contract where you live (and at least 13).</p>
 <h2>What you may do</h2>
@@ -76,9 +76,9 @@ const refundsPaid = () => shell('Refund Policy', 'If something is wrong', html`
 
 
 const termsFree = () => shell('Terms of Service', 'The fine print', html`
-<p>These terms cover your use of Twisted Deeds (the “app”), run by Twisted Deeds, a Twisted History Tours production, in Horton, Michigan (“we”, “us”). By using the app, you agree to them. If you do not agree, please do not use it.</p>
+<p>These terms cover your use of Twysted Deeds (the “app”), run by Twysted Deeds, a Twisted History Tours production, in Horton, Michigan (“we”, “us”). By using the app, you agree to them. If you do not agree, please do not use it.</p>
 <h2>What this is</h2>
-<p>Twisted Deeds is an information and community project about American houses with a documented past. It is not a real-estate broker, agent or listing service. We do not represent buyers or sellers, take referral fees, or collect leads. Nothing here is a property disclosure, an appraisal, an inspection, a title search, a consumer report or legal, financial or real-estate advice. Read <a href="#/stories">Stories &amp; Corrections</a> for how our stories are sourced.</p>
+<p>Twysted Deeds is an information and community project about American houses with a documented past. It is not a real-estate broker, agent or listing service. We do not represent buyers or sellers, take referral fees, or collect leads. Nothing here is a property disclosure, an appraisal, an inspection, a title search, a consumer report or legal, financial or real-estate advice. Read <a href="#/stories">Stories &amp; Corrections</a> for how our stories are sourced.</p>
 <h2>Accounts</h2>
 <p>You need an account to save to your account, comment and commission research. Keep your password private. You are responsible for what happens under your account. You must be old enough to form a binding contract where you live (and at least 13).</p>
 <h2>What you may do</h2>
@@ -133,10 +133,10 @@ export async function stories(ctx, q) {
   const lid = q.get('l') || '', l = lid && ctx.feed.byId.get(lid);
   return html`<article class="legal prose">
   <p class="research-kicker">Where our stories come from</p><h1>Stories &amp; Corrections</h1>
-  <p class="small muted">Twisted Deeds, a Twisted History Tours production · Horton, Michigan · Last updated ${UPDATED}</p>
+  <p class="small muted">Twysted Deeds, a Twisted History Tours production · Horton, Michigan · Last updated ${UPDATED}</p>
   ${raw(rule('pt-rule'))}
   <h2>How to read a story here</h2>
-  <p>Every story in Twisted Deeds is drawn from <b>public records and published sources</b>: deed and tax records, court and agency records, newspapers, books, archives and broadcast coverage. We cite what we use and mark what is confirmed and what is only reported. Stories about a place’s past are not claims about the people who live there or own it now.</p>
+  <p>Every story in Twysted Deeds is drawn from <b>public records and published sources</b>: deed and tax records, court and agency records, newspapers, books, archives and broadcast coverage. We cite what we use and mark what is confirmed and what is only reported. Stories about a place’s past are not claims about the people who live there or own it now.</p>
   <ul><li><b>No claims about current owners or residents.</b> We do not say that any present owner, seller or occupant did, believed or experienced anything. If a person is named, it is because a public source names them in connection with the property’s history.</li>
   <li><b>Not a property disclosure.</b> Nothing here is a disclosure, a statement about a home’s condition or value, or a reason to buy or not buy. “Stigmatized” and similar labels describe published history, not a legal finding. Talk to a licensed real-estate professional and an attorney about any purchase.</li>
   <li><b>Not real-estate advice</b>, and not an offer to sell. Listings link to the original public listing, which is the source of truth for price and availability.</li>

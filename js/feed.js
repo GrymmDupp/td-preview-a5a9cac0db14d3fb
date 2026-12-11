@@ -18,7 +18,7 @@ export const isOpen = (l) => OPEN_STATUSES.includes(l?.status);
 export const isArchiveShelf = (l) => l?.shelf === 'archive';
 export const isArchived = (l) => !!l && !isOpen(l) && !isArchiveShelf(l);
 
-// listings/catalog/archive = CORE only (Twisted Deeds + Twisted Tales). Heritage Homes are a separate
+// listings/catalog/archive = CORE only (Twysted Deeds + Twysted Tales). Heritage Homes are a separate
 // collection: feed.heritage = heritage-only listings (feed/heritage.json) + core listings that also qualify.
 // byId holds both, so listing pages and unlocks work for every id.
 export const feed = { meta: null, listings: [], catalog: [], archive: [], theArchive: [], heritage: [], byId: new Map(), source: '', events: [], fullLocal: new Map() };
@@ -99,7 +99,7 @@ function deriveTier(l) {
   if (t === 3 || l.collection === 'heritage') return 3;   // Heritage Homes: separate collection, never core
   if (GRADES[l.grade]) return GRADES[l.grade].tier;
   if (l.grade == null && LAYERS[l.layer]) return LAYERS[l.layer].tier;
-  return 2; // unknown grade: neutral, never outranks tier 1 (Twisted Deed)
+  return 2; // unknown grade: neutral, never outranks tier 1 (Twysted Deed)
 }
 
 // Public-text guard (display only; the published feed is NOT edited). A few preview lines in the feed are
@@ -192,7 +192,7 @@ function cleanHeritage(h) {
 }
 export const isHeritageOnly = (l) => l?.collection === 'heritage';
 
-// Tier 1 (Twisted Deed) first, always. Then the chosen key.
+// Tier 1 (Twysted Deed) first, always. Then the chosen key.
 export function sortListings(list, key = 'featured') {
   const cmp = {
     featured: (a, b) => b.priority - a.priority,

@@ -3,7 +3,7 @@
 // cabinet_buy, cabinet_equip in _build/migrations/20261204_curio_cabinet.sql). This file only paints: a cached copy of
 // the server loadout gives a quick first paint, and refresh() replaces it with the server's answer.
 //
-// Radio contract for the Twisted Tales radio (another worker owns the radio itself):
+// Radio contract for the Twysted Tales radio (another worker owns the radio itself):
 //   window.TDCabinet.stationUnlocked('midnight-parlor') -> boolean (from the server's last answer)
 //   window.TDCabinet.ownedStations() -> ['midnight-parlor', ...]
 //   window.addEventListener('td-cabinet', ...) fires whenever the loadout or stations change.

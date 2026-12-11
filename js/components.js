@@ -7,7 +7,7 @@ import { displayableImages } from './feed.js';
 import { fieldCoverFor } from './field-covers.js';
 import { isNew, isArchived, isArchiveShelf, isOpen, updateLine } from './feed.js';
 
-// Public rating badge. Tier 1 = prominent "Twisted Deed"; tier 2 = muted "Twisted Tale"
+// Public rating badge. Tier 1 = prominent "Twysted Deed"; tier 2 = muted "Twysted Tale"
 // with its category. The internal grade (and its letters/emoji) is never shown.
 // Heritage Homes tier badge (Century / Sesquicentennial / Bicentennial), gold, separate from the core ratings.
 export const heritageBadge = (h, big = false) => { if (!h) return ''; const t = heritageTierInfo(h.tier);
@@ -20,21 +20,23 @@ export const coreCrossLink = (l) => !l?.heritage || l.collection === 'heritage' 
 export const gradeBadge = (l, big = false) => l.collection === 'heritage' ? heritageBadge(l.heritage, big) : l.tier === 1
   ? html`<span class="badge ddd ${big ? 'big' : ''}" style="--c:#c41e32" title="${PUBLIC_TIER1}" aria-label="Rating: ${PUBLIC_TIER1}"><b>${PUBLIC_TIER1}</b></span>`
   : html`<span class="badge story ${big ? 'big' : ''}" title="${PUBLIC_TIER2}${storyLabel(l) ? ': ' + storyLabel(l) : ''}" aria-label="Rating: ${PUBLIC_TIER2}${storyLabel(l) ? ', ' + storyLabel(l) : ''}">${PUBLIC_TIER2}${storyLabel(l) ? html`<i>${storyLabel(l)}</i>` : ''}</span>`;
-export const layerChip = (l) => l.collection === 'heritage' ? html`<a class="layer" style="--c:#c9a227" href="#/heritage"><span class="dot"></span>Heritage Homes</a>` : html`<a class="layer" style="--c:${l.layerI.color}" href="#/browse?layer=${encodeURIComponent(l.layer || '')}"><span class="dot"></span>${l.layerI.label}</a>`;
+export const layerChip = (l) => l.collection === 'heritage' ? html`<a class="layer" style="--c:#7A2E34" href="#/heritage" data-hl="heritage-home"><span class="dot"></span>Heritage Homes</a>` : html`<a class="layer" style="--c:${l.layerI.color}" href="#/browse?layer=${encodeURIComponent(l.layer || '')}"><span class="dot"></span>${l.layerI.label}</a>`;
 export const statusPill = (l) => { if (isArchiveShelf(l)) return l.status === 'Sold' ? html`<span class="status off">Sold · in the Archive</span>` : html`<span class="status arch">Not for sale</span>`; const s = statusInfo(l.status); return html`<span class="status ${s.cls}">${s.label}</span>`; };
 // ---- The Archive (2026-11-16) -------------------------------------------------------------------------------
 // "For sale now": a red wax seal on every book that is on the market today (Active), "Sale pending" for Pending.
 // Text lives on the seal's rim (SVG textPath), so it reads as pressed wax, not a badge.
+const WAX_SCALLOP = 'M116.2 60.0 L113.9 63.9 L111.3 67.4 L112.8 71.5 L113.9 75.8 L110.6 78.9 L107.1 81.5 L107.4 85.9 L107.3 90.4 L103.2 92.4 L99.1 93.9 L98.2 98.2 L96.8 102.5 L92.4 103.2 L88.0 103.6 L85.9 107.4 L83.3 111.1 L78.9 110.6 L74.6 109.7 L71.5 112.8 L68.0 115.6 L63.9 113.9 L60.0 111.8 L56.1 113.9 L52.0 115.6 L48.5 112.8 L45.4 109.7 L41.1 110.6 L36.7 111.1 L34.1 107.4 L32.0 103.6 L27.6 103.2 L23.2 102.5 L21.8 98.2 L20.9 93.9 L16.8 92.4 L12.7 90.4 L12.6 85.9 L12.9 81.5 L9.4 78.9 L6.1 75.8 L7.2 71.5 L8.7 67.4 L6.1 63.9 L3.8 60.0 L6.1 56.1 L8.7 52.6 L7.2 48.5 L6.1 44.2 L9.4 41.1 L12.9 38.5 L12.6 34.1 L12.7 29.6 L16.8 27.6 L20.9 26.1 L21.8 21.8 L23.2 17.5 L27.6 16.8 L32.0 16.4 L34.1 12.6 L36.7 8.9 L41.1 9.4 L45.4 10.3 L48.5 7.2 L52.0 4.4 L56.1 6.1 L60.0 8.2 L63.9 6.1 L68.0 4.4 L71.5 7.2 L74.6 10.3 L78.9 9.4 L83.3 8.9 L85.9 12.6 L88.0 16.4 L92.4 16.8 L96.8 17.5 L98.2 21.8 L99.1 26.1 L103.2 27.6 L107.3 29.6 L107.4 34.1 L107.1 38.5 L110.6 41.1 L113.9 44.2 L112.8 48.5 L111.3 52.6 L113.9 56.1Z';
 export function forSaleSeal(l, cls = '') {
   if (!isOpen(l)) return '';
   const pend = l.status === 'Pending', top = pend ? 'SALE' : 'FOR SALE', mid = pend ? 'PENDING' : 'NOW', uid = 'fs' + Math.abs([...l.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
   return raw(`<span class="fs-seal ${cls}" role="img" aria-label="${pend ? 'Sale pending' : 'For sale now'}" title="${pend ? 'Sale pending' : 'For sale now'}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="${uid}" d="M60 60m-35 0a35 35 0 1 1 70 0"/></defs>
-    <g filter="url(#wax-edge)"><circle cx="60" cy="60" r="54" fill="url(#wax-th)"/></g>
-    <circle cx="60" cy="60" r="43" fill="url(#wax-th-in)" stroke="#2a0603" stroke-width="2"/>
-    <circle cx="60" cy="60" r="39.5" fill="none" stroke="#e9b7a8" stroke-opacity=".4" stroke-width="1.1"/>
-    <text font-size="15" letter-spacing="2" fill="#f6dcd2" font-family="Cinzel,serif" font-weight="700" style="paint-order:stroke" stroke="#2a0603" stroke-width=".7"><textPath href="#${uid}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
-    <path d="M30 63h60" stroke="#e9b7a8" stroke-opacity=".5" stroke-width="1"/>
-    <text x="60" y="${pend ? 86 : 90}" text-anchor="middle" font-size="${pend ? 13.5 : 27}" letter-spacing="${pend ? .5 : 1}" fill="#f6dcd2" font-family="Cinzel,serif" font-weight="700" stroke="#2a0603" stroke-width=".8" style="paint-order:stroke">${mid}</text>
+    <g filter="url(#wax-edge)"><path d="${WAX_SCALLOP}" fill="url(#${pend ? 'wax-hl-pend' : 'wax-hl-ox'})"/></g>
+    <circle cx="60" cy="60" r="43" fill="url(#${pend ? 'wax-hl-pend-in' : 'wax-hl-ox-in'})" stroke="${pend ? '#2c3a33' : '#2a0b0e'}" stroke-width="2"/>
+    <circle cx="60" cy="60" r="39.5" fill="none" stroke="${pend ? '#e6d6a6' : '#e5d9c3'}" stroke-opacity=".45" stroke-width="1.1"/>
+    <circle cx="60" cy="60" r="36.5" fill="none" stroke="${pend ? '#e6d6a6' : '#e5d9c3'}" stroke-opacity=".25" stroke-width=".7" stroke-dasharray="1.6 1.8"/>
+    <text font-size="15" letter-spacing="2" fill="#efe3cc" font-family="Cinzel,serif" font-weight="700" style="paint-order:stroke" stroke="${pend ? '#26302b' : '#2a0b0e'}" stroke-width=".7"><textPath href="#${uid}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+    <path d="M30 63h60" stroke="#e5d9c3" stroke-opacity=".45" stroke-width="1"/>
+    <text x="60" y="${pend ? 86 : 90}" text-anchor="middle" font-size="${pend ? 13.5 : 27}" letter-spacing="${pend ? .5 : 1}" fill="#efe3cc" font-family="Cinzel,serif" font-weight="700" stroke="${pend ? '#26302b' : '#2a0b0e'}" stroke-width=".8" style="paint-order:stroke">${mid}</text>
     <ellipse cx="42" cy="34" rx="14" ry="5.5" fill="#fff" opacity=".13" transform="rotate(-30 42 34)"/></svg></span>`);
 }
 // Archive bookplate: a pasted paper label (ex libris style) that marks a place as not for sale.

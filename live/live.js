@@ -1,4 +1,4 @@
-/* Twisted Deeds · Live navigator. Private preview, noindex. Pure client side:
+/* Twysted Deeds · Live navigator. Private preview, noindex. Pure client side:
  * pins come from the app's own feed (+ the Jackson pins); "What's here?" reads free public sources
  * (OpenStreetMap Nominatim, Wikipedia, Wikidata). Saved field leads stay in this phone's localStorage only. */
 (function () {
@@ -8,7 +8,7 @@ const FEED_FALLBACK = '../data/listings.snapshot.json';
 const ARCH_URL = 'https://grymmdupp.github.io/twisted-deeds-feed/feed/archive.json';
 const DOSSIER_INDEX = '../data/dossiers.json';
 const JX = [42.2459, -84.4013];
-const CATS = { deed: 'Twisted Deed', story: 'Twisted Tale', lead: 'Stigmatized lead', unverified: 'Unverified', archive: 'The Archive' };
+const CATS = { deed: 'Twysted Deed', story: 'Twysted Tale', lead: 'Stigmatized lead', unverified: 'Unverified', archive: 'The Archive' };
 const LETTER = { deed: 'D', story: 'S', lead: 'L', unverified: '?', archive: 'A' };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -144,13 +144,18 @@ const inactive = (p) => !!p.off;
 const calm = () => { try { if (localStorage.getItem('td-rm') === '1' || localStorage.getItem('td-fx') === '0') return true; } catch (e) { /* ignore */ } return matchMedia('(prefers-reduced-motion: reduce)').matches; };
 let passed = new Set(sess.get('td-live-passed', []));
 const GRAVE = '<svg viewBox="0 0 20 24" width="20" height="24" aria-hidden="true"><path d="M3 23V9a7 7 0 0 1 14 0v14z" fill="#4a4744" stroke="#cfc8bb" stroke-width="1.4"/><path d="M6.5 11.5l7 7M13.5 11.5l-7 7" stroke="#e8dcc4" stroke-width="1.6" stroke-linecap="round"/><path d="M1 23h18" stroke="#cfc8bb" stroke-width="1.4"/></svg>';
-// Twisted Passport (live/passport-live.js) may draw a stamped place as its stamp, and an unvisited one faded.
+// Twysted Passport (live/passport-live.js) may draw a stamped place as its stamp, and an unvisited one faded.
 const TDP = () => window.TDPassport || null;
 function pinIcon(p) {
   const tp = TDP(), sh = tp && tp.pinHtml(p);
   if (sh) return L.divIcon({ className: '', html: sh, iconSize: [40, 40], iconAnchor: [20, 20] });
   if (passed.has(p.id)) return L.divIcon({ className: '', html: '<div class="pin grave ' + p.cat + (calm() ? '' : ' fade') + '" title="Passed">' + GRAVE + '</div>', iconSize: [22, 26], iconAnchor: [11, 22] });
   const cls = 'pin ' + p.cat + (inactive(p) ? ' off' : '') + (p.approx ? ' approx' : '') + (tp ? tp.pinClass(p) : '');
+  // Faded Heirloom (Dec 11): an engraved antique-brass teardrop with the category's mini icon. Private homes stay a small
+  // neighborhood dot inside their area circle, never an exact pin.
+  const H = window.TDH;
+  if (H && isPriv(p)) return L.divIcon({ className: '', html: '<div class="' + cls + ' hl-priv" title="Private home: area only"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+  if (H) return L.divIcon({ className: '', html: '<div class="' + cls + ' hl">' + H.pin(p.layer || (p.cat === 'story' ? 'folklore' : 'record'), p.cat) + '</div>', iconSize: [30, 40], iconAnchor: [15, 39] });
   const sz = 34;
   return L.divIcon({ className: '', html: '<div class="' + cls + '">' + (LETTER[p.cat] || '') + '</div>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
 }
@@ -185,7 +190,7 @@ function archiveToPins(data, heroes) {
     const photo = priv ? {} : (firstFeedPhoto(l).photo ? firstFeedPhoto(l) : dossierHeroPhoto(heroes && heroes.get(l.id)));
     const gp = l.geo_precision || 'address';
     out.push({ id: l.id, cat: 'archive', label: CATS.archive, name: l.name, addr: priv ? '' : (l.address || l.place || ''), lat, lon,
-      status: l.status || 'Archive', price: l.price || 'Not for sale', hook: l.summary || l.loreTeaser || '', src: [], app: true,
+      layer: l.layer || '', status: l.status || 'Archive', price: l.price || 'Not for sale', hook: l.summary || l.loreTeaser || '', src: [], app: true,
       approx: gp !== 'address', privateHome: priv, area: l.area || l.areaLabel || '', radiusM: Number(l.radiusM) || 0, circle_mi: l.circle_mi,
       ...photo, off: false });
   }
@@ -200,7 +205,7 @@ function feedToPins(data) {
     const cat = DEED_GRADES.includes(l.grade) ? 'deed' : (l.grade === 'story' ? 'story' : null);
     if (!cat) continue;
     const st = l.status || 'Active';
-    out.push({ id: l.id, cat, label: CATS[cat], name: l.name, addr: l.address || l.place || '', lat, lon, status: st, price: l.price || '',
+    out.push({ id: l.id, cat, layer: l.layer || '', label: CATS[cat], name: l.name, addr: l.address || l.place || '', lat, lon, status: st, price: l.price || '',
       hook: l.summary || l.loreTeaser || '', src: [], app: true, approx: l.geo_precision && l.geo_precision !== 'address',
       kind: l.kind || '', deedHome: l.kind === 'house' || l.privateHome === true || l.private_home === true,
       ...firstFeedPhoto(l), off: !(st === 'Active' || st === 'Pending') });
@@ -247,7 +252,7 @@ function drawPins() {
     m.on('click', () => showDetails(p.id));
     layer.addLayer(m); markers.set(p.id, m);
     if (isPriv(p)) {
-      L.circle([p.lat, p.lon], { radius: Number(p.radiusM) || 201.17, color: '#c9a96a', weight: 2, dashArray: '6 6', fillColor: '#c9a96a', fillOpacity: 0.12, interactive: false }).addTo(layer);
+      L.circle([p.lat, p.lon], { radius: Number(p.radiusM) || 201.17, color: '#A6894A', weight: 1.5, dashArray: '5 6', fillColor: '#A6894A', fillOpacity: 0.10, interactive: false }).addTo(layer);
     }
   }
   refreshNearby();
@@ -278,9 +283,9 @@ const XSRC = { tx: ['Texas Historical Commission marker', (v) => 'https://atlas.
   vt: ['Vermont roadside marker list (Division for Historic Preservation)', () => 'https://www.arcgis.com/home/item.html?id=9f1c255148b3411296e549849ea7f342'] };
 const MI_MARKERS_MAP = 'https://experience.arcgis.com/experience/0810844003f149faa1a3aeaa64d7d42e';
 const lyrLayer = L.layerGroup().addTo(map);
-const PLAQUE = '<svg viewBox="0 0 16 20" width="16" height="20" aria-hidden="true"><path d="M7 12h2v7H7z" fill="#8a7a5c"/><rect x="1" y="1" width="14" height="11" rx="2" fill="#2f3a2c" stroke="#c9a96a" stroke-width="1.4"/><path d="M4 5h8M4 8h6" stroke="#c9a96a" stroke-width="1.2" stroke-linecap="round"/></svg>';
-const STONE_H = '<svg viewBox="0 0 14 17" width="14" height="17" aria-hidden="true"><path d="M2 16V7a5 5 0 0 1 10 0v9z" fill="rgba(20,20,20,.35)" stroke="#b9a6d6" stroke-width="1.3" stroke-dasharray="2 1.6"/><path d="M7 6v6M5 8h4" stroke="#b9a6d6" stroke-width="1.1" stroke-linecap="round"/></svg>';
-const STONE = '<svg viewBox="0 0 14 17" width="14" height="17" aria-hidden="true"><path d="M2 16V7a5 5 0 0 1 10 0v9z" fill="#55605a" stroke="#c7cdc4" stroke-width="1.2"/><path d="M7 6v6M5 8h4" stroke="#dfe4dc" stroke-width="1.2" stroke-linecap="round"/><path d="M0.5 16h13" stroke="#c7cdc4" stroke-width="1.2"/></svg>';
+const PLAQUE = '<svg viewBox="0 0 16 20" width="16" height="20" aria-hidden="true"><path d="M7 12h2v7H7z" fill="#7E6A3E"/><rect x="1" y="1" width="14" height="11" rx="1.5" fill="#1E2A26" stroke="#A6894A" stroke-width="1.3"/><path d="M4 5h8M4 8h6" stroke="#C9AE6E" stroke-width="1.2" stroke-linecap="round"/></svg>';
+const STONE_H = '<svg viewBox="0 0 14 17" width="14" height="17" aria-hidden="true"><path d="M2 16V7a5 5 0 0 1 10 0v9z" fill="rgba(20,20,20,.35)" stroke="#A6894A" stroke-width="1.3" stroke-dasharray="2 1.6"/><path d="M7 6v6M5 8h4" stroke="#C9AE6E" stroke-width="1.1" stroke-linecap="round"/></svg>';
+const STONE = '<svg viewBox="0 0 14 17" width="14" height="17" aria-hidden="true"><path d="M2 16V7a5 5 0 0 1 10 0v9z" fill="#3E524B" stroke="#9FB3A8" stroke-width="1.2"/><path d="M7 6v6M5 8h4" stroke="#D3C6AD" stroke-width="1.2" stroke-linecap="round"/><path d="M0.5 16h13" stroke="#9FB3A8" stroke-width="1.2"/></svg>';
 function lyrKind(t) { return t === 'C' ? 'cem' : 'hmark'; }
 function lyrSrc(code, srcs) {
   const k = code.slice(0, 1), v = code.slice(2);
@@ -425,7 +430,7 @@ function lyrAround(lat, lon, mi) {
   for (const x of LYR.items.values()) { if (!lyrOn(x) || Math.abs(x.lat - lat) > 0.1 || Math.abs(x.lon - lon) > 0.14) continue; const d = lyrDist([lat, lon], x); if (d <= mi) out.push({ p: x, d, b: bearing(lat, lon, x.lat, x.lon) }); }
   return out.sort((a, b) => a.d - b.d);
 }
-// Alerts: quieter than the Twisted Deeds pins. Named places only; official markers, National Register
+// Alerts: quieter than the Twysted Deeds pins. Named places only; official markers, National Register
 // sites and museums within ½ mi (or your radius if smaller), plaques and boards within ¼ mi, big or
 // notable cemeteries within ½ mi, other named cemeteries within 0.2 mi. One at a time, never ahead of a
 // listing or Archive place, at least 45 s apart and 0.3 mi of travel apart (or 3 min), spoken at most
@@ -613,7 +618,7 @@ function checkAlerts() {
   for (const x of fresh) { alerted.add(x.p.id); queue.push(x.p.id); }
   if (fresh.length) {
     sess.set('td-live-alerted', [...alerted]); buzz(); speakAlerts(fresh);
-    // Twisted Deeds listings and Archive places always go ahead of markers and cemeteries
+    // Twysted Deeds listings and Archive places always go ahead of markers and cemeteries
     queue = queue.filter((id) => !isLyr(id)).concat(queue.filter(isLyr));
     if (showing && isLyr(showing)) { showing = null; }
   }
@@ -903,7 +908,7 @@ function showDetails(id) {
   if (p.hook) h += '<p>' + esc(p.hook) + '</p>';
   if (p.photo) h += '<div><a href="' + esc(p.photo) + '" target="_blank" rel="noopener"><img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.photo_cap || 'Photo') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'div\').remove()"></a><p class="note">' + esc(p.photo_cap || 'Photo') + '</p></div>';
   if (p.field) h += '<div class="fact"><b>Field note:</b> ' + esc(p.field) + '</div>';
-  if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twisted Deed or Twisted Tale.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
+  if (p.cat === 'lead' || p.cat === 'unverified') h += '<p class="note">Unverified: needs a second story source and a live listing check before it counts as a Twysted Deed or Twysted Tale.' + (p.conf ? ' Confidence: ' + esc(p.conf) + '.' : '') + '</p>';
   if (p.asof) h += '<p class="note">Checked ' + esc(p.asof) + '.</p>';
   h += '<div class="row">' + dirBtn(p);
   if (p.cat !== 'unverified') h += '<button class="btn g" type="button" data-share-place="' + esc(p.id) + '" data-share-name="' + esc(p.name) + '">Share</button>';
@@ -1015,7 +1020,7 @@ async function whatsHere(pt, how) {
   bindItems();
   $('#fl-save').onclick = () => { saveLead({ name: bname, addr: address, lat, lon, note: $('#fl-note').value.trim() }); $('#fl-save').textContent = 'Saved ✓'; };
   $('#fl-ask').onclick = async () => {
-    const t = 'Research Director: please look up the history of ' + (bname ? bname + ', ' : '') + address + ' (' + lat.toFixed(5) + ', ' + lon.toFixed(5) + '). Found by Twisted Deeds Live.';
+    const t = 'Research Director: please look up the history of ' + (bname ? bname + ', ' : '') + address + ' (' + lat.toFixed(5) + ', ' + lon.toFixed(5) + '). Found by Twysted Deeds Live.';
     const ok = await copyText(t); $('#fl-ask').textContent = ok ? 'Copied: paste it in chat' : 'Copy failed'; };
 }
 async function copyText(t) {
@@ -1037,14 +1042,14 @@ function paintLeads() {
   if ($('#sheet').dataset.kind === 'leads') renderLeads();
 }
 const leadText = (l) => '• ' + (l.name ? l.name + ', ' : '') + l.addr + '\n  ' + Number(l.lat).toFixed(5) + ', ' + Number(l.lon).toFixed(5) + ' · saved ' + new Date(l.ts).toLocaleString() + (l.note ? '\n  Note: ' + l.note : '') + '\n  https://www.google.com/maps/search/?api=1&query=' + l.lat + ',' + l.lon;
-const allText = () => 'Twisted Deeds field leads (private, from my phone)\n\n' + leadsGet().map(leadText).join('\n\n');
+const allText = () => 'Twysted Deeds field leads (private, from my phone)\n\n' + leadsGet().map(leadText).join('\n\n');
 function renderLeads() {
   const a = leadsGet();
   $('#sh-body').innerHTML = (a.length ? '<div class="row"><button class="btn p g" id="l-share">Share all</button><button class="btn g" id="l-copy">Copy as text</button></div>' : '')
     + (a.map((l) => '<div class="item"><span class="tag mine">Field lead · private</span><div class="t" style="margin-top:6px">' + esc(l.name || l.addr) + '</div><div class="m">' + esc(l.name ? l.addr : '') + '</div><div class="m">' + new Date(l.ts).toLocaleString() + '</div>' + (l.note ? '<p style="margin:6px 0 0">' + esc(l.note) + '</p>' : '')
       + '<div class="it-act"><a class="btn p sm g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + l.lat + ',' + l.lon + '&travelmode=driving">Directions</a><button class="btn sm g" data-ml="' + esc(l.id) + '">On map</button><button class="btn sm d" data-del="' + esc(l.id) + '">Delete</button></div></div>').join('')
     || '<p>No field leads yet. Tap <b>What’s here?</b>, then <b>Save as field lead</b>. They stay on this phone only.</p>');
-  const sh = $('#l-share'); if (sh) sh.onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Twisted Deeds field leads', text: allText() }); else { await copyText(allText()); toast('Sharing is not available here. Copied as text instead.'); } } catch (e) { /* cancelled */ } };
+  const sh = $('#l-share'); if (sh) sh.onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Twysted Deeds field leads', text: allText() }); else { await copyText(allText()); toast('Sharing is not available here. Copied as text instead.'); } } catch (e) { /* cancelled */ } };
   const cp = $('#l-copy'); if (cp) cp.onclick = async () => { toast((await copyText(allText())) ? 'Copied' : 'Copy failed'); };
   document.querySelectorAll('[data-ml]').forEach((b) => { b.onclick = () => { const l = leadsGet().find((x) => x.id === b.dataset.ml); closeSheet(); follow = false; if (running) $('#recenter').hidden = false; map.setView([l.lat, l.lon], 17); }; });
   document.querySelectorAll('[data-del]').forEach((b) => { b.onclick = () => { if (confirm('Delete this field lead from this phone?')) { store.set(LK, leadsGet().filter((x) => x.id !== b.dataset.del)); paintLeads(); } }; });
@@ -1088,7 +1093,7 @@ window.__tdLiveDriveApi = { get pins() { return PINS; }, get lyr() { return LYR.
 paintLeads();
 map.fire('moveend');
 loadPins().then((src) => { drawPins(); window.dispatchEvent(new Event('td-arch-toggle')); window.__tdLive = { pins: PINS.length, src }; document.documentElement.dataset.ready = '1'; });
-// For live/passport-live.js (Twisted Passport): read-only views of the map state plus the sheet/toast helpers.
+// For live/passport-live.js (Twysted Passport): read-only views of the map state plus the sheet/toast helpers.
 function setShowChip(k, on) {
   if (k === 'unverified' && !STAFF) { S.show.unverified = false; return false; }
   const b = document.querySelector('#chips [data-k="' + k + '"], #lyrs [data-k="' + k + '"]');

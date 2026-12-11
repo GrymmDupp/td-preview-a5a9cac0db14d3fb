@@ -102,7 +102,7 @@ const metaOf = (p) => ({ id: p.id, name: p.name, town: p.town, county: '', state
 function passportBox(p, el) {
   const s = P.stampOf(p.id), wax = s && s.tier === 'wax';
   const box = document.createElement('div'); box.className = 'tdp-det';
-  box.innerHTML = '<h4>Twisted Passport · Curiosity stamp</h4>' + (s
+  box.innerHTML = '<h4>Twysted Passport · Curiosity stamp</h4>' + (s
     ? '<div class="tdp-row">' + P.stampSvg(s, { size: 86 }) + '<div><b>' + (wax ? 'Wax seal' : 'Curiosity stamp') + ' · ' + esc(P.fmtDate(wax ? (s.sealedAt || s.at) : s.at)) + '</b>' + (s.first ? '<br><span class="tdp-rare">First to find</span>' : '') + '</div></div>'
     : '<p class="note">Not stamped yet. Pass within about 400 ft with <b>Start</b> on and it lands as a Curiosity stamp in your passport. Linger about 3 minutes, or add a photo, for a wax seal.</p>'
       + (P.remote.ready ? '<p class="note tdp-first">The first traveler to stamp this place gets a rare “first to find” seal.</p>' : ''))

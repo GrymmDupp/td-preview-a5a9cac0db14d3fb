@@ -27,10 +27,10 @@ export function sidebar(ctx) {
     ${ctx.feed.meta.scouting ? html`<p class="small muted scouting-mini">Currently scouting: <a href="#/browse?state=${ctx.feed.meta.scouting.focus.join(',')}">${ctx.feed.meta.scouting.label}</a></p>` : ''}</section>
   <section class="box how"><h4>How the files work</h4>${freeMode() ? html`<ul class="small"><li><b>The Book</b> is the short telling: facts, a summary, a lore teaser and photographs.</li><li><b>The Scroll</b> unrolls the rest: the full story, the dated history, every citation and any dossier. Every Scroll lies open to every reader.</li><li><b>Add to the record</b> when you have a photo, a story or a correction to share.</li></ul>` : html`<ul class="small"><li><b>Free preview</b> on every listing: facts, a short summary, a lore teaser, sample photos and the original listing link.</li><li><b>Full file</b>: ${standardPrice()}${trialNote()} one time per listing, yours permanently on every device. Use “Unlock full file” on any listing.</li><li><b>Patronage</b>: membership and research files. <a href="#/patronage">See the prices</a>.</li></ul>`}<a class="small" href="#/about">More about the archive →</a></section>
   <section class="box"><h4>Categories</h4><ul class="cats">
-    <li class="cat-tier"><a href="#/browse?tier=1">Twisted Deeds <span>${count((l) => l.tier === 1)}</span></a></li>
+    <li class="cat-tier"><a href="#/browse?tier=1">Twysted Deeds <span>${count((l) => l.tier === 1)}</span></a></li>
     ${layers.map((k) => { const n = count((l) => l.layer === k); const i = layerInfo(k); return html`<li class="${n ? '' : 'empty'}"><a href="#/browse?layer=${k}" style="--c:${i.color}"><span class="dot"></span>${i.label} <span>${n || '0'}</span></a></li>`; })}
-    <li class="cat-tier"><a href="#/browse?tier=2">Twisted Tales <span>${count((l) => l.tier === 2) || '0'}</span></a></li>
-    ${twystedAdmin(ctx) ? html`<li class="cat-tier tw-cat"><a href="#/browse?project=${TWYSTED.key}" style="--c:${TWYSTED.color}"><span class="dot"></span>${TWYSTED.label} <span class="tw-adm">admin</span></a></li>` : ''}</ul>
+    <li class="cat-tier"><a href="#/browse?tier=2">Twysted Tales <span>${count((l) => l.tier === 2) || '0'}</span></a></li>
+    ${twystedAdmin(ctx) ? html`<li class="cat-tier tw-cat"><a href="#/browse?project=${TWYSTED.key}" data-hl="twysted" style="--c:${TWYSTED.color}"><span class="dot"></span>${TWYSTED.label} <span class="tw-adm">admin</span></a></li>` : ''}</ul>
     ${CONFIG.show?.heritage || (ctx.feed.heritage || []).length ? html`<p class="small heritage-side"><a href="#/heritage">❦ Heritage Homes</a> <span class="muted">· a separate collection: one family, 100+ years${(ctx.feed.heritage || []).length ? ` (${ctx.feed.heritage.length})` : ''}</span></p>` : ''}</section>
   <section class="box"><h4>By price</h4><ul class="cats">${PRICE_BANDS.map((b) => html`<li><a href="#/browse?price=${b.key}">${b.label}</a></li>`)}</ul></section>
   <section class="box"><h4>Community</h4><p class="small">Comment on any listing, or talk research on the one general board.</p><a class="small" href="#/board">Community board →</a></section>
@@ -72,7 +72,7 @@ function packsTeaser() {
 
 // Home feed mix: a fresh weighted pick each time the app is opened (stable for
 // this page load so paging and back-to-home stay put). Lightly prefers photos,
-// Twisted Deeds, and higher priority. Avoids IDs shown on the last two visits
+// Twysted Deeds, and higher priority. Avoids IDs shown on the last two visits
 // when it can. May slip in one Archive place on page 1. New this week / On this
 // day stay in their own honest order.
 const SHOWN_KEY = 'td-home-shown-v1';
@@ -168,17 +168,11 @@ export async function home(ctx, q) {
   const actT1 = act.filter((l) => l.tier === 1).length, actT2 = act.length - actT1;
   return html`
   ${modDeskCard(ctx, 'home')}
-  ${page === 1 ? html`<section class="th-card" aria-label="Twisted Deeds">
-    <img class="thc-vine l" src="assets/th/vine-corner.png" alt="" aria-hidden="true"><img class="thc-vine r" src="assets/th/vine-corner.png" alt="" aria-hidden="true">
-    <div class="thc-gent" aria-hidden="true"><img src="assets/th/gentleman.webp" alt="" width="372" height="410"></div>
-    <div class="thc-nyx">${raw(web('tr', 'thc-web'))}<span class="nyx-home"><i class="silk"></i>${raw(nyx('home', 'nyx-h'))}</span></div>
-    <div class="thc-text">
-      <div class="thc-td"><img src="assets/logo-shield-96.png" alt="" width="40" height="41"></div>
-      <p class="thc-title" role="heading" aria-level="1">Twisted <span class="thc-deeds">Deeds</span></p>
-      <div class="thc-tag">where the past has a presence</div>
-      <div class="thc-credit">a Twisted History Tours production</div>
-    </div>
-    <img class="thc-seal" src="assets/th/th-seal.png" alt="Twisted History Tours seal" width="64" height="64">
+  ${page === 1 ? html`<section class="th-card hl-hero" aria-label="Twysted Deeds">
+    <picture class="hl-lockup"><source type="image/webp" srcset="assets/hero-lockup-900.webp 900w, assets/hero-lockup.webp 1600w" sizes="(max-width:720px) 100vw, 680px"><img src="assets/hero-lockup.jpg" alt="" width="1600" height="822" decoding="async" fetchpriority="high"></picture>
+    <h1 class="sr-only">TWYSTED DEEDS: where the past has a presence</h1>
+    <div class="thc-nyx">${raw(globalThis.TDH ? globalThis.TDH.cobweb('tr', 'thc-web hl-web') : web('tr', 'thc-web'))}<span class="nyx-home"><i class="silk"></i>${raw(nyx('home', 'nyx-h'))}</span></div>
+    <div class="thc-credit hl-credit">a Twisted History Tours production</div>
   </section>${raw(onThisDayLine([...ctx.feed.catalog, ...(ctx.feed.archive || []), ...(ctx.feed.theArchive || [])]))}
   <p class="home-random"><button type="button" class="btn ghost pull-random" data-random title="Pull a book off the shelf at random"><span class="pr-ic" aria-hidden="true"></span>Pulled at random</button></p>` : ''}
   ${page === 1 ? html`<section class="hero">
@@ -186,7 +180,7 @@ export async function home(ctx, q) {
     <div class="hero-intro"><p>Come in, and mind the threshold.</p>
     <p>Every door here opens on a real house or building for sale today, its dark history researched and sourced from the public record.</p>
     <p>${freeMode() ? 'Every Scroll and dossier lies open. Read as deep as you dare, and add what you know.' : "Read any file's preview free, then unlock the full file when one keeps hold of you."}</p></div>
-    <div class="hero-stats"><span><b>${actT1}</b> ${actT1 === 1 ? 'Twisted Deed' : 'Twisted Deeds'}</span><span><b>${actT2}</b> ${actT2 === 1 ? 'Twisted Tale' : 'Twisted Tales'} on the market now</span>${freeMode() ? html`<span>Full files are <b>open</b></span>` : html`<span>Full files <b>${standardPrice()}</b>${isTrial() ? ' at the founder price' : ''}</span>`}</div></div>
+    <div class="hero-stats"><span><b>${actT1}</b> ${actT1 === 1 ? 'Twysted Deed' : 'Twysted Deeds'}</span><span><b>${actT2}</b> ${actT2 === 1 ? 'Twysted Tale' : 'Twysted Tales'} on the market now</span>${freeMode() ? html`<span>Full files are <b>open</b></span>` : html`<span>Full files <b>${standardPrice()}</b>${isTrial() ? ' at the founder price' : ''}</span>`}</div></div>
   </section>${shelfTabs(ctx, 'sale')}${raw(homeSlot())}${newThisWeekBlock(ctx)}${archiveDoor(ctx)}${sponsorSlots('inline')}${CONFIG.show?.packs ? packsTeaser() : ''}` : ''}
   <div class="with-side"><div class="feed">
     ${page === 1 ? prefsBanner() : ''}

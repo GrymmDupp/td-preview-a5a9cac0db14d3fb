@@ -1,4 +1,4 @@
-// Twisted Deeds pricing: ONE config file. Every price, founder rate and Stripe Payment Link lives here;
+// Twysted Deeds pricing: ONE config file. Every price, founder rate and Stripe Payment Link lives here;
 // the Patronage page, the unlock page, the research-pack page and the account page all read it.
 //
 // To open a product for sale: create its Payment Link in Stripe (see _build/STRIPE_LINKS_TODO.md), paste the

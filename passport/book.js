@@ -1,4 +1,4 @@
-// Twisted Passport book (2026-11-21). Reads this device's stamps (and the account's, once synced) and lays them out
+// Twysted Passport book (2026-11-21). Reads this device's stamps (and the account's, once synced) and lays them out
 // as leather-bound pages: every stamp, then sets by town, county, theme and collection with honest progress.
 // Empty slots are real places from the app's own feed that you have not passed yet. No sample stamps, no fake counts.
 import * as P from '../js/passport.js';
@@ -17,7 +17,7 @@ const list = () => P.markSoldDeeds(P.enrich(P.stamps(), catalog), deedTags && de
 const place = (s) => P.placeLine(s);
 const cutText = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n - 20).replace(/\s+\S*$/, '') + '…' : s; };
 const deedCaption = (s) => P.isSoldDeedStamp(s) ? ([s.town, s.state].filter(Boolean).join(', ') || 'A town') : (s.layer === 'scout' ? 'Scout: ' + s.name : P.noAddr(s.name));
-const fig = (s) => '<figure class="pp-tap" data-open="' + esc(s.id) + '" tabindex="0" role="button" aria-label="Open the card for ' + esc(deedCaption(s) || 'this stamp') + '">' + P.stampSvg(s, { size: 124 }) + '<figcaption>' + esc(deedCaption(s)) + (P.isSoldDeedStamp(s) ? '<small>a Twisted Deed, since sold</small>' : '') + '<small>' + esc([P.isSoldDeedStamp(s) ? '' : place(s), P.fmtDate(s.at)].filter(Boolean).join(' · ')) + '</small>'
+const fig = (s) => '<figure class="pp-tap" data-open="' + esc(s.id) + '" tabindex="0" role="button" aria-label="Open the card for ' + esc(deedCaption(s) || 'this stamp') + '">' + P.stampSvg(s, { size: 124 }) + '<figcaption>' + esc(deedCaption(s)) + (P.isSoldDeedStamp(s) ? '<small>a Twysted Deed, since sold</small>' : '') + '<small>' + esc([P.isSoldDeedStamp(s) ? '' : place(s), P.fmtDate(s.at)].filter(Boolean).join(' · ')) + '</small>'
   + (s.tier === 'wax' ? '<small class="pp-wax">Wax seal</small>' : '') + ((s.rare || []).length ? '<small>Rare: ' + esc(s.rare.map((r) => P.RARE[r]).join(', ')) + '</small>' : '') + (s.first ? '<small><b>First to find</b></small>' : '') + '</figcaption></figure>';
 const ghost = (m) => '<figure class="ghost">' + P.stampSvg(m, { size: 124, ghost: true }) + '<figcaption>' + esc(P.noAddr(m.name)) + '<small>' + esc(place(m) || 'Not stamped yet') + '</small></figcaption></figure>';
 
@@ -105,7 +105,7 @@ async function share(S, btn) {
     const file = new File([blob], 'twisted-passport.png', { type: 'image/png' });
     const can = navigator.canShare && navigator.canShare({ files: [file] });
     $('#pp-share-go').hidden = !can;
-    $('#pp-share-go').onclick = async () => { try { await navigator.share({ files: [file], title: 'My Twisted Passport', text: P.progressText(S) + ' · Twisted Deeds' }); } catch { /* cancelled */ } };
+    $('#pp-share-go').onclick = async () => { try { await navigator.share({ files: [file], title: 'My Twysted Passport', text: P.progressText(S) + ' · Twysted Deeds' }); } catch { /* cancelled */ } };
     $('#pp-share').showModal();
   } catch (e) { toast('Could not make the card: ' + e.message); }
   finally { btn.disabled = false; }
@@ -130,17 +130,17 @@ function openCard(id) {
   const s = list().find((x) => x.id === id); if (!s) return;
   const sold = P.isSoldDeedStamp(s);
   const r = sold ? null : (P.RAW.get(id) || null), priv = !sold && !!(s.priv || r?.privateHome || r?.townOnly);
-  const name = sold ? 'A Twisted Deed, since sold' : s.layer === 'scout' ? s.name : priv ? (s.area || P.placeLine(s) || 'A private home') : P.noAddr(s.name);
+  const name = sold ? 'A Twysted Deed, since sold' : s.layer === 'scout' ? s.name : priv ? (s.area || P.placeLine(s) || 'A private home') : P.noAddr(s.name);
   const story = priv || !r ? '' : String(r.preview?.summary || r.preview?.teaser || r.hook || r._pinInfo?.hook || '').trim();
   const inApp = !sold && r && !r._pin && s.layer !== 'scout';      // a feed or Archive record with its own page in the app
   const meta = [P.placeLine(s) === name ? '' : P.placeLine(s), s.county && !(P.placeLine(s) || '').includes(s.county) ? s.county : ''].filter(Boolean).join(' · ');
   const rare = (s.rare || []).map((x) => P.RARE[x]).filter(Boolean);
   let h = '<div class="pp-card-stamp">' + P.stampSvg(s, { size: 180 }) + '</div>'
-    + '<span class="pp-kind">' + esc(sold ? 'Twisted Deed' : (LAYER_NAME[s.layer] || 'Twisted place')) + (priv ? ' · private home' : '') + '</span>'
+    + '<span class="pp-kind">' + esc(sold ? 'Twysted Deed' : (LAYER_NAME[s.layer] || 'Twisted place')) + (priv ? ' · private home' : '') + '</span>'
     + '<h2 id="pp-card-h">' + esc(name) + '</h2>' + (meta && meta !== name ? '<p class="pp-card-where">' + esc(meta) + '</p>' : '')
     + '<p class="pp-card-when">' + (s.tier === 'wax' ? 'Wax seal' : 'Ink stamp') + ' · ' + esc(P.fmtDate(s.tier === 'wax' ? (s.sealedAt || s.at) : s.at)) + (rare.length ? ' · <b>Rare: ' + esc(rare.join(', ')) + '</b>' : '') + (s.first ? ' · <b>First to find</b>' : '') + '</p>';
   if (!sold && s.tier === 'wax' && s.sealPhoto) h += '<figure class="pp-seal-photo"><img src="' + esc(s.sealPhoto) + '" alt="Your photo from the public road"><figcaption>Your photo from the public road</figcaption></figure>';
-  if (sold) h += '<p>This Twisted Deed is no longer for sale. The stamp stays in your book as a town and a date, with no name, story, photo, address or link.</p>';
+  if (sold) h += '<p>This Twysted Deed is no longer for sale. The stamp stays in your book as a town and a date, with no name, story, photo, address or link.</p>';
   else if (s.layer === 'scout') h += '<p>Your tip about this place was approved after a check against public records. Thank you for scouting.</p>';
   else if (unwritten(r)) h += '<p><b>We haven’t found this place’s story yet.</b></p><p><a class="btn" href="../live/#suggest=' + encodeURIComponent(id) + '">Know this place? Tell us</a></p>';
   else if (story) h += '<p class="pp-card-story">' + esc(cutText(story, 420)) + '</p>';
@@ -171,7 +171,7 @@ let pg = 0;
 function readerPages() {
   const all = list().slice().reverse();
   const rk = P.ranks(all);
-  const out = ['<div class="pp-leaf pp-title-leaf"><div class="pp-leaf-in"><span class="pp-kind">Twisted Passport</span><h2>This passport has traveled</h2>'
+  const out = ['<div class="pp-leaf pp-title-leaf"><div class="pp-leaf-in"><span class="pp-kind">Twysted Passport</span><h2>This passport has traveled</h2>'
     + '<p class="pp-big">' + all.length + '</p><p>' + (all.length === 1 ? 'stamp' : 'stamps') + (all.length ? ' since ' + esc(P.fmtDate(all[0].at)) : '') + (rk.wax ? ' · ' + rk.wax + ' wax ' + (rk.wax === 1 ? 'seal' : 'seals') : '') + '</p>'
     + (rk.badges.length ? '<p class="pp-badges">' + rk.badges.map((x) => '<span class="pp-badge">' + esc(x.name) + '</span>').join(' ') + '</p>' : '')
     + (all.length ? '<p class="muted-ink">Turn the page to see them. Tap any stamp to open its place. Wax seals show your photo and a lore line.</p>' : '<p class="muted-ink">No stamps yet. Open the live map, press Start, and drive past any pin. Your first page is waiting.</p>') + '</div></div>'];

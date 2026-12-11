@@ -1,6 +1,6 @@
-// Twisted Deeds public site: settings. This is the only file Grymm normally edits.
+// Twysted Deeds public site: settings. This is the only file Grymm normally edits.
 export const CONFIG = {
-  siteName: 'Twisted Deeds',
+  siteName: 'Twysted Deeds',
   tagline: 'A community archive of buyable American houses with a past',
   owner: 'Twisted History Tours · Horton, Michigan',
 
@@ -62,7 +62,7 @@ export const CONFIG = {
   // (community submissions approved in the last N days).
   newDays: 7,
 
-  // Notifications about new Twisted Deed (Tier 1) listings. STRUCTURE ONLY: nothing sends.
+  // Notifications about new Twysted Deed (Tier 1) listings. STRUCTURE ONLY: nothing sends.
   // js/notify.js computes the payload; see NOTIFICATIONS.md for wiring it up later
   // (Supabase scheduled function + an email provider; max one digest a day; Tier 1 only;
   // one-click unsubscribe). No push permission prompts, no nav badges or counters.

@@ -3,7 +3,7 @@
 // public places they have stamped. One building per place, its kind from the place's type, standing in a
 // stable layout slot (study_town table) that fills from the middle outward. Homes are always the same generic house.
 // Roku City was only the concept (a skyline of the traveler's own collection), not the art. The view is painted
-// in Twisted Deeds' own register: near-photoreal gothic night, gilt gaslight, oxblood brick, violet mist, so it
+// in Twysted Deeds' own register: near-photoreal gothic night, gilt gaslight, oxblood brick, violet mist, so it
 // belongs in the same photograph as the room. Dreamlike touches stay subtle.
 const KINDS = ['church', 'chapel', 'mansion', 'inn', 'lighthouse', 'school', 'jail', 'depot', 'cemetery', 'shop', 'cabin', 'farmhouse', 'house', 'tower', 'mill'];
 const SPR = 'img/town/';

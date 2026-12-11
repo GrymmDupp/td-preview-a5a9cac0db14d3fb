@@ -1,5 +1,5 @@
 /* =====================================================================
-   Twisted Deeds · the "Shadow" look (Twisted History Tours brand style), app-wide.
+   Twysted Deeds · the "Shadow" look (Twisted History Tours brand style), app-wide.
    Loaded after site.css. Palette/type/motion: brand_kit/STYLE_GUIDE.md. Gilded is retired as the app theme.
    Grayscale world; blood red only for the label the eye must find first; amber only for light (the scroll's ember).
    ===================================================================== */
@@ -57,7 +57,7 @@ input[type=checkbox],.check>input{accent-color:#8d2012}
 .no-longer{border-color:#6b6863}
 .no-sale{color:#e2414c}
 
-/* ---------- header: the Twisted Deeds wordmark ---------- */
+/* ---------- header: the Twysted Deeds wordmark ---------- */
 .site-head{background:rgba(20,20,19,.93);border-bottom:1px solid #000;box-shadow:0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(6px)}
 .brand{font:400 1.5rem/1 var(--th-display);letter-spacing:.01em;text-transform:none;color:var(--bone);gap:8px}
 .brand .b1,.brand .b2{font:inherit;letter-spacing:inherit;text-transform:none;-webkit-mask-image:var(--distress);mask-image:var(--distress);-webkit-mask-size:150px;mask-size:150px}

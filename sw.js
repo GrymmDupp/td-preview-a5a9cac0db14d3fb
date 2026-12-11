@@ -1,8 +1,8 @@
-/* Twisted Deeds service worker: offline app shell, fresh pages, never touches accounts or payments.
+/* Twysted Deeds service worker: offline app shell, fresh pages, never touches accounts or payments.
  * Scope is the folder this file is served from ('./'), so it works on a GitHub Pages subpath.
  * Bump VERSION on every deploy (the preview deploy script stamps it automatically); the old
  * caches are deleted when the new worker activates. See _build/PWA_NOTES.md. */
-const VERSION = 'td-pwa-20261211-1400-twysted';
+const VERSION = 'td-pwa-20261211-1500-heirloom';
 const SHELL = `${VERSION}-shell`;      // precached app shell
 const RUNTIME = `${VERSION}-runtime`;  // static assets + data seen while browsing
 const OFFLINE = 'offline.html';
@@ -13,7 +13,7 @@ const BOOKS_CAP = 48;   // images; oldest dropped first
 
 const PRECACHE = [
   './', 'index.html', OFFLINE, 'manifest.webmanifest',
-  'assets/css/site.css', 'assets/fonts/fonts.css', 'assets/css/polish.css', 'assets/nav/td-nav.css', 'assets/nav/td-nav.js',
+  'assets/css/site.css', 'assets/fonts/fonts.css', 'assets/css/polish.css', 'assets/heirloom/heirloom.css', 'assets/heirloom/heirloom.js', 'assets/nav/td-nav.css', 'assets/nav/td-nav.js',
   'assets/css/tome.css', 'assets/css/visited-scroll.css', 'assets/css/shadow.css', 'assets/fonts/shadow-fonts.css',
   'assets/fonts/IMFellEnglish.woff2', 'assets/fonts/IMFellEnglish-i.woff2', 'assets/fonts/IMFellEnglishSC.woff2',
   'assets/fonts/IMFellDoublePicaSC.woff2', 'assets/fonts/Sacramento.woff2', 'assets/fonts/SpecialElite.woff2',
@@ -36,7 +36,7 @@ const PRECACHE = [
   'js/ancestors.js', 'js/ancestors-core.js', 'live/ancestors-live.js', 'live/trails-live.js', 'live/weekly-live.js', 'live/trail-tarot-live.js', 'live/trail-submit-live.js', 'live/trail-owner-live.js', 'live/albums-live.js', 'ancestors/', 'ancestors/index.html', 'ancestors/ancestors.js', 'ancestors/ancestors.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon.ico',
-  'assets/logo-shield-48.png', 'assets/logo-shield-96.png', 'assets/logo-shield-144.png',
+  'assets/td-seal-48.png', 'assets/td-seal-96.png', 'assets/td-seal-144.png',
 ];
 
 // Never intercepted (always straight to the network): accounts, database, storage, Edge

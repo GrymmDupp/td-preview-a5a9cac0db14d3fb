@@ -1,4 +1,4 @@
-// Twisted Deeds "world": free, local-only ambience and small conveniences. No accounts, no keys,
+// Twysted Deeds "world": free, local-only ambience and small conveniences. No accounts, no keys,
 // no libraries. Everything here is skipped or made static under Reduce motion / Effects off.
 //  - onThisDay(): a home line drawn ONLY from full dates already written in the public feed text
 //  - time-of-day mood, tonight's moon (computed locally), seasonal touches (radio seasons)

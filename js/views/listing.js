@@ -220,13 +220,13 @@ function previewTimeline(l) {
   if (l.year && !hist.some((h) => h.y === l.year)) hist.push({ y: l.year, d: String(l.year), t: 'Built, per the listing facts.' });
   hist.sort((a, b) => a.y - b.y);
   const arch = [];
-  if (l.addedAt || l.logged) arch.push({ d: fmtDate(l.addedAt || l.logged), t: 'Added to the Twisted Deeds archive.' });
+  if (l.addedAt || l.logged) arch.push({ d: fmtDate(l.addedAt || l.logged), t: 'Added to the Twysted Deeds archive.' });
   if (l.statusChangedAt) arch.push({ d: fmtDate(l.statusChangedAt), t: `Marked ${l.status}.` });
   if (l.soldOn) arch.push({ d: fmtDate(l.soldOn), t: 'Sold.' });
   if (l.lastChecked) arch.push({ d: fmtDate(l.lastChecked), t: `Listing last checked: ${l.status}.` });
   return { hist: hist.slice(0, 6), arch, era: hist.length ? (hist[0].y === hist[hist.length - 1].y ? hist[0].d : `${hist[0].d} – ${hist[hist.length - 1].d}`) : '' };
 }
-export const sealFor = (l, size) => statusSeal({ top: l.searchOnly ? 'Researched place' : isArchiveShelf(l) ? 'From the Archive' : l.collection === 'heritage' ? 'Heritage Home' : l.tier === 1 ? 'Twisted Deed' : 'Twisted Tale',
+export const sealFor = (l, size) => statusSeal({ top: l.searchOnly ? 'Researched place' : isArchiveShelf(l) ? 'From the Archive' : l.collection === 'heritage' ? 'Heritage Home' : l.tier === 1 ? 'Twysted Deed' : 'Twysted Tale',
   bottom: `${isArchiveShelf(l) ? 'Not for sale' : l.status} · checked ${fmtDate(l.lastChecked) || 'n/a'}`, mid: 'TD', era: previewTimeline(l).era, label: `${ratingLabel(l)}, ${l.status}${l.lastChecked ? ', last checked ' + fmtDate(l.lastChecked) : ''}` }, size);
 const credText = (i) => String(photoCredit(i)).replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function plateHTML(l, i) {
@@ -344,7 +344,7 @@ export async function listing(ctx, q, id) {
     ${l.collection === 'heritage' ? html`<p class="small heritage-crumb"><a href="#/heritage">❦ Heritage Homes</a> · a separate collection: one family, ${l.heritage?.years || '100+'} years${l.heritage?.since ? html` (since ${l.heritage.since})` : ''}</p>` : heritageCrossLink(l) ? html`<p class="small book-badges">${heritageCrossLink(l)}</p>` : ''}
     ${mediaCredit(l)}${crewLine(l)}
   </header>
-  ${so ? html`<div class="arch-note so-note" role="note"><b>A researched place.</b> Not part of the Twisted Deeds collection. It is shown here only to people who searched for it or were sent the link. The basics are free; the deep-dive dossier and full Scroll are sealed${productOpen('pack_record') ? '' : ' (unlock opening soon)'}.</div>` : isArchiveShelf(l) ? html`<div class="arch-note" role="note"><b>${l.status === 'Sold' ? 'Sold, and no longer on the market.' : 'Not for sale.'}</b> This place is kept in <a href="#/archive">the Archive</a> for its story.${isPrivateHome(l) ? ' It is a private home, so only the neighborhood or area of town is shown on the map, and the address is withheld.' : ''}${l.roadOnly ? ' View it from the public road only.' : ''}</div>` : ''}
+  ${so ? html`<div class="arch-note so-note" role="note"><b>A researched place.</b> Not part of the Twysted Deeds collection. It is shown here only to people who searched for it or were sent the link. The basics are free; the deep-dive dossier and full Scroll are sealed${productOpen('pack_record') ? '' : ' (unlock opening soon)'}.</div>` : isArchiveShelf(l) ? html`<div class="arch-note" role="note"><b>${l.status === 'Sold' ? 'Sold, and no longer on the market.' : 'Not for sale.'}</b> This place is kept in <a href="#/archive">the Archive</a> for its story.${isPrivateHome(l) ? ' It is a private home, so only the neighborhood or area of town is shown on the map, and the address is withheld.' : ''}${l.roadOnly ? ' View it from the public road only.' : ''}</div>` : ''}
   ${arch ? html`<div class="no-longer" role="note"><b>No longer for sale.</b> This property is marked <b>${l.status}</b>${l.statusChangedAt ? html` since ${fmtDate(l.statusChangedAt)}` : ''}${l.lastChecked ? html` (last checked ${fmtDate(l.lastChecked)})` : ''}. The price shown is the last known asking price, not an offer. It stays on the <a href="#/archive?at=sold">Once for sale</a> list for its story; the original listing may be gone.</div>` : ''}
   ${isUnwritten(l) ? unwrittenCard(l) : raw(bookFor(ctx, l, imgs, finis))}
   <div class="book-quick">

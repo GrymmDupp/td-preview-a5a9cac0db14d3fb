@@ -1,4 +1,4 @@
-// Twisted Deeds "reveals": small Victorian-goth micro-interactions and hidden touches (Nyx, the house
+// Twysted Deeds "reveals": small Victorian-goth micro-interactions and hidden touches (Nyx, the house
 // sigil spider). No libraries. Each one is CSS transform/opacity (or a tiny SVG), removes itself
 // when done, and is skipped under Reduce motion or with Effects off (static versions stay usable).
 // Sounds are off by default and only play after a user gesture with Sound on.

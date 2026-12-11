@@ -1,4 +1,4 @@
-// Twisted Passport (2026-11-21, Grymm t219u-t221u): the old paper Twisted Passport from the tours, as drive-by stamps.
+// Twysted Passport (2026-11-21, Grymm t219u-t221u): the old paper Twysted Passport from the tours, as drive-by stamps.
 // Shared by the live map (live/passport-live.js) and the passport book (passport/). ES module, no build step.
 //  - Stamps live on this device (localStorage 'td-passport'). Signed-in accounts also sync to Supabase (passport_stamps,
 //    owner-only RLS) once _build/migrations/20261121_passport.sql has been run; until then everything stays local, quietly.
@@ -213,7 +213,8 @@ export function ranks(list = stamps()) {
 
 /* ---------------------------------------------------------------- stamp art (procedural SVG) */
 function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-const INK = { listing: '#b21226', archive: '#27405f', marker: '#2f5233', cemetery: '#2e2e33', lead: '#5b3a80', scout: '#8a6214', place: '#6b2a1a', family: '#3e5a2b', trail: '#4a2366' };
+// Faded Heirloom inks (Dec 11): oxblood deeds, verdigris archive, moss markers, slate cemeteries, brass scouts.
+const INK = { listing: '#6E1E24', archive: '#3F5A53', marker: '#4F5C3E', cemetery: '#3A3A46', lead: '#54445F', scout: '#7E6A3E', place: '#6A3A2C', family: '#4A5636', trail: '#5E4E30' };
 const RARE_INK = { moon: '#3d5f8f', dark: '#1d1a2e', october: '#b0501a' };
 let uidN = 0;
 const GLYPH = {
@@ -242,11 +243,11 @@ const cut = (s, n) => { s = String(s || '').toUpperCase().replace(/\s+/g, ' ').t
 // Where a stamp is: a private home's public area label, otherwise the town.
 export const placeLine = (s) => s.area || [s.town, s.state].filter(Boolean).join(', ');
 export const noAddr = (n) => String(n || '').replace(/\s*\((?:[^)]*\d+\s+[A-Z0-9][^)]*|[^)]*\b(St|Ave|Rd|Dr|Blvd|Ln|Street|Avenue|Road)\b[^)]*)\)/g, '').trim();
-export const SOLD_DEED_LINE = 'a Twisted Deed, since sold';
+export const SOLD_DEED_LINE = 'a Twysted Deed, since sold';
 export function isSoldDeedStamp(s) { return !!(s && (s.soldDeed || (s.layer === 'listing' && s.offMarket))); }
 export function faceText(s, forShare) {
   const town = [s.town, s.state].filter(Boolean).join(', ');
-  if (isSoldDeedStamp(s)) return { top: town || 'A town', bottom: 'A TWISTED DEED, SINCE SOLD' };
+  if (isSoldDeedStamp(s)) return { top: town || 'A town', bottom: 'A TWYSTED DEED, SINCE SOLD' };
   if (s.area) return { top: s.area, bottom: town || 'PRIVATE HOME · AREA ONLY' };   // private home: its public area label, never an address
   if (forShare && s.priv) return { top: town || 'A private home', bottom: 'PRIVATE HOME · ROADSIDE' };
   if (s.layer === 'scout') return { top: 'SCOUT · ' + (s.name || 'A new place'), bottom: 'SUGGESTED & APPROVED' };
@@ -262,7 +263,9 @@ export function stampSvg(s, opts = {}) {
   const ink = opts.ghost ? '#8a7d66' : rare.length ? RARE_INK[rare[0]] : (skin || INK[s.layer] || INK.place);
   const shape = s.layer === 'listing' ? 0 : s.layer === 'scout' ? 3 : s.layer === 'trail' ? 2 : s.layer === 'cemetery' ? [4, 1][h % 2] : s.layer === 'marker' ? [3, 2][h % 2] : (h % 5);
   const rot = opts.ghost ? 0 : ((h >> 3) % 25) - 12;
-  const glyph = (s.sub === 'U' && GLYPH.museum) || (s.sub === 'N' && GLYPH.register) || GLYPH[s.layer] || GLYPH.listing;
+  const H = globalThis.TDH, catGlyph = H && (s.layer === 'listing' || s.layer === 'archive') && s.theme && H.CAT[s.theme] && !isSoldDeedStamp(s)
+    ? '<g transform="translate(-12 -12)" fill="none" stroke-width="' + (mini ? 2 : 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + H.paths(s.theme) + '</g>' : '';
+  const glyph = catGlyph || (s.sub === 'U' && GLYPH.museum) || (s.sub === 'N' && GLYPH.register) || GLYPH[s.layer] || GLYPH.listing;
   const f = { top: '', bottom: '' }; Object.assign(f, opts.ghost ? { top: noAddr(s.name), bottom: [s.town, s.state].filter(Boolean).join(', ') } : faceText(s, opts.forShare));
   // outline shapes in a 120x120 box centred at 60,60
   const outer = [
@@ -292,9 +295,9 @@ export function stampSvg(s, opts = {}) {
   const rareRing = rare.length && !opts.ghost ? `<circle cx="60" cy="60" r="58" stroke-width="1" stroke-dasharray="2 3"/>` : '';
   const wax = s.tier === 'wax' && !opts.ghost;
   // Ring sits outside the ink group's fill=none, so it must set fill=none (SVG's default fill is black and would hide the stamp).
-  const waxRing = wax ? `<circle cx="60" cy="60" r="57.5" fill="none" stroke="#9c1b1b" stroke-width="3.2"/><circle cx="60" cy="60" r="53.5" fill="none" stroke="#e7b7a0" stroke-width=".9" stroke-dasharray="2 2"/>` : '';
-  const waxDisc = wax && !opts.mini && !opts.noSeal ? `<g transform="translate(22 98) rotate(-12)"><circle r="14" fill="#9c1b1b" stroke="#5e0d0d" stroke-width="1.4"/><circle r="10.2" fill="none" stroke="#e7b7a0" stroke-width=".8" stroke-dasharray="1.4 1.2"/><text y="1.2" font-size="6.2" text-anchor="middle" fill="#f6e3cf" stroke="none" letter-spacing=".6" font-family="'IM Fell English SC','Cinzel',Georgia,serif">WAX</text></g>` : '';
-  const first = s.first && !opts.ghost && !opts.noSeal ? `<g transform="translate(96 22) rotate(14)"><circle r="15" fill="#9c1b1b" stroke="#5e0d0d" stroke-width="1.5"/><circle r="11" fill="none" stroke="#e7b7a0" stroke-width=".8" stroke-dasharray="1.6 1.4"/><text y="-2" font-size="5.2" text-anchor="middle" fill="#f6e3cf" stroke="none" letter-spacing=".4">FIRST</text><text y="5" font-size="5.2" text-anchor="middle" fill="#f6e3cf" stroke="none" letter-spacing=".4">TO FIND</text></g>` : '';
+  const waxRing = wax ? `<circle cx="60" cy="60" r="57.5" fill="none" stroke="#6E1E24" stroke-width="3.2"/><circle cx="60" cy="60" r="53.5" fill="none" stroke="#D8C8A8" stroke-width=".9" stroke-dasharray="2 2"/>` : '';
+  const waxDisc = wax && !opts.mini && !opts.noSeal ? `<g transform="translate(22 98) rotate(-12)"><circle r="14" fill="#6E1E24" stroke="#3A0E12" stroke-width="1.4"/><circle r="10.2" fill="none" stroke="#D8C8A8" stroke-width=".8" stroke-dasharray="1.4 1.2"/><text y="1.2" font-size="6.2" text-anchor="middle" fill="#EFE3CC" stroke="none" letter-spacing=".6" font-family="'IM Fell English SC','Cinzel',Georgia,serif">WAX</text></g>` : '';
+  const first = s.first && !opts.ghost && !opts.noSeal ? `<g transform="translate(96 22) rotate(14)"><circle r="15" fill="#6E1E24" stroke="#3A0E12" stroke-width="1.5"/><circle r="11" fill="none" stroke="#D8C8A8" stroke-width=".8" stroke-dasharray="1.6 1.4"/><text y="-2" font-size="5.2" text-anchor="middle" fill="#EFE3CC" stroke="none" letter-spacing=".4">FIRST</text><text y="5" font-size="5.2" text-anchor="middle" fill="#EFE3CC" stroke="none" letter-spacing=".4">TO FIND</text></g>` : '';
   const filt = opts.ghost ? '' : `<filter id="ink${n}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="${mini ? 0.5 : 0.9}" numOctaves="2" seed="${h % 97}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.55"/><feComposite in="SourceGraphic" operator="in"/></filter>`;
   const label = opts.ghost ? 'Not stamped yet: ' + (s.name || '') : (wax ? 'Wax seal: ' : 'Stamp: ') + (isSoldDeedStamp(s) ? ([s.town, s.state].filter(Boolean).join(', ') || 'a town') + ', ' + SOLD_DEED_LINE : (opts.forShare && s.priv ? 'a private home in ' + (s.town || 'town') : s.name)) + (s.at ? ', ' + fmtDate(s.at) : '') + (rare.length ? ' (' + rare.map((r) => RARE[r]).join(', ') + ')' : '');
   return `<svg class="tdp-stamp${opts.ghost ? ' ghost' : ''}${mini ? ' mini' : ''}" viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">`
@@ -509,8 +512,8 @@ export async function shareCard(S) {
   if (S.complete) { const seal = await svgImg(sealSvg(140)); if (seal) g.drawImage(seal, bx + bw - 150, by + bh - 150, 140, 140); }
   // words
   g.textAlign = 'left'; const tx = 560;
-  g.font = '44px "IM Fell English SC", Cinzel, Georgia, serif'; g.fillStyle = '#efe6d2'; g.fillText('Twisted', tx, 190); const tw = g.measureText('Twisted ').width; g.fillStyle = '#c3272f'; g.fillText('Deeds', tx + tw, 190);
-  g.font = '22px Cinzel, Georgia, serif'; g.fillStyle = '#c9a45c'; g.fillText('TWISTED PASSPORT · ' + (S.kind === 'town' ? 'TOWN' : S.kind === 'county' ? 'COUNTY' : S.kind === 'theme' ? 'THEME' : S.kind === 'layer' ? (S.key.startsWith('c:cemetery') || S.key.startsWith('lc') ? 'CEMETERIES' : 'MARKERS') : 'COLLECTION'), tx, 250);
+  g.font = '44px "IM Fell English SC", Cinzel, Georgia, serif'; g.fillStyle = '#efe6d2'; g.fillText('Twysted', tx, 190); const tw = g.measureText('Twysted ').width; g.fillStyle = '#c3272f'; g.fillText('Deeds', tx + tw, 190);
+  g.font = '22px Cinzel, Georgia, serif'; g.fillStyle = '#c9a45c'; g.fillText('TWYSTED PASSPORT · ' + (S.kind === 'town' ? 'TOWN' : S.kind === 'county' ? 'COUNTY' : S.kind === 'theme' ? 'THEME' : S.kind === 'layer' ? (S.key.startsWith('c:cemetery') || S.key.startsWith('lc') ? 'CEMETERIES' : 'MARKERS') : 'COLLECTION'), tx, 250);
   g.font = '40px "IM Fell English SC", Cinzel, Georgia, serif'; g.fillStyle = '#f2e9d6'; wrap(g, S.label, tx, 305, 580, 46);
   g.font = 'italic 28px "IM Fell English", Georgia, serif'; g.fillStyle = '#cdb58a';
   g.fillText(S.complete ? 'Set complete · every place stamped' : S.open ? `${S.got.size} stamped` : `${S.got.size} of ${S.total} stamped`, tx, 410);

@@ -47,7 +47,7 @@ export async function correctionsPanel(ctx) {
     : html`<p class="muted">No requests yet.</p>`}</section>`;
 }
 
-// Twisted Passport: places travelers suggested from the live map ("Suggest a place"). Admins only (RLS).
+// Twysted Passport: places travelers suggested from the live map ("Suggest a place"). Admins only (RLS).
 // Approving does NOT publish anything: approved places go on a list for the Research Director (Download for research),
 // who checks them like any Archive Scout find. The traveler who suggested it gets a Scout stamp in their passport.
 const SUG = { new: 'Waiting', approved: 'Approved', rejected: 'Turned down' };
@@ -55,7 +55,7 @@ export async function suggestionsPanel(ctx) {
   const head = html`<h2>Suggested places</h2>`;
   if (ctx.be.mode !== 'supabase' || !ctx.be.passportReady) return html`<section>${head}<p class="muted small">Only on the live site.</p></section>`;
   let rows;
-  try { if (!(await ctx.be.passportReady())) return html`<section>${head}<p class="muted small">Not switched on yet: it needs the Twisted Passport database file (20261121_passport.sql) run once in Supabase.</p></section>`; rows = await ctx.be.listPlaceSuggestions(); }
+  try { if (!(await ctx.be.passportReady())) return html`<section>${head}<p class="muted small">Not switched on yet: it needs the Twysted Passport database file (20261121_passport.sql) run once in Supabase.</p></section>`; rows = await ctx.be.listPlaceSuggestions(); }
   catch (e) { return html`<section>${head}<p class="muted small">Not available yet (${esc(e.message)}).</p></section>`; }
   const waiting = rows.filter((r) => r.status === 'new'), done = rows.filter((r) => r.status !== 'new').slice(0, 30), ok = rows.filter((r) => r.status === 'approved').length;
   const osm = (r) => `https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=18/${r.lat}/${r.lon}`;

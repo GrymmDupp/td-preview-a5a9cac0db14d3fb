@@ -1,6 +1,6 @@
 // The old television in the corner (t457u): random short "spots" for real places on the map.
 // Each spot is a real photo of a PUBLIC place (never a private home; illustrations are skipped) with a slow pan,
-// a vintage title card, and the place's approved Twisted Tale (the same fact-checked text the Drive radio reads),
+// a vintage title card, and the place's approved Twysted Tale (the same fact-checked text the Drive radio reads),
 // spoken by the browser's own voice, then "Visit it on the map". No video files: CSS and one small canvas for static.
 import { reduced } from './ambient.js';
 
@@ -47,7 +47,7 @@ export function mountTV(screen, { spots, onPower, onSpot } = {}) {
     card.classList.remove('on'); end.classList.remove('on'); sub.classList.remove('on'); pic.classList.remove('on', 'kb1', 'kb2');
     staticFor(900);
     img.src = s.photo; img.onerror = () => { if (on) later(play, 300); };
-    later(() => { card.innerHTML = `<p class="tv-k">Twisted Deeds presents</p><p class="tv-n">${esc(s.name)}</p><p class="tv-p">${esc(s.place)}</p>`; card.classList.add('on'); }, 900);
+    later(() => { card.innerHTML = `<p class="tv-k">Twysted Deeds presents</p><p class="tv-n">${esc(s.name)}</p><p class="tv-p">${esc(s.place)}</p>`; card.classList.add('on'); }, 900);
     later(() => { card.classList.remove('on'); pic.classList.add('on', Math.random() < 0.5 ? 'kb1' : 'kb2');
       speak(s.text, () => { if (!on) return; sub.classList.remove('on');
         end.innerHTML = `<p class="tv-n">${esc(s.name)}</p><button type="button" class="tv-go" data-place="${esc(s.id)}" data-kind="photo">Step closer</button><a class="tv-go ghost" href="../live/?place=${encodeURIComponent(s.id)}" data-leave="${esc(s.id)}" data-leavekind="photo">Visit it on the map</a>${s.credit ? `<p class="tv-cr">Photo: ${esc(s.credit)}</p>` : ''}`; end.classList.add('on');

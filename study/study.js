@@ -140,7 +140,7 @@ function overlays(v) {
       const title = (ME && ME.title_name && !PV) ? ME.title_name : (PV && PV.title ? (ITEMS.find((x) => x.id === PV.title) || {}).name : (ME && ME.title_name)) || '';
       const name = (ME && ME.alias) || (status === 'on' ? 'Traveler' : 'Your name here');
       return glow(815, 160, 30) + glow(866, 166, 30) + glow(962, 96, 90, 'lamp')
-        + `<button type="button" class="desk-pp" data-panel="cover" style="${box(300, 286, 452, 372)};background:${coverBg(l.cover)}" aria-label="Your Twisted Passport. Its cover: ${esc(l.cover ? (ITEMS.find((x) => x.id === l.cover) || {}).name || '' : 'the house leather')}"><b>Twisted</b><span>Passport</span></button>`
+        + `<button type="button" class="desk-pp" data-panel="cover" style="${box(300, 286, 452, 372)};background:${coverBg(l.cover)}" aria-label="Your Twysted Passport. Its cover: ${esc(l.cover ? (ITEMS.find((x) => x.id === l.cover) || {}).name || '' : 'the house leather')}"><b>Twisted</b><span>Passport</span></button>`
         + `<button type="button" class="nameplate" data-panel="title" style="${box(372, 392, 652, 442)}" aria-label="Your brass nameplate"><b>${esc(name)}</b>${title ? `<i>${esc(title)}</i>` : ''}</button>`
         + `<button type="button" class="inkwell" data-panel="ink" style="${box(726, 278, 792, 356)}" aria-label="Your ink">${C.INKS[l.ink] ? `<i style="background:${C.INKS[l.ink]}"></i>` : ''}</button>`
         + `<button type="button" class="deck" data-panel="cardback" style="${box(560, 272, 650, 356)}" aria-label="Your deck of cards"><span>${backArt(l.cardback, 60)}</span><span>${backArt(l.cardback, 60)}</span></button>`
@@ -162,7 +162,7 @@ function overlays(v) {
       if (!books.length) h += `<p class="brass-card" style="${box(380, 120, 640, 168)}">The shelves wait for the first Scroll you read.</p>`;
       if (books.length > shown) h += `<button type="button" class="brass-tag" data-panel="books" style="${at(742, 276)}">+${books.length - shown} more</button>`;
       const cub = [127, 183, 247, 307, 363, 423, 470, 525, 570, 632, 690, 735, 793, 852];
-      ((S && S.deeds) || []).slice(0, 14).forEach((d, i) => { h += `<button type="button" class="dseal" data-deed="${i}" style="${at(cub[i], 382)}" aria-label="${esc(d.sold ? 'A Twisted Deed, since sold' : d.home ? 'A Twisted Deed neighborhood' : P.noAddr(d.name || 'A Twisted Deed'))}">D</button>`; });
+      ((S && S.deeds) || []).slice(0, 14).forEach((d, i) => { h += `<button type="button" class="dseal" data-deed="${i}" style="${at(cub[i], 382)}" aria-label="${esc(d.sold ? 'A Twysted Deed, since sold' : d.home ? 'A Twysted Deed neighborhood' : P.noAddr(d.name || 'A Twysted Deed'))}">D</button>`; });
       const miles = ((S && S.milestones) || []).filter((m) => m.reached).slice(-3);
       miles.forEach((m, i) => { h += `<button type="button" class="ms-tag" data-panel="books" style="${at([185, 375, 570][i], 498)}">${m.need} read</button>`; });
       return h + glow(706, 470, 30) + nyx(64, 44) + `<p class="view-cap" style="${at(512, 548)}">${books.length ? `${books.length} ${books.length === 1 ? 'Scroll' : 'Scrolls'} on your shelves${(S && S.deeds && S.deeds.length) ? ` · ${S.deeds.length} deed ${S.deeds.length === 1 ? 'seal' : 'seals'} in the cubbies` : ''}` : ''}</p>`
@@ -307,8 +307,8 @@ function openSouv(key) {
 }
 function openDeed(i) {
   const d = S && S.deeds[+i]; if (!d) return;
-  panel(d.sold ? `<p class="pn-k">A sealed scroll</p><h2 id="st-panel-h">A Twisted Deed, since sold</h2><p>${esc(placeLine(d) || 'A town')}. Stamped ${esc(fmt(d.at))}. Once a deed sells, its keepsake keeps only the town.</p>`
-    : `<p class="pn-k">A sealed scroll</p><h2 id="st-panel-h">${esc(d.home ? 'A Twisted Deed neighborhood' : P.noAddr(d.name || 'A Twisted Deed'))}</h2><p>${esc(placeLine(d))}. Stamped ${esc(fmt(d.at))}.${d.home ? ' A private home: the keepsake is for the neighborhood only.' : ''}</p>${d.home ? '' : `<p class="pn-acts"><button type="button" class="st-btn p" data-place="${esc(d.id)}" data-kind="scroll">Unroll it here</button></p>`}`);
+  panel(d.sold ? `<p class="pn-k">A sealed scroll</p><h2 id="st-panel-h">A Twysted Deed, since sold</h2><p>${esc(placeLine(d) || 'A town')}. Stamped ${esc(fmt(d.at))}. Once a deed sells, its keepsake keeps only the town.</p>`
+    : `<p class="pn-k">A sealed scroll</p><h2 id="st-panel-h">${esc(d.home ? 'A Twysted Deed neighborhood' : P.noAddr(d.name || 'A Twysted Deed'))}</h2><p>${esc(placeLine(d))}. Stamped ${esc(fmt(d.at))}.${d.home ? ' A private home: the keepsake is for the neighborhood only.' : ''}</p>${d.home ? '' : `<p class="pn-acts"><button type="button" class="st-btn p" data-place="${esc(d.id)}" data-kind="scroll">Unroll it here</button></p>`}`);
 }
 function openScroll(id) {
   const b = scrollsRead().find((x) => x.id === id); if (!b) return; return openPlace(id, 'scroll');
@@ -338,7 +338,7 @@ async function openPlace(id, kind = 'card', keep = false) {
   const head = (name, sub) => `<p class="pn-k">${KIND_K[kind] || KIND_K.card}</p><h2 id="st-panel-h">${esc(name)}</h2>${sub ? `<p class="pn-sub">${esc(sub)}</p>` : ''}`;
   panel(`<div class="pl-body"><div class="pl-wait">${head(P.noAddr(k0.name || (l && l.name) || 'A place'), k0.town || '')}<p class="pn-note">Unrolling…</p></div></div>`, 'place pk-' + kind, keep);
   const e = home ? null : await enrich(id);
-  const name = home ? 'A Twisted Deed neighborhood' : P.noAddr((l && l.name) || k0.name || 'A place');
+  const name = home ? 'A Twysted Deed neighborhood' : P.noAddr((l && l.name) || k0.name || 'A place');
   const sub = home ? (k0.town || '') : [(l && (l.place || l.town)) || k0.town, k0.at ? 'stamped ' + fmt(k0.at) : ''].filter(Boolean).join(' · ');
   const ph = home ? null : (PHOTOS.find((x) => x.id === id) || (e && e.ph && /^https:/.test(e.ph.u) && !HOUSEY.test([k0.name, e.ph.alt, e.ph.l, e.ph.u].join(' ').replace(/[_-]/g, ' ')) ? { src: e.ph.u, credit: [e.ph.a, e.ph.lic, e.ph.src].filter(Boolean).join(' · ') } : null)
     || (() => { const i = l && (l.images || []).find((x) => x && PHOTO_OK.has(x.image_type) && /^https?:/.test(x.url || x.src || '')); return i ? { src: i.url || i.src, credit: i.credit || '' } : null; })());
@@ -359,7 +359,7 @@ function panelFor(k) {
   if (['cover', 'title', 'ink', 'cardback', 'map', 'theme', 'radio'].includes(k)) return openCabinet(k);
   if (k === 'letters') {
     const st = ((S && S.stamped) || []).slice(0, 14);
-    return panel(`<p class="pn-k">Letters from the road</p><h2 id="st-panel-h">${st.length ? 'Where you have been lately' : 'No letters yet'}</h2>${st.length ? `<div class="st-chips">${st.map((s) => chip(s.id, P.noAddr(s.name || 'A place'), [s.town, fmt(s.at)].filter(Boolean).join(' · '))).join('')}</div><p class="pn-note"><a href="../passport/">Open your Twisted Passport</a></p>` : '<p>Stamp a place from the live map and its letter arrives here.</p>' + signInLine()}`);
+    return panel(`<p class="pn-k">Letters from the road</p><h2 id="st-panel-h">${st.length ? 'Where you have been lately' : 'No letters yet'}</h2>${st.length ? `<div class="st-chips">${st.map((s) => chip(s.id, P.noAddr(s.name || 'A place'), [s.town, fmt(s.at)].filter(Boolean).join(' · '))).join('')}</div><p class="pn-note"><a href="../passport/">Open your Twysted Passport</a></p>` : '<p>Stamp a place from the live map and its letter arrives here.</p>' + signInLine()}`);
   }
   if (k === 'books') { const b = scrollsRead(); const ms = ((S && S.milestones) || []).filter((m) => m.reached); return panel(`<p class="pn-k">Your shelves</p><h2 id="st-panel-h">${b.length} ${b.length === 1 ? 'Scroll' : 'Scrolls'}</h2>${ms.length ? `<p>${ms.map((m) => `<span class="st-chip">${m.need} read</span>`).join(' ')}</p>` : ''}<div class="st-chips">${b.map((x) => chip(x.id, x.name, '', 'scroll')).join('')}</div>${b.length ? '' : '<p>Open a Scroll in the archive and it takes a place on your shelves.</p>' + signInLine()}`); }
   if (k === 'photos') return panel(`<p class="pn-k">The photograph wall</p><h2 id="st-panel-h">${PHOTOS.length ? `${PHOTOS.length} ${PHOTOS.length === 1 ? 'photograph' : 'photographs'}` : 'Empty frames, for now'}</h2><p>Each frame holds a real photograph of a public place you stamped: a photo from its Scroll, a community photo a keeper approved, or the one you took for a wax seal. Private homes never hang here. Stamp more public places and the frames fill.</p>${PHOTOS.length ? `<div class="st-list">${PHOTOS.map((p) => `<button type="button" class="st-row" data-place="${esc(p.id)}" data-kind="photo"><b>${esc(p.name)}</b>${p.credit ? `<span>Photo: ${esc(p.credit)}</span>` : ''}</button>`).join('')}</div>` : ''}${signInLine()}`);
@@ -382,7 +382,7 @@ function openCabinet(slot) {
   cabTab = slot || cabTab; armed = '';
   const me = ME, list = ITEMS.filter((it) => it.slot === cabTab);
   const tabs = C.SLOTS.filter(([k]) => ITEMS.some((it) => it.slot === k)).map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === cabTab}">${esc(t)}</button>`).join('');
-  const def = cabTab !== 'radio' && status === 'on' && me && me.loadout && me.loadout[cabTab] ? `<article class="it"><div class="it-pv"><p class="st-empty">The house finish</p></div><h3>House default</h3><p>The Twisted Deeds original.</p><div class="it-act"><button type="button" class="st-btn" data-unequip="${cabTab}">Use the default</button></div></article>` : '';
+  const def = cabTab !== 'radio' && status === 'on' && me && me.loadout && me.loadout[cabTab] ? `<article class="it"><div class="it-pv"><p class="st-empty">The house finish</p></div><h3>House default</h3><p>The Twysted Deeds original.</p><div class="it-act"><button type="button" class="st-btn" data-unequip="${cabTab}">Use the default</button></div></article>` : '';
   panel(`<p class="pn-k">Behind the glass</p><h2 id="st-panel-h">The Curio Cabinet</h2>
     <p class="cab-bal">${me ? `<span><b>${(me.balance || 0).toLocaleString()}</b> points to trade</span><span><b>${(me.earned || 0).toLocaleString()}</b> lifetime</span><span><b>${esc((me.rank && me.rank.name) || 'Wanderer')}</b></span>` : '<span>Finishes for your study and the whole app, claimed with points you earn on the road.</span>'}</p>
     <div class="cab-tabs" role="tablist">${tabs}</div><div class="cab-items">${list.map(itemCard).join('') + def || '<p class="st-empty">This drawer is empty.</p>'}</div>
@@ -394,7 +394,7 @@ function itemCard(it) {
   const pv = ['theme', 'cover', 'cardback', 'ink', 'title'].includes(it.slot) && !on ? `<button type="button" class="st-btn" data-preview="${it.id}">Preview</button>` : '';
   let act = '';
   if (status !== 'on') act = '<p class="it-msg">Sign in to claim.</p>';
-  else if (have && it.slot === 'radio') act = '<p class="it-msg ok">Yours. It plays on the gramophone and the Twisted Tales radio.</p>';
+  else if (have && it.slot === 'radio') act = '<p class="it-msg ok">Yours. It plays on the gramophone and the Twysted Tales radio.</p>';
   else if (have) act = on ? `<button type="button" class="st-btn" data-unequip="${it.slot}">Take it off</button>` : `${pv}<button type="button" class="st-btn p" data-equip="${it.id}">Use it</button>`;
   else if (gated) act = `${pv}<button type="button" class="st-btn" disabled>${esc(C.RANK_NAME[it.rank_req])} rank and above</button>`;
   else if (bal < it.price) act = `${pv}<button type="button" class="st-btn" disabled>Claim for ${it.price.toLocaleString()} points</button><p class="it-msg">${(it.price - bal).toLocaleString()} more points to go.</p>`;
@@ -429,7 +429,7 @@ function openStations() {
   panel(`<p class="pn-k">The record sleeves</p><h2 id="st-panel-h">Choose a record</h2><div class="st-list">${all.map((s) => mine.has(s.id)
     ? `<button type="button" class="st-row${c && c.id === s.id ? ' on' : ''}" data-station="${s.id}"><b>${esc(s.name)}</b><span>${esc(s.tagline || '')}</span></button>`
     : `<div class="st-row lock"><b>${esc(s.name)}</b><span>${esc(s.tagline || '')}${s.in_cabinet && s.price ? ` · Claim for ${Number(s.price).toLocaleString()} points in the Curio Cabinet` : ''}</span></div>`).join('') || '<p>The records are still arriving.</p>'}</div>
-    <p class="pn-note">The same stations play on the Twisted Tales radio on the live map. Every record is a public-domain recording made before 1926.</p>`);
+    <p class="pn-note">The same stations play on the Twysted Tales radio on the live map. Every record is a public-domain recording made before 1926.</p>`);
 }
 function radioPlay(on = !(radio && !radio.paused)) {
   if (!on) { if (radio) radio.pause(); sound.duck(1); paintRadio(); return; }

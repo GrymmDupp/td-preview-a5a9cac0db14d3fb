@@ -1,4 +1,4 @@
-// Twisted Deeds "tomes": the BOOK (every listing's free preview) and the SCROLL (what was paid for:
+// Twysted Deeds "tomes": the BOOK (every listing's free preview) and the SCROLL (what was paid for:
 // an unlocked full file, a commissioned research file). Ported from the Design Lab (Shadow look).
 // Views render the markup with bookShell()/scrollShell(); app.js calls mountTomes() after each render.
 import { esc } from './util.js';
@@ -9,7 +9,7 @@ import { buzz } from './world.js';
 export const reduced = () => document.documentElement.classList.contains('rm');
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
 export const rule = (cls = '') => `<svg class="orn-rule ${cls}" viewBox="0 0 200 14" aria-hidden="true"><use href="#rule"/></svg>`;
-export const wordmark = (cls) => `<div class="${cls}">Twisted <span>Deeds</span></div>`;
+export const wordmark = (cls) => `<div class="${cls}">Twysted <span>Deeds</span></div>`;
 
 // Round status seal (rating on top, status + date below). Text is the public label only.
 export function statusSeal({ top, bottom, mid = 'TD', era = '', label = '' }, size = 112) {
@@ -69,7 +69,7 @@ export function bookCover({ kicker, name, place, era, mark = '' }) {
       ${nyx('cover', 'nyx-cover')}
       ${mark}
       <div class="cv-inner">
-        <img class="cv-logo" src="assets/logo-shield-144.png" alt="" width="64" height="66">
+        <img class="cv-logo" src="assets/td-seal-144.png" alt="" width="64" height="66">
         ${wordmark('cv-brand')}
         <div class="cv-kick">${esc(kicker)}</div>
         <h2 class="cv-title">${esc(name)}</h2>
@@ -83,7 +83,7 @@ export function bookCover({ kicker, name, place, era, mark = '' }) {
 const endpaper = () => `<div class="endpaper">
     <img class="ep-gent" src="assets/th/gentleman.webp" alt="" aria-hidden="true" draggable="false">
     <img class="ep-vine" src="assets/th/vine-edge.png" alt="" aria-hidden="true" draggable="false">
-    <div class="ep-in"><img src="assets/logo-shield-144.png" alt="" width="72" height="74"><span>Twisted Deeds</span><small>A record of houses with a past</small><em class="ep-tag">where the past has a presence</em><small class="ep-credit">a Twisted History Tours production</small></div>${web('tr', 'ep-web')}${nyx('endpaper', 'nyx-ep')}</div>`;
+    <div class="ep-in"><img src="assets/td-seal-144.png" alt="" width="72" height="74"><span>Twysted Deeds</span><small>A record of houses with a past</small><em class="ep-tag">where the past has a presence</em><small class="ep-credit">a Twisted History Tours production</small></div>${web('tr', 'ep-web')}${nyx('endpaper', 'nyx-ep')}</div>`;
 
 // S = { id, name, content (HTML; mark reveal lines with class "line"), hint, locked, lockedNote, kind, free, visited: { years, sealLogo } }
 export function scrollShell(S) {
@@ -105,7 +105,7 @@ export function scrollShell(S) {
         ${free ? '' : `<button class="seal" ${S.locked ? 'disabled aria-disabled="true"' : ''} aria-label="${S.locked ? esc(S.lockedNote || 'Still sealed') : (vis ? 'Break the seal to unroll this walked scroll' : 'Break the seal to unroll')}">
           <span class="half a">${seal}</span><span class="half b">${seal}</span>
         </button>`}
-        <div class="sc-brandroll">Twisted <span>Deeds</span></div><div class="sc-name">${esc(S.name)}</div>
+        <div class="sc-brandroll">Twysted <span>Deeds</span></div><div class="sc-name">${esc(S.name)}</div>
       </div>
       ${mark}
       ${free ? '' : `<div class="sc-hint">${esc(S.hint || (S.locked ? 'Sealed' : 'Tap the seal'))}</div>`}
@@ -144,7 +144,7 @@ function mountBook(root) {
       <div class="book-body">
         <div class="back-cover"></div>
         <div class="page-block"></div>
-        <div class="spine"><span><b>Twisted Deeds · </b>${esc(name)}</span><img src="assets/logo-shield-48.png" alt="" width="20" height="21"></div>
+        <div class="spine"><span><b>Twysted Deeds · </b>${esc(name)}</span><img src="assets/td-seal-48.png" alt="" width="20" height="21"></div>
         <i class="bookmark${root.hasAttribute('data-saved') ? ' in' : ''}" ${root.hasAttribute('data-saved') ? 'role="img" aria-label="Saved"' : 'aria-hidden="true"'}></i>
         ${faces.map(([f, b], i) => `<div class="leaf${i === 0 ? ' is-cover' : ''}" data-i="${i}"><div class="face front${i === 0 ? ' cover' : ' paper'}">${f}<i class="shade"></i></div><div class="face back paper">${b}<i class="shade"></i></div></div>`).join('')}
       </div></div>`;

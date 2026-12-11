@@ -1,4 +1,4 @@
-/* Twisted Deeds: one navigation for every part of the app (home, Live map, Study, Passport,
+/* Twysted Deeds: one navigation for every part of the app (home, Live map, Study, Passport,
  * Rank & Points, Ancestors Trail). Classic script, no dependencies, works from any folder.
  *   - [data-tdn-menu] elements open the Menu sheet (grouped links to every section).
  *   - <body data-tdn-tabs> pages get the same bottom tab bar as the home app on phones.
@@ -46,13 +46,13 @@
       ['home', '#/', 'Home', 'Houses for sale with a past, pulled at random'],
       ['browse', '#/browse', 'Browse the shelves', 'Search every listing by state, story and price'],
       ['archive', '#/archive', 'The Archive', 'Verified places with a past, not for sale'],
-      ['live', 'live/', 'Live map', 'Drive it: stamps, alerts and Twisted Tales on the road'],
+      ['live', 'live/', 'Live map', 'Drive it: stamps, alerts and Twysted Tales on the road'],
       ['map', '#/map', 'Listings map', 'Every house for sale, pinned by its story'],
       ['weekly', '#/weekly', 'Something strange this week', 'One verified place near you, chosen each week'],
     ]],
     ['Your journey', [
       ['study', 'study/', 'Your study', 'The room where everything you gather is kept'],
-      ['passport', 'passport/', 'Twisted Passport', 'Ink stamps and wax seals from the road'],
+      ['passport', 'passport/', 'Twysted Passport', 'Ink stamps and wax seals from the road'],
       ['points', 'points/', 'Rank & Points', 'From Wanderer to Grave Warden'],
       ['ancestors', 'ancestors/', 'Ancestors Trail', 'Your family’s places, private to you'],
     ]],
@@ -63,7 +63,7 @@
     ]],
     ['The fine print', [
       ['account', '#/account', 'Account & settings', ''],
-      ['about', '#/about', 'About Twisted Deeds', ''],
+      ['about', '#/about', 'About Twysted Deeds', ''],
       ['rules', '#/rules', 'Community rules', ''],
       ['stories', '#/stories', 'Stories & corrections', ''],
       ['terms', '#/terms', 'Terms', ''],
@@ -101,7 +101,7 @@
     }).join('');
     var el = document.createElement('div'); el.className = 'tdn-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Menu');
     el.innerHTML = '<div class="tdn-back" data-tdn-close></div><div class="tdn-panel" tabindex="-1">'
-      + '<div class="tdn-head"><a class="tdn-brand" href="' + href('#/') + '"><img src="' + BASE + 'assets/logo-shield-48.png" width="30" height="31" alt=""><span><b>Twisted</b> <i>Deeds</i></span></a>'
+      + '<div class="tdn-head"><a class="tdn-brand" href="' + href('#/') + '"><img src="' + BASE + 'assets/td-seal-48.png" width="30" height="31" alt=""><span><b>Twysted</b> <i>Deeds</i></span></a>'
       + '<button type="button" class="tdn-x" data-tdn-close aria-label="Close the menu">×</button></div>'
       + acct + '<div class="tdn-body">' + body + '</div>'
       + '<p class="tdn-foot">Kept by Gussy &amp; Grymm · <button type="button" class="tdn-link" data-tdn-orient>How it works</button></p></div>';
@@ -145,7 +145,7 @@
     var n = c && c.forSale ? '<b>' + c.forSale + '</b> houses for sale today' + (c.archive ? ' and <b>' + c.archive + '</b> more kept in the Archive' : '') : 'houses for sale today and the places kept in the Archive';
     return [
       { k: 'The map', h: 'Every pin keeps a secret', p: 'Each mark is a real place with a documented past: ' + n + '. Open the Live map, choose how far to look, and tap any pin to read what happened there.', i: '◉' },
-      { k: 'On the road', h: 'Twisted Tales ride with you', p: 'Press Start before you drive. As you draw near a place the map can chime, ink a stamp in your passport and read its Twisted Tale aloud, with a late-night radio between stops. Eyes on the road; public ground only.', i: '❧' },
+      { k: 'On the road', h: 'Twysted Tales ride with you', p: 'Press Start before you drive. As you draw near a place the map can chime, ink a stamp in your passport and read its Twysted Tale aloud, with a late-night radio between stops. Eyes on the road; public ground only.', i: '❧' },
       { k: 'Back home', h: 'Your study remembers', p: 'Everything you gather waits in your study: stamps and wax seals, photographs on the wall, Scrolls on the shelves, and a little town outside the window that grows with every place you save.', i: '❦' },
     ];
   };

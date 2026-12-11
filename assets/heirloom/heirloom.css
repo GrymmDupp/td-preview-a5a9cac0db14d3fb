@@ -1,0 +1,117 @@
+/* Twysted Deeds · Faded Heirloom theme (Grymm's Dec 11, 2026 brand art).
+ * Loaded LAST on every page. Defines the heirloom tokens and maps every legacy variable onto them, so the whole app
+ * takes the palette at once. Curio Cabinet themes still win: they set the same variables on :root[data-...] selectors. */
+:root{
+  --bg-obsidian:#0C0C0E;--bg-card:#141417;--border-heirloom:#2B2621;--accent-oxblood:#6E1E24;--accent-brass:#A6894A;
+  --accent-verdigris:#4D6B63;--text-vellum:#E5D9C3;--text-ash:#9B8F7E;
+  --hl-vellum-tag:#D8C8A8;--hl-ink:#2B2118;--hl-brass-hi:#C9AE6E;--hl-ox-hi:#8A2E35;
+  /* legacy names -> heirloom */
+  --bg:var(--bg-obsidian);--bg2:#0F0F12;--panel:var(--bg-card);--panel2:#19191D;--line:var(--border-heirloom);--line2:#3A332B;
+  --bone:var(--text-vellum);--parch:#D3C6AD;--muted:var(--text-ash);--dim:#6E6457;
+  --crimson:var(--accent-oxblood);--ember:#B2464D;--red:#B2464D;--rose:#B2464D;--gold:var(--accent-brass);--gold2:var(--hl-brass-hi);
+  --bronze:#7E6A3E;--ok:#7F9A7F;--warn:#B89A5A;--ox:#5A171C;--ox2:#6E1E24;--blood:#6E1E24;--amber:var(--accent-brass);
+  --char:var(--bg-obsidian);--chalk:#3A332B;--chalk2:#4A4238;--smoke:var(--text-ash);
+  --accent:var(--accent-oxblood);--card:var(--bg-card);--border:var(--border-heirloom);--text:var(--text-vellum);
+}
+html,body{background-color:var(--bg)}
+body{color:var(--bone);background-image:radial-gradient(ellipse at 50% -10%,rgba(110,30,36,.10),transparent 60%)}
+::selection{background:rgba(110,30,36,.6);color:var(--text-vellum)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline-color:var(--accent-brass)}
+
+/* surfaces and hairlines */
+.card,.box,.panel,.modal,.map-card,.lock-card,.sponsor,.side .box,.tdpt-card,#sheet,.lyr-sheet,.st-panel,.dv-box{border-color:var(--border-heirloom)}
+.site-head{background:rgba(12,12,14,.94);border-bottom:1px solid var(--border-heirloom)}
+.tabbar{background:rgba(12,12,14,.97);border-top:1px solid var(--border-heirloom)}
+.site-foot{background:linear-gradient(180deg,rgba(15,15,18,.7),var(--bg-obsidian));border-top:1px solid var(--border-heirloom);position:relative}
+h1,h2,h3,.hero-h,.feed-head h2,.page-head h1{color:var(--text-vellum)}
+.muted,.posted,small.muted{color:var(--text-ash)}
+hr,.rule{border-color:var(--border-heirloom)}
+.feed-head,.side h4{border-color:var(--accent-brass)}
+
+/* brand wordmark: TWYSTED in vellum, DEEDS in antique brass */
+.brand .b1{color:var(--text-vellum)}.brand .b2{color:var(--accent-brass)}
+.brand .brand-shield{border-radius:50%}
+
+/* buttons: oxblood primary with a brass hairline, ghost in brass */
+.btn{background:linear-gradient(180deg,#7A262C,var(--accent-oxblood));border:1px solid #8E6F3C;color:var(--text-vellum);box-shadow:inset 0 1px 0 rgba(229,217,195,.12)}
+.btn:hover{background:linear-gradient(180deg,#86303A,#5E1A1F);color:#F3EAD8}
+.btn.ghost{background:transparent;border-color:#3A332B;color:var(--parch)}.btn.ghost:hover{border-color:var(--accent-brass);color:var(--text-vellum)}
+.btn.on{background:var(--bg-card);border-color:var(--accent-brass);color:var(--accent-brass)}
+.btn.ok{background:#3E5A50;border-color:var(--accent-verdigris)}.btn.danger{background:#4A1418;border-color:var(--accent-oxblood)}
+input,select,textarea{background:#0F0F12;border-color:#3A332B;color:var(--text-vellum)}
+input:focus,select:focus,textarea:focus{outline-color:rgba(166,137,74,.5);border-color:var(--accent-brass)}
+input[type=checkbox]{accent-color:var(--accent-oxblood)}
+
+/* nav: active underline in oxblood */
+.nav a.on,.nav a[aria-current],.tdn-nav a.on,.tdn-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent-oxblood);color:var(--text-vellum)}
+.tabbar a.on,.tabbar a[aria-current="page"]{color:var(--accent-brass)}
+
+/* category icons that replace the old colored dots */
+.dot.tdh-dot{width:18px;height:18px;border-radius:0;background:none!important;box-shadow:none!important;display:inline-grid;place-items:center;flex:none;line-height:0}
+.dot.tdh-dot svg,.tdh-ic{display:block;flex:none;shape-rendering:geometricPrecision}
+.chip:not(.on) .dot.tdh-dot{opacity:.45}
+.layer{border-color:var(--border-heirloom);background:rgba(20,20,23,.85);color:var(--text-vellum);gap:6px}
+.layer:hover{border-color:var(--accent-brass)}
+.cat-list a,.side a{gap:7px}
+
+/* rating badges in heirloom ink */
+.badge.ddd{--c:#6E1E24!important;border-color:#8E6F3C;box-shadow:none}
+.badge.ddd b{background:linear-gradient(180deg,#7A262C,#5A171C);color:var(--text-vellum)}
+.badge.story{border-color:#4A4033;color:#CDBE9E;background:#16151A}
+.status{border-radius:2px}.status.ok{color:#9CB08F;border-color:#3E5A50}.status.warn{color:#C2A66A;border-color:#5E4B25}
+
+/* "For sale now" / "Sale pending" wax seals: soft drop shadow only, the wax itself is drawn in components.js */
+.fs-seal{filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+
+/* "From the Archive": a slightly tilted aged-vellum hang tag with an eyelet */
+.bookplate,.hang-tag{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:1px;text-align:center;
+  background:linear-gradient(170deg,#E2D4B6 0%,var(--hl-vellum-tag) 55%,#C8B691 100%)!important;color:var(--hl-ink)!important;
+  border:0!important;border-radius:3px 9px 9px 3px!important;padding:4px 12px 5px 24px!important;
+  clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);transform:rotate(-4deg);
+  box-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));font-family:var(--serif)}
+.bookplate::before,.hang-tag::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+  background:#0C0C0E;box-shadow:0 0 0 1.5px #8F7A4A}
+.bookplate i{display:none}
+.bookplate b,.hang-tag b,.hang-tag{font:400 .74rem/1.15 var(--th-sc,var(--display));letter-spacing:.12em;text-transform:uppercase;color:var(--hl-ink)}
+.bookplate small{font:italic .68rem var(--serif);color:#4B3A22;text-transform:none;letter-spacing:0}
+.hang-tag{flex-direction:row;font-size:.7rem;padding:3px 10px 4px 22px!important;vertical-align:middle}
+.bookplate.on-card{transform:rotate(-4deg)}
+.tome .bookplate.on-cover{transform:translateX(-50%) rotate(-4deg)}
+
+/* hero: the TWYSTED DEEDS lockup sits right in the obsidian card, no box, no clipping */
+.th-card.hl-hero{display:block;padding:0;min-height:0;background:var(--bg-obsidian)!important;border:1px solid var(--border-heirloom);border-radius:4px;overflow:hidden;max-width:760px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.th-card.hl-hero::before,.th-card.hl-hero::after{display:none!important}
+.hl-lockup{display:block;line-height:0}
+.hl-lockup img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 98% 96% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 98% 96% at 50% 50%,#000 70%,transparent 100%)}
+.hl-credit{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:.66rem var(--th-sc,var(--display));letter-spacing:.14em;color:rgba(155,143,126,.75);margin:0}
+.th-card.hl-hero .thc-nyx{width:92px;height:92px}
+.th-card.hl-hero .thc-web,.tdh-web{color:var(--text-vellum);opacity:.3;width:100%;height:100%;pointer-events:none}
+.th-card.hl-hero .thc-nyx .thc-web{position:absolute;top:0;right:0;width:92px;height:92px}
+@media (max-width:520px){.th-card.hl-hero{margin:4px 0 12px;border-left:0;border-right:0;border-radius:0}.th-card.hl-hero .thc-nyx,.th-card.hl-hero .thc-nyx .thc-web{width:64px;height:64px}.hl-credit{font-size:.56rem;bottom:3px}}
+
+/* Nyx in the footer corner */
+.hl-foot-web{position:absolute;right:0;bottom:0;width:96px;height:96px;pointer-events:none;z-index:0;opacity:1}
+.hl-foot-web .tdh-web{opacity:.28}
+@media (max-width:640px){.hl-foot-web{width:72px;height:72px;bottom:calc(var(--tabbar,58px) + env(safe-area-inset-bottom))}}
+
+/* the map pin and legend */
+.tdh-pin{display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+.pin.hl{width:30px!important;height:40px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;display:block;line-height:0}
+.pin.hl.off{opacity:.55;filter:grayscale(.6)}
+.pin.hl.approx .tdh-pin{opacity:.9}
+.pin.hl-priv{width:18px!important;height:18px!important;border-radius:50%!important;border:2px solid var(--accent-brass)!important;background:radial-gradient(circle,#2B2621 0 40%,#141417 41%)!important;box-shadow:0 1px 3px rgba(0,0,0,.7)!important;font-size:0!important}
+.legend-ic{display:inline-grid;place-items:center;width:18px;height:18px;line-height:0;vertical-align:middle}
+
+/* live map legend chips and Twysted Trails lanterns, tinted to brass and patina */
+.chip i.legend-ic{background:none!important;width:16px;height:20px;border-radius:0;display:inline-grid;place-items:center}
+.chip i.legend-ic .tdh-pin{width:14px;height:19px;filter:none}
+.chip:not(.on) i.legend-ic{opacity:.5;filter:grayscale(.5)}
+.chip.on{border-color:var(--accent-brass)}
+.trl-pin{filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(166,137,74,.5)) sepia(.45) saturate(.7) brightness(.95)!important}
+.lyr.cem,.lyr.hm{filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+.lyr-cl{background:rgba(20,20,23,.9)!important;border:1px solid var(--accent-brass)!important;color:var(--text-vellum)!important}
+.leaflet-bar a,.leaflet-control-zoom a{background:var(--bg-card)!important;color:var(--accent-brass)!important;border-color:var(--border-heirloom)!important}
+.me{background:var(--accent-verdigris)!important;border-color:var(--text-vellum)!important}
+.tdp-stamp{shape-rendering:geometricPrecision}
+

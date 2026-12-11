@@ -1,4 +1,4 @@
-/* Twisted Deeds points: rank panel, leaderboard, redeem. Dark, ornate. Shared by points/, live/ (sheet + toasts) and passport/. */
+/* Twysted Deeds points: rank panel, leaderboard, redeem. Dark, ornate. Shared by points/, live/ (sheet + toasts) and passport/. */
 .tdpt-panel{position:relative;display:flex;gap:18px;align-items:center;padding:18px 20px;border:1px solid #6e5224;border-radius:12px;color:#f0e6d0;
   background:radial-gradient(ellipse at 15% 0%,rgba(201,162,39,.16),transparent 55%),radial-gradient(ellipse 120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.55)),linear-gradient(160deg,#241914,#130d0d);
   box-shadow:inset 0 0 0 3px #130d0d,inset 0 0 0 4px rgba(201,162,39,.35),0 10px 26px rgba(0,0,0,.6)}

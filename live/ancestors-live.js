@@ -1,6 +1,6 @@
 // Ancestors Trail on the live map (2026-11-27): your own family's places as a toggleable layer (signed-in owner only),
 // a nudge when you drive near one ("Your 3rd great-grandfather ... was buried 2 mi ahead"), and a family stamp in your
-// passport when you reach it. Same GPS feed and drive-by idea as the Twisted Passport (live/passport-live.js).
+// passport when you reach it. Same GPS feed and drive-by idea as the Twysted Passport (live/passport-live.js).
 import * as A from '../js/ancestors.js';
 const $ = (s) => document.querySelector(s);
 const esc = A.esc;
