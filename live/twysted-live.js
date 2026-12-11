@@ -119,6 +119,30 @@ function dropBar() {
   if (tpop) { tpop.remove(); tpop = null; }
   if (tbtn) { tbtn.remove(); tbtn = null; }
 }
+// Stop labels (t531u) + clickable next stop (t532u). Walk order is read from the record's own tour_notes
+// ("walk order, stop N of M", "Walk order: stop N of M", "Stop N of M | Tour:", "stop N of M.").
+// Off-loop Tales & Ales stops never get a number; older downtown stops outside the numbered loop read "Bonus Stop".
+const SHORT = { 'downtown-dare': 'Downtown Dare', 'brothels-bootleggers': 'Brothels & Bootleggers', 'boats-bastards': 'Boats & Bastards', 'ashes-alibis': 'Ashes & Alibis', 'deeds-dead-men': 'Deeds & Dead Men', 'depot-town-dark': 'Depot Town', 'uptown-haunts': 'Uptown Haunts', 'tales-and-ales': 'Tales & Ales' };
+function walkPos(r) {
+  const tn = String((r && r.tour_notes) || '');
+  const m = tn.match(/walk order[:,]?\s*stop\s*(\d+)\s*of\s*(\d+)/i) || tn.match(/\bstop\s*(\d+)\s*of\s*(\d+)\s*(?:\.|\|\s*Tour)/i);
+  return m ? { n: +m[1], of: +m[2] } : null;
+}
+const walkThemesOf = (r) => themesOf(r).filter((k) => k !== 'tales-and-ales');
+function stopLabel(r) {
+  const p = walkPos(r), wt = walkThemesOf(r);
+  if (p) { const k = wt.includes(r.tour_theme) ? r.tour_theme : wt[0]; return { kind: 'stop', text: 'Stop ' + p.n + ' of ' + p.of + (k && SHORT[k] ? ' \u00b7 ' + SHORT[k] : ''), n: p.n, of: p.of }; }
+  if (!wt.length) return { kind: 'ta', text: 'Tales & Ales' };
+  return { kind: 'bonus', text: 'Bonus Stop \u00b7 ' + wt.map((k) => SHORT[k]).join(' \u00b7 ') };
+}
+const STOP_PILL = 'display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.5;';
+function stopPill(r) {
+  const s = stopLabel(r);
+  const sty = s.kind === 'stop' ? 'background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;box-shadow:inset 0 0 0 1px #2B2621'
+    : s.kind === 'bonus' ? 'background:#141417;border:1.5px dashed #A6894A;color:#E5D9C3'
+    : 'background:#141417;border:1.5px solid #A6894A;color:#A6894A';
+  return '<p class="tw-stoprow" style="margin:0 0 8px"><span class="tw-stop tw-stop-' + s.kind + '" style="' + STOP_PILL + sty + '">' + esc(s.text) + '</span></p>';
+}
 const tag = (b) => '<span class="tag" style="background:' + (/lore/i.test(b || '') ? '#3a2a4a' : /oral|lead/i.test(b || '') ? '#3a3226' : '#2f3a2c') + ';color:#efe6d6">' + esc(b || 'Documented record') + '</span>';
 // Pin card = the basics (t496u): lead photo + photo-count pill, offerings, tier, teaser, and a click-through
 // to the Full Twysted Dossier (../#/twysted/<id>?from=live). The long Scroll lives in the Dossier, not the map.
@@ -131,7 +155,8 @@ function details(r) {
   const teaser = String(r.summary || '').length > 260 ? String(r.summary).slice(0, 257).replace(/\s+\S*$/, '') + '\u2026' : String(r.summary || '');
   const pill = I.length > 1 ? '<span class="tw-pcount" style="position:absolute;top:8px;right:8px;z-index:2;background:rgba(12,12,14,.85);color:#A6894A;border:1px solid #A6894A;border-radius:999px;padding:2px 9px;font-size:12px;letter-spacing:.04em">' + I.length + ' photos</span>' : '';
   const dossier = '../#/twysted/' + encodeURIComponent(r.id) + '?from=live';
-  return '<div class="tw-banner" style="position:relative">' + pill + (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '</div>'
+  return stopPill(r)
+    + '<div class="tw-banner" style="position:relative">' + pill + (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '</div>'
     + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">Twysted History · ' + esc(cityLabel(r)) + '</span> <span class="tag off">Admin only</span>' + (tier ? ' <span class="tag" style="background:#141417;color:#A6894A;border:1px solid #A6894A">' + tier + '</span>' : '') + '</div>'
     + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(r.address || r.place || '') + '</p>'
     + '<a class="tw-dossier-btn" href="' + dossier + '" style="display:block;text-align:center;margin:8px 0 10px;padding:11px 14px;border-radius:999px;background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;letter-spacing:.03em;text-decoration:none">Open Full Twysted Dossier \u2192</a>'

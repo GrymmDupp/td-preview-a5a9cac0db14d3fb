@@ -33,6 +33,32 @@ export const themesOf = (r) => { const t = (Array.isArray(r.tour_themes) ? r.tou
 const offIc = (k) => (typeof window !== 'undefined' && window.TDH && window.TDH.offIcon) ? raw(window.TDH.offIcon(k, 14)) : '';
 const offTint = (k) => (typeof window !== 'undefined' && window.TDH && window.TDH.offTint) ? window.TDH.offTint(k) : '#A6894A';
 const fitTags = (r) => { const t = themesOf(r); return html`<span class="tw-fits">${t.length > 1 ? html`<span class="tw-fit tw-split">Crossover · ${t.length}</span>` : ''}${t.map((k) => html`<span class="tw-fit tw-off" data-off="${k}" style="--off:${offTint(k)}">${offIc(k)} ${OFFL[k]}</span>`)}</span>`; };
+
+// Stop labels (t531u) + clickable next stop (t532u). Walk order is read from the record's own tour_notes
+// ("walk order, stop N of M", "Walk order: stop N of M", "Stop N of M | Tour:", "stop N of M.").
+// Off-loop Tales & Ales stops never get a number; older downtown stops outside the numbered loop read "Bonus Stop".
+const SHORT = { 'downtown-dare': 'Downtown Dare', 'brothels-bootleggers': 'Brothels & Bootleggers', 'boats-bastards': 'Boats & Bastards', 'ashes-alibis': 'Ashes & Alibis', 'deeds-dead-men': 'Deeds & Dead Men', 'depot-town-dark': 'Depot Town', 'uptown-haunts': 'Uptown Haunts', 'tales-and-ales': 'Tales & Ales' };
+export function walkPos(r) {
+  const tn = String((r && r.tour_notes) || '');
+  const m = tn.match(/walk order[:,]?\s*stop\s*(\d+)\s*of\s*(\d+)/i) || tn.match(/\bstop\s*(\d+)\s*of\s*(\d+)\s*(?:\.|\|\s*Tour)/i);
+  return m ? { n: +m[1], of: +m[2] } : null;
+}
+const walkThemesOf = (r) => themesOf(r).filter((k) => k !== 'tales-and-ales');
+const projOf = (r) => (r && r.project) || (/^ypsi-/.test((r && r.id) || '') ? 'twysted_ypsilanti' : 'twysted_sandusky');
+export function stopLabel(r) {
+  const p = walkPos(r), wt = walkThemesOf(r);
+  if (p) { const k = wt.includes(r.tour_theme) ? r.tour_theme : wt[0]; return { kind: 'stop', text: 'Stop ' + p.n + ' of ' + p.of + (k && SHORT[k] ? ' \u00b7 ' + SHORT[k] : ''), n: p.n, of: p.of }; }
+  if (!wt.length) return { kind: 'ta', text: 'Tales & Ales' };
+  return { kind: 'bonus', text: 'Bonus Stop \u00b7 ' + wt.map((k) => SHORT[k]).join(' \u00b7 ') };
+}
+const stopPill = (r) => { const s = stopLabel(r); return html`<span class="tw-stop tw-stop-${s.kind}">${s.text}</span>`; };
+// Next stop on the same numbered loop: same project, same primary tour_theme, walk number + 1.
+function nextStopOf(r, all) {
+  const p = walkPos(r); if (!p || p.n >= p.of) return null;
+  const hit = (all || []).find((x) => x.id !== r.id && projOf(x) === projOf(r) && x.tour_theme === r.tour_theme && (walkPos(x) || {}).n === p.n + 1);
+  return hit ? { rec: hit, n: p.n + 1, of: p.of } : null;
+}
+let dossierAll = [];
 const adminNote = () => html`<p class="tw-admin-note small" role="note"><b>Admin only.</b> Twysted History Tours research. Not part of the public collection, never shown to visitors or members, and kept out of every count.</p>`;
 
 const cardPhoto = (r) => {
@@ -47,6 +73,7 @@ export function twystedCard(r) {
   <a class="card-media" href="${href}" aria-label="${r.name}">${cardPhoto(r) || plate(asPlate(r))}</a>
   <div class="card-body">
     <div class="card-badges"><span class="layer" style="--c:${TWYSTED.color}" data-hl="twysted"><span class="dot"></span>${TWYSTED.label}</span> <span class="status arch">${r.status || 'Ghost tour research'}</span></div>
+    <div class="tw-stoprow">${stopPill(r)}</div>
     <div class="tw-fitrow">${fitTags(r)}</div>
     <h3><a href="${href}">${r.name}</a></h3>
     <div class="card-place">${r.address || r.place || ''}</div>
@@ -59,6 +86,7 @@ export function twystedCard(r) {
 }
 
 export async function twystedBrowse(ctx, q) {
+  ensureCss();   // t531u: stop-pill styles on the admin shelf cards
   const ALLR = await twystedRecords(ctx); let fit = (q && q.get('fit')) || ''; if (!OFFL[fit]) fit = '';
   const has = (r, k) => themesOf(r).includes(k);
   const R = fit ? ALLR.filter((r) => has(r, fit)) : ALLR;
@@ -110,7 +138,7 @@ const DOSSIER_CSS = '.twd{--ob:#0C0C0E;--cd:#141417;--hb:#2B2621;--ox:#6E1E24;--
  + '.twd-meta{display:flex;flex-wrap:wrap;gap:.4em .9em;align-items:center;color:var(--ash);font-size:.9em}.twd-meta a{color:var(--br)}.twd .tw-basis{margin-left:.3em}.twd ol.twd-tl{padding-left:1.1em}.twd ol.twd-tl li{margin:.3em 0}.twd ul{padding-left:1.1em}.twd ul li{margin:.4em 0;line-height:1.5}.twd a{color:var(--br)}'
  + '.twd-look{display:flex;flex-wrap:wrap;gap:.45em}.twd-look a{padding:.35em .75em;border:1px solid var(--vg);border-radius:999px;color:var(--vl);text-decoration:none;font-size:.85em;background:rgba(77,107,99,.18)}'
  + '.twd-lb{position:fixed;inset:0;z-index:9999;background:rgba(12,12,14,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1em;color:#E5D9C3}.twd-lb img{max-width:96vw;max-height:72vh;object-fit:contain;border:1.5px solid #A6894A;border-radius:6px;background:#0C0C0E}.twd-lb .cap{max-width:760px;margin-top:.7em;font-size:.9em;text-align:center;line-height:1.5}.twd-lb .cap small{display:block;color:#9B8F7E;margin-top:.25em}.twd-lb .cap a{color:#A6894A}.twd-lb .nav{display:flex;gap:.6em;margin-top:.7em}.twd-lb button{appearance:none;border:1.5px solid #A6894A;background:#141417;color:#E5D9C3;border-radius:999px;padding:.4em .95em;font:inherit;cursor:pointer}'
- + '@media (max-width:600px){.twd-cue .twd-cue-t{font-size:1.18em}.twd h1{font-size:1.5em}.twd-strip button{width:78px;height:58px}}';
+ + '.tw-stop{display:inline-block;padding:.2em .8em;border-radius:999px;font-size:.76em;font-weight:700;letter-spacing:.08em;line-height:1.5}' + '.tw-stop-stop{background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;box-shadow:inset 0 0 0 1px #2B2621}' + '.tw-stop-bonus{background:#141417;border:1.5px dashed #A6894A;color:#E5D9C3}' + '.tw-stop-ta{background:#141417;border:1.5px solid #A6894A;color:#A6894A}' + '.tw-stoprow{margin:.1em 0 .45em}.twd-stoprow{margin:.2em 0 .5em}.twd-stoprow .tw-stop{font-size:.82em}' + '.twd-nextrow{margin:.9em 0 .2em;padding-top:.7em;border-top:1px solid #2B2621}' + '.twd a.twd-next{display:inline-block;padding:.5em 1em;border-radius:999px;background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;text-decoration:none;letter-spacing:.02em;line-height:1.4}' + '.twd a.twd-next:hover,.twd a.twd-next:focus{background:#141417;color:#A6894A;outline:none}' + '@media (max-width:600px){.twd-cue .twd-cue-t{font-size:1.18em}.twd h1{font-size:1.5em}.twd-strip button{width:78px;height:58px}}';
 function ensureCss() { if (typeof document === 'undefined' || document.getElementById('twd-css')) return; const s = document.createElement('style'); s.id = 'twd-css'; s.textContent = DOSSIER_CSS; document.head.appendChild(s); }
 const imgsOf = (r) => (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || ''));
 const srcOf = (m) => m.source_url || m.source_page || '';
@@ -149,9 +177,11 @@ function lightbox(i) {
 }
 function cueView(r, editing) {
   const t = r.opening_script || '';
+  const nx = nextStopOf(r, dossierAll);
+  const nextLink = nx ? '<a class="twd-next" href="#/twysted/' + encodeURIComponent(nx.rec.id) + (typeof location !== 'undefined' && /[?&]from=live/.test(location.hash) ? '?from=live' : '') + '">\u2192 Stop ' + nx.n + ' of ' + nx.of + ': ' + esc(nx.rec.name) + '</a>' : '';
   return '<h2>Grymm\u2019s Opening Script \u2014 Set the Tone</h2>' + (editing
     ? '<textarea id="twd-script" aria-label="Opening script">' + esc(t) + '</textarea><div class="twd-btns"><button class="twd-btn" type="button" data-twd-save="script">Save Script</button><button class="twd-btn ghost" type="button" data-twd-edit="cancel">Cancel</button><span class="twd-msg" id="twd-script-msg" role="status"></span></div>'
-    : '<div class="twd-cue-t">' + (t ? esc(t) : '<i style="color:#9B8F7E">No opening script yet. Tap Edit to write one.</i>') + '</div><div class="twd-btns"><button class="twd-btn ghost" type="button" data-twd-edit="script">Edit</button><span class="twd-msg" id="twd-script-msg" role="status"></span></div>');
+    : '<div class="twd-cue-t">' + (t ? esc(t) : '<i style="color:#9B8F7E">No opening script yet. Tap Edit to write one.</i>') + '</div>' + (nextLink ? '<p class="twd-nextrow">' + nextLink + '</p>' : '') + '<div class="twd-btns"><button class="twd-btn ghost" type="button" data-twd-edit="script">Edit</button><span class="twd-msg" id="twd-script-msg" role="status"></span></div>');
 }
 async function saveField(which) {
   const r = dossierRec, ctx = dossierCtx; if (!r || !twystedAdmin(ctx) || typeof ctx.be.adminProjectRecordSave !== 'function') return;
@@ -190,6 +220,7 @@ function dossierHtml(r) {
   const nav = '<nav class="twd-bar twd-top" aria-label="Dossier navigation"><a class="live" href="' + liveHref + '">← Back to Live Map</a><a href="#/browse?project=' + TWYSTED.key + '">← Twysted History Shelf</a></nav>';
   return '<div class="twd">' + nav
    + '<div class="twd-kick">Twysted Dossier · Twysted History Tours · ' + esc(cityOf(r)) + ' · Admin only</div>'
+   + '<p class="twd-stoprow">' + String(stopPill(r)) + '</p>'
    + '<h1>' + esc(r.name) + '</h1><p class="twd-place">' + esc(r.address || r.place || '') + '</p>'
    + '<p>' + String(fitTags(r)) + (tierTag ? ' <span class="tw-fit" style="--off:#A6894A">' + tierTag + '</span>' : '') + '</p>'
    + gallery(r)
@@ -213,6 +244,6 @@ export async function twystedView(ctx, q, id) {
   if (!twystedAdmin(ctx)) return raw('<div class="empty-state"><p class="se-h">Nothing here</p><p>This page has slipped out of the record. <a href="#/">Back home</a>.</p></div>');
   const r = (await twystedRecords(ctx)).find((x) => x.id === id);
   if (!r) return raw('<div class="empty-state"><p class="se-h">Not on the shelf</p><p><a href="#/browse?project=' + TWYSTED.key + '">Back to ' + esc(TWYSTED.label) + '</a></p></div>');
-  ensureCss(); dossierRec = r; dossierCtx = ctx;
+  ensureCss(); dossierRec = r; dossierCtx = ctx; dossierAll = await twystedRecords(ctx);
   return raw(dossierHtml(r));
 }
