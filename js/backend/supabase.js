@@ -166,6 +166,21 @@ export class SupabaseBackend {
     return Array.isArray(r.data) ? r.data : [];
   }
 
+  // Full Twysted Dossier (t496u/t497u): the signed-in admin saves Field Notes and the Opening Script.
+  // RLS apr_admin_update (is_project_admin()) is the gate; only these two text columns are ever written.
+  async adminProjectRecordSave(id, patch) {
+    if (!this.uid) throw new Error('forbidden');
+    const row = {};
+    if (patch && typeof patch.tour_notes === 'string') row.tour_notes = patch.tour_notes;
+    if (patch && typeof patch.opening_script === 'string') row.opening_script = patch.opening_script;
+    if (!Object.keys(row).length) throw new Error('nothing to save');
+    row.updated_at = new Date().toISOString();
+    const r = await this.sb.from('admin_project_records').update(row).eq('id', id).eq('admin_only', true).select('id, updated_at');
+    if (r.error) throw new Error(r.error.message || 'save failed');
+    if (!Array.isArray(r.data) || !r.data.length) throw new Error('not saved (no permission)');
+    return r.data[0];
+  }
+
   // ---- unlocks + memberships (RLS: caller reads only their own rows)
   async listUnlocks() {
     if (!this.uid) return [];

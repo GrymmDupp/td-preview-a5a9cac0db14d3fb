@@ -49,25 +49,24 @@ function paintBar() {
 }
 function dropBar() { if (bar) { try { bar.remove(); } catch (e) { /* */ } bar = null; } }
 const tag = (b) => '<span class="tag" style="background:' + (/lore/i.test(b || '') ? '#3a2a4a' : /oral|lead/i.test(b || '') ? '#3a3226' : '#2f3a2c') + ';color:#efe6d6">' + esc(b || 'Documented record') + '</span>';
+// Pin card = the basics (t496u): lead photo + photo-count pill, offerings, tier, teaser, and a click-through
+// to the Full Twysted Dossier (../#/twysted/<id>?from=live). The long Scroll lives in the Dossier, not the map.
 function details(r) {
-  const paras = (t) => String(t || '').split(/\n{2,}|\n/).filter(Boolean).map((x) => '<p>' + esc(x) + '</p>').join('');
-  const ph = r.photo || r.photo_url || r.image_url || r.image || (Array.isArray(r.images) && r.images[0] ? (r.images[0].url || r.images[0].src || (typeof r.images[0] === 'string' ? r.images[0] : '')) : '');
-  const im0 = Array.isArray(r.images) && r.images[0] && typeof r.images[0] === 'object' ? r.images[0] : null;
-  const cap = im0 ? [im0.caption, im0.credit].filter(Boolean).join(' \u00b7 ') : (r.photo_cap || r.photo_credit || '');   // credit line travels with the photo (CC BY-SA attribution)
+  const I = (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || ''));
+  const im0 = I[0] || null, ph = im0 ? im0.url : '';
+  const cap = im0 ? [im0.caption, im0.credit].filter(Boolean).join(' \u00b7 ') : '';
   const hasPin = r.lat != null && r.lon != null && isFinite(Number(r.lat)) && isFinite(Number(r.lon));
-  let h = (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">' + LABEL + '</span> <span class="tag off">Admin only</span></div>'
+  const tier = (String(r.tour_notes || '').match(/Story class:\s*(Anchor Tale|Twysted Tidbit)/i) || [])[1] || (/anchor/i.test(r.status || '') ? 'Anchor Tale' : /tidbit/i.test(r.status || '') ? 'Twysted Tidbit' : '');
+  const teaser = String(r.summary || '').length > 260 ? String(r.summary).slice(0, 257).replace(/\s+\S*$/, '') + '\u2026' : String(r.summary || '');
+  const pill = I.length > 1 ? '<span class="tw-pcount" style="position:absolute;top:8px;right:8px;z-index:2;background:rgba(12,12,14,.85);color:#A6894A;border:1px solid #A6894A;border-radius:999px;padding:2px 9px;font-size:12px;letter-spacing:.04em">' + I.length + ' photos</span>' : '';
+  const dossier = '../#/twysted/' + encodeURIComponent(r.id) + '?from=live';
+  return '<div class="tw-banner" style="position:relative">' + pill + (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '</div>'
+    + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">' + LABEL + '</span> <span class="tag off">Admin only</span>' + (tier ? ' <span class="tag" style="background:#141417;color:#A6894A;border:1px solid #A6894A">' + tier + '</span>' : '') + '</div>'
     + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(r.address || r.place || '') + '</p>'
-    + offerHead(r) + (r.tour_fit_note ? '<p class="note">' + esc(r.tour_fit_note) + '</p>' : '')
-    + '<p>' + esc(r.summary || '') + '</p>' + (r.lore_teaser ? '<p class="note"><i>' + esc(r.lore_teaser) + '</i></p>' : '')
-    + '<div class="row"><a class="btn g" href="../#/twysted/' + encodeURIComponent(r.id) + '">Open the Scroll</a>'
-    + (hasPin ? '<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions</a>' : '') + '</div>' + (hasPin ? '' : '<p class="note">Not pinned: a storytelling stop with no single site on the map.</p>')
-    + '<details class="tw-scroll" open><summary><b>The Scroll</b></summary>'
-    + '<h4>The Story</h4>' + paras(r.story)
-    + (r.history ? '<h4>Documented history ' + tag('Documented record') + '</h4>' + paras(r.history) : '')
-    + '<h4>Ghost lore &amp; oral tradition</h4>' + ((r.lore || []).length ? '<ul>' + r.lore.map((x) => '<li>' + tag(x.basis) + ' ' + esc(x.text) + (x.source ? ' <span class="muted">(' + esc(x.source) + ')</span>' : '') + '</li>').join('') + '</ul><p class="note">Lore and sightings are claims, not fact.</p>' : '<p class="muted">No lore gathered yet.</p>')
-    + (r.tour_notes ? '<h4>On the walk</h4>' + paras(r.tour_notes) : '')
-    + '<h4>Sources</h4><ul>' + (r.sources || []).map((s) => '<li>' + tag(s.basis) + ' <a target="_blank" rel="noopener nofollow" href="' + esc(s.url) + '">' + esc(s.label) + '</a></li>').join('') + '</ul></details>';
-  return h;
+    + '<a class="tw-dossier-btn" href="' + dossier + '" style="display:block;text-align:center;margin:8px 0 10px;padding:11px 14px;border-radius:999px;background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;letter-spacing:.03em;text-decoration:none">Open Full Twysted Dossier \u2192</a>'
+    + offerHead(r)
+    + '<p>' + esc(teaser) + '</p>' + (r.lore_teaser ? '<p class="note"><i>' + esc(r.lore_teaser) + '</i></p>' : '')
+    + (hasPin ? '<div class="row"><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions</a></div>' : '<p class="note">Not pinned: a storytelling stop with no single site on the map.</p>');
 }
 function draw() {
   if (!lay) lay = L.layerGroup();

@@ -90,13 +90,119 @@ function scrollContent(r) {
     + '<div class="line sc-btns"><a class="bk-btn gold" href="#/browse?project=' + TWYSTED.key + '">Back to the Sandusky shelf</a><button class="bk-btn ghost" type="button" data-reroll>Roll it back up</button></div></div>';
 }
 
+// ---- Full Twysted Dossier (t496u, t497u): #/twysted/<id>[?from=live]. Admin-only; same gate as everything above.
+const DOSSIER_CSS = '.twd{--ob:#0C0C0E;--cd:#141417;--hb:#2B2621;--ox:#6E1E24;--br:#A6894A;--vg:#4D6B63;--vl:#E5D9C3;--ash:#9B8F7E;color:var(--vl);max-width:980px;margin:0 auto}'
+ + '.twd-bar{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:.4em 0 1em}.twd-bar a{display:inline-flex;align-items:center;gap:.3em;padding:.45em .9em;border:1.5px solid var(--hb);border-radius:999px;background:var(--cd);color:var(--vl);text-decoration:none;font-size:.92em}.twd-bar a.live{border-color:var(--br);color:var(--br)}'
+ + '.twd h1{font-family:var(--serif,Georgia,serif);color:var(--vl);margin:.1em 0 .15em;line-height:1.15}.twd .twd-kick{color:var(--br);letter-spacing:.14em;text-transform:uppercase;font-size:.72em}.twd .twd-place{color:var(--ash);margin:0 0 .6em}'
+ + '.twd-card{background:var(--cd);border:1.5px solid var(--hb);border-radius:10px;padding:1em 1.1em;margin:1em 0}.twd-card h2,.twd-card h3{font-family:var(--serif,Georgia,serif);color:var(--br);font-weight:600;margin:.2em 0 .5em;font-size:1.15em}.twd-card p{line-height:1.6;margin:.45em 0}'
+ + '.twd-hero{position:relative;margin:0;background:var(--ob);border:1.5px solid var(--br);border-radius:10px;overflow:hidden;cursor:zoom-in}.twd-hero img{display:block;width:100%;max-height:520px;object-fit:contain;background:#0C0C0E}.twd-hero figcaption{padding:.55em .8em;font-size:.85em;color:var(--vl);border-top:1px solid var(--hb);background:#141417}.twd-hero figcaption small{display:block;color:var(--ash);margin-top:.2em}'
+ + '.twd-count{position:absolute;top:.6em;right:.6em;background:rgba(12,12,14,.82);color:var(--br);border:1px solid var(--br);border-radius:999px;padding:.15em .65em;font-size:.78em;letter-spacing:.05em}'
+ + '.twd-strip{display:flex;gap:.5em;overflow-x:auto;padding:.6em 0 .2em;scroll-snap-type:x mandatory}.twd-strip button{flex:0 0 auto;width:92px;height:68px;padding:0;border:1.5px solid var(--hb);border-radius:6px;overflow:hidden;background:var(--ob);cursor:pointer;scroll-snap-align:start}.twd-strip button[aria-current="true"]{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}.twd-strip img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.15)}'
+ + '.twd-nophoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;min-height:180px;background:var(--ob);border:1.5px solid var(--br);border-radius:10px;color:var(--ash);font-style:italic}'
+ + '.twd-cue{background:linear-gradient(180deg,#1a1712,#141417);border:2px solid var(--br);border-radius:12px;padding:1.1em 1.2em;margin:1.1em 0;box-shadow:inset 0 0 0 4px #141417,inset 0 0 0 5px rgba(166,137,74,.35)}.twd-cue h2{font-family:var(--serif,Georgia,serif);color:var(--br);margin:0 0 .5em;font-size:1.1em;letter-spacing:.04em}.twd-cue .twd-cue-t{font-family:var(--serif,Georgia,serif);font-size:1.28em;line-height:1.6;color:var(--vl);white-space:pre-wrap}'
+ + '.twd textarea{width:100%;box-sizing:border-box;min-height:9em;background:var(--ob);color:var(--vl);border:1.5px solid var(--hb);border-radius:8px;padding:.7em;font:inherit;font-size:1.02em;line-height:1.55}.twd textarea:focus{outline:none;border-color:var(--br)}.twd-cue textarea{font-family:var(--serif,Georgia,serif);font-size:1.15em}'
+ + '.twd-btns{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin-top:.6em}.twd-btn{appearance:none;border:1.5px solid var(--br);background:var(--ox);color:var(--vl);padding:.5em 1.05em;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}.twd-btn.ghost{background:transparent;color:var(--br)}.twd-btn[disabled]{opacity:.55;cursor:wait}.twd-msg{font-size:.88em;color:var(--ash)}.twd-msg.ok{color:#8fb3a8}.twd-msg.err{color:#d9a0a0}'
+ + '.twd-meta{display:flex;flex-wrap:wrap;gap:.4em .9em;align-items:center;color:var(--ash);font-size:.9em}.twd-meta a{color:var(--br)}.twd .tw-basis{margin-left:.3em}.twd ol.twd-tl{padding-left:1.1em}.twd ol.twd-tl li{margin:.3em 0}.twd ul{padding-left:1.1em}.twd ul li{margin:.4em 0;line-height:1.5}.twd a{color:var(--br)}'
+ + '.twd-look{display:flex;flex-wrap:wrap;gap:.45em}.twd-look a{padding:.35em .75em;border:1px solid var(--vg);border-radius:999px;color:var(--vl);text-decoration:none;font-size:.85em;background:rgba(77,107,99,.18)}'
+ + '.twd-lb{position:fixed;inset:0;z-index:9999;background:rgba(12,12,14,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1em;color:#E5D9C3}.twd-lb img{max-width:96vw;max-height:72vh;object-fit:contain;border:1.5px solid #A6894A;border-radius:6px;background:#0C0C0E}.twd-lb .cap{max-width:760px;margin-top:.7em;font-size:.9em;text-align:center;line-height:1.5}.twd-lb .cap small{display:block;color:#9B8F7E;margin-top:.25em}.twd-lb .cap a{color:#A6894A}.twd-lb .nav{display:flex;gap:.6em;margin-top:.7em}.twd-lb button{appearance:none;border:1.5px solid #A6894A;background:#141417;color:#E5D9C3;border-radius:999px;padding:.4em .95em;font:inherit;cursor:pointer}'
+ + '@media (max-width:600px){.twd-cue .twd-cue-t{font-size:1.18em}.twd h1{font-size:1.5em}.twd-strip button{width:78px;height:58px}}';
+function ensureCss() { if (typeof document === 'undefined' || document.getElementById('twd-css')) return; const s = document.createElement('style'); s.id = 'twd-css'; s.textContent = DOSSIER_CSS; document.head.appendChild(s); }
+const imgsOf = (r) => (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || ''));
+const srcOf = (m) => m.source_url || m.source_page || '';
+const capHtml = (m) => esc(m.caption || '') + '<small>' + esc([m.credit, m.license].filter(Boolean).join(' · ')) + (srcOf(m) ? ' · <a href="' + esc(srcOf(m)) + '" target="_blank" rel="noopener nofollow">Source</a>' : '') + '</small>';
+const LOOKUPS = (n) => { const qs = encodeURIComponent(String(n || '').split(/[:(]/)[0].replace(/['"‘’“”]/g, ' ').replace(/\s+/g, ' ').trim() + ' Sandusky'); return [
+  ['Sandusky Library Archives', 'https://www.google.com/search?q=site%3Asanduskylib.org+' + qs],
+  ['Chronicling America (LOC)', 'https://chroniclingamerica.loc.gov/search/pages/results/?state=Ohio&proxtext=' + qs],
+  ['Wikimedia Commons', 'https://commons.wikimedia.org/w/index.php?search=' + qs + '&title=Special:MediaSearch&type=image'],
+  ['Erie County Historical Society', 'https://www.google.com/search?q=Erie+County+Historical+Society+Ohio+' + qs],
+  ['DPLA', 'https://dp.la/search?q=' + qs]]; };
+let dossierCtx = null, dossierRec = null, lbIdx = 0;
+function gallery(r) {
+  const I = imgsOf(r);
+  if (!I.length) return '<div class="twd-nophoto" role="img" aria-label="No photograph on file"><span style="font-size:1.6em;color:#A6894A">✦</span>No photograph on file</div>';
+  return '<figure class="twd-hero" data-twd-open="0"><img id="twd-hero-img" src="' + esc(I[0].url) + '" alt="' + esc(I[0].caption || r.name) + '" decoding="async" referrerpolicy="no-referrer">'
+    + (I.length > 1 ? '<span class="twd-count">' + I.length + ' photos</span>' : '')
+    + '<figcaption id="twd-hero-cap">' + capHtml(I[0]) + '</figcaption></figure>'
+    + (I.length > 1 ? '<div class="twd-strip" role="list" aria-label="All photos">' + I.map((m, i) => '<button type="button" role="listitem" data-twd-thumb="' + i + '" aria-current="' + (i ? 'false' : 'true') + '" aria-label="Photo ' + (i + 1) + ' of ' + I.length + '"><img src="' + esc(m.url) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>').join('') + '</div>' : '');
+}
+function setHero(i) {
+  const I = imgsOf(dossierRec || {}); const m = I[i]; if (!m) return;
+  const im = document.getElementById('twd-hero-img'), cp = document.getElementById('twd-hero-cap'), fg = document.querySelector('.twd-hero');
+  if (im) { im.src = m.url; im.alt = m.caption || ''; } if (cp) cp.innerHTML = capHtml(m); if (fg) fg.dataset.twdOpen = String(i);
+  document.querySelectorAll('[data-twd-thumb]').forEach((b) => b.setAttribute('aria-current', b.dataset.twdThumb === String(i) ? 'true' : 'false'));
+}
+function lightbox(i) {
+  const I = imgsOf(dossierRec || {}); if (!I.length) return; lbIdx = (i + I.length) % I.length; const m = I[lbIdx];
+  let d = document.getElementById('twd-lb');
+  if (!d) { d = document.createElement('div'); d.id = 'twd-lb'; d.className = 'twd-lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); }
+  d.innerHTML = '<img src="' + esc(m.url) + '" alt="' + esc(m.caption || '') + '" referrerpolicy="no-referrer"><div class="cap">' + capHtml(m) + (m.license ? '<small>License: ' + esc(m.license) + '</small>' : '') + '</div><div class="nav">' + (I.length > 1 ? '<button type="button" data-twd-lb="prev">← Prev</button><span style="align-self:center;color:#9B8F7E">' + (lbIdx + 1) + ' / ' + I.length + '</span><button type="button" data-twd-lb="next">Next →</button>' : '') + '<button type="button" data-twd-lb="close">Close ✕</button></div>';
+}
+function cueView(r, editing) {
+  const t = r.opening_script || '';
+  return '<h2>Grymm\u2019s Opening Script \u2014 Set the Tone</h2>' + (editing
+    ? '<textarea id="twd-script" aria-label="Opening script">' + esc(t) + '</textarea><div class="twd-btns"><button class="twd-btn" type="button" data-twd-save="script">Save Script</button><button class="twd-btn ghost" type="button" data-twd-edit="cancel">Cancel</button><span class="twd-msg" id="twd-script-msg" role="status"></span></div>'
+    : '<div class="twd-cue-t">' + (t ? esc(t) : '<i style="color:#9B8F7E">No opening script yet. Tap Edit to write one.</i>') + '</div><div class="twd-btns"><button class="twd-btn ghost" type="button" data-twd-edit="script">Edit</button><span class="twd-msg" id="twd-script-msg" role="status"></span></div>');
+}
+async function saveField(which) {
+  const r = dossierRec, ctx = dossierCtx; if (!r || !twystedAdmin(ctx) || typeof ctx.be.adminProjectRecordSave !== 'function') return;
+  const ta = document.getElementById(which === 'script' ? 'twd-script' : 'twd-notes'), msg = document.getElementById(which === 'script' ? 'twd-script-msg' : 'twd-notes-msg');
+  const btn = document.querySelector('[data-twd-save="' + which + '"]'); if (!ta) return;
+  const val = ta.value; if (btn) btn.disabled = true; if (msg) { msg.className = 'twd-msg'; msg.textContent = 'Saving…'; }
+  try {
+    await ctx.be.adminProjectRecordSave(r.id, which === 'script' ? { opening_script: val } : { tour_notes: val });
+    if (which === 'script') r.opening_script = val; else r.tour_notes = val;
+    if (which === 'script') { const c = document.getElementById('twd-cue'); if (c) c.innerHTML = cueView(r, false); }
+    const m2 = document.getElementById(which === 'script' ? 'twd-script-msg' : 'twd-notes-msg'); if (m2) { m2.className = 'twd-msg ok'; m2.textContent = 'Saved ✓ ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  } catch (e) { if (msg) { msg.className = 'twd-msg err'; msg.textContent = 'Not saved: ' + (e && e.message ? e.message : 'error') + '. Your text is still here.'; } }
+  finally { if (btn) btn.disabled = false; }
+}
+if (typeof document !== 'undefined' && !window.__twdBound) {
+  window.__twdBound = true;
+  document.addEventListener('click', (e) => {
+    if (!dossierRec || !document.querySelector('.twd')) return;
+    const t = e.target.closest('[data-twd-thumb],[data-twd-open],[data-twd-lb],[data-twd-save],[data-twd-edit]'); if (!t) { const lb = document.getElementById('twd-lb'); if (lb && e.target === lb) lb.remove(); return; }
+    if (t.dataset.twdThumb != null) { setHero(Number(t.dataset.twdThumb)); return; }
+    if (t.dataset.twdLb) { const a = t.dataset.twdLb; if (a === 'close') document.getElementById('twd-lb').remove(); else lightbox(lbIdx + (a === 'next' ? 1 : -1)); return; }
+    if (t.dataset.twdOpen != null && !e.target.closest('a')) { lightbox(Number(t.dataset.twdOpen)); return; }
+    if (t.dataset.twdSave) { saveField(t.dataset.twdSave); return; }
+    if (t.dataset.twdEdit) { const c = document.getElementById('twd-cue'); if (c) { c.innerHTML = cueView(dossierRec, t.dataset.twdEdit === 'script'); const ta = document.getElementById('twd-script'); if (ta) ta.focus(); } }
+  });
+  document.addEventListener('keydown', (e) => { const lb = document.getElementById('twd-lb'); if (!lb) return; if (e.key === 'Escape') lb.remove(); else if (e.key === 'ArrowRight') lightbox(lbIdx + 1); else if (e.key === 'ArrowLeft') lightbox(lbIdx - 1); });
+  window.addEventListener('hashchange', () => { const lb = document.getElementById('twd-lb'); if (lb) lb.remove(); });
+}
+function dossierHtml(r) {
+  const lore = Array.isArray(r.lore) ? r.lore : [], src = Array.isArray(r.sources) ? r.sources : [];
+  const hasPin = r.lat != null && r.lon != null && isFinite(Number(r.lat)) && isFinite(Number(r.lon));
+  const t = themesOf(r), walk = t.some((k) => k !== 'tales-and-ales');
+  const liveHref = 'live/?tw=' + encodeURIComponent(r.id);
+  const para = (x) => String(x || '').split(/\n{2,}|\n/).filter(Boolean).map((p) => '<p>' + esc(p) + '</p>').join('');
+  const tierTag = (String(r.tour_notes || '').match(/Story class:\s*(Anchor Tale|Twysted Tidbit)/i) || [])[1] || (/anchor/i.test(r.status || '') ? 'Anchor Tale' : /tidbit/i.test(r.status || '') ? 'Twysted Tidbit' : '');
+  const nav = '<nav class="twd-bar" aria-label="Dossier navigation"><a class="live" href="' + liveHref + '">← Back to Live Map</a><a href="#/browse?project=' + TWYSTED.key + '">← Sandusky Shelf</a></nav>';
+  return '<div class="twd">' + nav
+   + '<div class="twd-kick">Twysted Dossier · Twysted History Tours · Sandusky · Admin only</div>'
+   + '<h1>' + esc(r.name) + '</h1><p class="twd-place">' + esc(r.address || r.place || '') + '</p>'
+   + '<p>' + String(fitTags(r)) + (tierTag ? ' <span class="tw-fit" style="--off:#A6894A">' + tierTag + '</span>' : '') + '</p>'
+   + gallery(r)
+   + '<section class="twd-cue" id="twd-cue" aria-label="Opening script">' + cueView(r, false) + '</section>'
+   + '<section class="twd-card"><div class="twd-meta"><span>' + (walk ? '🚶 Walkable downtown loop (1.5–2 hr offering)' : '🍺 Tales &amp; Ales (beyond the walkable loop)') + '</span>'
+     + (hasPin ? '<span>' + Number(r.lat).toFixed(5) + ', ' + Number(r.lon).toFixed(5) + '</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions ↗</a>' : '<span>Not pinned: a storytelling stop with no single site.</span>')
+     + '</div>' + (r.tour_fit_note ? '<p class="twd-msg" style="margin-top:.5em">' + esc(r.tour_fit_note) + '</p>' : '') + (r.summary ? '<p><i>' + esc(r.summary) + '</i></p>' : '') + '</section>'
+   + (r.story ? '<section class="twd-card"><h2>The Story</h2>' + para(r.story) + '</section>' : '')
+   + (r.history ? '<section class="twd-card"><h2>Documented History ' + String(basisTag('Documented record')) + '</h2>' + para(r.history) + '</section>' : '')
+   + (Array.isArray(r.timeline) && r.timeline.length ? '<section class="twd-card"><h2>Timeline</h2><ol class="twd-tl">' + r.timeline.map((x) => '<li><b>' + esc(x.year) + '</b> ' + esc(x.text) + '</li>').join('') + '</ol></section>' : '')
+   + '<section class="twd-card"><h2>Local Ghost Lore &amp; Tour Leads</h2>' + (lore.length ? '<ul>' + lore.map((x) => '<li>' + String(basisTag(x.basis)) + ' ' + esc(x.text) + (x.source ? ' <span class="twd-msg">(' + esc(x.source) + ')</span>' : '') + '</li>').join('') + '</ul><p class="twd-msg">Lore, sightings and tour leads are stories and claims, not fact. Only the documented history is drawn from the written record.</p>' : '<p class="twd-msg">No lore gathered for this place yet.</p>') + '</section>'
+   + '<section class="twd-card"><h2>Gussy\u2019s Field Notes &amp; Script</h2><textarea id="twd-notes" aria-label="Field notes" placeholder="Delivery hooks, timing, contacts, new leads…">' + esc(r.tour_notes || '') + '</textarea><div class="twd-btns"><button class="twd-btn" type="button" data-twd-save="notes">Save Notes</button><span class="twd-msg" id="twd-notes-msg" role="status"></span></div></section>'
+   + '<section class="twd-card"><h2>Sources &amp; Citations</h2>' + (src.length ? '<ul>' + src.map((s) => '<li>' + String(basisTag(s.basis)) + ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.label || s.url) + '</a></li>').join('') + '</ul>' : '<p class="twd-msg">No sources listed yet.</p>') + (r.citations ? '<p class="twd-msg">' + esc(r.citations) + '</p>' : '')
+     + '<h3>Quick Archive Lookups</h3><div class="twd-look">' + LOOKUPS(r.name).map(([l, u]) => '<a href="' + u + '" target="_blank" rel="noopener nofollow">' + l + ' ↗</a>').join('') + '</div></section>'
+   + '<p class="twd-msg">View from public ground only. Never trespass, and ask before bringing a group inside a working business, library or museum.</p>'
+   + nav + '</div>';
+}
+
 export async function twystedView(ctx, q, id) {
-  if (!twystedAdmin(ctx)) return html`<div class="empty-state"><p class="se-h">Nothing here</p><p>This page has slipped out of the record. <a href="#/">Back home</a>.</p></div>`;
+  dossierRec = null; dossierCtx = null;
+  if (!twystedAdmin(ctx)) return raw('<div class="empty-state"><p class="se-h">Nothing here</p><p>This page has slipped out of the record. <a href="#/">Back home</a>.</p></div>');
   const r = (await twystedRecords(ctx)).find((x) => x.id === id);
-  if (!r) return html`<div class="empty-state"><p class="se-h">Not on the shelf</p><p><a href="#/browse?project=${TWYSTED.key}">Back to ${TWYSTED.label}</a></p></div>`;
-  return html`<div class="page-head tw-head"><p class="small"><a href="#/browse?project=${TWYSTED.key}">← ${TWYSTED.label}</a></p>
-    <h1>${r.name}</h1><p class="muted">${r.address || r.place || ''}</p>${adminNote()}</div>
-  <div class="grid tw-grid tw-one">${twystedCard(r)}</div>
-  <p class="small"><a href="live/?tw=${encodeURIComponent(r.id)}">Show on the Live map →</a></p>
-  <div id="file">${raw(scrollShell({ id: r.id, kind: 'file', name: r.name, free: true, content: scrollContent(r) }))}</div>`;
+  if (!r) return raw('<div class="empty-state"><p class="se-h">Not on the shelf</p><p><a href="#/browse?project=' + TWYSTED.key + '">Back to ' + esc(TWYSTED.label) + '</a></p></div>');
+  ensureCss(); dossierRec = r; dossierCtx = ctx;
+  return raw(dossierHtml(r));
 }
