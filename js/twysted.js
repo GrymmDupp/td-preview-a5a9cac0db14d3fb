@@ -92,6 +92,8 @@ function scrollContent(r) {
 
 // ---- Full Twysted Dossier (t496u, t497u): #/twysted/<id>[?from=live]. Admin-only; same gate as everything above.
 const DOSSIER_CSS = '.twd{--ob:#0C0C0E;--cd:#141417;--hb:#2B2621;--ox:#6E1E24;--br:#A6894A;--vg:#4D6B63;--vl:#E5D9C3;--ash:#9B8F7E;color:var(--vl);max-width:980px;margin:0 auto}'
+ + '.twd-bar.twd-top{position:sticky;top:var(--head-h,64px);z-index:18;margin:0 -4px .8em;padding:.45em .4em;background:linear-gradient(180deg,#0C0C0E 82%,rgba(12,12,14,.92));border-bottom:1px solid #2B2621;box-shadow:0 6px 14px rgba(0,0,0,.35)}'
+ + '.twd-bar.twd-top a.live{background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;letter-spacing:.03em;min-height:40px;padding:.5em 1.1em;box-shadow:inset 0 1px 0 rgba(229,217,195,.12)}'
  + '.twd-bar{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:.4em 0 1em}.twd-bar a{display:inline-flex;align-items:center;gap:.3em;padding:.45em .9em;border:1.5px solid var(--hb);border-radius:999px;background:var(--cd);color:var(--vl);text-decoration:none;font-size:.92em}.twd-bar a.live{border-color:var(--br);color:var(--br)}'
  + '.twd h1{font-family:var(--serif,Georgia,serif);color:var(--vl);margin:.1em 0 .15em;line-height:1.15}.twd .twd-kick{color:var(--br);letter-spacing:.14em;text-transform:uppercase;font-size:.72em}.twd .twd-place{color:var(--ash);margin:0 0 .6em}'
  + '.twd-card{background:var(--cd);border:1.5px solid var(--hb);border-radius:10px;padding:1em 1.1em;margin:1em 0}.twd-card h2,.twd-card h3{font-family:var(--serif,Georgia,serif);color:var(--br);font-weight:600;margin:.2em 0 .5em;font-size:1.15em}.twd-card p{line-height:1.6;margin:.45em 0}'
@@ -174,10 +176,10 @@ function dossierHtml(r) {
   const lore = Array.isArray(r.lore) ? r.lore : [], src = Array.isArray(r.sources) ? r.sources : [];
   const hasPin = r.lat != null && r.lon != null && isFinite(Number(r.lat)) && isFinite(Number(r.lon));
   const t = themesOf(r), walk = t.some((k) => k !== 'tales-and-ales');
-  const liveHref = 'live/?tw=' + encodeURIComponent(r.id);
+  const liveHref = 'live/?return=1';   // t503u: return to the saved map spot, zoom, layers and tour filter
   const para = (x) => String(x || '').split(/\n{2,}|\n/).filter(Boolean).map((p) => '<p>' + esc(p) + '</p>').join('');
   const tierTag = (String(r.tour_notes || '').match(/Story class:\s*(Anchor Tale|Twysted Tidbit)/i) || [])[1] || (/anchor/i.test(r.status || '') ? 'Anchor Tale' : /tidbit/i.test(r.status || '') ? 'Twysted Tidbit' : '');
-  const nav = '<nav class="twd-bar" aria-label="Dossier navigation"><a class="live" href="' + liveHref + '">← Back to Live Map</a><a href="#/browse?project=' + TWYSTED.key + '">← Sandusky Shelf</a></nav>';
+  const nav = '<nav class="twd-bar twd-top" aria-label="Dossier navigation"><a class="live" href="' + liveHref + '">← Back to Live Map</a><a href="#/browse?project=' + TWYSTED.key + '">← Sandusky Shelf</a></nav>';
   return '<div class="twd">' + nav
    + '<div class="twd-kick">Twysted Dossier · Twysted History Tours · Sandusky · Admin only</div>'
    + '<h1>' + esc(r.name) + '</h1><p class="twd-place">' + esc(r.address || r.place || '') + '</p>'
@@ -195,7 +197,7 @@ function dossierHtml(r) {
    + '<section class="twd-card"><h2>Sources &amp; Citations</h2>' + (src.length ? '<ul>' + src.map((s) => '<li>' + String(basisTag(s.basis)) + ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.label || s.url) + '</a></li>').join('') + '</ul>' : '<p class="twd-msg">No sources listed yet.</p>') + (r.citations ? '<p class="twd-msg">' + esc(r.citations) + '</p>' : '')
      + '<h3>Quick Archive Lookups</h3><div class="twd-look">' + LOOKUPS(r.name).map(([l, u]) => '<a href="' + u + '" target="_blank" rel="noopener nofollow">' + l + ' ↗</a>').join('') + '</div></section>'
    + '<p class="twd-msg">View from public ground only. Never trespass, and ask before bringing a group inside a working business, library or museum.</p>'
-   + nav + '</div>';
+   + nav.replace('twd-bar twd-top', 'twd-bar') + '</div>';
 }
 
 export async function twystedView(ctx, q, id) {

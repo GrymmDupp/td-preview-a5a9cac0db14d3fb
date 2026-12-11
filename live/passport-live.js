@@ -300,7 +300,8 @@ function paintMode() {
 function controls() {
   const row = $('#lyr-gg') || $('#chips') || $('#lyrs');
   if (row && !$('#tdp-chip')) {
-    const b = document.createElement('button'); b.id = 'tdp-chip'; b.className = 'chip lchip pchip' + (P.showOnMap() ? ' on' : ''); b.setAttribute('aria-pressed', P.showOnMap());
+    const b = document.createElement('button'); b.id = 'tdp-chip'; if ((window.__tdLiveFresh || !(window.__tdLiveMapState && window.__tdLiveMapState.hasSaved)) && P.showOnMap()) { try { P.setShowOnMap(false); } catch (e) { /* */ } }   // t506u
+    b.className = 'chip lchip pchip' + (P.showOnMap() ? ' on' : ''); b.setAttribute('aria-pressed', P.showOnMap());
     b.setAttribute('aria-label', 'Passport stamps on the map');
     b.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#b33a32" stroke-width="2"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#b33a32" stroke-width="1"/><path d="M6.5 11 10 7l3.5 4M8 10.5v3h4v-3" fill="none" stroke="#b33a32" stroke-width="1.3"/></svg><span>Stamps</span>';
     b.onclick = () => { P.setShowOnMap(!P.showOnMap()); b.classList.toggle('on', P.showOnMap()); b.setAttribute('aria-pressed', P.showOnMap()); redraw(); api.toast(P.showOnMap() ? 'Stamps on the map' : 'Clean map: stamps hidden (still in your passport)', 1800); };

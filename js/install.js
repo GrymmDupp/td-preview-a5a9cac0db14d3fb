@@ -44,7 +44,7 @@ function sheet(inner) {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   return d;
 }
-const head = (title) => `<div class="install-head-row"><img src="icons/icon-192.png" alt="" width="48" height="48"><div><h2>${esc(title)}</h2><p class="small muted">Opens full screen from your home screen, like an app.</p></div></div>`;
+const head = (title) => `<div class="install-head-row"><img src="icons/icon-192.png?v=td2" alt="" width="48" height="48"><div><h2>${esc(title)}</h2><p class="small muted">Opens full screen from your home screen, like an app.</p></div></div>`;
 
 function iosSheet() {
   const ipad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -98,7 +98,7 @@ function maybeShowCard() {
   if (card || isStandalone() || ls.get(LS_INSTALLED) === '1' || ls.get(LS_DISMISS)) return;
   if (!deferred && !isIOS) return;
   card = document.createElement('aside'); card.className = 'install-card'; card.setAttribute('aria-label', 'Install the app');
-  card.innerHTML = `<img src="icons/icon-192.png" alt="" width="44" height="44">
+  card.innerHTML = `<img src="icons/icon-192.png?v=td2" alt="" width="44" height="44">
     <div class="ic-text"><b>Keep the archive close</b><span>Install Twysted Deeds on your ${isIOS || isAndroid ? 'home screen' : 'computer'}. It opens like an app, and the archive still opens when the signal drops.</span></div>
     <div class="ic-btns"><button class="btn sm" data-install-app>${isIOS ? 'How to install' : 'Install'}</button><button class="link small" data-install-dismiss>Not now</button></div>`;
   document.body.appendChild(card);

@@ -30,6 +30,7 @@ function goTo(p) {
     if (t) { window.TDTrails.card(t); return; }
   }
   if (api.showDetails) api.showDetails(p.id);
+  try { const pin = (api.pins || []).find((x) => x.id === p.id); if (pin && pin.cat && api.show && !api.show[pin.cat] && api.setShowChip) api.setShowChip(pin.cat, true); } catch (e) { /* t506u: deep link turns on just that pin's layer */ }
 }
 
 function sheet() {

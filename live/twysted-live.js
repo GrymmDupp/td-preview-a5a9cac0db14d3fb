@@ -1,5 +1,5 @@
 // Twysted History (Sandusky) on the Live map: ADMIN-ONLY (t477u, t478u). Offering pins, split crossover pins,
-// the offering legend and the 5 titled offerings + Tales & Ales filter (t493u) exist only after the admin RPC returns rows.
+// the Tours dropdown (filter + pin key, t502u) and the 5 titled offerings + Tales & Ales filter (t493u) exist only after the admin RPC returns rows.
 // Nothing is rendered or fetched for signed-out visitors or standard users. After sign-in, the
 // admin_project_records_list RPC (strict RLS, admin_emails only) is the gate: only when it returns
 // rows is the chip created in the DOM. Records stay in memory on their own Leaflet layer: never in
@@ -16,7 +16,7 @@ function waitApi() { return new Promise((res) => { if (window.__tdLiveApi) retur
 const OFFS = ['downtown-dare', 'brothels-bootleggers', 'boats-bastards', 'ashes-alibis', 'deeds-dead-men', 'tales-and-ales'];
 const OFFL = { 'downtown-dare': 'Downtown Dare', 'brothels-bootleggers': 'Brothels & Bootleggers', 'boats-bastards': 'Boats & Bastards', 'ashes-alibis': 'Ashes & Alibis', 'deeds-dead-men': 'Deeds & Dead Men', 'tales-and-ales': 'Tales & Ales' };
 const themesOf = (r) => { const t = (Array.isArray(r.tour_themes) ? r.tour_themes : []).filter((x) => OFFL[x]); return t.length ? t : ['tales-and-ales']; };
-let offF = '', bar = null;
+let offF = '';
 function icon(r) {
   const t = themesOf(r), split = t.length > 1;
   if (window.TDH && window.TDH.offeringPin) return L.divIcon({ className: '', html: '<div class="pin tw hl tw-off' + (split ? ' tw-split' : '') + '" data-themes="' + t.join(' ') + '" title="' + esc(t.map((x) => OFFL[x]).join(' + ')) + '">' + window.TDH.offeringPin(t, 38) + '</div>', iconSize: [38, 51], iconAnchor: [19, 50] });
@@ -28,26 +28,82 @@ function offerHead(r) {
   return '<p class="tw-offhead">' + (t.length > 1 ? '<span class="tag tw-splittag">Crossover \u00b7 ' + t.length + ' offerings</span> ' : '') + t.map(offBadge).join(' ') + '</p>'
     + (t.length === 1 && t[0] === 'tales-and-ales' && r.tour_theme && OFFL[r.tour_theme] && r.tour_theme !== 'tales-and-ales' ? '<p class="note">Beyond the walkable downtown loop. Story flavor: ' + esc(OFFL[r.tour_theme]) + '.</p>' : '');
 }
-function legendHtml() {
+// Tour filter + pin key (t502u): the floating map legend is gone. The key and the offering filter live in a compact
+// "Tours" dropdown on the bar above the map, beside Layers, so nothing sits over the map. Admin-only: the button and
+// popover are created only after the admin RPC returns rows and only while the Sandusky layer is on.
+let tbtn = null, tpop = null, tOpen = false;
+function menuHtml() {
   const T = window.TDH; if (!T || !T.offeringPin) return '';
-  const row = (pinSvg, lbl) => '<button type="button" class="tw-lg-row" data-off="' + lbl[0] + '" aria-pressed="' + (offF === lbl[0] ? 'true' : 'false') + '"><span class="tw-lg-pin">' + pinSvg + '</span><span>' + lbl[1] + '</span></button>';
-  return '<div class="tw-lg-h">' + T.thSeal(16) + ' <b>Sandusky offerings</b> <span class="tw-lg-adm">admin</span></div>'
-    + '<div class="tw-lg-chips" role="group" aria-label="Offering filter">' + ['', ...OFFS].map((k) => '<button type="button" class="tw-chip' + (offF === k ? ' on' : '') + '" data-off="' + k + '" aria-pressed="' + (offF === k ? 'true' : 'false') + '">' + (k ? (T.offIcon(k, 13) + ' ' + esc(OFFL[k])) : 'All') + ' <i>' + countOf(k) + '</i></button>').join('') + '</div>'
-    + '<details class="tw-lg-key"' + (window.innerWidth > 600 ? ' open' : '') + '><summary>Pin key</summary>' + OFFS.map((k) => row(T.offeringPin([k], 20), [k, esc(OFFL[k]) + (k === 'tales-and-ales' ? ' <small>(pub series, beyond the loop)</small>' : '')])).join('')
-    + '<div class="tw-lg-row tw-lg-split"><span class="tw-lg-pin">' + T.offeringPin(['downtown-dare', 'tales-and-ales'], 20) + '</span><span><b>Split crossover pin</b> <small>one wedge per offering; the seal counts them</small></span></div></details>';
+  const row = (k, pinSvg, name) => '<button type="button" class="tw-tm-row" role="menuitemradio" data-off="' + k + '" aria-checked="' + (offF === k ? 'true' : 'false') + '"><span class="tw-tm-pin">' + pinSvg + '</span><span class="tw-tm-name">' + name + '</span><span class="tw-tm-n">' + countOf(k) + '</span></button>';
+  return '<div class="tw-tm-h">' + T.thSeal(16) + ' <b>Sandusky tours</b> <span class="tw-lg-adm">admin</span></div>'
+    + '<div class="tw-tm-list" role="group" aria-label="Tour offering filter">'
+    + row('', '<span class="tw-tm-seal">' + T.thSeal(20) + '</span>', 'All Sandusky')
+    + OFFS.map((k) => row(k, T.offeringPin([k], 22), esc(OFFL[k]) + (k === 'tales-and-ales' ? ' <small>pub series, beyond the loop</small>' : ''))).join('')
+    + '</div>'
+    + '<p class="tw-tm-note"><span class="tw-tm-pin">' + T.offeringPin(['downtown-dare', 'tales-and-ales'], 18) + '</span><span>Split pin: a stop on 2+ tours, one wedge each; the oxblood seal counts them.</span></p>';
 }
 const pinned = (r) => r.lat != null && r.lon != null && isFinite(Number(r.lat)) && isFinite(Number(r.lon));
 const countOf = (k) => recs.filter((r) => pinned(r) && (!k || themesOf(r).includes(k))).length;
+function paintBtn() {
+  if (!tbtn) return;
+  const lbl = offF ? OFFL[offF] : 'Tours';
+  tbtn.innerHTML = '<span class="tw-tb-lbl">' + esc(lbl) + '</span><span class="tw-tb-car" aria-hidden="true">\u25be</span>';
+  tbtn.setAttribute('aria-label', 'Tours' + (offF ? ', showing ' + OFFL[offF] : ', all Sandusky') + ' (admin only)');
+  tbtn.classList.toggle('filtered', !!offF);
+}
+function placePop() {
+  if (!tpop || !tbtn) return;
+  const b = tbtn.getBoundingClientRect(), bar = document.querySelector('.lyrbar');
+  const top = Math.round((bar ? bar.getBoundingClientRect().bottom : b.bottom) + 4);
+  const w = tpop.offsetWidth || 280;
+  let left = Math.round(b.left);
+  left = Math.max(6, Math.min(left, window.innerWidth - w - 6));
+  tpop.style.top = top + 'px'; tpop.style.left = left + 'px';
+  tpop.style.maxHeight = Math.max(200, window.innerHeight - top - 12) + 'px';
+}
+function openMenu() {
+  if (!tpop || tOpen) return;
+  const lp = document.getElementById('lyr-panel');
+  if (lp && !lp.hidden) { const c = document.getElementById('lyr-close'); if (c) c.click(); }
+  tpop.innerHTML = menuHtml(); bindRows(); tpop.hidden = false; tOpen = true; tbtn.setAttribute('aria-expanded', 'true'); placePop();
+}
+function closeMenu(refocus) {
+  if (!tpop || !tOpen) return;
+  tOpen = false; tpop.hidden = true; if (tbtn) { tbtn.setAttribute('aria-expanded', 'false'); if (refocus) tbtn.focus(); }
+}
+function bindRows() {
+  tpop.querySelectorAll('[data-off]').forEach((b) => b.addEventListener('click', () => { const k = b.getAttribute('data-off'); offF = offF === k && k ? '' : k; draw(); paintBtn(); closeMenu(true); saveSoon(); }));
+}
+function onDocDown(e) { if (!tOpen) return; if (tpop.contains(e.target) || (tbtn && tbtn.contains(e.target))) return; closeMenu(false); }
+function onKey(e) { if (tOpen && e.key === 'Escape') { e.preventDefault(); closeMenu(true); } }
+function onLayersBtn(e) { if (tOpen) closeMenu(false); }
 function mountBar() {
-  if (bar || !api || !L || !L.control) return;
-  const C = L.Control.extend({ options: { position: 'topright' }, onAdd() { const d = L.DomUtil.create('div', 'tw-legend leaflet-control'); d.setAttribute('aria-label', 'Sandusky tour offerings (admin only)'); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; } });
-  bar = new C(); bar.addTo(api.map); paintBar();
+  if (tbtn || !api) return;
+  const bar = document.querySelector('.lyrbar'), lb = document.getElementById('layers-btn'); if (!bar) return;
+  tbtn = document.createElement('button');
+  tbtn.type = 'button'; tbtn.id = 'tours-btn'; tbtn.className = 'tours-btn';
+  tbtn.setAttribute('aria-expanded', 'false'); tbtn.setAttribute('aria-haspopup', 'true'); tbtn.setAttribute('aria-controls', 'tours-pop');
+  tbtn.addEventListener('click', (e) => { e.stopPropagation(); if (tOpen) closeMenu(false); else openMenu(); });
+  if (lb && lb.parentNode === bar) lb.insertAdjacentElement('afterend', tbtn); else bar.appendChild(tbtn);
+  tpop = document.createElement('div');
+  tpop.id = 'tours-pop'; tpop.className = 'tw-tmenu'; tpop.hidden = true; tpop.setAttribute('role', 'menu'); tpop.setAttribute('aria-label', 'Sandusky tour offerings (admin only)');
+  document.body.appendChild(tpop);
+  document.addEventListener('pointerdown', onDocDown, true);
+  document.addEventListener('keydown', onKey);
+  if (lb) lb.addEventListener('click', onLayersBtn);
+  window.addEventListener('resize', placePop);
+  paintBtn();
 }
-function paintBar() {
-  if (!bar) return; const d = bar.getContainer(); d.innerHTML = legendHtml();
-  d.querySelectorAll('[data-off]').forEach((b) => b.addEventListener('click', () => { const k = b.getAttribute('data-off'); offF = offF === k && k ? '' : k; draw(); paintBar(); }));
+function paintBar() { paintBtn(); if (tOpen && tpop) { tpop.innerHTML = menuHtml(); bindRows(); placePop(); } }
+function dropBar() {
+  closeMenu(false);
+  document.removeEventListener('pointerdown', onDocDown, true);
+  document.removeEventListener('keydown', onKey);
+  const lb = document.getElementById('layers-btn'); if (lb) lb.removeEventListener('click', onLayersBtn);
+  window.removeEventListener('resize', placePop);
+  if (tpop) { tpop.remove(); tpop = null; }
+  if (tbtn) { tbtn.remove(); tbtn = null; }
 }
-function dropBar() { if (bar) { try { bar.remove(); } catch (e) { /* */ } bar = null; } }
 const tag = (b) => '<span class="tag" style="background:' + (/lore/i.test(b || '') ? '#3a2a4a' : /oral|lead/i.test(b || '') ? '#3a3226' : '#2f3a2c') + ';color:#efe6d6">' + esc(b || 'Documented record') + '</span>';
 // Pin card = the basics (t496u): lead photo + photo-count pill, offerings, tier, teaser, and a click-through
 // to the Full Twysted Dossier (../#/twysted/<id>?from=live). The long Scroll lives in the Dossier, not the map.
@@ -78,12 +134,27 @@ function draw() {
     L.marker([la, lo], { icon: icon(r), keyboard: false, title: r.name }).on('click', () => api.openSheet('details', LABEL, details(r))).addTo(lay);
   }
 }
+let keepView = false;
 function setOn(v) {
   on = !!v && recs.length > 0;
   if (chip) { chip.classList.toggle('on', on); chip.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   if (api && api.setIsolate) api.setIsolate(on);
-  if (on) { draw(); lay.addTo(api.map); mountBar(); const pts = recs.filter((r) => r.lat != null && r.lon != null && isFinite(Number(r.lat))).map((r) => [Number(r.lat), Number(r.lon)]); if (pts.length) api.map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 }); }
+  if (on) { draw(); lay.addTo(api.map); mountBar(); if (keepView) { saveSoon(); return; } const pts = recs.filter((r) => r.lat != null && r.lon != null && isFinite(Number(r.lat))).map((r) => [Number(r.lat), Number(r.lon)]); if (pts.length) api.map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 }); }
   else { if (lay) api.map.removeLayer(lay); dropBar(); offF = ''; }
+  saveSoon();
+}
+// Live Map memory (t503u): remember whether the Sandusky layer and which tour filter were on (admin only, this device).
+const SK = 'td_live_map_state_v1';
+let adminOk = false, restoredOnce = false;
+function savedState() { try { const v = JSON.parse(localStorage.getItem(SK) || 'null'); return v && v.v === 1 ? v : null; } catch (e) { return null; } }
+function saveSoon() { if (!adminOk) return; const m = window.__tdLiveMapState; if (m && m.save) m.save(); }
+function restoreSandusky() {
+  if (restoredOnce || pendingDeep || !window.__tdLiveMapState || !window.__tdLiveMapState.restoring) return;
+  restoredOnce = true;
+  const st = savedState(); if (!st || !st.sandusky) return;
+  offF = OFFL[st.tourFilter] ? st.tourFilter : '';
+  keepView = true; setOn(true); keepView = false; paintBtn();
+  const c = st.center; if (Array.isArray(c) && isFinite(st.zoom)) api.map.setView(c, st.zoom, { animate: false });
 }
 function mountChip() {
   if (chip) return;
@@ -95,7 +166,7 @@ function mountChip() {
   chip.addEventListener('click', () => setOn(!on));
   row.appendChild(chip);
 }
-function drop() { if (on) setOn(false); dropBar(); if (chip) { chip.remove(); chip = null; } recs = []; if (lay) lay.clearLayers(); }
+function drop() { adminOk = false; if (on) setOn(false); dropBar(); if (chip) { chip.remove(); chip = null; } recs = []; if (lay) lay.clearLayers(); }
 async function check(sb) {
   try {
     if (visitorView()) { drop(); return; }
@@ -103,7 +174,7 @@ async function check(sb) {
     if (!s || !s.data || !s.data.session) { drop(); return; }
     const r = await sb.rpc('admin_project_records_list', { p_project: KEY });
     if (r.error || !Array.isArray(r.data) || !r.data.length) { drop(); return; }
-    recs = r.data; mountChip();
+    recs = r.data; adminOk = true; mountChip(); restoreSandusky();
     if (pendingDeep) {
       const id = pendingDeep; pendingDeep = null; setOn(true);
       const r1 = recs.find((x) => x.id === id);
@@ -120,4 +191,4 @@ async function check(sb) {
     sb.auth.onAuthStateChange(() => { check(sb); });
   } catch (e) { drop(); }
 })();
-window.__tdTwysted = { get count() { return chip ? recs.length : 0; }, get on() { return on; }, get filter() { return offF; }, setFilter(k) { offF = OFFL[k] ? k : ''; if (on) { draw(); paintBar(); } } };
+window.__tdTwysted = { get admin() { return adminOk; }, get count() { return chip ? recs.length : 0; }, get on() { return on; }, get filter() { return offF; }, setFilter(k) { offF = OFFL[k] ? k : ''; if (on) { draw(); paintBar(); } saveSoon(); } };

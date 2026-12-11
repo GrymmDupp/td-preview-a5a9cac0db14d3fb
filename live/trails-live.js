@@ -27,9 +27,10 @@ const CAT = {
 };
 const LEGEND = ['metaphysical', 'bookstore', 'spiritual_supply', 'oddities', 'dark_museum', 'spiritual', 'haunted_eats', 'haunted_venue', 'crime_mayhem', 'cemetery', 'cryptid'];
 const DAYS = ['su', 'mo', 'tu', 'we', 'th', 'fr', 'sa'], DAYN = { mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat', su: 'Sun' };
-let api = null, lyr = null, on = true, places = [], uid = null, lastNudge = 0, queue = [], last = null;
+let api = null, lyr = null, on = false, places = [], uid = null, lastNudge = 0, queue = [], last = null;
 const told = new Set(JSON.parse(sessionStorage.getItem('td-trails-told') || '[]'));
-try { const v = localStorage.getItem(SHOW); if (v === '0') on = false; else if (v === '1') on = true; } catch { /* */ }
+try { const v = localStorage.getItem(SHOW); if (v === '1') on = true; else if (v === '0') on = false; } catch { /* */ }
+if (window.__tdLiveFresh) on = false;   // t506u: fresh Live Map opens with every layer off
 const R = 6371000;
 function meters(a, b, c, d) { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
 function bearing(a, b, c, d) { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r); return (Math.atan2(y, x) / r + 360) % 360; }
@@ -288,6 +289,7 @@ async function boot() {
   if (stop) {
     const p = places.find((x) => x.id === stop);
     if (p && p.status !== 'retired' && (p.status !== 'staged' || (api && api.staff))) {
+      if (!on) { const c = document.getElementById('trl-chip'); if (c) c.click(); }   // t506u: deep link turns on just the Trails layer
       try { api.map.setView([p.lat, p.lon], 16); } catch { /* */ }
       card(p);
     }

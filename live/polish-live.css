@@ -6,3 +6,26 @@
   #dock .mini::-webkit-scrollbar{display:none}
   #dock .mini button{flex:0 0 auto;padding:0 12px;white-space:nowrap}
 }
+/* Live map dedicated to the map (t502u): smaller top-bar and floating map buttons, one-row bars on a 390px phone */
+.lyrbar{flex-wrap:nowrap}
+@media (max-width:600px){
+  #top{gap:6px;padding:calc(env(safe-area-inset-top) + 4px) 8px 4px}
+  #top .brand{min-height:36px;gap:6px}
+  #top .brand img{width:28px;height:auto}
+  #top .gps{min-height:34px;padding:4px 9px;font-size:.76rem}
+  #top .tl{min-height:36px;padding:0 9px;font-size:.8rem;border-radius:8px}
+  #top .tdn-live-menu{min-width:36px;font-size:1.3rem}
+  #modes{gap:5px;padding:4px 8px}
+  #modes button{min-height:34px;border-radius:9px;border-width:1.5px;font-size:.86rem}
+  #modes button small{font-size:.62rem}
+  .lyrbar{gap:6px;padding:4px 8px}
+  #layers-btn,#tours-btn{height:34px;padding:0 8px;font-size:.72rem;gap:5px}
+  .tripbtn{width:34px;height:34px}
+  .leaflet-top.leaflet-right{margin-top:6px}
+  .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;font-size:19px!important}
+  #stage .td-cap-fab{min-width:50px;min-height:50px;padding:6px 8px 5px}
+  .float{min-height:40px;padding:0 14px}
+}
+/* Reset view (t503u): quiet option at the bottom of the Layers menu */
+#lms-reset{display:block;margin:10px 0 2px auto;min-height:34px;padding:0 12px;border:1px solid #2B2621;border-radius:8px;background:transparent;color:#9B8F7E;font-size:.78rem;letter-spacing:.04em}
+#lms-reset:hover,#lms-reset:focus-visible{color:#E5D9C3;border-color:#A6894A}

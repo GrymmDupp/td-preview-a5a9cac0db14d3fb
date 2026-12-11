@@ -28,12 +28,17 @@ const sess = {
 const SHOW_OFF = { deed: false, story: false, lead: false, unverified: false, archive: false, hmark: false, cem: false };
 const SHOW_LEGACY = { deed: true, story: true, lead: true, unverified: true, archive: true, hmark: true, cem: true };
 const savedS = store.get('td-live-settings', null);
+// Fresh Live Map (t506u): with no saved td_live_map_state_v1 (first open, or after Reset view) and no deep link to a
+// specific place, every layer starts OFF so the map opens empty. Saved state (t503u) restores the user's own picks.
+const LMS_FRESH = (() => { try { const q = new URLSearchParams(location.search); const deep = ['tw', 'place', 'weekly', 'stop', 'lat', 'lon', 'q', 'find'].some((k) => q.has(k)) || /^#(suggest|add-)/.test(location.hash || ''); const v = JSON.parse(localStorage.getItem('td_live_map_state_v1') || 'null'); return !deep && !(v && v.v === 1); } catch (e) { return false; } })();
+window.__tdLiveFresh = LMS_FRESH;
 const RAD_MIN = 1, RAD_MAX = 25;
 function clampRad(v) { const n = Number(v); if (!Number.isFinite(n)) return RAD_MIN; return Math.min(RAD_MAX, Math.max(RAD_MIN, Math.round(n))); }
 function radLabel(mi) { return mi + ' mi'; }
 const S = Object.assign({ radius: RAD_MIN, chime: false, speak: false, show: { ...SHOW_OFF } }, savedS && typeof savedS === 'object' ? savedS : {});
 S.show = Object.assign({}, (savedS && typeof savedS === 'object') ? SHOW_LEGACY : SHOW_OFF, (savedS && savedS.show && typeof savedS.show === 'object') ? savedS.show : {});
 S.radius = clampRad(S.radius);
+if (LMS_FRESH) S.show = { ...SHOW_OFF };
 const saveS = () => store.set('td-live-settings', S);
 const tripSet = new Set();   // ids on a planned trip (live/trip-live.js): shown and alerted even when their chip is off
 if (savedS && typeof savedS === 'object' && Number(savedS.radius) !== S.radius) saveS();
@@ -131,6 +136,53 @@ const markers = new Map();
 
 // ---------- map
 const map = L.map('map', { zoomControl: false, attributionControl: true, tap: true }).setView(...(function () { try { const l = JSON.parse(localStorage.getItem('td_live_last') || 'null'); if (l && isFinite(l[0]) && isFinite(l[1])) return [[l[0], l[1]], 12]; } catch (e) {} return [[39.5, -98.35], 4]; })());   // last place this phone was, else all of the US
+// ---------- Live Map memory (t503u): remember center, zoom, layers and radius in td_live_map_state_v1 so returning
+// from a Dossier (live/?return=1) or reopening live/ lands on the same spot with the same layers.
+const LMS_KEY = 'td_live_map_state_v1';
+const LMSQ = new URLSearchParams(location.search);
+const lmsRead = () => { try { const v = JSON.parse(localStorage.getItem(LMS_KEY) || 'null'); return v && v.v === 1 ? v : null; } catch (e) { return null; } };
+const lmsExplicit = ['tw', 'place', 'weekly', 'stop', 'lat', 'lon', 'q', 'find'].some((k) => LMSQ.has(k)) || /^#(suggest|add-)/.test(location.hash || '');
+const LMS0 = lmsRead();
+const LMS_HAS = !!LMS0;   // t506u: deep links still restore the saved layers (not the viewport)
+const LMS_RESTORE = !!LMS0 && !lmsExplicit && Array.isArray(LMS0.center) && isFinite(LMS0.center[0]) && isFinite(LMS0.center[1]) && isFinite(LMS0.zoom);
+window.__tdLiveHoldView = LMS_RESTORE;   // blocks the first automatic GPS jump from moving a restored view
+let lmsReady = false, lmsT = null;
+function lmsSave() {
+  if (!lmsReady) return;
+  try {
+    const prev = lmsRead() || {};
+    const c = map.getCenter();
+    const layers = {};
+    document.querySelectorAll('#chips .chip').forEach((b) => { if (b.dataset.tw) return; const k = b.dataset.k || b.id; if (k) layers[k] = b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on'); });
+    const tw = window.__tdTwysted;
+    const next = Object.assign({}, prev, { v: 1, center: [+c.lat.toFixed(6), +c.lng.toFixed(6)], zoom: map.getZoom(), layers: Object.assign({}, prev.layers || {}, layers), radius: S.radius, ts: Date.now() });
+    if (tw && tw.admin) { next.sandusky = !!tw.on; next.tourFilter = tw.filter || 'all'; }
+    localStorage.setItem(LMS_KEY, JSON.stringify(next));
+  } catch (e) { /* private mode */ }
+}
+function lmsSaveSoon() { clearTimeout(lmsT); lmsT = setTimeout(lmsSave, 250); }
+if (LMS_RESTORE) { try { map.setView(LMS0.center, LMS0.zoom, { animate: false }); follow = false; } catch (e) { /* */ } }
+map.on('moveend zoomend', lmsSaveSoon);
+window.addEventListener('pagehide', lmsSave);
+document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#chips .chip, #lms-reset')) setTimeout(lmsSaveSoon, 0); }, true);   // t503u: save layer toggles right away
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') lmsSave(); });
+function lmsRestoreLayers() {
+  if (!LMS_HAS || !LMS0.layers) return;
+  document.querySelectorAll('#chips .chip').forEach((b) => {
+    if (b.dataset.tw) return;
+    const k = b.dataset.k || b.id; if (!k || !(k in LMS0.layers)) return;
+    const want = !!LMS0.layers[k], is = b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on');
+    if (want !== is && !b.hidden) b.click();
+  });
+}
+function lmsAddReset() {
+  const more = document.getElementById('lyr-more'); if (!more || document.getElementById('lms-reset')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'lms-reset'; b.className = 'lms-reset';
+  b.textContent = 'Reset view'; b.title = 'Forget the saved map spot, layers and tour filter';
+  b.addEventListener('click', () => { try { localStorage.removeItem(LMS_KEY); localStorage.removeItem('td-live-settings'); localStorage.removeItem('td-trails-show'); localStorage.removeItem('td-passport-show'); localStorage.removeItem('td-albums-show'); localStorage.removeItem('td-anc-show'); } catch (e) { /* */ } lmsReady = false; location.href = location.pathname; });
+  more.appendChild(b);
+}
+window.__tdLiveMapState = { get saved() { return lmsRead(); }, get restoring() { return LMS_RESTORE; }, get hasSaved() { return LMS_HAS; }, get initial() { return LMS0; }, save: lmsSave, restoreLayers: lmsRestoreLayers };
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
 L.control.zoom({ position: 'topright' }).addTo(map);
 const layer = L.layerGroup().addTo(map);
@@ -703,7 +755,8 @@ function onFix(pos) {
   } else { meMarker.setLatLng(me); meCircle.setLatLng(me).setRadius(meAcc); }
   setGps('GPS ±' + Math.round(meAcc) + ' m', meAcc > 100 ? 'warn' : 'on');
   try { localStorage.setItem('td_live_last', JSON.stringify([+me[0].toFixed(2), +me[1].toFixed(2)])); } catch (e) {}
-  if (first) map.setView(me, Math.max(map.getZoom(), 15)); else if (follow) map.panTo(me, { animate: true });
+  if (first && window.__tdLiveHoldView && !running) { follow = false; }   // t503u: keep a restored view
+  else if (first) map.setView(me, Math.max(map.getZoom(), 15)); else if (follow) map.panTo(me, { animate: true });
   lyrNear(me).then(() => { checkAlerts(); refreshNearby(); }); checkAlerts(); markPassed(); refreshNearby();
   try { TDP() && TDP().onFix(pos); } catch (e) { console.warn('passport', e); }
   try { window.TDAncestors && window.TDAncestors.onFix(pos); } catch (e) { console.warn('ancestors', e); }
@@ -1112,6 +1165,9 @@ window.__tdLiveApi = { map, get pins() { return PINS; }, get lyr() { return LYR.
   LTYPE, lyrLoad, showLyr, start, esc, getJson, get items() { return LYR.items; }, get tripSize() { return tripSet.size; },
   setTrip(ids) { tripSet.clear(); (ids || []).forEach((i) => tripSet.add(i)); drawPins(); lyrDraw(); checkAlerts(); window.dispatchEvent(new Event('td-trip')); } };
 window.dispatchEvent(new Event('td-live-api'));
+lmsAddReset();
+[600, 1800, 3500, 6000].forEach((ms) => setTimeout(lmsRestoreLayers, ms));
+setTimeout(() => { lmsReady = true; lmsSave(); }, 2500);
 (async function resolveStaff() {
   try {
     const { client } = await import('../js/passport.js');
