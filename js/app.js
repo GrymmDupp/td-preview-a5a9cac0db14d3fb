@@ -19,7 +19,7 @@ import { patronage } from './views/patronage.js';
 import { terms, privacy, refunds, stories } from './views/legal.js';
 import { initAnalytics, track, routeName, analyticsOn, analyticsBlocked, setAnalytics } from './analytics.js';
 import { syncStart } from './sync.js';
-import { account } from './views/account.js';
+import { account, authNoticeSet, authNoticeClear, authMessageFromError, googleButton } from './views/account.js';
 import { contribute } from './views/contribute.js';
 import { scrollEdit, wireScrollEdit } from './views/scroll-edit.js';
 import { moderation, modBadgeTotal } from './views/moderation.js';
@@ -259,23 +259,48 @@ function wirePrefs(root) {
 
 function signInModal() {
   const local = ctx.be.mode === 'local';
+  let prefill = ''; try { prefill = sessionStorage.getItem('td-auth-email') || ''; } catch { /* ignore */ }
   const d = modal(`<form method="dialog" class="form" data-signin-form><div class="lc-head" aria-hidden="true"><span>Twysted Deeds Reading Room</span><small>Reader’s card · No. ${String(Math.floor(Date.now() / 1000) % 100000).padStart(5, '0')}</small></div><h2>${local ? 'Sign in (preview)' : 'Sign in'}</h2>
     ${local ? `<p class="notice">Preview mode: this creates a <b>test account in this browser only</b>. No email, nothing is sent anywhere.</p>
       <label>Handle<input name="handle" required maxlength="24" pattern="[A-Za-z0-9 _\\-]+" placeholder="e.g. grymm"></label>`
-    : `<p>Sign in with your email and password, or create an account. Your email is never shown or shared. Sign in with the same email on any device and your saves, stamps and study are waiting.</p>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    : `${googleButton()}<p>Sign in with your email and password, or create an account. Your email is never shown or shared. Sign in with the same email on any device and your saves, stamps and study are waiting.</p>
+      <label>Email<input name="email" type="email" required autocomplete="email" value="${esc(prefill)}"></label>
       <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
-      <label class="check"><input type="checkbox" name="create" value="1"> <span>I’m new: create my account (we’ll email you a link to confirm it)</span></label>`}
+      <p class="auth-help"><button type="button" class="link small" data-forgot-password>Forgot password?</button></p>
+      <label class="check"><input type="checkbox" name="create" value="1"> <span>I’m new: create my account (we’ll email you a link to confirm it)</span></label>
+      <p class="notice small auth-status" data-auth-status role="status" hidden></p>
+      <p class="auth-resend" data-auth-resend hidden><button type="button" class="btn sm ghost" data-resend-verification>Resend verification email</button></p>`}
     <label class="check"><input type="checkbox" required> <span>I’ve read the <a href="#/rules" target="_blank">community rules</a></span></label>
     <div class="row"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Sign in</button></div></form>`, 'libcard');
-  d.querySelector('form').addEventListener('submit', async (e) => {
+  const form = d.querySelector('form');
+  const emailEl = form.querySelector('[name=email]');
+  const status = form.querySelector('[data-auth-status]'), resend = form.querySelector('[data-auth-resend]');
+  const say = (msg, canResend = false) => { if (!status) return toast(msg); status.textContent = msg; status.hidden = false; if (resend) resend.hidden = !canResend; };
+  const needEmail = () => { const em = String(emailEl?.value || '').trim(); if (!em) { toast('Enter your email first.'); emailEl?.focus(); return ''; } try { sessionStorage.setItem('td-auth-email', em); } catch { /* ignore */ } return em; };
+  form.querySelector('[data-forgot-password]')?.addEventListener('click', async (ev) => {
+    const em = needEmail(); if (!em) return;
+    ev.target.disabled = true;
+    try { await ctx.be.resetPassword(em); say('If an account exists for ' + em + ', a password-reset link is on its way. It works for one hour. Open it on this device and you can choose a new password.'); }
+    catch (err) { say(err.message); } finally { ev.target.disabled = false; }
+  });
+  form.querySelector('[data-resend-verification]')?.addEventListener('click', async (ev) => {
+    const em = needEmail(); if (!em) return;
+    const b = ev.target; b.disabled = true;
+    try { await ctx.be.resendVerification(em); say('A fresh confirmation link is on its way to ' + em + '. It works for one hour. Check spam too, then come back and sign in.', true); }
+    catch (err) { say(err.message, true); }
+    setTimeout(() => { b.disabled = false; }, 30000);
+  });
+  form.addEventListener('submit', async (e) => {
     if (e.submitter?.value === 'cancel') return;
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target)); f.create = !!f.create;
+    if (f.email) { try { sessionStorage.setItem('td-auth-email', String(f.email).trim()); } catch { /* ignore */ } }
     try {
-      const r = await ctx.be.signIn(f); d.close();
-      if (r?.sent) toast('Check your email to confirm your account, then sign in.'); else { toast(`Signed in as ${readerLabel(r)}.`); await refreshCtx(); await route(); maybeOpenWelcome(ctx.me, { toast }); }
-    } catch (err) { toast(err.message); }
+      const r = await ctx.be.signIn(f);
+      if (r?.sent) { say('Almost there: we sent a confirmation link to ' + String(f.email).trim() + '. Open it, then sign in here. No email after a minute? Check spam, or resend it below.', true); return; }
+      d.close(); authNoticeClear();
+      toast(`Signed in as ${readerLabel(r)}.`); await refreshCtx(); await route(); maybeOpenWelcome(ctx.me, { toast });
+    } catch (err) { if (err.code === 'email_not_confirmed') say(err.message, true); else toast(err.message); }
   });
 }
 function reportModal(type, id) {
@@ -314,6 +339,8 @@ document.addEventListener('click', async (e) => {
       if (on) p.delete('layer'); else p.set('layer', ds.spine); refocusFilter = 'spine-' + ds.spine; location.hash = '#/browse?' + p; return; }
     if ('filtersToggle' in ds) { const f = t.closest('form'); const open = !f.classList.contains('f-open'); f.classList.toggle('f-open', open); filterPanel.open = open; t.setAttribute('aria-expanded', String(open)); if (open) f.querySelector('#f-panel select')?.focus({ preventScroll: true }); }
     else if ('filtersDone' in ds) { const f = t.closest('form'); f.classList.remove('f-open'); filterPanel.open = false; const b = f.querySelector('[data-filters-toggle]'); b?.setAttribute('aria-expanded', 'false'); document.getElementById('results')?.scrollIntoView({ block: 'start' }); b?.focus({ preventScroll: true }); }
+    else if ('googleSignin' in ds) { e.preventDefault(); if (!ctx.be.signInWithGoogle) throw new Error('Google sign-in is not available in this mode.'); t.disabled = true; try { await ctx.be.signInWithGoogle(); } catch (err) { t.disabled = false; throw err; } }
+    else if ('authMsgDismiss' in ds) { e.preventDefault(); authNoticeClear(); t.closest('.auth-notice')?.remove(); }
     else if ('signin' in ds) { e.preventDefault(); signInModal(); }
     else if ('exportSuggestions' in ds) { const n = await exportSuggestions(ctx); toast(n ? `Downloaded ${n} approved place${n === 1 ? '' : 's'} for research.` : 'Nothing approved yet.'); }
     else if ('signout' in ds) { await ctx.be.signOut(); await refreshCtx(); route(); }
@@ -400,6 +427,12 @@ document.addEventListener('submit', async (e) => {
       toast('Your interests and area are saved. The shelf and the live map will lead with them.');
       route();
     }
+    else if ('newPassword' in ds) {
+      e.preventDefault(); if (!needMe()) return;
+      const d = data(); if (d.password !== d.again) throw new Error('The two passwords don’t match.');
+      await ctx.be.updatePassword(d.password);
+      toast('New password saved. You are all set.'); route();
+    }
     else if ('displayName' in ds) {
       e.preventDefault(); if (!needMe()) return;
       if (!ctx.be.setDisplayName) throw new Error('Name changes are not available in this mode.');
@@ -462,6 +495,26 @@ document.addEventListener('input', (e) => {
 });
 
 // ---------- boot
+// Email links and Google sign-in come back with the result in the address: a failure arrives as
+// #error=access_denied&error_code=otp_expired&error_description=... (or ?error=...), a password-reset link as
+// #access_token=...&type=recovery. Catch both BEFORE the router and Supabase read the address, so an expired link
+// lands on Account with a clear, lasting message instead of the "slipped out of the record" 404 screen.
+function captureAuthRedirect() {
+  try {
+    const h = location.hash.replace(/^#/, ''), sp = new URLSearchParams(location.search);
+    const hp = h && !h.startsWith('/') && h.includes('=') ? new URLSearchParams(h) : null;
+    if (hp && hp.get('type') === 'recovery' && hp.get('access_token')) sessionStorage.setItem('td-recovery', '1');
+    const er = hp?.get('error') ? hp : (sp.get('error') ? sp : null);
+    if (!er) return;
+    authNoticeSet(authMessageFromError(er.get('error_code') || er.get('error'), er.get('error_description')));
+    sessionStorage.removeItem('td-google-pending');
+    ['error', 'error_code', 'error_description'].forEach((k) => sp.delete(k));
+    const q = sp.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + '#/account');
+  } catch { /* ignore */ }
+}
+captureAuthRedirect();
+window.addEventListener('td-recovery', async () => { await refreshCtx(); location.hash = '#/account'; route(); });
 initPwa();
 function syncRadio() { const s = radioState(); document.querySelectorAll('[data-radio]').forEach((b) => { b.setAttribute('aria-pressed', String(s.on)); const l = b.querySelector('.rd-l'); if (l) l.textContent = s.on ? 'Radio: on' : 'Radio: off'; b.title = s.on ? s.track : 'An old radio in the next room (public-domain records)'; }); }
 function syncSound() { const on = soundOn(); document.querySelectorAll('[data-sound]').forEach((b) => { b.setAttribute('aria-pressed', String(on)); if (!b.classList.contains('brass')) b.textContent = on ? 'Sound: on' : 'Sound: off'; }); }
@@ -500,6 +553,11 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   const fm = $('#feed-meta'); fm.title = `Feed v${feed.meta.version} · ${feed.meta.count} listings · ${feed.source}`; fm.textContent = feed.source === 'live' ? '' : 'Showing the saved offline copy of the listings.';
   initAnalytics(ctx.be);
   await refreshCtx();
+  // Back from Google (or a reset link): say who is signed in, and send a reset link straight to the new-password card.
+  try {
+    if (sessionStorage.getItem('td-google-pending')) { sessionStorage.removeItem('td-google-pending'); if (ctx.me) { authNoticeClear(); setTimeout(() => toast('Signed in with Google as ' + readerLabel(ctx.me) + '.'), 600); } }
+    if (sessionStorage.getItem('td-recovery')) { if (ctx.me) { if (location.hash !== '#/account') history.replaceState(null, '', location.pathname + location.search + '#/account'); } else sessionStorage.removeItem('td-recovery'); }
+  } catch { /* ignore */ }
   onPrefsChange(() => { resetHomeMix(); });
   window.addEventListener('hashchange', route);
   await route();

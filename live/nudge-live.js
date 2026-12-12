@@ -85,7 +85,7 @@ function loadTeasers() {
   return feedP;
 }
 
-/* ---------------------------------------------------------------- wording (no addresses, no MLS, never "Triple D") */
+/* ---------------------------------------------------------------- wording (no addresses, no MLS, never the internal grading name) */
 const SUFFIX = '(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Blvd|Boulevard|Ct|Court|Pl|Place|Way|Hwy|Highway|Pkwy|Parkway|Ter|Terrace|Cir|Circle|Trl|Trail|Pike|Sq|Square)';
 const STREET_RE = new RegExp('\\b\\d{1,6}[A-Za-z]?\\s+(?:[NSEW]\\.?\\s+)?(?:[A-Za-z0-9][\\w\'.-]*\\s+){0,3}' + SUFFIX + '\\b\\.?', 'g');
 function clean(t) {

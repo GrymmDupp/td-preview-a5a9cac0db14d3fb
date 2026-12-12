@@ -25,6 +25,7 @@
 //   getNotifyPref(): Promise<{opted_in, tier1_only}|null>   setNotifyPref(optedIn): Promise<...>  (notification_prefs)
 //   mockCheckout?: boolean                           supabase: true while checkout_mode = 'mock' (no Stripe yet)
 //   signOut(): Promise<void>
+//   signInWithGoogle(), resendVerification(email), resetPassword(email), updatePassword(pw)   supabase only (local mode has no email accounts)
 //   // unlocks (one row per account + listing; permanent)
 //   listUnlocks(): Promise<Unlock[]>                  caller's own
 //   hasUnlock(listingId): Promise<boolean>

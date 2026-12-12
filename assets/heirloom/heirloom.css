@@ -199,3 +199,18 @@ input[type=checkbox]{accent-color:var(--accent-oxblood)}
 #trails-btn{flex:none;max-width:none}
 .trl-tmenu .tw-tm-name small{white-space:normal}
 .trl-tmenu .tw-tm-row[aria-checked=true] .tw-tm-n{background:#6E1E24}
+
+/* t561: Continue with Google + sign-in help (Faded Heirloom) */
+.g-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:44px;margin:10px 0 4px;padding:9px 16px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:4px;font:500 .95rem/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 1px 0 rgba(12,12,14,.35),inset 0 0 0 1px rgba(166,137,74,.0);transition:box-shadow .15s,border-color .15s,background .15s}
+.g-btn:hover{border-color:#A6894A;box-shadow:0 0 0 2px rgba(166,137,74,.35);background:#fbf8f1}
+.g-btn:focus-visible{outline:2px solid #A6894A;outline-offset:2px}
+.g-btn:disabled{opacity:.6;cursor:progress}
+.g-btn .g-ico{flex:none;display:block}
+.g-or{display:flex;align-items:center;gap:10px;max-width:340px;margin:10px 0 12px;color:#9B8F7E;font:400 .72rem var(--th-sc,serif);letter-spacing:.14em;text-transform:uppercase}
+.g-or::before,.g-or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#A6894A 40%,#A6894A 60%,transparent);opacity:.6}
+.modal.libcard .g-or,.lib-card .g-or{color:#5a4a36}
+.auth-help{margin:2px 0 8px}.auth-help .link{background:none;border:0;padding:0;color:#7a1612;text-decoration:underline;cursor:pointer;font:inherit}
+.auth-status{margin:8px 0}.auth-resend{margin:6px 0 10px}
+.auth-notice{max-width:640px;margin:0 0 16px;border-color:#6E1E24;background:rgba(110,30,36,.18);color:#E5D9C3}
+.auth-notice p{margin:0 0 8px}
+.lib-card.recovery{margin-bottom:22px}

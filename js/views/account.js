@@ -32,6 +32,35 @@ function planBlock(ctx) {
     <p class="small muted">${membershipsOn() ? '' : 'Memberships are not on sale yet. '}<a href="#/patronage">See Patronage: membership and research files</a>.</p>`;
 }
 
+// ---------- sign-in helpers: Google button, persistent auth message, password-recovery card
+export const GOOGLE_G = '<svg class="g-ico" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+export const googleButton = () => `<button type="button" class="g-btn" data-google-signin>${GOOGLE_G}<span>Continue with Google</span></button><p class="g-or" aria-hidden="true"><span>or with email</span></p>`;
+const MSG_KEY = 'td-auth-msg';
+export function authNoticeSet(text, kind = 'error') { try { sessionStorage.setItem(MSG_KEY, JSON.stringify({ text, kind })); } catch { /* ignore */ } }
+export function authNoticeClear() { try { sessionStorage.removeItem(MSG_KEY); } catch { /* ignore */ } }
+export function authMessageFromError(code, desc) {
+  code = String(code || '').toLowerCase();
+  let d = String(desc || ''); try { d = decodeURIComponent(d.replace(/\+/g, ' ')); } catch { d = d.replace(/\+/g, ' '); }
+  if (code === 'otp_expired' || /expired|invalid or/i.test(d)) return 'That email link has expired or was already used (links last one hour). Tap Sign in below for a fresh one: resend the confirmation email, or use Forgot password.';
+  if (code === 'access_denied' || /denied|cancel/i.test(d)) return 'Sign-in was cancelled, so nothing changed. Tap Continue with Google or sign in with email whenever you are ready.';
+  return d ? 'Sign-in didn’t finish: ' + d.replace(/[. ]+$/, '') + '. Please try again.' : 'That sign-in link didn’t work. Please try again.';
+}
+function authNotice() {
+  let m = null; try { m = JSON.parse(sessionStorage.getItem(MSG_KEY) || 'null'); } catch { /* ignore */ }
+  if (!m || !m.text) return '';
+  return html`<div class="notice auth-notice" role="alert"><p>${m.text}</p><div class="row-btns"><button type="button" class="btn sm" data-signin>Sign in</button><button type="button" class="btn sm ghost" data-auth-msg-dismiss>Dismiss</button></div></div>`;
+}
+function recoveryCard(ctx) {
+  let on = false; try { on = sessionStorage.getItem('td-recovery') === '1'; } catch { /* ignore */ }
+  if (!on || !ctx.me || ctx.be?.mode !== 'supabase') return '';
+  return html`<section class="lib-card invite recovery" aria-label="Choose a new password"><div class="lc-top"><span>Twysted Deeds Reading Room</span><span class="lc-no">New password</span></div>
+    <p class="inv-h">Choose a new password.</p>
+    <form class="form" data-new-password><label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Type it again<input name="again" type="password" required minlength="8" autocomplete="new-password"></label>
+    <p class="small muted">At least 8 characters. You are signed in from your reset link; saving this finishes the recovery.</p>
+    <div class="row-btns"><button class="btn">Save new password</button></div></form></section>`;
+}
+
 const syncLine = () => ({ synced: 'Last synced just now.', syncing: 'Syncing…', unavailable: 'Sync is not available right now; everything is kept on this device meanwhile.', local: '' })[syncState.status] || '';
 
 // Saved shelf: this browser's saved listings as leather spines (they link to the book).
@@ -70,11 +99,12 @@ function libraryCard(ctx) {
     <div class="lc-stamp" aria-label="Reader since ${since}"><small>Reader since</small><b>${since}</b></div>
     <p class="lc-fine">Only you see this page. The card number is drawn from your account, nothing more.</p></section>`;
 }
-function invitation() {
+function invitation(ctx) {
   return html`<section class="lib-card invite" aria-label="An invitation">${raw(nyx('card', 'nyx-peek'))}
     <div class="lc-top"><span>Twysted Deeds Reading Room</span><span class="lc-no">By invitation</span></div>
     <p class="inv-h">You are cordially invited<br>to take a reader’s card.</p>
     <p class="inv-b">${freeMode() ? 'A card lets you add to the record and remembers you here, on every device you sign in on.' : 'A card keeps the files you unlock on every device, lets you add to the record, and remembers you here. Free to hold.'}</p>
+    ${ctx?.be?.mode === 'supabase' ? raw(googleButton()) : ''}
     <p><button class="btn" data-signin>Sign in or take a card</button></p></section>`;
 }
 // Seals: real criteria, tracked in this browser (plus your account’s own unlocks / requests).
@@ -174,12 +204,12 @@ function accountManage(ctx) {
 }
 
 export async function account(ctx) {
-  if (!ctx.me) return html`<div class="page-head"><h1>Account</h1></div><a class="study-door" href="study/"><span class="sd-k">Your study</span><b>Enter your study</b><span class="sd-s">Sign in and your rank, points, passport and souvenirs gather there.</span><span class="sd-a" aria-hidden="true">→</span></a><div class="acct-world acct-out">${invitation()}${prefsBlock(false)}
+  if (!ctx.me) return html`<div class="page-head"><h1>Account</h1></div><a class="study-door" href="study/"><span class="sd-k">Your study</span><b>Enter your study</b><span class="sd-s">Sign in and your rank, points, passport and souvenirs gather there.</span><span class="sd-a" aria-hidden="true">→</span></a><div class="acct-world acct-out">${authNotice()}${invitation(ctx)}${prefsBlock(false)}
     <p class="small muted install-inline" data-install-entry>Want it on your home screen? <a href="#" data-install-app>Install the app</a></p>
     ${savedShelf(ctx)}${readingLog(ctx)}${seals(ctx)}${writingDesk(ctx)}</div>`;
   const [unlocks, subs, rf] = await Promise.all([ctx.be.listUnlocks(), ctx.be.listMySubmissions(), ctx.be.myResearchRequests ? ctx.be.myResearchRequests().catch(() => []) : []]);
   const L = (id) => ctx.feed.byId.get(id);
-  return html`<div class="page-head"><h1>Account</h1><p class="muted">Signed in as <b>${readerLabel(ctx.me)}</b>. Only you see this page.</p>
+  return html`${authNotice()}${recoveryCard(ctx)}<div class="page-head"><h1>Account</h1><p class="muted">Signed in as <b>${readerLabel(ctx.me)}</b>. Only you see this page.</p>
     ${ctx.be.isPreview ? html`<p class="small muted">Preview: this is a test account in this browser. In live mode your account is your email sign-in, so unlocks follow you to every device.</p>` : ''}</div>
   <a class="study-door" href="study/"><span class="sd-k">Your study</span><b>Enter your study</b><span class="sd-s">Rank, title, points, passport and souvenirs live there.</span><span class="sd-a" aria-hidden="true">→</span></a>
   ${modDeskCard(ctx, 'account')}

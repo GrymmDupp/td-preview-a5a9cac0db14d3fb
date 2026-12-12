@@ -43,7 +43,11 @@ export class SupabaseBackend {
     } else console.warn('pricing_settings unavailable; using js/config.js defaults', ps.error?.message);
     const { data } = await this.sb.auth.getSession();
     this.uid = data.session?.user?.id || null;
-    this.sb.auth.onAuthStateChange((_e, s) => { const id = s?.user?.id || null; if (id !== this.uid) { this.uid = id; this._me = undefined; } });
+    this.sb.auth.onAuthStateChange((ev, s) => {
+      const id = s?.user?.id || null; if (id !== this.uid) { this.uid = id; this._me = undefined; }
+      // A password-reset link signs the reader in with a short recovery session: flag it so the Account page asks for a new password.
+      if (ev === 'PASSWORD_RECOVERY') { try { sessionStorage.setItem('td-recovery', '1'); } catch { /* ignore */ } window.dispatchEvent(new Event('td-recovery')); }
+    });
   }
   ok({ data, error }) { if (error) throw new Error(error.message); return data; }
   need() { if (!this.uid) throw new Error('Sign in first'); }
@@ -137,13 +141,41 @@ export class SupabaseBackend {
       this.uid = data.session.user.id;
     } else {
       const { data, error } = await this.sb.auth.signInWithPassword({ email, password });
-      if (error) throw new Error(/confirm/i.test(error.message) ? 'Confirm your email first (check your inbox), then sign in.' : error.message);
+      if (error) {
+        if (error.code === 'email_not_confirmed' || /confirm/i.test(error.message)) throw Object.assign(new Error('That email isn’t confirmed yet. Open the confirmation link we sent, or send a fresh one below.'), { code: 'email_not_confirmed' });
+        throw new Error(error.message);
+      }
       this.uid = data.session.user.id;
     }
     this._me = undefined;
     return this.getSession();
   }
-  async signOut() { await this.sb.auth.signOut(); this.uid = null; this._me = null; }
+  async signOut() { await this.sb.auth.signOut(); this.uid = null; this._me = null; try { sessionStorage.removeItem('td-recovery'); } catch { /* ignore */ } }
+  // Continue with Google (Supabase OAuth). Google has already verified the address, so no confirmation email is needed.
+  async signInWithGoogle() {
+    try { sessionStorage.setItem('td-google-pending', '1'); } catch { /* ignore */ }
+    const { error } = await this.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    if (error) { try { sessionStorage.removeItem('td-google-pending'); } catch { /* ignore */ } throw new Error(error.message); }
+  }
+  async resendVerification(email) {
+    email = String(email || '').trim(); if (!email) throw new Error('Enter your email first');
+    const { error } = await this.sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) throw new Error(error.message);
+    return { sent: true };
+  }
+  async resetPassword(email) {
+    email = String(email || '').trim(); if (!email) throw new Error('Enter your email first');
+    const { error } = await this.sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + '#/account' });
+    if (error) throw new Error(error.message);
+    return { sent: true };
+  }
+  async updatePassword(password) {
+    password = String(password || ''); if (password.length < 8) throw new Error('Use at least 8 characters for your password');
+    const { error } = await this.sb.auth.updateUser({ password });
+    if (error) throw new Error(error.message);
+    try { sessionStorage.removeItem('td-recovery'); } catch { /* ignore */ }
+    return { ok: true };
+  }
   async setPreviewModerator() { throw new Error('Not available in live mode'); }
 
   // ---- notifications opt-in (structure only; nothing is sent yet)
