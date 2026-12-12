@@ -189,6 +189,17 @@ export class SupabaseBackend {
     return { opted_in: !!optedIn, tier1_only: true };
   }
 
+  // ---- Twysted History Tours, public (2026-12-11, Grymm: researched layers public). public.twysted_public_records:
+  // RLS twysted_public_read (published = true) for anon + authenticated. Scrubbed copy: never holds tour_notes,
+  // opening_script or tour_fit_note; residential stops only ship area-only (private_home + area circle).
+  async twystedPublic(project) {
+    let q = this.sb.from('twysted_public_records').select('*').eq('published', true);
+    if (project) q = q.eq('project', project);
+    const r = await q.order('name').limit(2000);
+    if (r.error) throw new Error(r.error.message || 'could not load tour stops');
+    return Array.isArray(r.data) ? r.data : [];
+  }
+
   // ---- Admin-only project records (t477u): the RPC raises 'forbidden' for anyone not in public.admin_emails.
   // Kept in memory by js/twysted.js only; never cached, synced, tracked or merged into the public feed.
   async adminProjectRecords(project) {

@@ -113,6 +113,7 @@ export class LocalBackend {
   //   monthly: active while now < current_period_end; 'canceled' = no renewal, still active to period end.
   //   lifetime: never expires.
   myMemberships() { return (this.db.memberships || []).filter((x) => x.user_id === this.db.session); }
+  async twystedPublic() { return []; }
   async getMembership() {
     const now = nowIso(), mine = this.myMemberships();
     return mine.find((x) => x.plan === 'lifetime' && x.status === 'active')

@@ -54,7 +54,7 @@
       ['study', 'study/', 'Your study', 'The room where everything you gather is kept'],
       ['passport', 'passport/', 'Twysted Passport', 'Ink stamps and wax seals from the road'],
       ['points', 'points/', 'Rank & Points', 'From Wanderer to Grave Warden'],
-      ['ancestors', 'ancestors/', 'Ancestors Trail', 'Your family’s places, private to you'],
+      ['ancestors', 'ancestors/', 'Ancestry', 'How family history joins the universe (preview)'],
     ]],
     ['Community', [
       ['board', '#/board', 'Community board', 'Notes, finds and questions from other travelers'],

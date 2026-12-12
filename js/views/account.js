@@ -200,7 +200,7 @@ function accountManage(ctx) {
       ${me.email ? html`<p class="acct-email"><span class="lc-k">Signed in as</span> <b>${me.email}</b></p>` : ''}
       <div class="row-btns"><button class="btn">Save name</button><button class="btn ghost" type="button" data-signout>Sign out</button></div>
     </form>
-    <p class="acct-anc"><a class="btn ghost" href="ancestors/">Ancestors Trail</a> <span class="small muted">Your family tree on the map: private to your account.</span></p></section>`;
+    <p class="acct-anc"><a class="btn ghost" href="ancestors/">Ancestry (preview)</a> <span class="small muted">How family history will join the map. Trees stay private to each member; coming soon.</span></p></section>`;
 }
 
 export async function account(ctx) {

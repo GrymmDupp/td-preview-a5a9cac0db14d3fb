@@ -48,7 +48,7 @@ export const activeFilterCount = (q) => FILTER_KEYS.filter((k) => q.get(k) && !(
 
 export async function browse(ctx, q) {
   // Admin-only research shelf (t477u): only a confirmed admin (not in View as visitor) ever gets it.
-  if (q.get('project') === TWYSTED.key && twystedAdmin(ctx)) return twystedBrowse(ctx, q);
+  if (q.get('project') === TWYSTED.key) return twystedBrowse(ctx, q);
   if (q.has('project') || q.has('fit')) { q.delete('project'); q.delete('fit'); }   // everyone else: the param is ignored and never echoed
   const ALL = ctx.feed.listings, L = ctx.feed.catalog, nArch = ctx.feed.archive.length;
   const filtered = sortListings(applyFilters(ALL, q, ctx.updates), q.get('sort') || 'featured');
@@ -92,7 +92,7 @@ export async function browse(ctx, q) {
       ${statuses.map((s) => html`<option value="${s}" ${stQ === s ? 'selected' : ''}>${statusInfo(s).label} (${ALL.filter((l) => l.status === s).length})</option>`)}
       <option value="archive" ${stQ === 'archive' ? 'selected' : ''}>Sold & Off market (${nArch})</option>
       <option value="all" ${stQ === 'all' ? 'selected' : ''}>Everything, archive included (${ALL.length})</option></select></label>
-    ${twystedAdmin(ctx) ? html`<label class="f tw-f" data-hl="twysted"><span><span class="dot"></span> Research (admin)</span><select name="project"><option value="">Public collection</option><option value="${TWYSTED.key}">${TWYSTED.label}</option></select></label>` : ''}
+    <label class="f tw-f" data-hl="twysted"><span><span class="dot"></span> Collection</span><select name="project"><option value="">Twysted Deeds collection</option><option value="${TWYSTED.key}">${TWYSTED.label} (Sandusky &amp; Ypsilanti)</option></select></label>
     <label class="f"><span>Sort</span><select name="sort">${[['featured', 'Most twisted first'], ['newest', 'Newest added'], ['priceAsc', 'Price: low to high'], ['priceDesc', 'Price: high to low'], ['name', 'Name']].map(([v, t]) => html`<option value="${v}" ${(q.get('sort') || 'featured') === v ? 'selected' : ''}>${t}</option>`)}</select></label>
     <div class="f-actions"><a class="btn ghost" href="#/browse${q.get('q') ? '?' + new URLSearchParams({ q: q.get('q') }) : ''}" data-filters-clear>Clear${nAct ? ` (${nAct})` : ''}</a><button type="button" class="btn" data-filters-done>Show ${plural(list.length, 'result')}</button></div>
     </div>

@@ -2,46 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#120d0d">
-<title>Twysted Deeds · Ancestors Trail</title>
+<meta name="theme-color" content="#0C0C0E">
+<title>Twysted Deeds · Ancestry (preview)</title>
+<meta name="description" content="The Ancestry layer of Twysted Deeds: how family history will connect to the places, tales, trails and passport stamps of the Twysted universe. A preview; family trees stay private to each member.">
 <link rel="icon" href="../icons/favicon-32.png?v=td2" sizes="32x32">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=td2">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../live/vendor/leaflet.css">
-<link rel="stylesheet" href="ancestors.css">
+<link rel="stylesheet" href="ancestors.css?v=t562">
 <link rel="stylesheet" href="../assets/nav/td-nav.css">
 <script defer src="../assets/nav/td-nav.js"></script>
-<link rel="stylesheet" href="../assets/heirloom/heirloom.css">
-<script src="../assets/heirloom/heirloom.js"></script>
 </head>
 <body data-tdn-tabs>
-<header class="at-top">
+<header class="an-top">
   <a class="brand" href="../" aria-label="Back to the Twysted Deeds app"><img src="../assets/td-seal-48.png" width="30" height="31" alt=""><span><b>Twysted</b> <i>Deeds</i></span></a>
   <nav data-tdn-nav aria-label="Main"></nav>
-  <svg class="at-spider" viewBox="0 0 40 120" width="22" height="66" aria-hidden="true"><path d="M20 0v84" stroke="#6d6253" stroke-width=".7"/><g fill="#0b0808" stroke="#8a7a5c" stroke-width=".6"><ellipse cx="20" cy="92" rx="4.2" ry="5.2"/><circle cx="20" cy="85.5" r="2.6"/></g><g stroke="#8a7a5c" stroke-width=".9" fill="none" stroke-linecap="round"><path d="M16.5 89 9 84l-3 4M16 92H7l-3 5M16.5 95 9 100l-1 6M17.5 97.5 13 105l1 6M23.5 89 31 84l3 4M24 92h9l3 5M23.5 95 31 100l1 6M22.5 97.5 27 105l-1 6"/></g></svg>
+  <svg class="an-spider" viewBox="0 0 40 120" width="20" height="60" aria-hidden="true"><path d="M20 0v84" stroke="#4D6B63" stroke-width=".7"/><g fill="#0C0C0E" stroke="#A6894A" stroke-width=".6"><ellipse cx="20" cy="92" rx="4.2" ry="5.2"/><circle cx="20" cy="85.5" r="2.6"/></g><g stroke="#A6894A" stroke-width=".9" fill="none" stroke-linecap="round"><path d="M16.5 89 9 84l-3 4M16 92H7l-3 5M16.5 95 9 100l-1 6M17.5 97.5 13 105l1 6M23.5 89 31 84l3 4M24 92h9l3 5M23.5 95 31 100l1 6M22.5 97.5 27 105l-1 6"/></g></svg>
 </header>
-<main id="at" aria-live="polite">
-  <section id="at-gate" class="at-gate" hidden></section>
-  <section id="at-app" class="at-app" hidden>
-    <div class="at-bar">
-      <form id="at-find" role="search" class="at-find"><input id="at-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Find an ancestor or a place" aria-label="Find an ancestor or a place"></form>
-      <button type="button" class="at-b" id="at-list-btn" aria-expanded="false">List</button>
-      <button type="button" class="at-b" id="at-menu-btn" aria-expanded="false" aria-label="Tree settings">☰</button>
-    </div>
-    <div class="at-legend" id="at-legend"></div>
-    <div id="at-map" aria-label="Map of your family's places"></div>
-    <aside id="at-panel" class="at-panel" hidden aria-live="polite">
-      <div class="at-ph"><b id="at-pt"></b><button type="button" id="at-px" aria-label="Close">×</button></div>
-      <div id="at-pb" class="at-pb"></div>
-    </aside>
+<main class="an">
+  <section class="an-hero">
+    <span class="an-orn" aria-hidden="true">❦ ✦ ❦</span>
+    <p class="an-kick">A layer of the Twysted universe · Preview</p>
+    <h1>Ancestry</h1>
+    <p class="an-lede">Every place in Twysted Deeds was somebody’s home, workplace, wedding church or grave. The Ancestry layer is where your own family’s story will meet those places: the towns they settled, the streets they walked, the cemeteries where they rest.</p>
+    <p class="an-stamp"><span>Coming soon</span> This page explains the layer. No family trees are shown, uploaded or stored here.</p>
   </section>
-  <div id="at-toast" role="status" hidden></div>
+
+  <section class="an-card">
+    <h2>What the Ancestry layer is</h2>
+    <p>A private, member-only way to lay your family history over the same map the rest of the app uses. Births, marriages, residences and burials become places you can visit, so the dark history around you stops being somebody else’s story and starts being, now and then, your own.</p>
+    <p>It is a quiet layer. It never adds names or homes to the public collection, and nothing about your family is shared with other members.</p>
+  </section>
+
+  <section class="an-card">
+    <h2>How it connects to the rest of the universe</h2>
+    <ul class="an-links">
+      <li><b><a href="../#/browse">Twysted Deeds</a></b><span>Verified dark-history houses and buildings. Ancestry will tell you when a listing sits in a town or county where your family lived.</span></li>
+      <li><b><a href="../#/browse?tier=2">Twysted Tales</a></b><span>Local legends and documented tales. A family place can lead you to the stories told about the same streets.</span></li>
+      <li><b><a href="../live/">Twysted Trails</a></b><span>Drives, walks and events on the Live Map. Family places will sit beside trails as stops you can plan a road trip around.</span></li>
+      <li><b><a href="../#/archive">The Archive</a></b><span>Verified places that are not for sale. Many of the churches, cemeteries and public buildings your ancestors knew live here.</span></li>
+      <li><b><a href="../passport/">Twysted Passport</a></b><span>Ink stamps and wax seals from the road. Reaching a family place will one day earn a private family stamp that only you can see.</span></li>
+    </ul>
+  </section>
+
+  <section class="an-card an-priv">
+    <h2>Our privacy commitment</h2>
+    <ul>
+      <li><b>Your tree stays yours.</b> When the layer opens, each member’s family tree will be private to that member’s account. No other member, visitor or search engine will see it.</li>
+      <li><b>Private residences are never exposed.</b> The same rule that guards every listing applies here: no resident names, no house numbers, and private homes shown only at neighborhood or block level, viewed from the public sidewalk.</li>
+      <li><b>No public family data.</b> Nothing on this page reads, lists or maps anyone’s family. It is an explanation, not a tree.</li>
+    </ul>
+  </section>
+
+  <section class="an-card an-soon">
+    <h2>What happens next</h2>
+    <p>Ancestry is being shaped carefully alongside the research desk. Until it opens, explore the places it will connect to:</p>
+    <p class="an-btns"><a class="an-btn gold" href="../live/">Open the Live Map</a><a class="an-btn" href="../#/browse?project=twysted_sandusky">Twysted History Tours</a><a class="an-btn" href="../passport/">Your Passport</a></p>
+  </section>
+  <p class="an-foot">Twysted Deeds · history, told honestly. View from public ground only.</p>
 </main>
-<script src="../live/vendor/leaflet.js"></script>
-<script type="module" src="ancestors.js"></script>
 </body>
 </html>

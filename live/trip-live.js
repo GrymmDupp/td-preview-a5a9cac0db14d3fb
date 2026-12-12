@@ -93,7 +93,7 @@ function gather() {
     open: () => api.showDetails(p.id) }); }
   for (const x of api.items.values()) { if (x.r < 1) continue; add({ id: x.id, g: x.kind === 'cem' ? 'cemeteries' : 'markers', name: x.name, lat: x.lat, lon: x.lon, edge: (x.rad || 0) / 1609.34, tag: api.LTYPE[x.t] || 'Marker', open: () => api.showLyr(x.id) }); }
   const tr = window.TDTrails && window.TDTrails.places; if (tr) for (const p of tr) add({ id: 'T:' + p.id, g: 'trails', name: p.name, lat: p.lat, lon: p.lon, tag: 'Twisted Trails', open: () => window.TDTrails.card(p) });
-  const fam = window.TDAncestors && window.TDAncestors.tripItems ? window.TDAncestors.tripItems() : []; for (const f of fam) add({ ...f, g: 'family', tag: 'Your family' });
+  // Family places left trips on 2026-12-11: Ancestry is a public overview page only (no live family tree).
   items = out.sort((a, b) => a.at - b.at || a.off - b.off);
 }
 

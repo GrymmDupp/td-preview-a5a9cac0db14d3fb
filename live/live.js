@@ -52,8 +52,8 @@ if (savedS && typeof savedS === 'object' && Number(savedS.radius) !== S.radius) 
 // A saved unverified-on pref is kept but not applied until staff is confirmed, so a late sign-in
 // can restore it without writing a forced-off value.
 let STAFF = false;
-// Admin-only isolation (live/twysted-live.js, t477u): while on, every public pin and layer steps aside.
-let ISO = false;
+// Twysted History Tours is a public layer since 2026-12-11: it no longer isolates (setIsolate is kept as a no-op for callers).
+const ISO = false;
 S.show.unverified = false;
 function staffOk(p) { return !p || p.cat !== 'unverified' || STAFF; }
 function unvChip() { return document.querySelector('#chips [data-k="unverified"], [data-k="unverified"]'); }
@@ -159,7 +159,7 @@ function lmsSave() {
     document.querySelectorAll('#chips .chip').forEach((b) => { if (b.dataset.tw) return; const k = b.dataset.k || b.id; if (k) layers[k] = b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on'); });
     const tw = window.__tdTwysted;
     const next = Object.assign({}, prev, { v: 2, center: [+c.lat.toFixed(6), +c.lng.toFixed(6)], zoom: map.getZoom(), layers: Object.assign({}, prev.layers || {}, layers), radius: S.radius, ts: Date.now() });
-    if (tw && tw.admin) { next.sandusky = !!tw.on; next.tourFilter = tw.filter || 'all'; }
+    if (tw && (tw.ready || tw.admin)) { next.sandusky = !!tw.on; next.tourFilter = tw.filter || 'all'; }
     const trs = window.__tdTrailsState; if (trs && trs.get) next.trails = trs.get();   // t528u: Trails ▾ category picks
     localStorage.setItem(LMS_KEY, JSON.stringify(next));
   } catch (e) { /* private mode */ }
@@ -296,7 +296,7 @@ async function loadPins() {
   return src;
 }
 function prefAreaOk(p) { const P = window.TDPrefs; if (!P || P.showMoreArea()) return true; return P.inArea(p.lat, p.lon, P.placeState(p)); }
-function visible(p) { if (ISO) return false; return staffOk(p) && (!!S.show[p.cat] || tripSet.has(p.id)) && prefAreaOk(p); }
+function visible(p) { return staffOk(p) && (!!S.show[p.cat] || tripSet.has(p.id)) && prefAreaOk(p); }
 const isLyr = (id) => typeof id === 'string' && id.startsWith('L:');
 function findAny(id) { return isLyr(id) ? LYR.items.get(id) : PINS.find((x) => x.id === id); }
 function alertable(p) { return visible(p) && !inactive(p) && (!p.approx || isPriv(p)); }
@@ -763,7 +763,6 @@ function onFix(pos) {
   else if (first) map.setView(me, Math.max(map.getZoom(), 15)); else if (follow) map.panTo(me, { animate: true });
   lyrNear(me).then(() => { checkAlerts(); refreshNearby(); }); checkAlerts(); markPassed(); refreshNearby();
   try { TDP() && TDP().onFix(pos); } catch (e) { console.warn('passport', e); }
-  try { window.TDAncestors && window.TDAncestors.onFix(pos); } catch (e) { console.warn('ancestors', e); }
   try { window.TDTrails && window.TDTrails.onFix(pos); } catch (e) { console.warn('trails', e); }
   try { if (window.TDPrefs && window.TDPrefs.noteGps && window.TDPrefs.noteGps(me[0], me[1])) { toast('You\'re outside your usual area. Showing what\'s around you. You can switch back with Show more.', 5000); drawPins(); lyrRefresh(); } } catch (e) { /* */ }
 }
@@ -829,7 +828,7 @@ function stop() {
   if (me) setGps('Stopped · tap', 'off'); else setGps('GPS off · tap', 'off');
   try { if (wakeLock) wakeLock.release(); } catch (e) { /* ignore */ } wakeLock = null;
   $('#recenter').hidden = true;
-  TDP() && TDP().onStop(); try { window.TDAncestors && window.TDAncestors.onStop(); } catch (e) { /* ignore */ } try { window.TDTrails && window.TDTrails.onStop(); } catch (e) { /* ignore */ }
+  TDP() && TDP().onStop(); try { window.TDTrails && window.TDTrails.onStop(); } catch (e) { /* ignore */ }
 }
 // Phones stop sending GPS to a web page that is off screen (screen locked, or another app such as Google Maps in front),
 // so nothing can be stamped or announced then. Say so when the map comes back after a gap.
@@ -1161,7 +1160,7 @@ function setShowChip(k, on) {
 }
 window.__tdLiveApi = { map, get pins() { return PINS; }, get lyr() { return LYR.items; }, get me() { return me; }, get meAcc() { return meAcc; }, get running() { return running; },
   get show() { return S.show; }, get staff() { return STAFF; }, setStaff,
-  get isolated() { return ISO; }, setIsolate(on) { ISO = !!on; if (ISO) { map.removeLayer(lyrLayer); map.removeLayer(mineLayer); } else { lyrLayer.addTo(map); mineLayer.addTo(map); } drawPins(); try { lyrDraw(); } catch (e) { /* */ } },
+  get isolated() { return ISO; }, setIsolate() { /* no-op since 2026-12-11: Twysted stops sit beside every other public layer */ },
   isPriv, inPrivArea, locLabel, radMi,
   redraw() { drawPins(); lyrDraw(); }, refreshNearby, openSheet, closeSheet, toast, showDetails, setShowChip, findGo, findPlace,
   unfollow() { follow = false; if (running) { const r = document.getElementById('recenter'); if (r) r.hidden = false; } },

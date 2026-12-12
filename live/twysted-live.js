@@ -1,9 +1,8 @@
-// Twysted History (Sandusky) on the Live map: ADMIN-ONLY (t477u, t478u). Offering pins, split crossover pins,
-// the Tours dropdown (filter + pin key, t502u) and the 5 titled offerings + Tales & Ales filter (t493u) exist only after the admin RPC returns rows.
-// Nothing is rendered or fetched for signed-out visitors or standard users. After sign-in, the
-// admin_project_records_list RPC (strict RLS, admin_emails only) is the gate: only when it returns
-// rows is the chip created in the DOM. Records stay in memory on their own Leaflet layer: never in
-// PINS, nearby lists, drive alerts, trips, counts or storage. Turning the chip on isolates them.
+// Twysted History Tours (Sandusky + Ypsilanti) on the Live map. PUBLIC since 2026-12-11 (Grymm: researched layers public).
+// Everyone loads the scrubbed public.twysted_public_records (RLS: published rows, anon + authenticated); signed-in project
+// admins also get admin_project_records merged in (field notes, held stops). Offering pins, split crossover pins, the Tours
+// dropdown (t502u) and the offering filters (t493u). Records live on their own Leaflet layer beside the other public layers.
+// Private homes (private_home): block-level pin inside a dashed neighborhood circle, no Directions, no house photo, no Veil.
 const KEY = 'twysted_sandusky', LABEL = 'Twysted History Tours', COLOR = '#6E1E24';
 // t523u: Ypsilanti (Depot Town) joins Sandusky. Each record is tagged with its city in memory only.
 const PROJECTS = [['twysted_sandusky', 'sandusky'], ['twysted_ypsilanti', 'ypsilanti']];
@@ -46,7 +45,7 @@ function menuHtml() {
   const row = (f, pinSvg, name) => '<button type="button" class="tw-tm-row" role="menuitemradio" data-off="' + f + '" aria-checked="' + (offF === f ? 'true' : 'false') + '"><span class="tw-tm-pin">' + pinSvg + '</span><span class="tw-tm-name">' + name + '</span><span class="tw-tm-n">' + countOf(f) + '</span></button>';
   const groups = Object.keys(CITIES).filter((c) => recs.some((r) => cityOf(r) === c)).map((c) => {
     const C = CITIES[c];
-    return '<div class="tw-tm-h">' + T.thSeal(16) + ' <b>' + C.label + ' tours</b> <span class="tw-lg-adm">admin</span></div>'
+    return '<div class="tw-tm-h">' + T.thSeal(16) + ' <b>' + C.label + ' tours</b></div>'
       + '<div class="tw-tm-list" role="group" aria-label="' + C.label + ' tour filter">'
       + row(c + ':', '<span class="tw-tm-seal">' + T.thSeal(20) + '</span>', 'All ' + C.label + ' <small>zoom there</small>')
       + C.offs.map((k) => row(c + ':' + k, T.offeringPin([k], 22), (k === 'tales-and-ales' ? esc(C.label + ' Tales & Ales') + ' <small>pub series, beyond the loop</small>' : esc(OFFL[k])))).join('')
@@ -62,7 +61,7 @@ function paintBtn() {
   if (!tbtn) return;
   const lbl = fLabel(offF);
   tbtn.innerHTML = '<span class="tw-tb-lbl">' + esc(lbl) + '</span><span class="tw-tb-car" aria-hidden="true">\u25be</span>';
-  tbtn.setAttribute('aria-label', 'Tours' + (offF ? ', showing ' + fLabel(offF) : ', all tour cities') + ' (admin only)');
+  tbtn.setAttribute('aria-label', 'Tours' + (offF ? ', showing ' + fLabel(offF) : ', all tour cities'));
   tbtn.classList.toggle('filtered', !!offF);
 }
 function placePop() {
@@ -101,7 +100,7 @@ function mountBar() {
   const trb = document.getElementById('trails-btn');   // t528u: Layers, Trails ▾, then Tours ▾
   if (trb && trb.parentNode === bar) trb.insertAdjacentElement('afterend', tbtn); else if (lb && lb.parentNode === bar) lb.insertAdjacentElement('afterend', tbtn); else bar.appendChild(tbtn);
   tpop = document.createElement('div');
-  tpop.id = 'tours-pop'; tpop.className = 'tw-tmenu'; tpop.hidden = true; tpop.setAttribute('role', 'menu'); tpop.setAttribute('aria-label', 'Twysted History tour offerings (admin only)');
+  tpop.id = 'tours-pop'; tpop.className = 'tw-tmenu'; tpop.hidden = true; tpop.setAttribute('role', 'menu'); tpop.setAttribute('aria-label', 'Twysted History tour offerings');
   document.body.appendChild(tpop);
   document.addEventListener('pointerdown', onDocDown, true);
   document.addEventListener('keydown', onKey);
@@ -124,6 +123,7 @@ function dropBar() {
 // Off-loop Tales & Ales stops never get a number; older downtown stops outside the numbered loop read "Bonus Stop".
 const SHORT = { 'downtown-dare': 'Downtown Dare', 'brothels-bootleggers': 'Brothels & Bootleggers', 'boats-bastards': 'Boats & Bastards', 'ashes-alibis': 'Ashes & Alibis', 'deeds-dead-men': 'Deeds & Dead Men', 'depot-town-dark': 'Depot Town', 'uptown-haunts': 'Uptown Haunts', 'tales-and-ales': 'Tales & Ales' };
 function walkPos(r) {
+  if (r && r.walk_n && r.walk_of) return { n: +r.walk_n, of: +r.walk_of };
   const tn = String((r && r.tour_notes) || '');
   const m = tn.match(/walk order[:,]?\s*stop\s*(\d+)\s*of\s*(\d+)/i) || tn.match(/\bstop\s*(\d+)\s*of\s*(\d+)\s*(?:\.|\|\s*Tour)/i);
   return m ? { n: +m[1], of: +m[2] } : null;
@@ -146,35 +146,38 @@ function stopPill(r) {
 // Twyst Back Time (t535u): a compact button beside "Open Full Twysted Dossier" on every Twysted History card that has a photo.
 const btvImgs = (r) => (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || '')).map((m) => ({ url: m.url, caption: m.caption || '', credit: [m.credit, m.license].filter(Boolean).join(' \u00b7 ') }));
 const BTV_EYE = '<svg class="btv-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M5 20.2c4.2-1.6 9.8-1.6 14 0" opacity=".7"/></svg>';
-const btvBtn = (r) => (!r.private_home && window.BeyondTheVeil && window.BeyondTheVeil.hasVeil && window.BeyondTheVeil.hasVeil(btvImgs(r))) ?   // t549u: historic exterior plates only
+const pubIdOf = (id) => id === 'aa-andres-home-423-jackson' ? 'aa-andres-home-jackson-st' : String(id || '').replace(/^(ypsi-uh-\d\d-)(.*)$/, (m, a, b) => a + b.replace(/-\d+(?=-|$)/g, ''));
+const isPriv = (r) => !!(r && (r.private_home === true || r.privateHome === true));
+const placeOf = (r) => isPriv(r) ? (r.area_label || r.town || 'An area of town') + ' · private home: sidewalk view only' : (r.address || r.place || '');
+const btvBtn = (r) => (!isPriv(r) && window.BeyondTheVeil && window.BeyondTheVeil.hasVeil && window.BeyondTheVeil.hasVeil(btvImgs(r))) ?   // t549u: historic exterior plates only
    '<button type="button" class="btv-btn" data-btv-tw="' + esc(r.id) + '" aria-label="Twyst Back Time: layer the old photo over the street with your camera" style="flex:1 1 auto;min-height:44px">' + BTV_EYE + '<span>Twyst Back Time</span></button>' : '';
 document.addEventListener('click', (e) => {
   const b = e.target.closest && e.target.closest('[data-btv-tw]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   const r = recs.find((x) => x.id === b.getAttribute('data-btv-tw')); if (!r || typeof window.openBeyondTheVeil !== 'function') return;
   const ph = btvImgs(r), ord = (window.BeyondTheVeil && window.BeyondTheVeil.ordered) ? window.BeyondTheVeil.ordered(ph) : ph;
-  window.openBeyondTheVeil({ title: r.name, subtitle: [stopLabel(r).text, r.address || r.place].filter(Boolean).join(' \u00b7 '), photos: ord });
+  window.openBeyondTheVeil({ title: r.name, subtitle: [stopLabel(r).text, placeOf(r)].filter(Boolean).join(' \u00b7 '), photos: ord });
 }, true);
 const tag = (b) => '<span class="tag" style="background:' + (/lore/i.test(b || '') ? '#3a2a4a' : /oral|lead/i.test(b || '') ? '#3a3226' : '#2f3a2c') + ';color:#efe6d6">' + esc(b || 'Documented record') + '</span>';
 // Pin card = the basics (t496u): lead photo + photo-count pill, offerings, tier, teaser, and a click-through
 // to the Full Twysted Dossier (../#/twysted/<id>?from=live). The long Scroll lives in the Dossier, not the map.
 function details(r) {
-  const I = (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || ''));
+  const I = isPriv(r) ? [] : (Array.isArray(r.images) ? r.images : []).filter((m) => m && typeof m === 'object' && /^https?:\/\//.test(m.url || ''));
   const im0 = I[0] || null, ph = im0 ? im0.url : '';
   const cap = im0 ? [im0.caption, im0.credit].filter(Boolean).join(' \u00b7 ') : '';
   const hasPin = r.lat != null && r.lon != null && isFinite(Number(r.lat)) && isFinite(Number(r.lon));
-  const tier = (String(r.tour_notes || '').match(/Story class:\s*(Anchor Tale|Twysted Tidbit)/i) || [])[1] || (/anchor/i.test(r.status || '') ? 'Anchor Tale' : /tidbit/i.test(r.status || '') ? 'Twysted Tidbit' : '');
+  const tier = r.story_class || r.tier || (String(r.tour_notes || '').match(/Story class:\s*(Anchor Tale|Twysted Tidbit)/i) || [])[1] || (/anchor/i.test(r.status || '') ? 'Anchor Tale' : /tidbit/i.test(r.status || '') ? 'Twysted Tidbit' : '');
   const teaser = String(r.summary || '').length > 260 ? String(r.summary).slice(0, 257).replace(/\s+\S*$/, '') + '\u2026' : String(r.summary || '');
   const pill = I.length > 1 ? '<span class="tw-pcount" style="position:absolute;top:8px;right:8px;z-index:2;background:rgba(12,12,14,.85);color:#A6894A;border:1px solid #A6894A;border-radius:999px;padding:2px 9px;font-size:12px;letter-spacing:.04em">' + I.length + ' photos</span>' : '';
   const dossier = '../#/twysted/' + encodeURIComponent(r.id) + '?from=live';
   return stopPill(r)
-    + '<div class="tw-banner" style="position:relative">' + pill + (window.TDH ? window.TDH.banner(r.private_home ? '' : ph, cap, 'twysted') : '') + '</div>'
-    + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">Twysted History · ' + esc(cityLabel(r)) + '</span> <span class="tag off">Admin only</span>' + (tier ? ' <span class="tag" style="background:#141417;color:#A6894A;border:1px solid #A6894A">' + tier + '</span>' : '') + '</div>'
-    + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(r.address || r.place || '') + '</p>'
+    + '<div class="tw-banner" style="position:relative">' + pill + (window.TDH ? window.TDH.banner(isPriv(r) ? '' : ph, cap, 'twysted') : '') + '</div>'
+    + '<div><span class="tag" style="background:' + COLOR + ';color:#fff">Twysted History · ' + esc(cityLabel(r)) + '</span> ' + (r._held ? '<span class="tag off">Held (admin only)</span>' : '') + (tier ? ' <span class="tag" style="background:#141417;color:#A6894A;border:1px solid #A6894A">' + tier + '</span>' : '') + '</div>'
+    + '<div class="addr" style="margin-top:8px">' + esc(r.name) + '</div><p class="muted">' + esc(placeOf(r)) + '</p>'
     + '<div class="tw-actrow" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px">' + '<a class="tw-dossier-btn" href="' + dossier + '" style="display:block;flex:1 1 auto;text-align:center;margin:0;padding:11px 14px;border-radius:999px;background:#6E1E24;border:1.5px solid #A6894A;color:#E5D9C3;font-weight:700;letter-spacing:.03em;text-decoration:none">Open Full Twysted Dossier \u2192</a>' + btvBtn(r) + '</div>'
     + offerHead(r)
     + '<p>' + esc(teaser) + '</p>' + (r.lore_teaser ? '<p class="note"><i>' + esc(r.lore_teaser) + '</i></p>' : '')
-    + (hasPin ? '<div class="row"><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions</a></div>' : '<p class="note">Not pinned: a storytelling stop with no single site on the map.</p>');
+    + (isPriv(r) ? '<p class="note">A private home: shown at block level inside a neighborhood circle, not an exact pin. View from the public sidewalk only.</p>' : hasPin ? '<div class="row"><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking">Directions</a></div>' : '<p class="note">Not pinned: a storytelling stop with no single site on the map.</p>');
 }
 function draw() {
   if (!lay) lay = L.layerGroup();
@@ -183,6 +186,7 @@ function draw() {
     if (r.lat == null || r.lon == null) continue;
     const la = Number(r.lat), lo = Number(r.lon); if (!isFinite(la) || !isFinite(lo)) continue;
     if (!matchF(r, offF)) continue;
+    if (isPriv(r)) L.circle([la, lo], { radius: Number(r.radius_m) || 201.17, color: '#A6894A', weight: 1.5, dashArray: '5 6', fillColor: '#A6894A', fillOpacity: 0.10, interactive: false }).addTo(lay);
     L.marker([la, lo], { icon: icon(r), keyboard: false, title: r.name }).on('click', () => api.openSheet('details', 'Twysted History · ' + cityLabel(r), details(r))).addTo(lay);
   }
 }
@@ -190,16 +194,16 @@ let keepView = false;
 function setOn(v) {
   on = !!v && recs.length > 0;
   if (chip) { chip.classList.toggle('on', on); chip.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-  if (api && api.setIsolate) api.setIsolate(on);
   if (on) { draw(); lay.addTo(api.map); mountBar(); if (keepView) { saveSoon(); return; } fitTo(offF); }
   else { if (lay) api.map.removeLayer(lay); dropBar(); offF = ''; }
   saveSoon();
 }
-// Live Map memory (t503u): remember whether the Sandusky layer and which tour filter were on (admin only, this device).
+// Live Map memory (t503u): remember whether the Sandusky layer and which tour filter were on (this device).
 const SK = 'td_live_map_state_v2';
 let adminOk = false, restoredOnce = false;
 function savedState() { try { const v = JSON.parse(localStorage.getItem(SK) || 'null'); return v && v.v === 2 ? v : null; } catch (e) { return null; } }
-function saveSoon() { if (!adminOk) return; const m = window.__tdLiveMapState; if (m && m.save) m.save(); }
+function saveSoon() { if (!adminOk) return;   // adminOk = layer loaded (any visitor) since 2026-12-11
+ const m = window.__tdLiveMapState; if (m && m.save) m.save(); }
 function restoreSandusky() {
   if (restoredOnce || pendingDeep || !window.__tdLiveMapState || !window.__tdLiveMapState.restoring) return;
   restoredOnce = true;
@@ -213,7 +217,7 @@ function mountChip() {
   const row = document.getElementById('lyr-places') || document.getElementById('chips'); if (!row) return;
   chip = document.createElement('button');
   chip.type = 'button'; chip.className = 'chip c-tw'; chip.dataset.tw = KEY;
-  chip.setAttribute('aria-label', LABEL + ' (admin only)'); chip.setAttribute('aria-pressed', 'false');
+  chip.setAttribute('aria-label', LABEL + ' (Sandusky & Ypsilanti)'); chip.setAttribute('aria-pressed', 'false');
   chip.innerHTML = (window.TDH ? '<i class="legend-ic tw-seal">' + window.TDH.thSeal(18) + '</i>' : '<i style="background:' + COLOR + ';color:#fff">T</i>') + '<span>' + LABEL + '</span>';
   chip.addEventListener('click', () => setOn(!on));
   row.appendChild(chip);
@@ -221,11 +225,14 @@ function mountChip() {
 function drop() { adminOk = false; if (on) setOn(false); dropBar(); if (chip) { chip.remove(); chip = null; } recs = []; if (lay) lay.clearLayers(); }
 async function check(sb) {
   try {
-    if (visitorView()) { drop(); return; }
-    const s = await sb.auth.getSession();
-    if (!s || !s.data || !s.data.session) { drop(); return; }
-    const rs = await Promise.all(PROJECTS.map(([p]) => sb.rpc('admin_project_records_list', { p_project: p })));
-    const all = []; rs.forEach((r, i) => { if (!r.error && Array.isArray(r.data)) r.data.forEach((x) => { x._city = PROJECTS[i][1]; all.push(x); }); });
+    const pr = await sb.from('twysted_public_records').select('*').eq('published', true).limit(2000);
+    const all = (!pr.error && Array.isArray(pr.data) ? pr.data : []).map((x) => Object.assign(x, { _city: x.project === 'twysted_ypsilanti' ? 'ypsilanti' : 'sandusky' }));
+    let s = null; try { s = await sb.auth.getSession(); } catch (e) { s = null; }
+    if (!visitorView() && s && s.data && s.data.session) {   // project admins: merge field notes + held stops (RPC refuses everyone else)
+      const rs = await Promise.all(PROJECTS.map(([p]) => sb.rpc('admin_project_records_list', { p_project: p })));
+      const byId = new Map(all.map((x) => [x.id, x]));
+      rs.forEach((r, i) => { if (!r.error && Array.isArray(r.data)) r.data.forEach((x) => { const p = byId.get(pubIdOf(x.id)); if (p) { p.tour_notes = x.tour_notes; p._admin = true; } else { x._city = PROJECTS[i][1]; x._held = true; x._admin = true; all.push(x); } }); });
+    }
     if (!all.length) { drop(); return; }
     recs = all; adminOk = true; mountChip(); restoreSandusky();
     if (pendingDeep) {
@@ -244,4 +251,4 @@ async function check(sb) {
     sb.auth.onAuthStateChange(() => { check(sb); });
   } catch (e) { drop(); }
 })();
-window.__tdTwysted = { get admin() { return adminOk; }, get count() { return chip ? recs.length : 0; }, get on() { return on; }, get filter() { return offF; }, setFilter(k) { offF = normF(k); if (on) { draw(); paintBar(); } saveSoon(); } };
+window.__tdTwysted = { get admin() { return adminOk; }, get ready() { return adminOk; }, get count() { return chip ? recs.length : 0; }, get on() { return on; }, get filter() { return offF; }, setFilter(k) { offF = normF(k); if (on) { draw(); paintBar(); } saveSoon(); } };
