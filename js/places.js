@@ -120,11 +120,16 @@ export function wirePlacePickers(root, ctx) {
     }
 
     q.addEventListener('focus', () => openList(q.value && hidden.value && placeLine(ctx.feed.byId.get(hidden.value)) === q.value ? '' : q.value));
-    q.addEventListener('input', () => {
+    const onTyped = () => {
       if (hidden.value) hidden.value = '';
       if (chosen) { chosen.hidden = true; chosen.textContent = ''; }
       openList(q.value);
-    });
+    };
+    // Android IME: leave the suggestion list alone until the composed word is committed.
+    let ppComposing = false;
+    q.addEventListener('input', (e) => { if (ppComposing || e.isComposing) return; onTyped(); });
+    q.addEventListener('compositionstart', () => { ppComposing = true; });
+    q.addEventListener('compositionend', () => { ppComposing = false; onTyped(); });
     list.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-pp-id]'); if (!btn) return;
       const l = ctx.feed.byId.get(btn.dataset.ppId) || places.find((x) => x.id === btn.dataset.ppId);

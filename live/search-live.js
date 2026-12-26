@@ -365,7 +365,11 @@ function wire() {
   input.setAttribute('aria-expanded', 'false');
   let t = 0;
   const schedule = () => { clearTimeout(t); t = setTimeout(() => suggest(input.value), DEBOUNCE); };
-  input.addEventListener('input', schedule);
+  // Android IME (predictive / swipe typing): don't run a lookup while a word is still being composed.
+  let composing = false;
+  input.addEventListener('input', (e) => { if (composing || e.isComposing) { clearTimeout(t); return; } schedule(); });
+  input.addEventListener('compositionstart', () => { composing = true; clearTimeout(t); });
+  input.addEventListener('compositionend', () => { composing = false; schedule(); });
   input.addEventListener('focus', () => { if (input.value.trim()) schedule(); });
   // Overwrite live.js onsubmit (property, not a second listener) so both cannot fire.
   form.onsubmit = (e) => {

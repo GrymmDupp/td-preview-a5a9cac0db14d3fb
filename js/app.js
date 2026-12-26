@@ -495,10 +495,56 @@ document.addEventListener('change', (e) => {
       .catch((err) => { e.target.checked = !on; toast(err.message); });
   }
 });
-let qTimer;
+// Browse search while typing (Android keyboard fix, 2026-12-25): the old handler called route() 350 ms after
+// each pause, which replaced all of #main (the search <input> included) and then re-focused the new input and
+// forced the caret to the end. Desktop browsers tolerate that; Android Chrome/Gboard drops or resets the
+// keyboard and breaks IME composition. A slow research_place_lookup could also swap #main for the loading
+// candle mid-word. Now the search box stays mounted: only the results below the filter form are replaced,
+// the address is updated with history.replaceState (no hashchange, no route()), and nothing touches focus,
+// the caret or the scroll position.
+let qTimer, qSeq = 0, qComposing = false;
+const browsePath = () => (location.hash.replace(/^#/, '') || '/').split('?')[0];
+async function refreshBrowseResults(f) {
+  const input = f.querySelector('input[name=q]');
+  if (!input || !input.isConnected || browsePath() !== '/browse') return;
+  const seq = ++qSeq;
+  const p = new URLSearchParams([...new FormData(f)].filter(([, v]) => v));
+  history.replaceState(history.state, '', '#/browse' + (p.toString() ? '?' + p : ''));
+  let out;
+  try { out = String(await browse(ctx, new URLSearchParams(p))); } catch (err) { console.error(err); return; }
+  // A newer keystroke (or a real navigation) happened while this ran: drop this stale result.
+  if (seq !== qSeq || !f.isConnected || browsePath() !== '/browse') return;
+  const tpl = document.createElement('template'); tpl.innerHTML = out;
+  const nf = tpl.content.querySelector('form[data-filters]');
+  if (!nf) return;
+  // Controls inside the form that reflect the query: update their text/href in place, never the input.
+  for (const sel of ['[data-filters-done]', '[data-filters-clear]']) {
+    const a = f.querySelector(sel), b = nf.querySelector(sel);
+    if (a && b) { a.textContent = b.textContent; if (b.hasAttribute('href')) a.setAttribute('href', b.getAttribute('href')); }
+  }
+  // Swap everything after the filter form (researched-place hit, result bar, grid, show-more, state list).
+  while (f.nextSibling) f.nextSibling.remove();
+  const tail = document.createDocumentFragment();
+  while (nf.nextSibling) tail.appendChild(nf.nextSibling);
+  f.after(tail);
+  const main = $('#main');
+  afterRender(main, { path: '/browse' });
+  mountTomes(main);
+}
+function scheduleBrowseSearch(f, delay = 200) { clearTimeout(qTimer); qTimer = setTimeout(() => refreshBrowseResults(f), delay); }
 document.addEventListener('input', (e) => {
-  const f = e.target.closest('form[data-filters]');
-  if (f && e.target.name === 'q') { clearTimeout(qTimer); qTimer = setTimeout(() => { const p = new URLSearchParams([...new FormData(f)].filter(([, v]) => v)); history.replaceState(null, '', '#/browse?' + p); route().then(() => { const i = $('form[data-filters] input[name=q]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 350); }
+  const f = e.target.closest?.('form[data-filters]');
+  if (f && e.target.name === 'q') {
+    qSeq++;                       // invalidate any in-flight result for the previous text
+    if (qComposing || e.isComposing) { clearTimeout(qTimer); return; }   // wait for the IME to finish the word
+    scheduleBrowseSearch(f);
+  }
+});
+document.addEventListener('compositionstart', (e) => { if (e.target?.matches?.('form[data-filters] input[name=q]')) { qComposing = true; clearTimeout(qTimer); } });
+document.addEventListener('compositionend', (e) => {
+  if (!e.target?.matches?.('form[data-filters] input[name=q]')) return;
+  qComposing = false;
+  const f = e.target.closest('form[data-filters]'); if (f) scheduleBrowseSearch(f);
 });
 
 // ---------- boot
