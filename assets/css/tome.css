@@ -367,3 +367,7 @@
 .tome.is-free .bow{display:none}
 .tome.is-free .scroll[data-state=open] .sheet{height:auto;overflow:visible}
 
+
+/* Leaf windowing (Town Dossiers, 72-page books): leaves more than two away from the current spread are
+   not rendered, so phones never composite dozens of stacked 3D layers. */
+.tome .leaf.leaf-far{display:none;will-change:auto}

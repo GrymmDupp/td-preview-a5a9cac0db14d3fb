@@ -50,9 +50,24 @@ function stepBox(s) {
   if (!s) return '';
   return `<aside class="tdw-step"><p class="tdw-step-h">${esc(s.heading || 'Step Into the App')}</p>${s.text ? `<p class="tdw-step-t">${md(s.text)}</p>` : ''}${appLinks(s.links)}</aside>`;
 }
+// Wikimedia originals for this book are 3–17 MB and up to ~5000px wide. Decoding those on a phone
+// stalls the main thread and can blank the page. Ask Commons for a 960px thumbnail instead; the
+// frame is a fixed 4/3 box, so the smaller file does not change pagination. If the thumb 404s,
+// fall back to the original once.
+function displayPhoto(url) {
+  try {
+    const u = new URL(url, location.href);
+    if (u.hostname !== 'upload.wikimedia.org' || u.pathname.includes('/thumb/')) return url;
+    const m = u.pathname.match(/^(\/wikipedia\/commons)\/([0-9a-f])\/([0-9a-f]{2})\/([^/]+)$/i);
+    if (!m || /\.svg$/i.test(m[4])) return url;
+    return `${u.origin}${m[1]}/thumb/${m[2]}/${m[3]}/${m[4]}/960px-${m[4]}`;
+  } catch { return url; }
+}
 function plate(ph) {
   if (!ph) return '';
-  return `<figure class="tdw-plate"><div class="tdw-frame"><img src="${esc(ph.url)}" alt="${esc(ph.title)}" decoding="async" referrerpolicy="no-referrer" draggable="false"></div>
+  const src = displayPhoto(ph.url);
+  const fallback = src !== ph.url ? ` data-full="${esc(ph.url)}" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}"` : '';
+  return `<figure class="tdw-plate"><div class="tdw-frame"><img src="${esc(src)}" alt="${esc(ph.title)}" decoding="async" loading="lazy" referrerpolicy="no-referrer" draggable="false"${fallback}></div>
     <figcaption><span class="pc">${esc(ph.title)}</span><span class="pcr">${esc([ph.credit, ph.license, 'Wikimedia Commons'].filter(Boolean).join(' · '))}${ph.file_page ? ` · <a href="${esc(ph.file_page)}" target="_blank" rel="noopener">file page</a>` : ''}</span></figcaption></figure>`;
 }
 const head = (left, right) => `<header class="pg-head ink"><span>${esc(left)}</span><span>${esc(right)}</span></header>`;
@@ -229,35 +244,88 @@ function paginate(root, book) {
   return { pages, labels, anchors };
 }
 
+// Where the reader is: the section on the current page and how many pages into that section.
+function readerPlace(book) {
+  if (!book || book.k === 0) return null;
+  const idx = book.mode === 'spread' ? (book.k - 1) * 2 : book.k - 1;
+  const tpl = book.root.querySelector('[data-book-pages]');
+  const secs = [...tpl.content.querySelectorAll('[data-p]')].map((d) => d.querySelector('[data-sec]')?.dataset.sec || '');
+  const sec = secs[idx];
+  let off = 0;
+  for (let i = idx - 1; i >= 0 && secs[i] === sec; i--) off++;
+  return { sec, off, idx };
+}
+function pageSections(pages) { return pages.map((h) => (h.match(/data-sec="([^"]+)"/) || [])[1] || ''); }
+function placeIndex(place, pages) {
+  const secs = pageSections(pages);
+  let target = -1, seen = 0;
+  for (let i = 0; i < secs.length; i++) {
+    if (secs[i] !== place.sec) continue;
+    target = i;
+    if (seen === place.off) break;
+    seen++;
+  }
+  return target < 0 ? Math.min(place.idx, pages.length - 1) : target;
+}
+
 export function mountTownDossier(main) {
   const root = main.querySelector('[data-town-book]');
   current = null;
   if (!root) return;
   const bookEl = root.querySelector('[data-book]');
-  const state = { root, anchors: {}, key: '' };
+  const state = { root, anchors: {}, key: '', done: false, width: innerWidth };
   current = state;
   const run = () => {
     const book = window.TD_TOMES?.book;
     if (!book || book.root !== bookEl || !bookEl.isConnected || !book.setPages) return;
     const key = `${book.size.W}x${book.size.H}`;
     if (key === state.key) return;
+    const t0 = performance.now();
     const out = paginate(root, book);
     if (!out) return;
-    state.key = key; state.anchors = out.anchors;
+    const place = state.done ? readerPlace(book) : null;
+    state.key = key; state.done = true; state.anchors = out.anchors;
     book.setPages(out.pages, out.labels);
+    // Keep the reader in the same section (page counts shift when the page size changes).
+    if (place && book.jumpTo) { const i = placeIndex(place, out.pages); if (i >= 0) book.jumpTo(i, { scroll: false }); }
     root.dataset.pages = String(out.pages.length);
+    root.dataset.paginateMs = String(Math.round(performance.now() - t0));
   };
-  run();
-  document.fonts?.ready?.then(() => { if (current === state && root.isConnected) { state.key = ''; run(); } });
-  // Photographs change height once decoded: measure again when they arrive.
-  const tpl = root.querySelector('[data-town-sections]');
-  const srcs = [...new Set([...tpl.content.querySelectorAll('img')].map((i) => i.src))];
-  Promise.all(srcs.map((src) => { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = src; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); }))
-    .then(() => { if (current === state && root.isConnected) { state.key = ''; run(); } });
+  const fontsAgain = () => {
+    // Fonts change text metrics, so measure once more when they are ready (keeping the reader's place).
+    // If they are already loaded, a second pass would rebuild the book for nothing.
+    // Photographs sit in fixed aspect-ratio frames, so their arrival never changes pagination.
+    if (!document.fonts || document.fonts.status === 'loaded') return;
+    document.fonts.ready.then(() => { if (current === state && root.isConnected) { state.key = ''; run(); } });
+  };
+  let restored = 0;
+  try { restored = +(sessionStorage.getItem('td-book-' + (bookEl.dataset.book || '')) || 0) || 0; } catch { /* private mode */ }
+  if (restored > 0) { run(); fontsAgain(); }
+  else {
+    // Let the closed cover paint before the synchronous pagination pass (hundreds of ms on a phone).
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (current !== state || !root.isConnected) return;
+      run();
+      fontsAgain();
+    }));
+  }
   state.run = run;
   window.TD_TOWN = state;
 }
-addEventListener('resize', () => { setTimeout(() => { if (current?.root.isConnected) current.run?.(); }, 260); });
+let townRT;
+addEventListener('resize', () => {
+  const st = current;
+  if (!st?.root.isConnected) return;
+  // Height-only resizes (Android URL bar showing/hiding on scroll) never re-paginate.
+  if (Math.abs(innerWidth - st.width) <= 12) return;
+  clearTimeout(townRT);
+  townRT = setTimeout(() => {
+    if (current !== st || !st.root.isConnected) return;
+    if (Math.abs(innerWidth - st.width) <= 12) return;
+    st.width = innerWidth;
+    st.run?.();
+  }, 280);
+});
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('[data-town-goto]');

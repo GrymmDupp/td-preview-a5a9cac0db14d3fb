@@ -177,6 +177,10 @@ function mountBook(root) {
     leaves.forEach((el, i) => {
       const t = i < k; setLeaf(el, t ? -180 : 0); el.classList.toggle('turned', t);
       el.style.visibility = (mode === 'single' && t && i < k - 1) ? 'hidden' : '';
+      // Window the leaves: only the leaves around the current spread stay rendered. A 72-page Town Dossier
+      // would otherwise stack ~70 preserve-3d / backface-hidden layers, which makes Android Chrome drop
+      // GPU tiles (blank pages) and repaint slowly on every turn. Far leaves keep their place in the DOM.
+      el.classList.toggle('leaf-far', i < k - 2 || i > k + 2);
       // keep links on hidden faces out of the tab order
       const vis = new Set(pagesAt(k));
       el.querySelectorAll('.face').forEach((f) => { const on = vis.has(f) || (k === 0 && i === 0 && f.classList.contains('front')); f.toggleAttribute('inert', !on); f.setAttribute('aria-hidden', String(!on)); });
@@ -295,11 +299,12 @@ function mountBook(root) {
   // Share: snap shut to the cover (the wax seal is laid on by reveals.js)
   function shut() { if (k === 0) return; k = 0; place(); if (!reduced()) { stage.classList.remove('shutting'); void stage.offsetWidth; stage.classList.add('shutting'); setTimeout(() => stage.classList.remove('shutting'), 600); } }
   // Jump straight to a page (0-based index into pages), used by the Town Dossier contents.
-  function jumpTo(pageIndex) {
+  function jumpTo(pageIndex, opts = {}) {
     if (busy || !stage.isConnected) return;
     const i = Math.max(0, Math.min(pages.length - 1, pageIndex | 0));
     k = mode === 'spread' ? Math.floor(i / 2) + 1 : i + 1;
     place();
+    if (opts.scroll === false) return;
     const r = stage.getBoundingClientRect(), hh = document.querySelector('.site-head')?.offsetHeight || 0;
     if (r.top < hh || r.top > innerHeight * .5) window.scrollTo({ top: Math.max(0, r.top + scrollY - hh - 6), behavior: reduced() ? 'auto' : 'smooth' });
   }
@@ -319,7 +324,14 @@ addEventListener('keydown', (e) => {
   const b = activeBook; if (!b || !b.root.isConnected || e.target.closest?.('input,textarea,select,[contenteditable]')) return;
   if (e.key === 'ArrowRight') b.go(1); if (e.key === 'ArrowLeft') b.go(-1);
 });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => activeBook?.layout(), 150); });
+// Android Chrome fires resize when the URL bar hides/shows while scrolling (height changes, width stays).
+// Rebuilding the book then would flash it and re-paginate, so only a real width change (> 12px) re-lays out.
+let rt, lastVW = innerWidth;
+addEventListener('resize', () => {
+  if (Math.abs(innerWidth - lastVW) <= 12) return;
+  lastVW = innerWidth;
+  clearTimeout(rt); rt = setTimeout(() => activeBook?.layout(), 150);
+});
 
 /* ---------------- the scroll ---------------- */
 function mountScroll(root, { autoOpen = false, paid = false } = {}) {
