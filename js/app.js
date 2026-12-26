@@ -46,6 +46,7 @@ import { watchWatermarks } from './watermark.js';
 import { wirePlacePickers, rememberViewed } from './places.js';
 import * as Passport from './passport.js';
 import { syncOwnerPrivate } from './owner-private.js';
+import { townsIndex, townBook, mountTownDossier } from './town-dossiers.js';
 import { bootPrefs, maybeOpenWelcome, bindPrefsForm, readPrefsForm, savePrefs, onPrefsChange } from './prefs.js';
 
 const ctx = { feed, be: null, me: null, membership: null, unlocks: [], comments: {}, config: CONFIG };
@@ -63,6 +64,7 @@ const ROUTES = [
   [/^\/album\/(.+)$/, album, null],
   [/^\/twysted\/(.+)$/, twystedView, null],   // Twysted History Tours dossier: public for published stops (2026-12-11)
   [/^\/rules$/, rules, 'Community rules'], [/^\/about$/, about, 'About'],
+  [/^\/towns$/, townsIndex, 'Town Dossiers'], [/^\/town\/(.+)$/, townBook, 'Town Dossier'],   // Town Dossiers (2026-12-25)
 ];
 
 async function refreshCtx() {
@@ -150,7 +152,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 function renderChrome(path) {
   // One navigation everywhere (assets/nav/td-nav.js): the same five sections plus More on every page.
-  const nav = [['#/', 'Home', /^\/?$/], ['#/browse', 'Browse', /^\/(browse|l\/|dossier|album|archive)/], ['live/', 'Live map', /^$/], ['#/weekly', 'This week', /^\/weekly/], ['passport/', 'Passport', /^$/], ['study/', 'Study', /^$/], ['#/board', 'Board', /^\/board/]];
+  const nav = [['#/', 'Home', /^\/?$/], ['#/browse', 'Browse', /^\/(browse|l\/|dossier|album|archive|towns|town\/)/], ['live/', 'Live map', /^$/], ['#/weekly', 'This week', /^\/weekly/], ['passport/', 'Passport', /^$/], ['study/', 'Study', /^$/], ['#/board', 'Board', /^\/board/]];
   $('#nav').innerHTML = nav.map(([h, t, re]) => `<a href="${h}" class="${re.test(path) ? 'on' : ''}"${re.test(path) ? ' aria-current="page"' : ''}>${t}</a>`).join('') + `<a href="#/contribute" class="nav-cta ${/contribute|suggest/.test(path) ? 'on' : ''}">Add to the record</a><button type="button" class="nav-more" data-tdn-menu aria-haspopup="dialog" aria-expanded="false">More <span aria-hidden="true">≡</span></button>`;
   $('#who').innerHTML = (ctx.me
     ? `${ctx.canMod ? `<a class="modlink" href="#/moderate" title="The Keeper’s Desk: moderation queue" aria-label="Moderate"><span class="ml-ic" aria-hidden="true">⚖</span><span class="ml-t">Moderate</span><b class="mod-badge" data-mod-badge ${ctx.modCounts?.total ? '' : 'hidden'}>${ctx.modCounts?.total > 99 ? '99+' : ctx.modCounts?.total || 0}</b></a>` : ''}
@@ -224,6 +226,7 @@ async function route() {
       if (view === mapView) await mountMap(ctx, q, main);
       let paid = false; try { paid = !!l && sessionStorage.getItem('td-paid') === l.id; if (paid) sessionStorage.removeItem('td-paid'); } catch { /* ignore */ }
       mountTomes(main, { openScroll: !!(q.get('unlocked') || q.get('at') === 'file'), paid });
+      if (view === townBook) mountTownDossier(main);
       afterRender(main, { path }); syncRm(); syncFx(); syncSound(); syncRadio(); syncHaptics(); wirePrefs(main);
       if (main.querySelector('[data-tdwk]')) Weekly.mount(main, { feed: ctx.feed }).catch(() => {});
       wirePlacePickers(main, ctx);

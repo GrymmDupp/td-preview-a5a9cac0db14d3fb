@@ -8,6 +8,12 @@ import { calm, nyx, web, logOpened } from './reveals.js';
 import { buzz } from './world.js';
 export const reduced = () => document.documentElement.classList.contains('rm');
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+// Any page count (Town Dossiers run well past six pages).
+export function roman(n) {
+  if (!(n > 0)) return String(n);
+  const T = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']];
+  let out = ''; for (const [v, r] of T) while (n >= v) { out += r; n -= v; } return out;
+}
 export const rule = (cls = '') => `<svg class="orn-rule ${cls}" viewBox="0 0 200 14" aria-hidden="true"><use href="#rule"/></svg>`;
 export const wordmark = (cls) => `<div class="${cls}">Twysted <span>Deeds</span></div>`;
 
@@ -55,7 +61,8 @@ export function bookShell(B) {
       <span class="ctl-l" aria-live="polite">Tap the book to open it</span>
       <button class="ctl-b" data-act="next" aria-label="Next page">›</button>
     </div>
-    <template data-book-pages>${B.pages.map((p) => `<div data-p>${p}</div>`).join('')}</template>
+    <template data-book-pages>${B.pages.map((p) => `<div data-p>${p}</div>`).join('')}</template>${B.labels ? `
+    <template data-book-labels>${B.labels.map((l) => `<span>${esc(l)}</span>`).join('')}</template>` : ''}
     <template data-book-cover>${B.cover}</template>
   </section>`;
 }
@@ -126,7 +133,10 @@ function inkIn(root, step = 90, start = 0) {
 let activeBook = null;
 function mountBook(root) {
   const stage = root.querySelector('[data-book-stage]'), label = root.querySelector('.ctl-l');
-  const pages = [...root.querySelector('[data-book-pages]').content.querySelectorAll('[data-p]')].map((d) => d.innerHTML);
+  let pages = [...root.querySelector('[data-book-pages]').content.querySelectorAll('[data-p]')].map((d) => d.innerHTML);
+  // Optional per-page footer labels (Town Dossiers). Without them the six listing-book labels stay as they were.
+  const labelTpl = root.querySelector('[data-book-labels]');
+  let LABELS = labelTpl ? [...labelTpl.content.querySelectorAll('span')].map((s) => s.textContent) : null;
   const cover = root.querySelector('[data-book-cover]').innerHTML;
   const id = root.dataset.book, name = root.getAttribute('aria-label').replace(/: the book$/, '');
   const NAMES = ['Plate', 'Story', 'Facts', 'Timeline', 'Sources', 'Finis'];
@@ -137,9 +147,14 @@ function mountBook(root) {
   // category opening effect (js/effects.js), keyed off data-fx on the book root; skipped under reduced motion
   const fx = () => { logOpened(id); if (root.dataset.fx) setTimeout(() => playOpenFx(stage, root.dataset.fx), 120); };
   function build() {
-    const faces = mode === 'spread'
-      ? [[cover, pages[0]], [pages[1], pages[2]], [pages[3], pages[4]], [pages[5], endpaper()]]
-      : [[cover, endpaper()], ...pages.map((p) => [p, verso()])];
+    let faces;
+    if (mode !== 'spread') faces = [[cover, endpaper()], ...pages.map((p) => [p, verso()])];
+    else if (!LABELS && pages.length === 6) faces = [[cover, pages[0]], [pages[1], pages[2]], [pages[3], pages[4]], [pages[5], endpaper()]];
+    else {
+      // Any number of pages: cover | p0, then p1 | p2, p3 | p4, ... ; the last back is the endpaper.
+      faces = [[cover, pages[0] ?? endpaper()]];
+      for (let i = 1; i < pages.length; i += 2) faces.push([pages[i], i + 1 < pages.length ? pages[i + 1] : endpaper()]);
+    }
     stage.innerHTML = `<div class="book ${mode}" style="--pw:${W}px;--ph:${H}px">
       <div class="book-body">
         <div class="back-cover"></div>
@@ -180,7 +195,10 @@ function mountBook(root) {
   function updateLabel() {
     if (k === 0) { label.textContent = 'Tap the book to open it'; return; }
     if (k >= leaves.length) { label.textContent = 'The end'; return; }
-    label.textContent = mode === 'spread' ? [['Plate', 'Story'], ['Facts', 'Timeline'], ['Sources', 'Finis']][k - 1].join(' · ') : `${NAMES[k - 1]}  ·  ${k} of 6`;
+    const L = LABELS || NAMES, total = LABELS ? pages.length : 6;
+    if (mode !== 'spread') { label.textContent = `${L[k - 1] ?? ''}  ·  ${k} of ${total}`; return; }
+    const a = (k - 1) * 2, pair = [L[a], L[a + 1]].filter((x, j) => x != null && a + j < pages.length);
+    label.textContent = pair.join(' · ');
   }
   const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   function animate(el, from, to, dur, done) {
@@ -276,7 +294,26 @@ function mountBook(root) {
   layout();
   // Share: snap shut to the cover (the wax seal is laid on by reveals.js)
   function shut() { if (k === 0) return; k = 0; place(); if (!reduced()) { stage.classList.remove('shutting'); void stage.offsetWidth; stage.classList.add('shutting'); setTimeout(() => stage.classList.remove('shutting'), 600); } }
-  return { go, layout, closeAll, shut, get k() { return k; }, get pages() { return leaves.length; }, root };
+  // Jump straight to a page (0-based index into pages), used by the Town Dossier contents.
+  function jumpTo(pageIndex) {
+    if (busy || !stage.isConnected) return;
+    const i = Math.max(0, Math.min(pages.length - 1, pageIndex | 0));
+    k = mode === 'spread' ? Math.floor(i / 2) + 1 : i + 1;
+    place();
+    const r = stage.getBoundingClientRect(), hh = document.querySelector('.site-head')?.offsetHeight || 0;
+    if (r.top < hh || r.top > innerHeight * .5) window.scrollTo({ top: Math.max(0, r.top + scrollY - hh - 6), behavior: reduced() ? 'auto' : 'smooth' });
+  }
+  // Replace the pages (Town Dossier pagination measures and splits long chapters), keeping the reader's place.
+  function setPages(newPages, newLabels) {
+    const at = k === 0 ? -1 : mode === 'spread' ? (k - 1) * 2 : k - 1;
+    pages = newPages.slice();
+    if (newLabels) LABELS = newLabels.slice();
+    const tpl = root.querySelector('[data-book-pages]');
+    if (tpl) tpl.innerHTML = pages.map((p) => `<div data-p>${p}</div>`).join('');
+    if (at < 0) k = 0; else { const i = Math.min(at, pages.length - 1); k = mode === 'spread' ? Math.floor(i / 2) + 1 : i + 1; }
+    build();
+  }
+  return { go, layout, closeAll, shut, jumpTo, setPages, get k() { return k; }, get mode() { return mode; }, get size() { return { W, H }; }, get pageCount() { return pages.length; }, get pages() { return leaves.length; }, root };
 }
 addEventListener('keydown', (e) => {
   const b = activeBook; if (!b || !b.root.isConnected || e.target.closest?.('input,textarea,select,[contenteditable]')) return;

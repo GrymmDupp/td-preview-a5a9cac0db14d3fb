@@ -1,0 +1,1088 @@
+{
+ "schema": 1,
+ "kind": "town_dossier",
+ "town_id": "milan-mi",
+ "id": "town-milan-mi",
+ "status": "published",
+ "prepared": "2026-12-25",
+ "title": "Milan, Michigan: Plank Road, Sugar Fraud & The Federal Gallows",
+ "subtitle": "A Twysted Deeds Town Dossier",
+ "brand": "Twysted Deeds",
+ "tagline": "where the past has a presence",
+ "byline": "Gussy & Grymm",
+ "town": "Milan",
+ "state": "MI",
+ "counties": [
+  "Washtenaw",
+  "Monroe"
+ ],
+ "center": {
+  "lat": 42.08583,
+  "lon": -83.68444,
+  "note": "Town center per Wikipedia; for reference only. The Live Map has no verified lat/lon deep link."
+ },
+ "visibility": {
+  "public": true,
+  "public_safe": true,
+  "contains_private_residence": false
+ },
+ "style_theme": {
+  "id": "town-plank-road-ledger",
+  "label": "Plank Road & Mill-Ledger Town Book",
+  "base": "faded-heirloom",
+  "applies_to": [
+   "book"
+  ],
+  "scope": "town_dossier_only",
+  "direction": "Faded Heirloom town book: aged mill-ledger and plank-road vellum pages (#E5D9C3), dark timber boards (#2B2621) with oxblood (#6E1E24) spine band, antique brass (#A6894A) rules and hairline ornaments of crossed plank boards, a mill wheel, and a county-line rule, verdigris (#4D6B63) accents, wax seal reading 'Town Book'.",
+  "motifs": [
+   "crossed plank-road boards",
+   "mill-ledger ruling",
+   "county-line rule (Washtenaw | Monroe)",
+   "mill wheel hairline ornament",
+   "Town Book wax seal"
+  ],
+  "palette": {
+   "obsidian": "#0C0C0E",
+   "card": "#141417",
+   "timber": "#2B2621",
+   "oxblood": "#6E1E24",
+   "brass": "#A6894A",
+   "verdigris": "#4D6B63",
+   "vellum": "#E5D9C3",
+   "ash": "#9B8F7E"
+  },
+  "photos_full_color": true
+ },
+ "reader": {
+  "format": "tome_book",
+  "renderer": "js/tome.js bookShell(B) / bookCover(); pages are HTML strings, paired into spreads at >= 620px",
+  "cover": {
+   "kicker": "A Twysted Deeds Town Dossier",
+   "name": "Milan, Michigan",
+   "place": "Plank Road, Sugar Fraud & The Federal Gallows",
+   "era": "1831–2025"
+  },
+  "leather": "#2B2621",
+  "band": "#6E1E24",
+  "page_plan": [
+   {
+    "page": "cover",
+    "label": "Cover"
+   },
+   {
+    "page": "plate",
+    "label": "Plate",
+    "content": "downtown_2021"
+   },
+   {
+    "page": "title",
+    "label": "Title",
+    "content": "Title page, contents, How to Read This Book"
+   },
+   {
+    "page": "companion",
+    "label": "Companion",
+    "content": "In-App Companion Guide"
+   },
+   {
+    "page": "prologue",
+    "label": "Prologue"
+   },
+   {
+    "page": "ch1",
+    "label": "Chapter I",
+    "note": "May flow onto continuation pages"
+   },
+   {
+    "page": "ch2",
+    "label": "Chapter II"
+   },
+   {
+    "page": "ch3",
+    "label": "Chapter III"
+   },
+   {
+    "page": "ch4",
+    "label": "Chapter IV"
+   },
+   {
+    "page": "ch5",
+    "label": "Chapter V"
+   },
+   {
+    "page": "timeline",
+    "label": "Chronology"
+   },
+   {
+    "page": "landmarks",
+    "label": "Landmarks"
+   },
+   {
+    "page": "sources",
+    "label": "Sources"
+   },
+   {
+    "page": "finis",
+    "label": "Finis",
+    "content": "Closing line, Research File link, Gussy & Grymm"
+   }
+  ],
+  "reader_notes": [
+   "tome.js fixes its footer labels to six pages and folio() has Roman numerals only for six; a town book needs per-page labels from page_plan.",
+   "Long chapters should paginate onto continuation pages; keep each Step Into the App callout at the end of its chapter.",
+   "Render in-book links as anchors using href; for a book served from a subfolder prefix live/ and passport/ with ../."
+  ]
+ },
+ "front_matter": {
+  "how_to_read": {
+   "confirmed": "Stated by a contemporary newspaper, public marker, government or National Register record, or two agreeing independent published histories.",
+   "reported": "Stated by one published local history or institutional page, not yet checked against a second independent source.",
+   "folklore": "Folklore / Legend (Unverified): told as a story, never as fact."
+  },
+  "companion_guide": [
+   {
+    "feature": "Live Map",
+    "label": "Open the Live Map",
+    "href": "live/",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+    "note": "Use the Find box for Milan, MI; turn on Historical markers and Cemeteries under Layers."
+   },
+   {
+    "feature": "Twysted Trails",
+    "label": "Twysted Trails on the Live Map",
+    "href": "live/",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+    "note": "Trails stops appear under the Trails ▾ button beside Layers when trails access is on. No Milan, Michigan Trails stop exists yet."
+   },
+   {
+    "feature": "The Archive",
+    "label": "Visit The Archive",
+    "href": "#/archive",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/archive"
+   },
+   {
+    "feature": "The Archive",
+    "label": "The Archive: Michigan",
+    "href": "#/archive?state=MI",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/archive?state=MI"
+   },
+   {
+    "feature": "Browse",
+    "label": "Search Milan in Browse",
+    "href": "#/browse?q=Milan",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/browse?q=Milan"
+   },
+   {
+    "feature": "Twysted Passport",
+    "label": "Open your Twysted Passport",
+    "href": "passport/",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/passport/",
+    "note": "Stamps are earned on the Live Map within about 300 ft of a place."
+   },
+   {
+    "feature": "Research File",
+    "label": "Request a Twysted Deeds Research File",
+    "href": "#/research",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/research"
+   },
+   {
+    "feature": "Twyst Back Time",
+    "label": "Twyst Back Time",
+    "href": null,
+    "url": null,
+    "route": null,
+    "note": "No standalone route. Opens from a place card or dossier only when a qualifying historic exterior photograph is attached. No Milan place has one attached yet."
+   }
+  ],
+  "milan_in_app_now": {
+   "live_map_layers": [
+    "Friend--Hack House (N, n:91000441)",
+    "Main Street Historic District (N, n:99000434)",
+    "Rice Cemetery (M, m:L2368, and C)",
+    "Marble Park Cemetery (C)"
+   ],
+   "archive": [],
+   "listings": [],
+   "place_dossiers": [],
+   "twysted_trails_milan_mi": [],
+   "warning": "Twysted Trails stop trail:milan-cemetery is in Milan, Ohio, not Milan, Michigan. Do not link it from this book."
+  }
+ },
+ "chapters": [
+  {
+   "id": "prologue",
+   "kind": "prologue",
+   "number": "Prologue",
+   "title": "A Town on a Line",
+   "era": "",
+   "paragraphs_md": [
+    "Some towns are built. Milan happened.",
+    "It happened at a crossing. Two old Native trails met beside the Saline River, and in the spring of 1831 a sixty-one-year-old newcomer named John Marvin put up a two-story log cabin at the crossing and opened a store downstairs. Wagons rolled past on their way to Saline, Jackson, and Adrian. People bought land, built where it suited them, and a village gathered around the road without anyone drawing it first. *(Confirmed: Churchill, Monroe News, 2020; Sun Times News, 2023.)*",
+    "The road is the thread that runs through everything that follows. It was called the Plank Road, and today it is Main Street. Along it came the settlers, the tolls, and the mills. Along it came the fires that burned the business blocks twice in three years. Just off it, on County Street, stands a Victorian mansion paid for with a fortune that turned out to be a trick. North of town, on Arkona Road, the federal government built a prison farm, and in 1938 it carried out the only execution Michigan has seen since statehood. And east of town the same road runs on as Milan-Oakville Road, where drivers tell of a bride in white.",
+    "Milan has one more peculiarity, and it matters to the story. The town sits across a county line. Its northern half is in Washtenaw County and its southern half in Monroe County, and even its downtown historic district has buildings in both. *(Confirmed: Wikipedia, \"Milan, Michigan\"; Wikipedia, \"Main Street Historic District (Milan, Michigan)\".)*",
+    "This is that story, told in the order a traveler would meet it."
+   ],
+   "plates": [
+    {
+     "title": "Downtown Milan Michigan (2021)",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Downtown_Milan_Michigan_%282021%29.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Downtown_Milan_Michigan_%282021%29.jpg",
+     "license": "CC0",
+     "credit": "Notorious4life",
+     "kind": "modern exterior"
+    },
+    {
+     "title": "Saline River in Wilson Park, Milan, Michigan",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Saline_River_in_Wilson_Park,_Milan,_Michigan.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Saline_River_in_Wilson_Park%2C_Milan%2C_Michigan.JPG",
+     "license": "CC BY 3.0",
+     "credit": "Dwight Burdette",
+     "kind": "landscape"
+    }
+   ],
+   "step_into_the_app": {
+    "heading": "Step Into the App",
+    "text": "Open the **Live Map** (`live/`), type **Milan, MI** in the Find box, and switch on **Historical markers** and **Cemeteries**. You will see the Friend–Hack House, the Main Street Historic District, Rice Cemetery, and Marble Park Cemetery waiting on the county line.",
+    "links": [
+     {
+      "feature": "Live Map",
+      "label": "Open the Live Map",
+      "href": "live/",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+      "note": "Use the Find box for Milan, MI; turn on Historical markers and Cemeteries under Layers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch1",
+   "kind": "chapter",
+   "number": "Chapter I",
+   "title": "The Plank Road & Two Counties",
+   "era": "1831–1885",
+   "paragraphs_md": [
+    "Begin at the crossing.",
+    "John Marvin came in the spring of 1831 with his wife Polly, his twenty-five-year-old son William, and his eleven-year-old daughter Caroline. His log cabin stood on the trail that settlers called Plank Road, beside a toll station. The family lived upstairs, and downstairs he kept a general store for travelers. He tried to collect tolls to pay for laying wooden planks over the mud. It did not work well. The road stayed muddy, and in winter people pried up the planks and burned them for firewood. *(Confirmed: Churchill, Monroe News, 2020.)*",
+    "That same year two young men from New York arrived: Harmon Allen, twenty-one, and his friend Bethuel Hack, twenty-four. They had sailed from Buffalo to Detroit and walked the rest of the way. Neither of them, nor Marvin, set out to found a town. The town came anyway. As the late Milan historian Warren Hale put it, \"the village simply 'happened.'\" *(Confirmed: Churchill, 2020; Sun Times News, 2023.)*",
+    "Then came the names, and there were too many of them. Marvin's son-in-law Henry Tolan built a potash works, a drug store, and a hotel, and the settlement was called **Tolanville** after him. When the first post office opened, Bethuel Hack was made postmaster and called it **Farmers** or **Farmersville**. David Woodard took over as postmaster and renamed it **Woodard Mills**, perhaps, Hale suggested, to advertise his flour mill. Meanwhile many people simply called the place **Milan**, after Milan Township in Monroe County. Hale counted four names in use at once, and the mail suffered for it. *(Reported: Sun Times News, 2023, citing Hale and Churchill. The sources differ on exact dates: Wikipedia dates the \"Farmersville\" post office to March 27, 1833, and the change to \"Milan\" to April 21, 1836, while the Sun Times says Hack named it \"Farmers.\")*",
+    "Why \"Milan\"? One local account says early French settlers named the township after Milan in Italy, hoping the wild grapes along the river would give rise to a wine trade like Italy's. *(Reported: Sun Times News, 2023, citing Kathy Warren's Monroe County history blog.)*",
+    "The mills came early. William Marvin and David Woodard set up a flour mill just south of the settlement. It still stands, and today it is the **Milan Community House**. *(Confirmed: Churchill, 2020.)* A historical marker on the building says it was originally built as a gristmill. *(Confirmed: Historical Marker Database, \"The Mill currently known as the Community House.\")* Wikipedia dates the gristmill to 1834. The Main Street Historic District history says a sawmill and flour mill followed the 1833 post office \"a few years later.\" We keep the mill's exact building year as **Reported**.",
+    "On Main Street, Elijah Ellis put up a store in 1845. The **Ellis Building** at 12 E. Main is the oldest building in the downtown historic district. *(Reported: Wikipedia, \"Main Street Historic District,\" citing Ann E. Delaforce's 1939 history.)*",
+    "In the 1870s the railroad arrived, operated by the Wabash and later crossed by the Ann Arbor Railroad. *(Reported: Wikipedia, \"Milan, Michigan.\")* The village incorporated in 1885, and its first council met on March 25, 1885, in the office of Buckley Marble on East Main. Among the trustees was Dr. Emmett F. Pyle. *(Reported: Churchill timeline.)* With incorporation, Hale wrote, the question of the town's name was finally settled.",
+    "By 1880 the census counted 320 people. Ten years later it counted 917. *(Reported: Wikipedia, \"Milan, Michigan,\" census table.)* The little crossing town was growing fast, and it was about to learn what fire could do to a town built of wood.",
+    "*The thread continues: the same plank road that carried the settlers would carry the flames.*"
+   ],
+   "plates": [
+    {
+     "title": "Main Street Milan Michigan",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Main_Street_Milan_Michigan.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Main_Street_Milan_Michigan.JPG",
+     "license": "CC BY 3.0",
+     "credit": "Dwight Burdette",
+     "kind": "modern exterior"
+    }
+   ],
+   "step_into_the_app": {
+    "heading": "Step Into the App",
+    "text": "Search **Milan** in **Browse** (`#/browse?q=Milan`) to see whether any Milan property is on the Twysted Deeds shelf. Then open the **Live Map** (`live/`) and turn on **Historical markers** to find the **Main Street Historic District**, the old plank road's downtown.",
+    "links": [
+     {
+      "feature": "Browse",
+      "label": "Search Milan in Browse",
+      "href": "#/browse?q=Milan",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/browse?q=Milan"
+     },
+     {
+      "feature": "Live Map",
+      "label": "Open the Live Map",
+      "href": "live/",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+      "note": "Use the Find box for Milan, MI; turn on Historical markers and Cemeteries under Layers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch2",
+   "kind": "chapter",
+   "number": "Chapter II",
+   "title": "Ashes on Main Street",
+   "era": "1891–1911, and 2011",
+   "paragraphs_md": [
+    "On the night of October 27, 1891, a telegram reached Ann Arbor saying the whole village of Milan was in flames. Ann Arbor's steamer and hose cart were taken to the depot, but a later telegram said they were not needed. By then six store buildings, the Palace hotel, and two barns were gone, worth about $12,000, with less than $4,000 of insurance. The fire had broken out in Wolcott's harness store. The newspaper expected every building to be put up again. *(Confirmed: \"A Disastrous Fire,\" Ann Arbor Register, October 29, 1891, via the Ann Arbor District Library.)* Martha Churchill's Milan timeline dates the fire October 30, 1891, and puts the damage at $11,000. We follow the contemporary newspaper for the date.",
+    "The village had almost nothing to fight fire with. In October 1890 it had bought an old two-story wooden wagon shop on stilts from Lyman Burnham for $500 and used it as a fire station. In December 1891 the council moved to buy a used hand-pumped Button engine, a hose cart, and 750 feet of hose from Ann Arbor. *(Reported: Churchill timeline.)*",
+    "Two winters later, the fire came back. On Monday night, December 4, 1893, flames broke out in Edward Doersam's saloon, discovered by the night watchman at about 10:15. The hand engine \"refused to work at first, the valves being frozen and the hose having been uncared for.\" Ann Arbor was telegraphed for help. Before the Ann Arbor steamer arrived, Milan's men had thawed the valves and brought the fire under control. The newspaper gave the credit plainly: \"It was the hand engine which saved Milan.\" Mrs. Guy, who lived upstairs, escaped in her night dress just as the upper floor fell in, and one of the boys was carried out half smothered. The fire was held to three stores, and the loss reached $16,000. *(Confirmed: \"Big Blaze At Milan,\" Ann Arbor Argus, December 8, 1893, via the Ann Arbor District Library.)*",
+    "After two fires, the village built properly. The **Old Village Hall and Fire Barn** at 153 E. Main, where County Street branches off East Main, was built in 1897. It was the first building the village put up for its own purposes: fire department below, village offices above. *(Confirmed: Wikipedia, \"Main Street Historic District\"; Michigan historical marker L1244, erected 1986.)* Over the years it also housed the police department, a jail made of a single cell, and, upstairs, the library. The Milan Free Library formally opened there on March 14, 1935. *(Confirmed: Milan Area Historical Society, Old Fire Barn page; library date Reported by Churchill timeline.)* The fire barn served until 1979, stood abandoned, was given to the historical society in 1983, and was rededicated after restoration on October 26, 2002. *(Confirmed: Milan Area Historical Society; Churchill timeline.)*",
+    "Then, on a Wednesday morning in January 1900, the school caught fire. At about ten o'clock pupils found the west hall of the public school burning, probably from the north furnace. All the children got out. One teacher, Miss C. Eayrs, had to jump from a second-story window, and two pupils, Edith Cavanaugh of London and Emma Bentley of Azalia, were badly burned about the face and hands. A boy named Ora Pepper was left in his seat until Mr. Carrick saw him and carried him out. By noon only the walls were left. The fire also consumed the Maynard library, and burning brands set the Baptist church and the home of W. H. Gay alight before they were put out with pails of water. *(Confirmed: Milan Leader clipping, quoted in Churchill timeline.)*",
+    "*A note on the date and place.* Churchill's timeline gives the school fire as January 12, 1900, in one entry and January 10 in another. The clipping says the fire was on a Wednesday, and January 10, 1900, was a Wednesday, so we use **January 10, 1900**. The timeline also places the school at \"Hurd and North\" in one entry and \"Hurd and Ferman\" in another. We say only the brick school on Hurd Street.",
+    "The town rebuilt in brick. Walter Stimpson bought a lot in 1901 and had his hotel up and occupied by that summer: the **Stimpson Hotel** at 24 W. Main. *(Reported: Churchill timeline.)* In 1971 Nick and Ingrid Schenk bought it and renamed it the **Danube Inn**. *(Reported: Churchill timeline.)* In the early hours of Thursday, June 2, 2011, fire gutted the old building. The storefront had been vacant for about fifteen years, but five apartments were occupied. No one was hurt. Investigators later said the fire probably began with old electrical wiring near a heating unit in the basement and spread upward through a narrow chute once used to send beer up from the keg cooler. *(Confirmed: Monroe News, June 2 and June 5, 2011.)* More than a century after the harness shop and the saloon, Main Street burned again.",
+    "One more Main Street building belongs to this chapter. At 52 E. Main, Dr. Emmet Pyle built a house in 1906 that held his home, his medical office, and his hospital. *(Reported: Wikipedia, \"Main Street Historic District,\" citing Churchill. Churchill's timeline notes that one history student dated the building to 1892, while Warren Hale said 1906.)* Pyle, the trustee from the first village council, had become the town's doctor, and his building gathered the town's sick under one roof.",
+    "*The thread continues: while Main Street burned and rebuilt, a widow was raising a mansion on County Street with money from a machine that did not exist.*"
+   ],
+   "plates": [
+    {
+     "title": "Old Milan Fire Barn Milan Michigan",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Old_Milan_Fire_Barn_Milan_Michigan.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Old_Milan_Fire_Barn_Milan_Michigan.JPG",
+     "license": "CC BY 3.0",
+     "credit": "Dwight Burdette",
+     "kind": "modern exterior"
+    }
+   ],
+   "step_into_the_app": {
+    "heading": "Step Into the App",
+    "text": "Visit **The Archive** (`#/archive`), or the **Michigan** shelf (`#/archive?state=MI`), to see how Twysted Deeds keeps verified places that are not for sale. Milan has no Archive entry yet. On the **Live Map** (`live/`), the **Main Street Historic District** pin marks the blocks that burned. **Twyst Back Time** opens from a place card only when a qualifying historic exterior photograph is attached. No historic exterior plate of the Fire Barn or Main Street is attached yet, so the button will not appear for Milan until one is.",
+    "links": [
+     {
+      "feature": "The Archive",
+      "label": "Visit The Archive",
+      "href": "#/archive",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/archive"
+     },
+     {
+      "feature": "The Archive",
+      "label": "The Archive: Michigan",
+      "href": "#/archive?state=MI",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/archive?state=MI"
+     },
+     {
+      "feature": "Live Map",
+      "label": "Open the Live Map",
+      "href": "live/",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+      "note": "Use the Find box for Milan, MI; turn on Historical markers and Cemeteries under Layers."
+     },
+     {
+      "feature": "Twyst Back Time",
+      "label": "Twyst Back Time",
+      "href": null,
+      "url": null,
+      "route": null,
+      "note": "No standalone route. Opens from a place card or dossier only when a qualifying historic exterior photograph is attached. No Milan place has one attached yet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch3",
+   "kind": "chapter",
+   "number": "Chapter III",
+   "title": "The Electric Sugar Mansion",
+   "era": "1884–1902",
+   "paragraphs_md": [
+    "County Street runs south from the Fire Barn, and a short way along it stands a sprawling two-story house with verandas, diagonal boarding in its gables, and the look of a house built to be admired. This is the **Friend–Hack House** at 775 County Street, built in 1888. *(Confirmed: National Register listing 91000441, added April 25, 1991; Wikipedia, \"Friend–Hack House.\")*",
+    "Its money came from sugar, or so investors believed.",
+    "In the mid-1880s a man calling himself Professor Henry Friend, or Freund, arrived in New York City claiming he had invented a way to refine sugar with electricity. In 1884 he founded the Electric Sugar Refining Company, capitalized at $1,000,000, and bought a factory in Brooklyn. The stock rose from $100 a share in 1884 to $625 in 1888. Friend drank heavily, and his health failed. He died on March 10, 1888, the day before the great blizzard struck New York. *(Confirmed: Wikipedia, \"Friend–Hack House,\" citing the Museum of Hoaxes; death date also in Churchill timeline.)*",
+    "After his death, his young widow, Olive Friend, and her parents took control of the company. Olive was from Milan. She bought 80 acres from her uncle, William Henry Harrison Hack, known to her as \"Uncle Henry,\" and had this house built on the land. For a while after her husband's death she and her young son lived in the Brooklyn factory, then she came home to Milan later in 1888. *(Confirmed: Wikipedia, \"Friend–Hack House,\" citing the Milan Area Historical Society and Churchill's *Milan*.)*",
+    "The other officers of the company grew suspicious. In early 1889 they investigated the factory and found that the electric process was a complete fraud. There was no machine. *(Confirmed: Wikipedia, \"Friend–Hack House,\" citing the Museum of Hoaxes.)*",
+    "Olive Friend and her parents were arrested and taken back to New York. Churchill's timeline adds detail: on March 7, 1889, Olive Friend, William E. and Emily Howard, and Orin \"Gus\" and George Halstead were taken from the Ann Arbor jail by train to New York. Olive's father was sentenced to nine years. Olive and her mother were released in late 1889 after being sentenced to time served. *(Confirmed: Wikipedia, \"Friend–Hack House.\" Churchill gives the father's sentence as 9 years and 8 months at hard labor on June 21, 1889, and says the other Milan residents stayed in the New York jail called \"The Tombs\" until the following April. Reported.)*",
+    "Olive came back to the County Street house and soon added to the rear. Her mother built a nearly identical house northwest of Milan on Arkona Road. *(Reported: Wikipedia, \"Friend–Hack House,\" citing Churchill.)* Olive remarried, moved to Detroit, and sold the house to her uncle William Henry Hack. She died in 1902. William and Mary Hack moved in, and in 1901 their son James and his wife Daisy joined them. James and Daisy lived there until 1973. Owens-Illinois bought the house, and in 1980 the company donated it to the Milan Area Historical Society, which runs it as the Hack House Museum. *(Reported: Wikipedia, \"Friend–Hack House.\")*",
+    "So the Hack name, which arrived with Bethuel Hack in 1831, ended up on the house that sugar fraud built. The museum keeps the original carpets, wallpaper, pocket doors, and built-ins, and it is open on the second Sunday of each month from May through August, 11:00 AM to 4:00 PM. *(Reported: Milan Area Historical Society, Hack House page.)*",
+    "*The thread continues: forty years later, two powerful outsiders came to Milan within a few years of each other. One brought soybeans. The other brought a gallows.*"
+   ],
+   "plates": [
+    {
+     "title": "Hack House Milan Michigan Register of Historic Places",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Hack_House_Milan_Michigan_Register_of_Historic_Places.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Hack_House_Milan_Michigan_Register_of_Historic_Places.JPG",
+     "license": "CC BY 3.0",
+     "credit": "Dwight Burdette",
+     "kind": "modern exterior"
+    }
+   ],
+   "step_into_the_app": {
+    "heading": "Step Into the App",
+    "text": "On the **Live Map** (`live/`), turn on **Historical markers**. The **Friend–Hack House** pin is already there, with a credited Wikimedia Commons photograph of the house by Dwight Burdette (CC BY 3.0). If a qualifying historic exterior photograph of the house is ever attached, **Twyst Back Time** will open from its card.",
+    "links": [
+     {
+      "feature": "Live Map",
+      "label": "Open the Live Map",
+      "href": "live/",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+      "note": "Use the Find box for Milan, MI; turn on Historical markers and Cemeteries under Layers."
+     },
+     {
+      "feature": "Twyst Back Time",
+      "label": "Twyst Back Time",
+      "href": null,
+      "url": null,
+      "route": null,
+      "note": "No standalone route. Opens from a place card or dossier only when a qualifying historic exterior photograph is attached. No Milan place has one attached yet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch4",
+   "kind": "chapter",
+   "number": "Chapter IV",
+   "title": "Ford's Mill & The Federal Farm",
+   "era": "1931–1938",
+   "paragraphs_md": [
+    "Go back to the mill by the river.",
+    "Henry Ford bought Milan's old gristmill in 1935 and used it for processing soybeans for automotive paint. *(Reported: Wikipedia, \"Milan, Michigan.\")* Churchill's timeline records that Ford built a new dam, moved the river, dredged a lake, built a power house, and restored the old flour mill, and that the work was dedicated on November 1, 1937. The marker on the building says Ford converted the mill into soybean storage, and that the beans went next door to the building now called the Garage, where oil was pressed from them for vehicle paint. The marker adds a local saying: \"Some say the soybeans stored here can be heard trickling down the walls today.\" *(Confirmed: Historical Marker Database, \"The Mill currently known as the Community House.\" The sound is presented on the marker itself as a saying, and we treat it as Folklore.)*",
+    "Ford also touched the Fire Barn. He noticed Milan's Model T fire truck, wanted it, and offered a new truck in trade. The village agreed, and the new truck came in 1938. *(Reported: Churchill timeline; Milan Area Historical Society says the Fire Barn housed \"a 1938 Ford Fire Truck that Henry Ford traded to the city.\" A 2024 Sun Times News article quoting the society president calls it a 1936 truck. We use 1938.)*",
+    "While Ford was rebuilding the mill, the federal government was building something else north of town. Work began in October 1931 on a prison north of Milan. *(Reported: Churchill timeline.)* It opened on April 6, 1933, as a \"Federal Detention Farm,\" and it is now the **Federal Correctional Institution, Milan**, on Arkona Road. From 1933 to 1939 it held women. *(Reported: Wikipedia, \"FCI Milan\"; Churchill timeline for the 1931 start and the April 6, 1933 opening.)*",
+    "In the mid-1930s two women served one-year sentences there for helping their husbands evade the law: Helen Gillis, the wife of Baby Face Nelson, and Evelyn \"Billie\" Frechette, the companion of John Dillinger. *(Reported: Wikipedia, \"FCI Milan.\")*",
+    "Then came the hanging.",
+    "On September 29, 1937, Anthony Chebatoris and Jack Gracey tried to rob the Chemical State Savings Bank in downtown Midland, Michigan, on a day when the bank held the Dow Chemical payroll. The robbery failed. A dentist, Dr. Frank L. Hardy, fired on the getaway car from his office window. As the robbers fled on foot, Chebatoris shot and mortally wounded Henry J. Porter, a truck driver from Bay City, whose cap and uniform Chebatoris mistook for a police officer's. Hardy killed Gracey. *(Confirmed: Wikipedia, \"Anthony Chebatoris.\")*",
+    "Michigan had abolished the death penalty for murder in 1847. But Chebatoris was tried under the Federal Bank Robbery Act of 1934, which made the killing a federal crime. Governor Frank Murphy asked President Franklin D. Roosevelt to commute the sentence, and Roosevelt refused. *(Confirmed: Wikipedia, \"Anthony Chebatoris.\")*",
+    "At 5:08 a.m. on July 8, 1938, Chebatoris was hanged at the federal prison at Milan. He was pronounced dead thirteen minutes later. *(Confirmed: Wikipedia, \"Anthony Chebatoris,\" citing the Detroit Free Press, July 9, 1938; Churchill timeline gives the same time.)* He is the only person executed in Michigan since statehood in 1837, and his hanging was the only federal execution in Michigan. *(Confirmed: Wikipedia, \"Anthony Chebatoris\"; Wikipedia, \"FCI Milan.\")* Churchill's timeline says he was buried at \"Marble Memorial Cemetery.\" The Chebatoris biography says he was buried at **Marble Park Cemetery** in York Township after a Catholic service. We follow the biography.",
+    "*The thread continues: the hanged man was carried to a cemetery at the northwest edge of town, and the story turns from the prison to the quiet ground around Milan.*"
+   ],
+   "plates": [
+    {
+     "title": "Federal Correctional Institution Milan Entrance York Township Michigan",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Federal_Correctional_Institution_Milan_Entrance_York_Township_Michigan.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Federal_Correctional_Institution_Milan_Entrance_York_Township_Michigan.JPG",
+     "license": "CC BY 3.0",
+     "credit": "Dwight Burdette",
+     "kind": "modern exterior"
+    },
+    {
+     "title": "FCIMilan",
+     "file_page": "https://commons.wikimedia.org/wiki/File:FCIMilan.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/FCIMilan.jpg",
+     "license": "Public domain",
+     "credit": "Federal Bureau of Prisons",
+     "kind": "exterior"
+    }
+   ],
+   "step_into_the_app": {
+    "heading": "Step Into the App",
+    "text": "**The Archive** (`#/archive`) is where verified places with a documented past are kept when they are not for sale. If you want the documented history of a particular house or building, you can **request a Research File** (`#/research`). The research is done quietly from public records. Nobody knocks on doors or contacts the people who live there.",
+    "links": [
+     {
+      "feature": "The Archive",
+      "label": "Visit The Archive",
+      "href": "#/archive",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/archive"
+     },
+     {
+      "feature": "Research File",
+      "label": "Request a Twysted Deeds Research File",
+      "href": "#/research",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/research"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch5",
+   "kind": "chapter",
+   "number": "Chapter V",
+   "title": "Quiet Ground & The Haunted Road",
+   "era": "",
+   "paragraphs_md": [
+    "Milan's dead lie in small cemeteries around the town, and two of them close this story.",
+    "**Marble Park Cemetery** lies at the northwest corner of Milan, at 520 W. Main. *(Confirmed: Wikimedia Commons photo description; Marble Park Cemetery website describes it at the northwest corner of Milan.)* Churchill's timeline says the Marble Park Cemetery Association was formed in the spring of 1896 by J. L. Marble. *(Reported.)* Its Civil War memorial dates from 1887. *(Confirmed: Wikimedia Commons photo descriptions.)* And here, in July 1938, Anthony Chebatoris was buried. *(Confirmed: Wikipedia, \"Anthony Chebatoris.\")*",
+    "Southwest of town, in Milan Township, is **Rice Cemetery** at 12800 Dennison Road. Josephus Rice and his wife, Mary Goss Rice, created it in the 1850s. It holds more than thirty Civil War veterans and several veterans of the War of 1812. One of them, Sergeant Daniel McFall of the 17th Michigan Infantry, received the Medal of Honor in 1896 for capturing the commander of a Confederate brigade and rescuing a lieutenant at the Battle of Spotsylvania Court House in 1864. After the war McFall farmed in Milan until his death in 1919. On May 17, 2025, a Michigan Historical Marker was dedicated at the cemetery. The cemetery now belongs to the township. *(Confirmed: Sun Times News, May 18, 2025.)*",
+    "Now drive east out of town on the old road.",
+    "**Folklore / Legend (Unverified).** East of Milan, Milan-Oakville Road has a ghost story of its own. People say they have heard the sound of a car crash when no other vehicle is on the road. The most common story is of a bride in white, seen walking the road in her wedding gown. Those who stopped say she ran to their vehicle, crying and pleading for help. The legend says that more than a hundred years ago a newlywed couple in their twenties were killed in a crash on what was then a dirt road. Some say that if you pull over and turn off the engine, you may hear the crash, and that when you drive away you may see the figure walking down the road. A few accounts place the story on Oakville-Waltz Road instead. *(Folklore: John Robinson, \"HAUNTED MICHIGAN: The Spectre of Milan-Oakville Road,\" 99.1 WFMK, December 9, 2019.)*",
+    "We have found no newspaper record, death record, or named couple behind the legend. It stays in this book as a story the road carries, not as history. If you drive it, stay on the public road, pull off only where it is safe and legal, and do not stop on private land.",
+    "*And so the road that began as a muddy trail with a toll booth runs out of town to the east, carrying its settlers, its fires, its fraud, its gallows, and its ghost.*"
+   ],
+   "plates": [
+    {
+     "title": "Civil War Memorial Marble Park Cemetery Milan Michigan",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Civil_War_Memorial_Marble_Park_Cemetery_Milan_Michigan.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Civil_War_Memorial_Marble_Park_Cemetery_Milan_Michigan.JPG",
+     "license": "CC BY 3.0",
+     "credit": "Dwight Burdette",
+     "kind": "modern exterior (memorial)"
+    }
+   ],
+   "step_into_the_app": {
+    "heading": "Step Into the App",
+    "text": "Open the **Live Map** (`live/`) and turn on **Cemeteries** to see **Rice Cemetery** and **Marble Park Cemetery**. Twysted Trails stops appear on the same map under the **Trails ▾** button. There is no Milan, Michigan Trails stop yet, and the Milan-Oakville Road legend is not yet in the app. Carry your **Twysted Passport** (`passport/`): stamps are earned on the Live Map when you pass within about 300 feet of a place, without leaving the road.",
+    "links": [
+     {
+      "feature": "Live Map",
+      "label": "Open the Live Map",
+      "href": "live/",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+      "note": "Use the Find box for Milan, MI; turn on Historical markers and Cemeteries under Layers."
+     },
+     {
+      "feature": "Twysted Trails",
+      "label": "Twysted Trails on the Live Map",
+      "href": "live/",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+      "note": "Trails stops appear under the Trails ▾ button beside Layers when trails access is on. No Milan, Michigan Trails stop exists yet."
+     },
+     {
+      "feature": "Twysted Passport",
+      "label": "Open your Twysted Passport",
+      "href": "passport/",
+      "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/passport/",
+      "note": "Stamps are earned on the Live Map within about 300 ft of a place."
+     }
+    ]
+   }
+  }
+ ],
+ "closing": {
+  "text": "And so the road that began as a muddy trail with a toll booth runs out of town to the east, carrying its settlers, its fires, its fraud, its gallows, and its ghost.",
+  "links": [
+   {
+    "feature": "Research File",
+    "label": "Request a Twysted Deeds Research File",
+    "href": "#/research",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/#/research"
+   },
+   {
+    "feature": "Live Map",
+    "label": "Open the Live Map",
+    "href": "live/",
+    "url": "https://grymmdupp.github.io/td-preview-a5a9cac0db14d3fb/live/",
+    "note": "Use the Find box for Milan, MI; turn on Historical markers and Cemeteries under Layers."
+   }
+  ],
+  "signature": "Gussy & Grymm · Twysted Deeds · where the past has a presence"
+ },
+ "timeline": [
+  {
+   "date": "Spring 1831",
+   "event": "John Marvin builds a two-story log cabin and store on Plank Road beside a toll station. Harmon Allen and Bethuel Hack arrive the same year.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "1833",
+   "event": "First post office. Wikipedia dates it March 27, 1833, as \"Farmersville.\"",
+   "status": "Confirmed (post office); name spelling varies"
+  },
+  {
+   "date": "1830s",
+   "event": "The settlement is also called Tolanville and Woodard Mills, while many call it Milan.",
+   "status": "Reported"
+  },
+  {
+   "date": "April 21, 1836",
+   "event": "Post office renamed Milan, per Wikipedia.",
+   "status": "Reported"
+  },
+  {
+   "date": "1834 (Wikipedia)",
+   "event": "Gristmill built, later the Milan Community House.",
+   "status": "Reported"
+  },
+  {
+   "date": "1845",
+   "event": "Elijah Ellis builds the Ellis Building, 12 E. Main.",
+   "status": "Reported"
+  },
+  {
+   "date": "1850s",
+   "event": "Josephus and Mary Goss Rice create Rice Cemetery.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "1870s",
+   "event": "Railroad built through Milan.",
+   "status": "Reported"
+  },
+  {
+   "date": "1884",
+   "event": "Electric Sugar Refining Company founded in New York, capitalized at $1,000,000.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "March 25, 1885",
+   "event": "First village council meeting. Milan incorporated as a village in 1885.",
+   "status": "Reported (meeting); Confirmed (1885 incorporation)"
+  },
+  {
+   "date": "1887",
+   "event": "Civil War memorial at Marble Park Cemetery.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "March 10, 1888",
+   "event": "Professor Henry Friend dies in New York.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "1888",
+   "event": "Friend–Hack House built; Olive Friend comes to Milan.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "Early 1889",
+   "event": "Factory investigation exposes the electric sugar fraud.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "March 7, 1889",
+   "event": "Olive Friend, her parents, and the Halsteads taken from Ann Arbor to New York.",
+   "status": "Reported"
+  },
+  {
+   "date": "June 21, 1889",
+   "event": "Olive's father sentenced (nine years; Churchill says 9 years 8 months).",
+   "status": "Confirmed / Reported"
+  },
+  {
+   "date": "October 1890",
+   "event": "Village buys Burnham's wagon shop for use as a fire station.",
+   "status": "Reported"
+  },
+  {
+   "date": "October 27, 1891",
+   "event": "Fire destroys six stores, the Palace hotel, and two barns on Main Street.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "December 4, 1893",
+   "event": "Fire starts in Doersam's saloon; held to three stores.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "Spring 1896",
+   "event": "Marble Park Cemetery Association formed by J. L. Marble.",
+   "status": "Reported"
+  },
+  {
+   "date": "1896",
+   "event": "Sgt. Daniel McFall receives the Medal of Honor.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "1897",
+   "event": "Old Village Hall and Fire Barn built, 153 E. Main.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "January 10, 1900",
+   "event": "Brick public school on Hurd Street burns; pupils escape, two badly burned.",
+   "status": "Confirmed (date reconciled by weekday)"
+  },
+  {
+   "date": "1901",
+   "event": "Stimpson Hotel built, 24 W. Main.",
+   "status": "Reported"
+  },
+  {
+   "date": "1902",
+   "event": "Olive Friend dies.",
+   "status": "Reported"
+  },
+  {
+   "date": "1906",
+   "event": "Dr. Emmet Pyle's home, office, and hospital built, 52 E. Main.",
+   "status": "Reported"
+  },
+  {
+   "date": "October 1931",
+   "event": "Work begins on the federal prison north of Milan.",
+   "status": "Reported"
+  },
+  {
+   "date": "April 6, 1933",
+   "event": "Federal Detention Farm (now FCI Milan) opens.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "Mid-1930s",
+   "event": "Helen Gillis and Evelyn Frechette serve one-year sentences at Milan.",
+   "status": "Reported"
+  },
+  {
+   "date": "March 14, 1935",
+   "event": "Milan Free Library opens on the second floor of the Fire Barn.",
+   "status": "Reported"
+  },
+  {
+   "date": "1935",
+   "event": "Henry Ford buys the old mill.",
+   "status": "Reported"
+  },
+  {
+   "date": "September 29, 1937",
+   "event": "Midland bank robbery; Henry J. Porter killed.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "November 1, 1937",
+   "event": "Ford's Milan village industry work dedicated.",
+   "status": "Reported"
+  },
+  {
+   "date": "1938",
+   "event": "New Ford fire truck arrives in trade for Milan's Model T truck.",
+   "status": "Reported"
+  },
+  {
+   "date": "July 8, 1938, 5:08 a.m.",
+   "event": "Anthony Chebatoris hanged at the federal prison; buried at Marble Park Cemetery.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "1967",
+   "event": "Milan incorporated as a city.",
+   "status": "Reported"
+  },
+  {
+   "date": "1971",
+   "event": "Schenks rename the Stimpson Hotel the Danube Inn.",
+   "status": "Reported"
+  },
+  {
+   "date": "1979",
+   "event": "Fire department leaves the Fire Barn.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "1980",
+   "event": "Friend–Hack House donated to the Milan Area Historical Society.",
+   "status": "Reported"
+  },
+  {
+   "date": "1983",
+   "event": "City donates the Fire Barn to the historical society.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "October 26, 2002",
+   "event": "Restored Fire Barn dedicated.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "June 2, 2011",
+   "event": "Fire destroys the old Danube Inn, 24 W. Main.",
+   "status": "Confirmed"
+  },
+  {
+   "date": "May 17, 2025",
+   "event": "Michigan Historical Marker dedicated at Rice Cemetery.",
+   "status": "Confirmed"
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "Main Street Historic District",
+   "address": "3–153 E. Main, 1–41 W. Main, 8 Park Lane",
+   "coordinates": "42.08482, -83.68343",
+   "significance": "The old plank road downtown; fires of 1891 and 1893; NRHP 99000434",
+   "in_app_now": "Yes, Live Map Historical markers",
+   "public": true
+  },
+  {
+   "name": "Ellis Building",
+   "address": "12 E. Main St.",
+   "coordinates": "In district",
+   "significance": "Oldest building in the district, 1845",
+   "in_app_now": "Within district pin",
+   "public": true
+  },
+  {
+   "name": "Dr. Emmet Pyle Home, Office & Hospital",
+   "address": "52 E. Main St.",
+   "coordinates": "In district",
+   "significance": "Built 1906",
+   "in_app_now": "Within district pin",
+   "public": true
+  },
+  {
+   "name": "Old Village Hall and Fire Barn",
+   "address": "153 E. Main St.",
+   "coordinates": "In district",
+   "significance": "1897; single-cell jail; library upstairs; Ford fire truck",
+   "in_app_now": "Within district pin",
+   "public": true
+  },
+  {
+   "name": "Site of the Stimpson Hotel / Danube Inn",
+   "address": "24 W. Main St.",
+   "coordinates": "In district",
+   "significance": "Built 1901; destroyed by fire June 2, 2011",
+   "in_app_now": "Within district pin",
+   "public": true
+  },
+  {
+   "name": "Friend–Hack House (Hack House Museum)",
+   "address": "775 County St.",
+   "coordinates": "42.08475, -83.67086",
+   "significance": "1888; Electric Sugar fraud; NRHP 91000441",
+   "in_app_now": "Yes, Live Map Historical markers",
+   "public": true
+  },
+  {
+   "name": "Milan Community House (former gristmill)",
+   "address": "Neckel Ct.",
+   "coordinates": "42.08082, -83.68412",
+   "significance": "Former gristmill; Ford soybean storage",
+   "in_app_now": "Not yet",
+   "public": true
+  },
+  {
+   "name": "Federal Correctional Institution, Milan",
+   "address": "Arkona Rd.",
+   "coordinates": "42.09477, -83.66873",
+   "significance": "Opened 1933; Chebatoris hanged July 8, 1938",
+   "in_app_now": "Not yet",
+   "public": true
+  },
+  {
+   "name": "Marble Park Cemetery",
+   "address": "520 W. Main St.",
+   "coordinates": "42.09194, -83.69723",
+   "significance": "1887 Civil War memorial; Chebatoris buried here",
+   "in_app_now": "Yes, Live Map Cemeteries",
+   "public": true
+  },
+  {
+   "name": "Rice Cemetery",
+   "address": "12800 Dennison Rd.",
+   "coordinates": "42.05681, -83.73486 (marker)",
+   "significance": "1850s pioneer cemetery; marker dedicated May 17, 2025",
+   "in_app_now": "Yes, Live Map marker L2368 and Cemeteries",
+   "public": true
+  },
+  {
+   "name": "Milan-Oakville Road",
+   "address": "East of downtown",
+   "coordinates": "Road runs east from about 42.0844, -83.6656",
+   "significance": "Bride-in-white legend (Folklore)",
+   "in_app_now": "Not yet",
+   "public": true
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "citation": "Wikipedia, \"Milan, Michigan.\"",
+   "url": "https://en.wikipedia.org/wiki/Milan,_Michigan",
+   "used_for": "Settlement 1831, post office dates, two counties, incorporation 1885 and 1967, railroad, Ford purchase of mill 1935, census counts",
+   "source_type": "Secondary",
+   "claim_class": "historical"
+  },
+  {
+   "n": 2,
+   "citation": "Wikipedia, \"Main Street Historic District (Milan, Michigan).\"",
+   "url": "https://en.wikipedia.org/wiki/Main_Street_Historic_District_(Milan,_Michigan)",
+   "used_for": "Plank road and toll booth, Ellis Building 1845, fires 1891 and 1893, Fire Barn 1897, Stimpson Hotel 1901 and 2011 fire, Pyle building 1906, district spans both counties",
+   "source_type": "Secondary",
+   "claim_class": "historical"
+  },
+  {
+   "n": 3,
+   "citation": "Martha A. Churchill, \"The story of Milan Township's early settlers,\" Monroe News, December 8, 2020.",
+   "url": "https://www.monroenews.com/story/opinion/columns/2020/12/08/story-of-milan-townships-early-settlers/43262889/",
+   "used_for": "Marvin cabin and toll booth, stolen planks, Allen and Hack, flour mill, Hale quote",
+   "source_type": "Local history",
+   "claim_class": "historical"
+  },
+  {
+   "n": 4,
+   "citation": "Doug Marrin, \"Milan's Multinamed Origins are a Tale of Trails, Trade, and Tradition,\" Sun Times News, December 2, 2023 (copy saved with the Milan research sources; the article's web address returned 404 on December 25, 2026)",
+   "url": null,
+   "used_for": "Tolanville, Farmersville, Woodard Mills, Milan; tollbooth at the crossing; French naming story",
+   "source_type": "Local history",
+   "claim_class": "historical"
+  },
+  {
+   "n": 5,
+   "citation": "Martha A. Churchill, \"Milan Michigan Timeline in History\" (archived copy of her local timeline, saved with the Milan research sources)",
+   "url": null,
+   "used_for": "Village council 1885, sugar fraud arrests, fire station purchases, school fire, library 1935, Ford trade, prison construction, Danube Inn name, Marble Park association",
+   "source_type": "Local history, some internal inconsistencies noted",
+   "claim_class": "historical"
+  },
+  {
+   "n": 6,
+   "citation": "\"A Disastrous Fire,\" Ann Arbor Register, October 29, 1891, Ann Arbor District Library.",
+   "url": "https://aadl.org/node/519205",
+   "used_for": "1891 fire details",
+   "source_type": "Contemporary newspaper, public domain",
+   "claim_class": "historical"
+  },
+  {
+   "n": 7,
+   "citation": "\"Big Blaze At Milan,\" Ann Arbor Argus, December 8, 1893, Ann Arbor District Library.",
+   "url": "https://aadl.org/node/115590",
+   "used_for": "1893 fire details",
+   "source_type": "Contemporary newspaper, public domain",
+   "claim_class": "historical"
+  },
+  {
+   "n": 8,
+   "citation": "Milan Area Historical Society, \"The Old Fire Barn.\"",
+   "url": "https://historicmilan.com/oldfirebarn.php",
+   "used_for": "Fire Barn 1897, police, single-cell jail, library upstairs, 1938 Ford truck, 1979, 1983, 2002",
+   "source_type": "Institutional",
+   "claim_class": "historical"
+  },
+  {
+   "n": 9,
+   "citation": "Historical Marker Database, \"Milan Village Hall and Fire Barn,\" marker L1244.",
+   "url": "https://www.hmdb.org/m.asp?m=106198",
+   "used_for": "Built 1897, marker erected 1986",
+   "source_type": "Marker record",
+   "claim_class": "historical"
+  },
+  {
+   "n": 10,
+   "citation": "Carleen Nelson-Nesvig, \"Restoring History: The Old Milan Fire Barn Finds New Life,\" Sun Times News, August 28, 2024.",
+   "url": "https://thesuntimesnews.com/restoring-history-the-old-milan-fire-barn-finds-new-life/",
+   "used_for": "Fire Barn history; calls the traded truck a 1936 Ford",
+   "source_type": "Local news",
+   "claim_class": "historical"
+  },
+  {
+   "n": 11,
+   "citation": "\"Fire guts downtown Milan building,\" Monroe News, June 2, 2011.",
+   "url": "https://www.monroenews.com/story/news/2011/06/02/fire-guts-downtown-milan-building/32617931007/",
+   "used_for": "Danube Inn fire, 24 W. Main",
+   "source_type": "Contemporary news",
+   "claim_class": "historical"
+  },
+  {
+   "n": 12,
+   "citation": "\"Electrical issue linked to Milan fire,\" Monroe News, June 5, 2011.",
+   "url": "https://www.monroenews.com/story/news/2011/06/05/electrical-issue-linked-to-milan/32619834007/",
+   "used_for": "Cause: basement wiring, beer chute",
+   "source_type": "Contemporary news",
+   "claim_class": "historical"
+  },
+  {
+   "n": 13,
+   "citation": "Wikipedia, \"Friend–Hack House.\"",
+   "url": "https://en.wikipedia.org/wiki/Friend%E2%80%93Hack_House",
+   "used_for": "Electric Sugar fraud, Olive Friend, 80 acres, arrest, sentences, later owners, NRHP 1991",
+   "source_type": "Secondary",
+   "claim_class": "historical"
+  },
+  {
+   "n": 14,
+   "citation": "Milan Area Historical Society, \"Hack House.\"",
+   "url": "https://historicmilan.com/hackhouse.php",
+   "used_for": "Built 1888 with scandal funds, museum, hours",
+   "source_type": "Institutional",
+   "claim_class": "historical"
+  },
+  {
+   "n": 15,
+   "citation": "Wikipedia, \"Federal Correctional Institution, Milan.\"",
+   "url": "https://en.wikipedia.org/wiki/Federal_Correctional_Institution,_Milan",
+   "used_for": "Opened April 6, 1933; women 1933–1939; Gillis and Frechette; only federal execution in Michigan",
+   "source_type": "Secondary",
+   "claim_class": "historical"
+  },
+  {
+   "n": 16,
+   "citation": "Wikipedia, \"Anthony Chebatoris.\"",
+   "url": "https://en.wikipedia.org/wiki/Anthony_Chebatoris",
+   "used_for": "Midland robbery, Henry Porter, federal law, Murphy petition, 5:08 a.m. hanging, burial at Marble Park Cemetery",
+   "source_type": "Secondary",
+   "claim_class": "historical"
+  },
+  {
+   "n": 17,
+   "citation": "\"1938: Anthony Chebatoris, in death penalty-free Michigan,\" Executed Today, July 8, 2011.",
+   "url": "https://www.executedtoday.com/2011/07/08/1938-anthony-chebatoris-michigan-federal-death-penalty/",
+   "used_for": "Execution context",
+   "source_type": "Secondary",
+   "claim_class": "historical"
+  },
+  {
+   "n": 18,
+   "citation": "Historical Marker Database, \"The Mill currently known as the Community House.\"",
+   "url": "https://www.hmdb.org/m.asp?m=236072",
+   "used_for": "Gristmill origin, Ford soybean storage and oil extraction, soybean sound saying",
+   "source_type": "Marker record",
+   "claim_class": "historical"
+  },
+  {
+   "n": 19,
+   "citation": "Karen Lambert, \"Historic Marker Recognizes Pioneer Cemetery—and the Stories That Shaped a Nation,\" Sun Times News, May 18, 2025.",
+   "url": "https://thesuntimesnews.com/historic-marker-recognizes-pioneer-cemetery-and-the-stories-that-shaped-a-nation/",
+   "used_for": "Rice Cemetery 1850s, address, veterans, McFall, marker dedication May 17, 2025",
+   "source_type": "Local news",
+   "claim_class": "historical"
+  },
+  {
+   "n": 20,
+   "citation": "Marble Park Cemetery website.",
+   "url": "https://marbleparkcemetery.com/",
+   "used_for": "Location at northwest corner of Milan",
+   "source_type": "Institutional",
+   "claim_class": "historical"
+  },
+  {
+   "n": 21,
+   "citation": "John Robinson, \"HAUNTED MICHIGAN: The Spectre of Milan-Oakville Road,\" 99.1 WFMK, December 9, 2019.",
+   "url": "https://99wfmk.com/milan-oakville-road/",
+   "used_for": "Bride-in-white legend",
+   "source_type": "Folklore / Legend (Unverified)",
+   "claim_class": "folklore"
+  }
+ ],
+ "photos": [
+  {
+   "title": "Downtown Milan Michigan (2021)",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Downtown_Milan_Michigan_%282021%29.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Downtown_Milan_Michigan_%282021%29.jpg",
+   "license": "CC0",
+   "credit": "Notorious4life",
+   "kind": "modern exterior"
+  },
+  {
+   "title": "Main Street Milan Michigan",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Main_Street_Milan_Michigan.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Main_Street_Milan_Michigan.JPG",
+   "license": "CC BY 3.0",
+   "credit": "Dwight Burdette",
+   "kind": "modern exterior"
+  },
+  {
+   "title": "Old Milan Fire Barn Milan Michigan",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Old_Milan_Fire_Barn_Milan_Michigan.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Old_Milan_Fire_Barn_Milan_Michigan.JPG",
+   "license": "CC BY 3.0",
+   "credit": "Dwight Burdette",
+   "kind": "modern exterior"
+  },
+  {
+   "title": "Hack House Milan Michigan Register of Historic Places",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Hack_House_Milan_Michigan_Register_of_Historic_Places.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Hack_House_Milan_Michigan_Register_of_Historic_Places.JPG",
+   "license": "CC BY 3.0",
+   "credit": "Dwight Burdette",
+   "kind": "modern exterior"
+  },
+  {
+   "title": "Federal Correctional Institution Milan Entrance York Township Michigan",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Federal_Correctional_Institution_Milan_Entrance_York_Township_Michigan.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Federal_Correctional_Institution_Milan_Entrance_York_Township_Michigan.JPG",
+   "license": "CC BY 3.0",
+   "credit": "Dwight Burdette",
+   "kind": "modern exterior"
+  },
+  {
+   "title": "FCIMilan",
+   "file_page": "https://commons.wikimedia.org/wiki/File:FCIMilan.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/FCIMilan.jpg",
+   "license": "Public domain",
+   "credit": "Federal Bureau of Prisons",
+   "kind": "exterior"
+  },
+  {
+   "title": "Civil War Memorial Marble Park Cemetery Milan Michigan",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Civil_War_Memorial_Marble_Park_Cemetery_Milan_Michigan.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Civil_War_Memorial_Marble_Park_Cemetery_Milan_Michigan.JPG",
+   "license": "CC BY 3.0",
+   "credit": "Dwight Burdette",
+   "kind": "modern exterior (memorial)"
+  },
+  {
+   "title": "Saline River in Wilson Park, Milan, Michigan",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Saline_River_in_Wilson_Park,_Milan,_Michigan.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Saline_River_in_Wilson_Park%2C_Milan%2C_Michigan.JPG",
+   "license": "CC BY 3.0",
+   "credit": "Dwight Burdette",
+   "kind": "landscape"
+  }
+ ],
+ "photos_note": "All verified on Wikimedia Commons via the API on 2026-12-25. All modern; none qualifies as a Twyst Back Time historic plate. Display in full original color."
+}

@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "kind": "town_dossier_index",
+ "towns": [
+  {
+   "town_id": "milan-mi",
+   "file": "milan-mi.json",
+   "title": "Milan, Michigan: Plank Road, Sugar Fraud & The Federal Gallows",
+   "name": "Milan, Michigan",
+   "subtitle": "A Twysted Deeds Town Dossier",
+   "town": "Milan",
+   "state": "MI",
+   "counties": [
+    "Washtenaw",
+    "Monroe"
+   ],
+   "era": "1831–2025",
+   "theme": "town-plank-road-ledger",
+   "theme_label": "Plank Road & Mill-Ledger Town Book",
+   "blurb": "Plank roads and tolls, two fires on Main Street, a mansion paid for by the Electric Sugar swindle, Ford's mill, the federal gallows, and a bride in white on the road east.",
+   "chapters": 5,
+   "cover": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Downtown_Milan_Michigan_%282021%29.jpg",
+    "title": "Downtown Milan Michigan (2021)",
+    "credit": "Notorious4life",
+    "license": "CC0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Downtown_Milan_Michigan_%282021%29.jpg"
+   },
+   "keywords": [
+    "milan",
+    "milan michigan",
+    "milan mi",
+    "washtenaw",
+    "monroe",
+    "plank road",
+    "town dossier",
+    "hack house",
+    "friend-hack",
+    "chebatoris"
+   ]
+  }
+ ]
+}

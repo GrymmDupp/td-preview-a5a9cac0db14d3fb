@@ -46,6 +46,7 @@
       ['home', '#/', 'Home', 'Houses for sale with a past, pulled at random'],
       ['browse', '#/browse', 'Browse the shelves', 'Search every listing by state, story and price'],
       ['archive', '#/archive', 'The Archive', 'Verified places with a past, not for sale'],
+      ['towns', '#/towns', 'Town Dossiers', 'Whole towns told as one continuous story, starting with Milan, Michigan'],
       ['live', 'live/', 'Live map', 'Drive it: stamps, alerts and Twysted Tales on the road'],
       ['map', '#/map', 'Listings map', 'Every house for sale, pinned by its story'],
       ['weekly', '#/weekly', 'Something strange this week', 'One verified place near you, chosen each week'],

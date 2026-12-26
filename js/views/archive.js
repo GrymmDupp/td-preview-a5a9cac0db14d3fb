@@ -6,6 +6,7 @@ import { html, raw, plural, fmtDate } from '../util.js';
 import { statusPill, gradeBadge, listingCard, shelfTabs } from '../components.js';
 import { sortListings, sortShelf } from '../feed.js';
 import { STATES } from '../taxonomy.js';
+import { townDoor } from '../town-dossiers.js';
 import { web } from '../reveals.js';
 import { isUnwritten, unwrittenCard } from '../unwritten.js';
 import { hasSoftFilter, prefsSummary, partitionList } from '../prefs.js';
@@ -64,6 +65,7 @@ export async function archive(ctx, q) {
   return html`<div class="page-head archive-head"><h1>The Archive</h1>
     <p class="muted">Places with a verified dark history that are <b>not for sale</b>. The houses on the market now stay on the main shelf, marked with a <b>For sale now</b> seal; this shelf holds the rest of the story.</p></div>
   ${shelfTabs(ctx, 'archive')}
+  ${raw(await townDoor('archive'))}
   ${S.length ? html`<section class="arch-shelf" id="catalogued" aria-label="Places in the Archive">
       ${(states.length > 1 || shows.length || S.some((l) => l.crewFeatured)) ? html`<div class="chips-row arch-filters" role="group" aria-label="Filter the Archive">
         ${chip('All', !st && !show && !crew, '#/archive')}

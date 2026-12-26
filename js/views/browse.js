@@ -6,6 +6,7 @@ import { sortListings, isNew, isOpen, feed } from '../feed.js';
 import { hasSoftFilter, prefsSummary, partitionList } from '../prefs.js';
 import { TWYSTED, twystedAdmin, twystedBrowse } from '../twysted.js';
 import { ownerPrivateMatches, ownerPrivateListings, OWNER_BADGE } from '../owner-private.js';
+import { townSearchHit, townDoor } from '../town-dossiers.js';
 
 // status param: '' (default) = Active + Pending catalog; 'archive' = Sold, Off market, Stale…;
 // 'all' = everything; 'open' = same as default; any single status name = that status.
@@ -102,6 +103,7 @@ export async function browse(ctx, q) {
     </div>
     ${shelf(layers, L, q.get('layer'))}
   </form>
+  ${qtext ? raw(await townSearchHit(qtext)) : raw(await townDoor('browse'))}
   ${hasSoftFilter() ? html`<p class="prefs-banner">Leading with ${prefsSummary()}. <a href="#/account?at=prefs">Change this in Account</a>.</p>` : ''}
   ${ownHtml}
   ${rpHtml}
