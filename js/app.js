@@ -42,6 +42,7 @@ import { bootCapture, startCaptureForPlace, flushQueue } from './capture.js';
 import { setFieldCovers } from './field-covers.js';
 import { isPrivateHome } from './privacy.js';
 import { initCommunityPhotos } from './community-photos.js';
+import { watchWatermarks } from './watermark.js';
 import { wirePlacePickers, rememberViewed } from './places.js';
 import * as Passport from './passport.js';
 import { bootPrefs, maybeOpenWelcome, bindPrefsForm, readPrefsForm, savePrefs, onPrefsChange } from './prefs.js';
@@ -445,8 +446,14 @@ document.addEventListener('submit', async (e) => {
     else if (ds.researchStatus) { e.preventDefault(); const d = data(); await ctx.be.setResearchStatus(ds.researchStatus, d.status, d.note || ''); toast('Research request updated.'); route(); }
     else if (ds.moderate) { e.preventDefault(); const [table, id] = ds.moderate.split(':'); const decision = e.submitter?.value;
       const autoSample = table === 'submissions' && decision === 'approved' && !!data().field_capture && data().field_priv !== '1';
+      let wmNote = '';
+      if (table === 'submissions' && decision === 'approved' && ctx.be.watermarkSubmission) {
+        // Bake the Twysted Deeds passport stamp into the photo before it goes public. If that fails, approve anyway:
+        // the CSS stamp overlay marks any approved photo that is not baked yet.
+        try { await ctx.be.watermarkSubmission(id); } catch (w) { wmNote = ' The stamp could not be baked in (' + (w?.message || w) + '); it shows as an overlay instead.'; }
+      }
       await ctx.be.moderate(table, id, decision, data().note || '', { is_sample: !!data().is_sample || autoSample });
-      toast(decision === 'approved' ? (table === 'submissions' ? 'Approved. It’s now part of the file and, if this place had no photo, its card.' : 'Approved. It’s public now.') : 'Rejected.'); await refreshCtx(); route(); }
+      toast(decision === 'approved' ? (table === 'submissions' ? 'Approved. It’s now part of the file and, if this place had no photo, its card.' : 'Approved. It’s public now.') + wmNote : 'Rejected.'); await refreshCtx(); route(); }
     else if (ds.useInScroll) { e.preventDefault();
       await ctx.be.useInScroll(ds.useInScroll);
       toast('Marked as used in a Scroll. The traveler earned 50 points, once.'); await refreshCtx(); route(); }
@@ -528,6 +535,7 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   loadShareIds();
   initReveals({ toast, refresh: async () => { await refreshCtx(); await route(); } });
   initCommunityPhotos({ getCtx: () => ctx, rerender: () => route(), toast });
+  watchWatermarks();
   $('#disclaimer').textContent = DISCLAIMER;
   try { await loadFeed(); } catch (e) { $('#main').innerHTML = torn({ detail: `Listings unavailable: ${esc(e.message)}`, back: '#/', backText: 'Try again' }); return; }
   ctx.be = await getBackend();

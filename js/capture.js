@@ -204,7 +204,12 @@ function bootQueue() {
 
 /* ---------------------------------------------------------------- submit */
 function creditName(session) {
-  return String(session?.display_name || '').trim() || (session?.handle ? session.handle : 'A traveler');
+  const dn = String(session?.display_name || '').trim();
+  if (dn) return dn;
+  const h = String(session?.handle || '').trim();
+  // 'reader' was a placeholder the live map used for every signed-in account; never credit a photo to it.
+  if (h && h.toLowerCase() !== 'reader') return '@' + h.replace(/^@/, '');
+  return 'A traveler';
 }
 
 async function sendJob(job) {

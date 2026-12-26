@@ -112,7 +112,17 @@ async function boot() {
     getSession: async () => {
       await P.backend();
       if (P.remote.status === 'signed-out' || !P.remote.uid) return null;
-      if (P.remote.status === 'on') return { id: P.remote.uid, handle: 'reader', display_name: '' };
+      // Credit the real signed-in account (display name, else @handle). This used to return a stub
+      // { handle: 'reader' }, which stamped every live-map field photo "Photo: reader".
+      if (P.remote.status === 'on') {
+        try {
+          const c = await client();
+          const r = c ? await c.rpc('my_profile') : null;
+          const row = r && !r.error ? (Array.isArray(r.data) ? r.data[0] : r.data) : null;
+          if (row) return { id: P.remote.uid, handle: row.handle || '', display_name: row.display_name || '', role: row.role };
+        } catch { /* fall through */ }
+        return { id: P.remote.uid, handle: '', display_name: '' };
+      }
       return P.remote.uid ? { id: P.remote.uid } : null;
     },
     createSubmission,

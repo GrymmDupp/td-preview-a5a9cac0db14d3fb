@@ -568,6 +568,26 @@ export class SupabaseBackend {
     if (error) { console.warn('recent_listing_updates unavailable', error.message); return []; }
     return data || [];
   }
+  // Watermark (2026-12-25): bake the Twysted Deeds passport stamp into a photo before it is approved.
+  // The stamped copy is stored beside the original as <name>-tdwm.jpg and the submission points at it;
+  // the original file is kept. Returns 'done' | 'already' | 'skipped'.
+  async watermarkSubmission(id) {
+    this.need();
+    const row = this.ok(await this.sb.from('submissions').select('id, kind, storage_path, status').eq('id', id).maybeSingle());
+    if (!row || !row.storage_path || !['photo', 'community_photo'].includes(row.kind)) return 'skipped';
+    if (/-tdwm\.jpe?g$/i.test(row.storage_path)) return 'already';
+    const { watermarkBlob, watermarkedPath } = await import('../watermark.js');
+    const dl = await this.sb.storage.from(BUCKET).download(row.storage_path);
+    if (dl.error) throw new Error(dl.error.message);
+    const stamped = await watermarkBlob(dl.data);
+    const dest = watermarkedPath(row.storage_path);
+    const up = await this.sb.storage.from(BUCKET).upload(dest, stamped, { contentType: 'image/jpeg', upsert: true });
+    if (up.error) throw new Error(up.error.message);
+    const upd = this.ok(await this.sb.from('submissions').update({ storage_path: dest }).eq('id', id).select('id'));
+    if (!upd?.length) throw new Error('Not allowed to update that photo');
+    return 'done';
+  }
+
   // approved_at / moderated_by / moderated_at are set by the database trigger.
   async moderate(table, id, decision, note = '', opts = {}) {
     const patch = { status: decision, mod_note: note || null };
