@@ -1,0 +1,131 @@
+/* The Granary — Harvest Ledger & Concrete.
+   Shared identically by the Scroll and the Book on the private family page.
+   Faded Heirloom palette: vellum #E5D9C3, card #141417, hairline #2B2621,
+   brass #A6894A, oxblood #6E1E24, verdigris #4D6B63, ash #9B8F7E. */
+:root{
+  --gr-vellum:#E5D9C3;
+  --gr-vellum-deep:#D3C3A4;
+  --gr-vellum-edge:#BCA986;
+  --gr-slate:#141417;
+  --gr-timber:#2B2621;
+  --gr-timber-lit:#3A322A;
+  --gr-brass:#A6894A;
+  --gr-brass-lit:#C9AE70;
+  --gr-oxblood:#6E1E24;
+  --gr-ink:#2A2118;
+  --gr-ash:#9B8F7E;
+  --gr-burlap:
+    repeating-linear-gradient(0deg,rgba(90,70,40,.07) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(90,70,40,.06) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px);
+  --gr-concrete:
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,.035) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 70% 65%,rgba(0,0,0,.35) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 45% 80%,rgba(255,255,255,.025) 0 1.5px,transparent 2.2px);
+}
+body.granary-page{background:#0C0C0E;color:var(--gr-vellum)}
+.granary-head .tag{color:var(--gr-brass);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.granary-foot{text-align:center;color:var(--gr-ash)}
+.gr-gate{max-width:34rem;margin:3rem auto;padding:1.6rem 1.5rem;border:1px solid var(--gr-timber);background:linear-gradient(180deg,#17171a,#101012);box-shadow:0 18px 40px rgba(0,0,0,.55);text-align:center}
+.gr-gate h1{font-family:'IM Fell English',Georgia,serif;font-weight:400;color:var(--gr-vellum)}
+.gr-kicker{color:var(--gr-brass);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}
+.gr-form{text-align:left;display:grid;gap:.6rem;margin-top:1rem}
+.gr-form label{display:grid;gap:.25rem}
+.gr-err{color:#e0a0a4}
+.gr-record{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
+.gr-title{text-align:center;margin:1rem 0 1.6rem}
+.gr-title h1{font-family:'IM Fell English',Georgia,serif;font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);margin:.2rem 0;color:var(--gr-vellum)}
+.gr-title .gr-place{color:var(--gr-ash);font-style:italic}
+.gr-wheat{display:block;width:180px;height:42px;margin:.4rem auto;color:var(--gr-brass)}
+.gr-theme-label{color:var(--gr-brass);letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+.gr-block{margin:2.2rem 0}
+.gr-block > h2{font-family:'IM Fell English SC',Georgia,serif;font-weight:400;letter-spacing:.08em;color:var(--gr-brass-lit);text-align:center;margin-bottom:.6rem}
+.gr-private-note{max-width:44rem;margin:0 auto 1rem;text-align:center;color:var(--gr-ash);font-size:.9rem}
+.gr-full{max-width:46rem;margin:2.4rem auto 0;border:1px solid var(--gr-timber);background:#121214}
+.gr-full summary{cursor:pointer;padding:.9rem 1.1rem;color:var(--gr-brass-lit);font-family:'IM Fell English SC',Georgia,serif;letter-spacing:.06em}
+.gr-full .gr-md{padding:.2rem 1.3rem 1.4rem;color:#e8dcc6;line-height:1.55;background:
+  var(--gr-burlap), linear-gradient(180deg,#1a1816,#141210)}
+.gr-full .gr-md h1,.gr-full .gr-md h2,.gr-full .gr-md h3{font-family:'IM Fell English',Georgia,serif;font-weight:400;color:var(--gr-brass-lit)}
+.gr-full .gr-md blockquote{border-left:3px solid var(--gr-oxblood);margin:.8rem 0;padding:.2rem 0 .2rem .9rem;color:#d9cbb0}
+.gr-full .gr-md table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.6rem 0}
+.gr-full .gr-md th,.gr-full .gr-md td{border:1px solid var(--gr-timber-lit);padding:.35rem .5rem;vertical-align:top;text-align:left}
+.gr-full .gr-md th{color:var(--gr-brass)}
+.gr-full .gr-md hr{border:0;border-top:1px solid var(--gr-timber-lit)}
+.gr-full .gr-md code{color:var(--gr-brass-lit)}
+
+/* ---------- shared granary skin: Scroll sheet + Book pages ---------- */
+.granary-theme .tome.th .sheet,
+.granary-theme .tome.th .paper{
+  background:
+    var(--gr-burlap),
+    radial-gradient(ellipse 100% 70% at 50% 40%, #EDE3CF 0%, var(--gr-vellum) 55%, var(--gr-vellum-deep) 100%);
+  background-blend-mode:multiply,multiply,normal,normal;
+  color:var(--gr-ink);
+}
+.granary-theme .tome.th .sheet::before,
+.granary-theme .tome.th .paper::before{
+  opacity:.35;
+  background:
+    radial-gradient(ellipse at 14% 24%,rgba(110,90,55,.16),transparent 32%),
+    radial-gradient(ellipse at 86% 76%,rgba(110,90,55,.14),transparent 30%),
+    repeating-linear-gradient(90deg,transparent 0 46px,rgba(166,137,74,.10) 46px 47px);
+}
+/* poured-concrete + barn-timber: rollers, knobs, boards, spine */
+.granary-theme .tome.th .rod{
+  background:
+    var(--gr-concrete),
+    linear-gradient(180deg,#3a332c 0%,#5a5046 18%,var(--gr-timber) 52%,var(--gr-slate) 86%,#09090a);
+  background-size:7px 7px,9px 9px,11px 11px,auto;
+  box-shadow:inset 0 1px 0 rgba(201,174,112,.28),inset 0 -2px 3px rgba(0,0,0,.7);
+}
+.granary-theme .tome.th .knob{
+  background:radial-gradient(circle at 35% 30%,var(--gr-brass-lit),var(--gr-brass) 38%,#5c4a26 74%,#1c160c);
+}
+.granary-theme .tome.th .knob::after{background:linear-gradient(180deg,var(--gr-brass),#3a2e16)}
+.granary-theme .tome.th .face.cover{
+  background:
+    radial-gradient(ellipse 70% 55% at 30% 22%,rgba(201,174,112,.08),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 9px),
+    var(--gr-concrete),
+    var(--noise),
+    linear-gradient(160deg,var(--gr-timber-lit),var(--gr-timber) 48%,var(--gr-slate));
+  background-size:auto,auto,8px 8px,auto,auto;
+}
+.granary-theme .tome.th .back-cover{background:linear-gradient(160deg,var(--gr-timber),var(--gr-slate))}
+.granary-theme .tome.th .spine{
+  background:
+    var(--gr-concrete),
+    linear-gradient(90deg,#0b0a09,var(--gr-timber) 32%,var(--gr-timber-lit) 50%,var(--gr-timber) 78%,#080807);
+  background-size:8px 8px,auto;
+}
+.granary-theme .tome.th .spine b{color:var(--gr-brass-lit)}
+.granary-theme .tome.th .spine span{color:var(--gr-vellum)}
+.granary-theme .tome.th .page-block{background:repeating-linear-gradient(90deg,var(--gr-vellum) 0 1px,var(--gr-vellum-edge) 1px 2px)}
+.granary-theme .tome.th .tool1{border-color:rgba(166,137,74,.55);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 4px rgba(43,38,33,.6),inset 0 0 0 5px rgba(166,137,74,.35)}
+.granary-theme .tome.th .tool2{border-color:rgba(166,137,74,.28)}
+.granary-theme .tome .cv-vine{filter:sepia(.8) saturate(1.4) hue-rotate(-8deg) brightness(.95) drop-shadow(0 1px 0 rgba(255,255,255,.08));opacity:.8}
+.granary-theme .tome.th .endpaper{
+  background:
+    var(--gr-burlap),
+    radial-gradient(ellipse 100% 80% at 60% 35%,#3a332c,#2B2621 48%,#141417);
+  color:var(--gr-vellum);
+}
+/* brass rules, oxblood grain-stamp ink */
+.granary-theme .tome .orn-rule{color:var(--gr-brass)}
+.granary-theme .tome .sc-brand span,.granary-theme .tome .cv-brand span{color:var(--gr-oxblood)}
+.granary-theme .tome.th .seal-wrap,.granary-theme .tome.th .sc-sign{color:var(--gr-oxblood)}
+.granary-theme .tome .sheet h2,.granary-theme .tome .sheet h3,
+.granary-theme .tome .paper h2,.granary-theme .tome .paper h3{font-family:'IM Fell English SC','IM Fell English',Georgia,serif;letter-spacing:.03em}
+.granary-theme .tome .sheet h3,.granary-theme .tome .paper h3{color:#5a3d16;border-bottom:1px solid rgba(166,137,74,.45);padding-bottom:.15rem}
+.granary-theme .tome .sc-tl b,.granary-theme .tome .pg-tl b{color:var(--gr-oxblood)}
+.granary-theme .tome .drop{color:var(--gr-oxblood)}
+.granary-theme .gr-ledger{font-family:'Special Elite','IM Fell English',Georgia,serif}
+.granary-theme .tome .tribbon{filter:sepia(.3) saturate(1.2) hue-rotate(-10deg)}
+.granary-theme .gr-stamp{
+  display:inline-block;margin:.2rem 0 .4rem;padding:.15rem .55rem;border:1.5px solid var(--gr-oxblood);color:var(--gr-oxblood);
+  font-family:'Special Elite',Georgia,serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg);opacity:.85;
+}
+.gr-facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .8rem;margin:.4rem 0}
+.gr-facts dt{color:#5a3d16;font-family:'IM Fell English SC',Georgia,serif}
+.gr-facts dd{margin:0}
+@media (max-width:640px){.gr-facts{grid-template-columns:1fr}}
