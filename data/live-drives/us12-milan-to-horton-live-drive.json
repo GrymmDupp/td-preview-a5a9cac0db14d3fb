@@ -1,0 +1,650 @@
+{
+ "tour_id": "us12-milan-to-horton-live-drive",
+ "title": "Twysted Deeds Live Drive: Milan to Horton, US-12 via Clinton",
+ "subtitle": "A hands-free spoken road guide for the drive home",
+ "brand": {
+  "name": "Twysted Deeds",
+  "tales": "Twysted Tales",
+  "signature": "Gussy & Grymm",
+  "tagline": "where the past has a presence"
+ },
+ "mode": "point_to_point_trip",
+ "origin": "Milan, MI",
+ "destination": "Horton, MI",
+ "corridor": "US-12 via Clinton",
+ "state": "MI",
+ "status": "staged_for_review",
+ "prepared": "2026-12-25",
+ "language": "en-US",
+ "order_note": "East to west on US-12, the Irish Hills Towers and St. Joseph's Shrine come before Cambridge Junction and Walker Tavern (about 3.7 miles apart). Stops follow the road order.",
+ "start": {
+  "lat": 42.08495,
+  "lng": -83.68334,
+  "where": "Downtown Milan, West Main Street",
+  "trigger": "tour_start_tap_while_parked"
+ },
+ "finish": {
+  "lat": 42.15029,
+  "lng": -84.51879,
+  "where": "Horton, Michigan",
+  "trigger": "arrival within 600 m of Horton"
+ },
+ "route_summary": {
+  "roads": [
+   "West Main Street / Mooreville Road / Saline-Milan Road (Milan to Saline)",
+   "US-12 west (Michigan Avenue, then Chicago Road)",
+   "Moscow Road north (Moscow to Horton)"
+  ],
+  "total_miles": 55.4,
+  "drive_minutes_without_narration": 80,
+  "routing_source": "OSRM driving route with waypoints on US-12; US-12 geometry from OpenStreetMap",
+  "spoken_runtime_sec": 751,
+  "spoken_runtime_min": 12.5,
+  "speech_rate_assumption_wpm": 140,
+  "legs": [
+   {
+    "frm": "launch",
+    "to": 1,
+    "miles": 6.5,
+    "directions": "From downtown Milan, head north on Saline-Milan Road toward Saline and join US-12 (Michigan Avenue)."
+   },
+   {
+    "frm": 1,
+    "to": 2,
+    "miles": 12.5,
+    "directions": "Stay on US-12 west (Michigan Avenue) to Clinton."
+   },
+   {
+    "frm": 2,
+    "to": 3,
+    "miles": 12.2,
+    "directions": "Stay on US-12 west into the Irish Hills."
+   },
+   {
+    "frm": 3,
+    "to": 4,
+    "miles": 4.3,
+    "directions": "Stay on US-12 west to Cambridge Junction, at M-50."
+   },
+   {
+    "frm": 4,
+    "to": 5,
+    "miles": 12.3,
+    "directions": "Stay on US-12 west, signed Chicago Road, through Somerset to Somerset Center."
+   },
+   {
+    "frm": 5,
+    "to": 6,
+    "miles": 7.6,
+    "directions": "Continue west on US-12 through Moscow, turn north onto Moscow Road, and follow it to Horton."
+   }
+  ]
+ },
+ "trigger_policy": {
+  "highway_radius_m": 900,
+  "junction_radius_m": 700,
+  "town_radius_m": 450,
+  "arrival_radius_m": 600,
+  "reason": "At 45-55 mph the car covers about 20-25 m per second; 900 m gives roughly 36-45 seconds of lead. Town radii are smaller because speeds drop. Cambridge Junction uses 700 m so it does not overlap the Irish Hills tale 3.7 miles earlier.",
+  "sequence": "Only the next unplayed segment may fire.",
+  "expiry": "Do not drop queued tour segments after 90 seconds.",
+  "ambient": "While this trip is running, silence ambient Twysted Tales radio tales and ordinary drive alerts."
+ },
+ "launch": {
+  "segment_id": "us12-launch-leaving-milan",
+  "title": "Leaving Milan for the Old Chicago Road",
+  "spoken_text": "Welcome aboard Twysted Deeds Live Drive, for the road home. This is Gussy and Grymm, and tonight we're riding west with you, where the past has a presence. You're leaving Milan, a town that grew up beside the Saline River, on a road once called the Plank Road. Milan sits a few miles south of a much older road. To reach it, you'll head north toward Saline. That older road began as the Great Sauk Trail, a Native trail between Detroit and the Chicago River. In 1825 it was surveyed as a military road to Fort Dearborn, at Chicago, and it was built between 1829 and 1836. People called it the Chicago Road. Today it is US-12. We'll follow that road west through the dark, past salt springs, stagecoach inns, rival towers, and a tavern with a room nobody can explain. Keep your eyes on the road and your hands on the wheel. We'll do the talking. Next stop, Saline.",
+  "trigger": "tour_start_tap_while_parked, or shortly after leaving downtown Milan",
+  "estimated_duration_sec": 69,
+  "word_count": 160,
+  "verification_status": "Confirmed",
+  "sources": [
+   "Milan Town Dossier (Plank Road)",
+   "Michigan historical marker, \"Chicago Road,\" Detroit (1966)",
+   "Saline Area Historical Society, \"From Trail To Highway\""
+  ]
+ },
+ "stops": [
+  {
+   "stop_number": 1,
+   "stop_id": "us12-saline-salt-springs",
+   "title": "Saline: The Salt Springs & Stagecoach Crossing",
+   "mile_from_start": 6.5,
+   "lat": 42.16668,
+   "lng": -83.78131,
+   "coordinate_note": "Point on the public road beside the landmark, snapped to the routed line.",
+   "landmark": {
+    "name": "Salt Springs marker / Michigan Avenue crossing",
+    "lat": 42.166,
+    "lng": -83.781
+   },
+   "trigger_radius_m": 450,
+   "trigger_road": "US-12 (Michigan Avenue), downtown Saline",
+   "trigger_direction": "westbound",
+   "spoken_approach": "You're coming into Saline, on Michigan Avenue. This is the old Chicago Road, and this town was named for salt.",
+   "spoken_narration": "Long before there was a town here, the salt springs drew travelers. The state marker says Native people once lived in a village at one of the springs, hunted the animals that came for the salt, and made salt by evaporation. In the 1700s, French mapmakers named the river Saline, the French word for salt marsh. The surveyor Orange Risdon marked the salt springs on his 1825 plat of the military road from Detroit to Chicago. Early county histories say Leonard Miller became the first Euro-American settler here in 1826. The community officially took the name Saline in 1832. The road brought business. The Saline Area Historical Society records hotels along the Old Chicago Road, including the American House of 1833 and the Saline Exchange Hotel of 1834. When the railroad came in 1870, the stagecoach routes were abandoned, and those inns closed. Later, a trolley called Old Maude ran along this road, and Old Maude helped solve a murder. On July 15, 1921, the historical society recounts, a farmer named Burg and his neighbor, Henry Folmer, were shot to death south of Saline, on Milan Road. Old Maude's motorman had seen a large automobile that day and written down its license number. The number led to a Cadillac in Detroit, and the two murderers were sentenced to life in prison.",
+   "verification_status": "Confirmed",
+   "verification_detail": "Salt springs, French name, Risdon 1825 plat, 1826 Miller settlement, and 1832 name are from the state Salt Springs marker. Hotels (American House 1833, Saline Exchange 1834), the 1870 railroad, Old Maude (1899), and the July 15, 1921 Burg and Folmer murders are from the Saline Area Historical Society. The murders happened south of Saline on Milan Road, not on US-12.",
+   "verification_marks_used": [
+    "Confirmed"
+   ],
+   "existing_app_matches": [
+    {
+     "layer": "live_map_markers",
+     "name": "Salt Springs",
+     "type": "Michigan Historical Marker",
+     "id": "m:L2285",
+     "lat": 42.166,
+     "lng": -83.781
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Saline Presbyterian Church",
+     "type": "Michigan Historical Marker / NRHP",
+     "id": "m:L1940|n:85002960",
+     "lat": 42.1672,
+     "lng": -83.7806
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Davenport House",
+     "type": "Michigan Historical Marker",
+     "id": "m:L210",
+     "lat": 42.16949,
+     "lng": -83.77526
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Detroit, Hillsdale and Indiana Railroad--Saline Depot",
+     "type": "NRHP",
+     "id": "n:94000619",
+     "lat": 42.17168,
+     "lng": -83.78323
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Emanuel and Elizabeth Rentschler Farmstead",
+     "type": "NRHP",
+     "id": "n:13000445",
+     "lat": 42.17588,
+     "lng": -83.76113,
+     "note": "East of downtown; tonight's route from Milan joins US-12 near the center of Saline, so it is not narrated."
+    }
+   ],
+   "sources": [
+    "Michigan historical marker, \"Salt Springs,\" Saline (L2285)",
+    "Saline Area Historical Society, \"From Trail To Highway: The Development of U.S. 12 in Saline, Michigan,\" by Kathy Holtz",
+    "Wikipedia, \"Saline, Michigan\""
+   ],
+   "sequence_gate": "Play only when this is the next unplayed segment and the car enters the radius while traveling in the route direction.",
+   "safety_note": "Told from US-12 through downtown Saline. No stop requested.",
+   "spoken_bridge_out": "Stay on US-12 west, out of Saline. About twelve miles ahead, the road drops down toward the River Raisin, and the stagecoach town of Clinton.",
+   "estimated_duration_sec_by_part": {
+    "approach": 9,
+    "narration": 95,
+    "bridge_out": 11
+   },
+   "estimated_duration_sec": 115,
+   "word_count": 266
+  },
+  {
+   "stop_number": 2,
+   "stop_id": "us12-clinton-stagecoach-town",
+   "title": "Clinton: The Chicago Road Stagecoach Town",
+   "mile_from_start": 19.0,
+   "lat": 42.07276,
+   "lng": -83.97033,
+   "coordinate_note": "Point on the public road beside the landmark, snapped to the routed line.",
+   "landmark": {
+    "name": "Site of the Clinton Inn marker",
+    "lat": 42.07301,
+    "lng": -83.97018
+   },
+   "trigger_radius_m": 450,
+   "trigger_road": "US-12 (Michigan Avenue), Clinton, near the site of the Clinton Inn",
+   "trigger_direction": "westbound",
+   "spoken_approach": "Clinton is just ahead, where the Chicago Road crosses the River Raisin. Somewhere along this street once stood a famous inn. It isn't here anymore.",
+   "spoken_narration": "Clinton was first settled in 1829 by people from New York, who named it for Governor DeWitt Clinton. On the Chicago Road at the River Raisin, it became a center of trade, with ten general stores within a decade. On this site, about 1830, a hotel was built for travelers by stagecoach, wagon, and horseback. It was first called the Eagle Hotel. During the Civil War it became the Union Hotel, and it lodged soldiers coming to and from the front. Walter Hubbell Smith bought the inn in 1864. In 1927 his daughter, Mary Ella Smith, sold the building to Henry Ford. Ford moved it to Greenfield Village, where it was restored and reopened in 1929. So the Clinton Inn survives, but not in Clinton. A little farther west on Michigan Avenue stood the Clinton Woolen Mill. The original mill was completed in 1867, at a cost of ninety-five thousand dollars. Fire destroyed it in 1886. In less than a year, the mill was back in operation in a second building on the same spot. It was one of the last woolen mills in the area, and it closed in 1957.",
+   "verification_status": "Confirmed",
+   "verification_detail": "Settlement in 1829, DeWitt Clinton name, Clinton Inn built about 1830, Eagle Hotel, Union Hotel, sale to Henry Ford in 1927 and reopening at Greenfield Village in 1929 are from the state marker. Woolen mill dates are from the Clinton Woolen Mill marker. The bridge mention of the Davenport House at Evans Lake is from its 1971 state marker.",
+   "verification_marks_used": [
+    "Confirmed"
+   ],
+   "existing_app_matches": [
+    {
+     "layer": "live_map_markers",
+     "name": "Site of the Clinton Inn",
+     "type": "Michigan Historical Marker",
+     "id": "m:L474",
+     "lat": 42.07301,
+     "lng": -83.97018
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Clinton Woolen Mill",
+     "type": "Michigan Historical Marker",
+     "id": "m:L655B",
+     "lat": 42.07179,
+     "lng": -83.97647
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Clinton Downtown Historic District",
+     "type": "NRHP",
+     "id": "n:10000220",
+     "lat": 42.072,
+     "lng": -83.97297
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Riverside Mortuary Chapel",
+     "type": "Michigan Historical Marker",
+     "id": "m:L2148",
+     "lat": 42.07509,
+     "lng": -83.9763
+    },
+    {
+     "layer": "albums",
+     "name": "Riverside Cemetery",
+     "id": "riverside-clinton",
+     "lat": 42.07,
+     "lng": -83.97
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Davenport House (Evans Lake)",
+     "type": "Michigan Historical Marker",
+     "id": "m:L123",
+     "lat": 42.06278,
+     "lng": -84.11708,
+     "note": "Passing mention in the departure bridge."
+    }
+   ],
+   "sources": [
+    "Michigan historical marker, \"Site of the Clinton Inn\" and \"Clinton\" (L474)",
+    "Michigan historical marker, \"Clinton Woolen Mill\" (L655B)",
+    "Michigan historical marker, \"Davenport House,\" Evans Lake (L123)",
+    "Wikipedia, \"Clinton, Lenawee County, Michigan\""
+   ],
+   "sequence_gate": "Play only when this is the next unplayed segment and the car enters the radius while traveling in the route direction.",
+   "safety_note": "Told from US-12 through Clinton. No stop requested.",
+   "spoken_bridge_out": "Continue west on US-12. In about ten miles, you'll pass another old stagecoach stop, the Davenport House, built beside Evans Lake where the Chicago Road enters the Irish Hills. A log tavern stood there from 1834, and stagecoaches were still stopping as late as 1900. After that, the hills begin to rise, and two wooden towers are waiting.",
+   "estimated_duration_sec_by_part": {
+    "approach": 11,
+    "narration": 82,
+    "bridge_out": 25
+   },
+   "estimated_duration_sec": 118,
+   "word_count": 274
+  },
+  {
+   "stop_number": 3,
+   "stop_id": "us12-irish-hills-towers-shrine",
+   "title": "Irish Hills: The Twin Towers, St. Joseph's Shrine & Roadside Ghosts",
+   "mile_from_start": 31.2,
+   "lat": 42.05647,
+   "lng": -84.15646,
+   "coordinate_note": "Point on the public road beside the landmark, snapped to the routed line.",
+   "landmark": {
+    "name": "Irish Hills Towers",
+    "lat": 42.05611,
+    "lng": -84.15647
+   },
+   "trigger_radius_m": 900,
+   "trigger_road": "US-12, Irish Hills, at the Irish Hills Towers; St. Joseph's Shrine about 0.5 mile west",
+   "trigger_direction": "westbound",
+   "spoken_approach": "You're entering the Irish Hills. Along this stretch of US-12 stand two old wooden observation towers, and just beyond them, a stone church built by Irish pioneers.",
+   "spoken_narration": "In the early 1920s, the Michigan Observation Company wanted high ground for tourist towers. A farmer who owned half of a knoll here, Edward Kelly, refused to sell. His neighbor, Thomas Brighton, did sell, and the company's tower opened with a celebration on October 4th and 5th, 1924. Kelly protested by building his own tower. By the end of November 1924, it stood just feet away, and several feet higher. The company added a second level, and Kelly raised his Gray Tower to match. Then the company threatened to build a metal tower so large that Kelly's could never compete. Kelly gave up the race for height, and the two towers spent decades competing for customers instead. Half a mile west stands St. Joseph's Church, built in 1854 by Irish pioneers. Behind it, work began in 1932 on fourteen outdoor Stations of the Cross, sculpted from wet cement by two Mexican artisans, Dionicio Rodriguez and Ralph Corona. This road was once lined with roadside attractions. Prehistoric Forest, with its giant dinosaurs, opened in 1963 and closed in 1999. Mystery Hill, where water seems to run uphill, opened in 1952 and still runs in summer. When I-94 opened, much of the traffic left US-12, and many of the old attractions faded away. The towers closed to the public after the summer of 2000.",
+   "verification_status": "Confirmed",
+   "verification_detail": "Tower feud (Edward Kelly, Thomas Brighton, October 4-5, 1924 opening, Kelly tower by end of November 1924) from Wikipedia and the Michigan DNR. Church built 1854 by Irish pioneers, Stations begun 1932, artisans Dionicio Rodriguez and Ralph Corona from the state marker. Prehistoric Forest 1963-1999 and Mystery Hill 1952 from published accounts. Towers closed to the public after summer 2000.",
+   "verification_marks_used": [
+    "Confirmed"
+   ],
+   "existing_app_matches": [
+    {
+     "layer": "live_map_markers",
+     "name": "Irish Hills Towers",
+     "type": "NRHP",
+     "id": "n:07000380",
+     "lat": 42.05611,
+     "lng": -84.15647
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Saint Joseph Church and Shrine",
+     "type": "NRHP",
+     "id": "n:07000382",
+     "lat": 42.05684,
+     "lng": -84.16417
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "St. Joseph's Church",
+     "type": "Michigan Historical Marker",
+     "id": "m:S611A",
+     "lat": 42.05669,
+     "lng": -84.16499
+    },
+    {
+     "layer": "twisted_tales",
+     "name": "St. Joseph Shrine",
+     "kind": "trail",
+     "id": "trail:st-joseph-shrine",
+     "lat": 42.056978,
+     "lng": -84.165079
+    },
+    {
+     "layer": "trails_static_page",
+     "name": "St. Joseph Shrine",
+     "id": "s/trail--st-joseph-shrine"
+    }
+   ],
+   "sources": [
+    "Wikipedia, \"Irish Hills Towers\"",
+    "Michigan DNR, \"Showcasing the DNR: Revisiting the historic Walker Tavern and tourism in the 1920s Irish Hills\" (2021)",
+    "Michigan historical marker, \"St. Joseph's Church\" and \"St. Joseph's Shrine\" (S611A)",
+    "Wikipedia, \"Irish Hills\"",
+    "Michigan Enjoyer, \"The Irish Hills Aren't Dead, the Tourists Just Moved Off US-12\" (2025)"
+   ],
+   "sequence_gate": "Play only when this is the next unplayed segment and the car enters the radius while traveling in the route direction.",
+   "safety_note": "Night driving on US-12. Do not ask anyone to look for the towers or the shrine.",
+   "spoken_bridge_out": "Stay on US-12 west. About four miles ahead is Cambridge Junction, where the Chicago Road crosses the old La Plaisance Bay Pike, now M-50. There, a stagecoach tavern has stood for nearly two hundred years, and it keeps a story about a locked room.",
+   "estimated_duration_sec_by_part": {
+    "approach": 12,
+    "narration": 95,
+    "bridge_out": 19
+   },
+   "estimated_duration_sec": 126,
+   "word_count": 293
+  },
+  {
+   "stop_number": 4,
+   "stop_id": "us12-cambridge-junction-walker-tavern",
+   "title": "Cambridge Junction & Walker Tavern",
+   "mile_from_start": 35.5,
+   "lat": 42.05904,
+   "lng": -84.22178,
+   "coordinate_note": "Point on the public road beside the landmark, snapped to the routed line.",
+   "landmark": {
+    "name": "Walker Tavern",
+    "lat": 42.05916,
+    "lng": -84.22179
+   },
+   "trigger_radius_m": 700,
+   "trigger_road": "US-12 at M-50, Cambridge Junction",
+   "trigger_direction": "westbound",
+   "spoken_approach": "Cambridge Junction is coming up, where US-12 meets M-50. This is Walker Tavern, one of the oldest stagecoach stops in Michigan.",
+   "spoken_narration": "The tavern was built around 1832, where the Chicago Road crossed the La Plaisance Bay Pike, just steps from the Old Sauk Trail. Stagecoach passengers stopped here for food and a bed, on a trip between Detroit and Chicago that took five days or more. In 1843, the state marker says, Sylvester and Lucy Walker, from Cooperstown, New York, bought the tavern from Calvin Snell, and it became known as Walker Tavern. They charged twenty-five cents for a night's lodging, and twenty-five cents for a meal. By 1853, business was so good that the Walkers built a larger brick tavern across the road. Published histories name Daniel Webster and James Fenimore Cooper among its famous guests. Both died before the brick tavern was built in 1853, so if they stayed, it was in the older tavern. In 1864 the Walkers sold to a former stagecoach driver, Francis Asbury Dewey. In the early 1920s, an Episcopal priest named Frederick Hewitt turned the old tavern into a museum for automobile tourists. The state later restored it as part of Cambridge Junction Historic State Park. Now, the story of the Murder Room. This is folklore, a legend, and it is unverified. It belongs to the brick tavern across the road. As the story is told, a wealthy cattleman stopped there for the night. By morning he had vanished, and a pool of blood was left on the floor beside his bed. Hewitt showed the room to tourists, kept it as it was said to have been found, and called it the Murder Room. Writers who have looked into it say no newspaper ever reported such a crime, and that Hewitt was known to embellish stories to draw in travelers. The room is real. Whether the murder ever happened is another question.",
+   "verification_status": "Mixed",
+   "verification_detail": "Tavern history is Confirmed by the state marker and the Michigan History Center. Purchase year differs: marker says 1843, Wikipedia says leased about 1838 and bought 1842; narration follows the marker. Famous guests Daniel Webster and James Fenimore Cooper are Reported by published histories. The Murder Room is Folklore / Legend (Unverified) and is labeled aloud.",
+   "verification_marks_used": [
+    "Confirmed",
+    "Reported",
+    "Folklore / Legend (Unverified)"
+   ],
+   "existing_app_matches": [
+    {
+     "layer": "live_map_markers",
+     "name": "Walker Tavern",
+     "type": "Michigan Historical Marker",
+     "id": "m:HB16",
+     "lat": 42.05916,
+     "lng": -84.22179
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "S. Walker's Hotel",
+     "type": "NRHP",
+     "id": "n:07000381",
+     "lat": 42.05896,
+     "lng": -84.22171
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Cambridge Junction Cemetery",
+     "type": "Cemetery",
+     "lat": 42.05535,
+     "lng": -84.21975
+    }
+   ],
+   "sources": [
+    "Michigan historical marker, \"Walker Tavern\" (HB16)",
+    "Wikipedia, \"Walker Tavern\"",
+    "Michigan History Center, Cambridge Junction",
+    "Michigan DNR, \"Showcasing the DNR: Revisiting the historic Walker Tavern and tourism in the 1920s Irish Hills\" (2021)",
+    "99.1 WFMK, \"The Grisly Tale That Brings Visitors to Walker Tavern\" (2023)",
+    "Lost In Michigan, \"Walker Tavern Murder Room\" (2021)"
+   ],
+   "sequence_gate": "Play only when this is the next unplayed segment and the car enters the radius while traveling in the route direction.",
+   "safety_note": "Told from US-12 at the junction. The historic site is closed for the season; no stop or turn is requested.",
+   "spoken_bridge_out": "Continue west on US-12, now signed as Chicago Road. About twelve miles ahead, the road runs through Somerset, on the old Sauk Trail, and then on toward Moscow.",
+   "folklore": {
+    "name": "The Murder Room",
+    "verification_status": "Folklore / Legend (Unverified)",
+    "spoken_label": "This is folklore, a legend, and it is unverified.",
+    "note": "Told of the brick tavern across the road. Sources describe the missing guest as a wealthy cattleman or cattle buyer, not a peddler. No newspaper record of the crime has been found, and Hewitt was known to embellish stories for tourists."
+   },
+   "estimated_duration_sec_by_part": {
+    "approach": 9,
+    "narration": 128,
+    "bridge_out": 12
+   },
+   "estimated_duration_sec": 149,
+   "word_count": 347
+  },
+  {
+   "stop_number": 5,
+   "stop_id": "us12-somerset-moscow-sauk-trail",
+   "title": "Somerset & Moscow: The Last Stagecoach Miles on the Sauk Trail",
+   "mile_from_start": 47.8,
+   "lat": 42.05018,
+   "lng": -84.40925,
+   "coordinate_note": "Point on the public road beside the landmark, snapped to the routed line.",
+   "landmark": {
+    "name": "W. H. L. McCourtie marker, Somerset Center",
+    "lat": 42.05052,
+    "lng": -84.40922
+   },
+   "trigger_radius_m": 900,
+   "trigger_road": "US-12 (Chicago Road), Somerset Center; covers Somerset village about 2 miles east and Moscow about 6.5 miles west",
+   "trigger_direction": "westbound",
+   "spoken_approach": "You're on Chicago Road, passing Somerset Center. This is some of the last of the old stagecoach country before the road home turns north.",
+   "spoken_narration": "Out here, the highway still goes by its old name, Chicago Road. Elias Alley built his home here as early as 1833, and a post office opened in 1835, later renamed Somerset. In the village of Somerset, a marker says George A. Smith built a general store on the Old Sauk Trail, to serve local residents and travelers. Somerset Center's famous native son, W. H. L. McCourtie, made a fortune in cement and oil and came back in the 1920s to make a model town. Around 1930, he hired Mexican artisans, including Ralph Corona, to sculpt concrete bridges on his estate to look like wood. You heard Ralph Corona's name earlier tonight, at St. Joseph's Shrine. Six miles farther west is Moscow, settled in 1831. The railroad reached Moscow on September 4, 1883, welcomed with a celebration and a baseball game, and the depot built that fall became the township hall in 1933.",
+   "verification_status": "Confirmed",
+   "verification_detail": "Somerset settlement (Elias Alley 1833, Van Hoevenburg a year earlier, post office 1835/1841) from Wikipedia. General store on the Old Sauk Trail from its marker. McCourtie dates and Ralph Corona from the state marker. Moscow settlement 1831, post office 1834, railroad arrival September 4, 1883, depot became township hall 1933 from Wikipedia and the depot marker.",
+   "verification_marks_used": [
+    "Confirmed"
+   ],
+   "existing_app_matches": [
+    {
+     "layer": "live_map_markers",
+     "name": "W. H. L. McCourtie",
+     "type": "Michigan Historical Marker",
+     "id": "m:S624",
+     "lat": 42.05052,
+     "lng": -84.40922
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Somerset Center Cemetery",
+     "type": "Cemetery",
+     "lat": 42.0502,
+     "lng": -84.41914
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Michigan and Ohio Railroad Depot",
+     "type": "Michigan Historical Marker",
+     "id": "m:L1310",
+     "lat": 42.05014,
+     "lng": -84.50997
+    },
+    {
+     "layer": "not_in_local_layers",
+     "name": "Somerset General Store marker",
+     "note": "Somerset village, Chicago Road at Somerset Road"
+    }
+   ],
+   "sources": [
+    "Wikipedia, \"Somerset Center, Michigan\"",
+    "Somerset General Store historical marker, via Historical Marker Database",
+    "Somerset Congregational Church, church history",
+    "Michigan historical marker, \"W. H. L. McCourtie\" (S624)",
+    "Wikipedia, \"Moscow Township, Michigan\"",
+    "Michigan historical marker, \"Michigan and Ohio Railroad Depot,\" Moscow (L1310)",
+    "Michigan historical marker, \"The Chicago Road,\" Bronson Township (1958)"
+   ],
+   "sequence_gate": "Play only when this is the next unplayed segment and the car enters the radius while traveling in the route direction.",
+   "safety_note": "Open highway. The turn north onto Moscow Road comes about 7 miles later; the bridge mentions it without asking for any maneuver beyond staying on the route.",
+   "spoken_bridge_out": "In about seven miles, US-12 reaches Moscow Road. There the route turns right, north, and leaves the old Chicago Road behind. About seven miles up Moscow Road is Horton.",
+   "estimated_duration_sec_by_part": {
+    "approach": 10,
+    "narration": 66,
+    "bridge_out": 12
+   },
+   "estimated_duration_sec": 88,
+   "word_count": 206
+  },
+  {
+   "stop_number": 6,
+   "stop_id": "us12-horton-home-stretch",
+   "title": "Home Stretch: Horton & The Old Church with the Purple Door",
+   "mile_from_start": 55.4,
+   "lat": 42.15029,
+   "lng": -84.51879,
+   "coordinate_note": "Point on the public road beside the landmark, snapped to the routed line.",
+   "landmark": {
+    "name": "The Old Church w/ The Purple Door, Horton",
+    "lat": 42.15029,
+    "lng": -84.518919
+   },
+   "trigger_radius_m": 600,
+   "trigger_road": "Moscow Road, Horton",
+   "trigger_direction": "northbound",
+   "spoken_approach": "You're coming into Horton. The last story of the night is the road home.",
+   "spoken_narration": "Horton was settled around 1832, in the southwest corner of Jackson County. A flour mill was built here in 1842, and the village was platted in 1844. For years it was known as Baldwin, and Baldwin's Mills, after George Baldwin, who built that mill. In 1874 it took the name Horton. It grew as a railroad village, with a station on the Fort Wayne and Jackson line. And here, on Main Street, stands The Old Church with the Purple Door, a reclaimed 1906 sanctuary, kept by Gussy and Grymm.",
+   "verification_status": "Confirmed",
+   "verification_detail": "Settled about 1832, flour mill 1842, platted 1844, renamed Horton in 1874, Fort Wayne & Jackson station from michiganrailroads.com; Baldwin mill and naming from WFMK. The church is a reclaimed 1906 sanctuary.",
+   "verification_marks_used": [
+    "Confirmed"
+   ],
+   "existing_app_matches": [
+    {
+     "layer": "twisted_tales",
+     "name": "The Old Church w/ The Purple Door",
+     "kind": "trail",
+     "id": "trail:the-old-church-w-the-purple-door",
+     "lat": 42.15029,
+     "lng": -84.518919
+    },
+    {
+     "layer": "trails_static_page",
+     "name": "The Old Church w/ The Purple Door",
+     "id": "s/trail--the-old-church-w-the-purple-door"
+    },
+    {
+     "layer": "live_map_markers",
+     "name": "Horton Cemetery",
+     "type": "Cemetery",
+     "lat": 42.13699,
+     "lng": -84.52124
+    }
+   ],
+   "sources": [
+    "michiganrailroads.com, \"Horton, MI (Jackson County)\"",
+    "99.1 WFMK, \"Vintage Town Photos of Horton in Jackson County, Michigan\" (2021)",
+    "The Old Church with the Purple Door, About page"
+   ],
+   "sequence_gate": "Play only when this is the next unplayed segment and the car enters the radius while traveling in the route direction.",
+   "safety_note": "Arrival narration. Closing plays as the car reaches Horton.",
+   "spoken_closing": "Tonight you followed an old line west. It began as the Great Sauk Trail, became the Chicago Road, and is US-12 today. You passed the salt springs of Saline, the inn that left Clinton for Greenfield Village, the rival towers and the shrine in the Irish Hills, the tavern at Cambridge Junction and its unproven Murder Room, and the last stagecoach miles through Somerset and Moscow. Thank you for riding along on Twysted Deeds Live Drive. When you're parked, you can stamp your Twysted Passport. From Gussy and Grymm, welcome home. Where the past has a presence.",
+   "estimated_duration_sec_by_part": {
+    "approach": 6,
+    "narration": 38,
+    "closing": 42
+   },
+   "estimated_duration_sec": 86,
+   "word_count": 200
+  }
+ ],
+ "voice": {
+  "engine": "speechSynthesis (same queue as Driving mode)",
+  "match": "Twysted Tales voice: deep English voice when the device has one, otherwise default with pitch 0.7",
+  "rate": 0.92,
+  "priority": "Trip segments outrank Twysted Tales radio tales and marker alerts.",
+  "do_not_clean": "Do not pass tour text through drive.js clean(); it strips street addresses and can mangle road names. The tour text contains no house numbers."
+ },
+ "voice_commands": {
+  "repeat": "Replay the current segment.",
+  "skip": "Skip the current segment; the next stop still waits for its own trigger.",
+  "next": "Say what comes next on the route.",
+  "pause": "Pause trip speech.",
+  "end": "End the trip guide."
+ },
+ "safety": [
+  "Start the tour while parked. The driver never needs to touch or look at the phone.",
+  "All narration is from public highways. No stop, U-turn, or entry onto private land is requested.",
+  "Night driving: narration never asks the driver to look for a landmark or at the screen.",
+  "The only route change, north onto Moscow Road, is mentioned in advance in the Stop 5 bridge."
+ ],
+ "privacy": {
+  "private_residence_excluded": true,
+  "note": "Public highways, public landmarks, and public history only. No private residence is named or located."
+ },
+ "app_builder_wiring": {
+  "trip_planner": "live/trip-live.js builds a route line (OSRM) and lists layer places inside a corridor, with a Start drive button. It does not play ordered spoken scripts.",
+  "driving_mode": "live/drive.js speaks short proximity alerts with speechSynthesis and strips street addresses via clean().",
+  "tales_radio": "live/tales-live.js plays the nearest untold tale within a speed-scaled radius of 0.18 to 0.7 miles and drops queued tales after 90 seconds.",
+  "companion_schema": "Matches the staged Milan guided drive payload (milan-driving-tour.json): welcome/launch, ordered stops with spoken_approach, spoken_narration, spoken_bridge_out, trigger_radius_m, voice, safety.",
+  "needed": [
+   "Let Trip Planner attach this trip payload when origin is Milan, destination is Horton, and the corridor is US-12 via Clinton.",
+   "On Start drive, play launch, then each stop in order: spoken_approach, spoken_narration, then spoken_bridge_out (Stop 6 ends with spoken_closing).",
+   "Use each stop trigger_radius_m and trigger_direction, gated to the next unplayed stop.",
+   "Keep ambient tales and alerts silent during the trip, and do not expire tour segments after 90 seconds."
+  ]
+ },
+ "nearby_not_on_route": [
+  {
+   "name": "Deborah Greene murder (Liberty Township)",
+   "id": "deborah-greene-murder-liberty",
+   "layer": "archive",
+   "note": "About 0.4 mile off the route; not narrated."
+  },
+  {
+   "name": "Crouch farm (1883 murders)",
+   "id": "crouch-farm-spring-arbor",
+   "layer": "archive",
+   "note": "About 0.8 mile off the route; not narrated."
+  }
+ ],
+ "sources": [
+  "Michigan historical marker, \"Chicago Road,\" Detroit, erected 1966 (S280), via Historical Marker Database",
+  "Michigan historical marker, \"The Chicago Road,\" Bronson Township, erected 1958, via Historical Marker Database",
+  "Saline Area Historical Society, \"From Trail To Highway: The Development of U.S. 12 in Saline, Michigan,\" by Kathy Holtz",
+  "Michigan historical marker, \"Salt Springs,\" Saline (L2285)",
+  "Michigan historical marker, \"Site of the Clinton Inn\" and \"Clinton\" (L474)",
+  "Michigan historical marker, \"Clinton Woolen Mill\" (L655B)",
+  "Michigan historical marker, \"Davenport House,\" Evans Lake (L123)",
+  "Wikipedia, \"Irish Hills Towers\"",
+  "Michigan DNR, \"Showcasing the DNR: Revisiting the historic Walker Tavern and tourism in the 1920s Irish Hills\" (2021)",
+  "Michigan historical marker, \"St. Joseph's Church\" and \"St. Joseph's Shrine\" (S611A)",
+  "Wikipedia, \"Irish Hills\"",
+  "Michigan Enjoyer, \"The Irish Hills Aren't Dead, the Tourists Just Moved Off US-12\" (2025)",
+  "Michigan historical marker, \"Walker Tavern\" (HB16)",
+  "Wikipedia, \"Walker Tavern\"",
+  "Michigan History Center, Cambridge Junction",
+  "99.1 WFMK, \"The Grisly Tale That Brings Visitors to Walker Tavern\" (2023)",
+  "Lost In Michigan, \"Walker Tavern Murder Room\" (2021)",
+  "Wikipedia, \"Somerset Center, Michigan\"",
+  "Somerset General Store historical marker, via Historical Marker Database",
+  "Somerset Congregational Church, church history",
+  "Michigan historical marker, \"W. H. L. McCourtie\" (S624)",
+  "Wikipedia, \"Moscow Township, Michigan\"",
+  "Michigan historical marker, \"Michigan and Ohio Railroad Depot,\" Moscow (L1310)",
+  "michiganrailroads.com, \"Horton, MI (Jackson County)\"",
+  "99.1 WFMK, \"Vintage Town Photos of Horton in Jackson County, Michigan\" (2021)",
+  "The Old Church with the Purple Door, About page",
+  "Milan Town Dossier (Plank Road history)",
+  "OpenStreetMap US-12 geometry and OSRM route"
+ ]
+}

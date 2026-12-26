@@ -1,0 +1,18 @@
+{
+  "note": "Curated Spoken Live Drive tours shown in Trip Planner, in this order. To add a tour, drop its JSON beside this file and add one entry here. featured:true highlights it at the top.",
+  "tours": [
+    {
+      "id": "us12-milan-to-horton-live-drive",
+      "file": "us12-milan-to-horton-live-drive.json",
+      "title": "Tonight's Drive Home: Milan → Horton (US-12 via Clinton)",
+      "subtitle": "A hands-free spoken road guide for the drive home · 55.4 mi · Saline, Clinton, Irish Hills, Cambridge Junction, Somerset & Moscow, Horton",
+      "featured": true
+    },
+    {
+      "id": "milan-mi-live-drive",
+      "file": "milan-driving-tour.json",
+      "title": "Milan, Michigan · in-town driving tour",
+      "subtitle": "A hands-free guided loop of downtown Milan and its public landmarks"
+    }
+  ]
+}

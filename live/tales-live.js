@@ -274,6 +274,7 @@ function tick() {
   if (!on && wasOn) { told.clear(); toldSave(); stopMusic(); speaking = null; DRV.dropQueued((q) => q.tale); paint(); }
   wasOn = on;
   if (!on) return;
+  if (window.__tdSpokenDriveActive) { if (playing || (el && !el.paused)) { playing = false; try { if (el) el.pause(); } catch (e) { /* */ } } return; }   // silent while a Spoken Live Drive is running
   sample();
   if (!ready || !ready.done) return;
   if (!enabled()) { if (playing || wantPlay) stopMusic(); return; }

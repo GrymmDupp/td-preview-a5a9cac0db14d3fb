@@ -738,6 +738,7 @@ function speakLine(x) {
 const DRV = () => (window.TDDrive && window.TDDrive.on()) ? window.TDDrive : null;
 const speakOn = () => S.speak || !!DRV();
 function say(text, delay, ctx) {
+  if (window.__tdSpokenDriveActive) return;   // Spoken Live Drive (live/spoken-drive.js) owns the voice
   const dv = DRV(); if (dv) { if (ctx) dv.alert(ctx); return; }
   if (!S.speak || !canSpeak) return;
   setTimeout(() => { if (!S.speak) return; try { const u = new SpeechSynthesisUtterance(text); u.rate = 1; u.pitch = 1; u.volume = 1; u.lang = 'en-US'; speechSynthesis.speak(u); } catch (e) { /* ignore */ } }, delay || 0);

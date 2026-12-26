@@ -1,0 +1,438 @@
+{
+ "tour_id": "milan-mi-live-drive",
+ "title": "Twysted Deeds Live Drive: Milan, Michigan",
+ "subtitle": "A hands-free driving tour that talks to you",
+ "brand": {
+  "name": "Twysted Deeds",
+  "tales": "Twysted Tales",
+  "signature": "Gussy & Grymm",
+  "tagline": "where the past has a presence"
+ },
+ "town": "Milan",
+ "state": "MI",
+ "counties": [
+  "Washtenaw",
+  "Monroe"
+ ],
+ "mode": "guided_town_drive",
+ "status": "staged_for_review",
+ "visibility_suggestion": "Grymm decides. Public landmarks and public roads only.",
+ "prepared": "2026-12-25",
+ "language": "en-US",
+ "start": {
+  "lat": 42.08495,
+  "lng": -83.68334,
+  "where": "Downtown Milan, on or near Main Street",
+  "welcome_trigger": "tour_start_tap"
+ },
+ "finish": {
+  "lat": 42.08495,
+  "lng": -83.68334,
+  "where": "Downtown Milan",
+  "outro_trigger": "Returning within 150 m of downtown after stop 7 is finished (and after the optional finale if it was enabled), or the driver ends the tour while parked."
+ },
+ "route_summary": {
+  "order_note": "Ford's mill is on Neckel Court, a dead-end court south of downtown. Visiting it after the Fire Barn would mean doubling back west and south, then east again past the Fire Barn. Visiting it before the Fire Barn keeps the drive moving forward, with only a short turnaround on Wabash Street.",
+  "core_miles": 15.5,
+  "core_drive_minutes_without_narration": 36.0,
+  "core_with_optional_finale_miles": 19.97,
+  "estimated_total_minutes_core_with_narration": "about 50 to 60",
+  "spoken_runtime_sec_core": 1030,
+  "spoken_runtime_sec_with_optional": 1135,
+  "legs": [
+   {
+    "frm": "start",
+    "to": 1,
+    "miles": 0.0,
+    "minutes": 0.0,
+    "directions": "Start parked in downtown Milan, on or near Main Street. The welcome plays when the tour is started."
+   },
+   {
+    "frm": 1,
+    "to": 2,
+    "miles": 0.24,
+    "minutes": 0.7,
+    "directions": "From Main Street turn south onto Wabash Street and follow it to Neckel Court. Stay on Wabash; do not turn into Neckel Court."
+   },
+   {
+    "frm": 2,
+    "to": 3,
+    "miles": 0.52,
+    "minutes": 2.0,
+    "directions": "Continue south on Wabash to the next corner and turn around safely. Return north on Wabash to Main Street, turn right (east) on Main, and continue to the County Street branch."
+   },
+   {
+    "frm": 3,
+    "to": 4,
+    "miles": 0.57,
+    "minutes": 1.0,
+    "directions": "Bear right onto County Street at the Fire Barn and follow County Street east to the Friend-Hack House."
+   },
+   {
+    "frm": 4,
+    "to": 5,
+    "miles": 1.87,
+    "minutes": 4.3,
+    "directions": "Continue east on County Street, which becomes Milan-Oakville Road. Turn left (north) on Sanford Road. At the top, turn left (west) on Arkona Road and pass the prison on the public road."
+   },
+   {
+    "frm": 5,
+    "to": 6,
+    "miles": 3.61,
+    "minutes": 6.6,
+    "directions": "Continue west on Arkona Road. Turn right (north) onto Carpenter Road. Turn left (west) onto Willow Road and follow it to North Platt Road. Turn left (south) on North Platt Road and pass Marble Park Cemetery on the right. This northern approach arrives southbound, so the drive continues south without turning around."
+   },
+   {
+    "frm": 6,
+    "to": 7,
+    "miles": 4.24,
+    "minutes": 10.4,
+    "directions": "Continue south on Platt Road. Turn right (west) on Redman Road. Follow the Dennison Redman Cutoff onto Dennison Road and go south to Rice Cemetery."
+   },
+   {
+    "frm": 7,
+    "to": "downtown",
+    "miles": 4.45,
+    "minutes": 11.0,
+    "directions": "Core finish: head north on Dennison Road, right (east) on Redman Road, left (north) on Wabash Street into downtown. The closing plays on reaching downtown."
+   }
+  ],
+  "optional_legs": [
+   {
+    "frm": 7,
+    "to": 8,
+    "miles": 5.43,
+    "minutes": 12.7,
+    "directions": "Optional finale: from Rice Cemetery return north on Dennison, east on Redman, north on Wabash into downtown, then east on County Street, which becomes Milan-Oakville Road. The finale arms only after Stop 7 is done, so the earlier daytime pass along this road on the way to Stop 5 stays silent."
+   },
+   {
+    "frm": 8,
+    "to": "turnaround",
+    "miles": 1.24,
+    "minutes": 2.2,
+    "directions": "Continue east on Milan-Oakville Road about 1.2 miles if you wish, then turn around safely at a crossroad. Do not stop on the roadway or on private land."
+   },
+   {
+    "frm": "turnaround",
+    "to": "downtown",
+    "miles": 2.25,
+    "minutes": 4.0,
+    "directions": "Return west on Milan-Oakville Road and County Street to downtown. The closing plays on reaching downtown."
+   }
+  ]
+ },
+ "welcome": {
+  "segment_id": "milan-live-drive-welcome",
+  "spoken_text": "Welcome to Twysted Deeds Live Drive. This is Milan, Michigan, where the past has a presence. Gussy and Grymm are glad you're riding along. Keep your eyes on the road, and your hands on the wheel. We'll do the talking. Milan began at a crossing, where two old trails met beside the Saline River. The road through town was called the Plank Road. Today it's Main Street. Along that road came the settlers, and the tolls, and the mills. Along it came the fires that burned the business blocks twice in three years. Just off it stands a mansion paid for with a fortune that turned out to be a trick. North of town, the federal government built a prison farm, and carried out the only execution Michigan has seen since it became a state. And east of town, the same road runs on, carrying a ghost story. One more thing about Milan. The town sits across a county line. The north half is in Washtenaw County. The south half is in Monroe County. We'll start downtown, on Main Street. When you're ready, pull away, and the first story will begin as you reach the middle of town.",
+  "trigger": "tour_start_tap",
+  "estimated_duration_sec": 85,
+  "verification_status": "Confirmed"
+ },
+ "stops": [
+  {
+   "stop_number": 1,
+   "stop_id": "milan-main-street-fires",
+   "title": "Main Street and the Twin Fires",
+   "optional": false,
+   "lat": 42.08495,
+   "lng": -83.68334,
+   "trigger_radius_m": 70,
+   "trigger_road": "West Main Street / East Main Street, downtown core",
+   "trigger_side": "both sides of Main Street",
+   "trigger_direction": "any",
+   "coordinate_note": "road point in the Main Street Historic District (district pin 42.08482, -83.68343)",
+   "spoken_approach": "You're coming into downtown Milan. This is Main Street, the old Plank Road. Here's how the town began, and how it burned.",
+   "spoken_narration": "Begin at the crossing. In the spring of 1831, a sixty-one-year-old newcomer named John Marvin put up a two-story log cabin here, beside a toll station, and opened a store downstairs. He tried to collect tolls to pay for laying wooden planks over the mud. It didn't work well. The road stayed muddy, and in winter people pried up the planks and burned them for firewood. That same year, two young men from New York arrived. Harmon Allen, and his friend Bethuel Hack. They had sailed from Buffalo to Detroit, and walked the rest of the way. None of them set out to found a town. The town came anyway. As the late Milan historian Warren Hale put it, the village simply happened. For a while the place couldn't settle on a name. It was called Tolanville. Then Farmersville. Then Woodard Mills. And many people simply called it Milan. On this street, Elijah Ellis put up a store in 1845. It's remembered as the oldest building in the downtown historic district. Then came the fires. On the night of October 27, 1891, a telegram reached Ann Arbor saying the whole village of Milan was in flames. By the time it was over, six store buildings, the Palace hotel, and two barns were gone. The fire had broken out in Wolcott's harness store. The village had almost nothing to fight it with. Two winters later, the fire came back. On Monday night, December 4, 1893, flames broke out in Edward Doersam's saloon. The night watchman found it at about a quarter past ten. The village's hand engine refused to work at first. Its valves were frozen, and the hose had been left uncared for. Ann Arbor was telegraphed for help. But before the Ann Arbor steamer arrived, Milan's men had thawed the valves and brought the fire under control. The newspaper gave the credit plainly. It was the hand engine which saved Milan. A woman who lived upstairs escaped in her night dress, just as the upper floor fell in. The fire was held to three stores. Main Street burned again much later. On June 2, 2011, fire destroyed the old Danube Inn, on West Main. The building had gone up in 1901 as the Stimpson Hotel. And there's one more building worth knowing. On East Main, Doctor Emmet Pyle built a house in 1906 that held his home, his medical office, and his hospital. The town's sick were gathered under one roof.",
+   "spoken_bridge_out": "The thread continues. Just south of Main Street, the Saline River runs past an old mill. Turn south onto Wabash Street, and follow it down to the corner of Neckel Court. You don't need to turn in. We'll tell the mill's story from Wabash Street.",
+   "verification_status": "Confirmed",
+   "verification_detail": "1831 cabin and tolls, 1891 fire, 1893 fire, and 2011 Danube Inn fire are confirmed; Ellis Building (1845) and Dr. Pyle's 1906 building are reported by local histories.",
+   "verification_marks_used": [
+    "Confirmed",
+    "Reported"
+   ],
+   "estimated_duration_sec": 205,
+   "estimated_duration_sec_by_part": {
+    "approach": 9,
+    "narration": 177,
+    "bridge_out": 19
+   },
+   "word_count": 479,
+   "sequence_gate": "Play when the tour has been started and the car enters the radius.",
+   "safety_note": "View from the public road."
+  },
+  {
+   "stop_number": 2,
+   "stop_id": "milan-ford-mill",
+   "title": "Henry Ford's Mill on the Saline River",
+   "optional": false,
+   "lat": 42.08207,
+   "lng": -83.6855,
+   "trigger_radius_m": 60,
+   "trigger_road": "Wabash Street, just north of Neckel Court",
+   "trigger_side": "mill is down Neckel Court to the left when southbound",
+   "trigger_direction": "southbound",
+   "coordinate_note": "road point on Wabash Street; the mill (Milan Community House, 42.08082, -83.68412) is about 150 m down Neckel Court",
+   "spoken_approach": "Neckel Court is just ahead, on your left. Down that short court stands Milan's old mill, beside the river.",
+   "spoken_narration": "The mills came early to Milan. William Marvin and David Woodard set up a flour mill just south of the settlement. It still stands, and today it's the Milan Community House. A historical marker on the building says it was originally built as a gristmill. Nearly a century later, a famous outsider came to town. Henry Ford bought Milan's old gristmill in 1935, and used it for processing soybeans for automotive paint. Local history records that Ford built a new dam, moved the river, dredged a lake, built a power house, and restored the old flour mill. The work was dedicated on November 1, 1937. The marker says Ford converted the mill into soybean storage. The beans went next door, to the building now called the Garage, where oil was pressed from them for vehicle paint. And the marker adds a local saying. Some say the soybeans stored here can be heard trickling down the walls today. That's folklore. A story people tell. Nobody has confirmed it, and we pass it along only as a legend of the mill. If you're curious, listen closely as you pass. Then decide for yourself.",
+   "spoken_bridge_out": "Neckel Court is a dead end, so stay on Wabash Street. Continue south a little way, to the next corner, and turn around safely there. Then come back north on Wabash to Main Street, and turn right, heading east. At the east end of downtown, where County Street branches off, stands the building Milan put up after its fires.",
+   "verification_status": "Reported",
+   "verification_detail": "Ford's purchase and soybean use are reported by local histories; the marker text is confirmed. The trickling-soybeans saying is Folklore / Legend (Unverified) and is labeled that way aloud.",
+   "verification_marks_used": [
+    "Confirmed",
+    "Reported",
+    "Folklore / Legend (Unverified)"
+   ],
+   "estimated_duration_sec": 115,
+   "estimated_duration_sec_by_part": {
+    "approach": 8,
+    "narration": 82,
+    "bridge_out": 25
+   },
+   "word_count": 269,
+   "sequence_gate": "Play only when this is the next unplayed stop in order (stop 1 finished).",
+   "safety_note": "View from the public road."
+  },
+  {
+   "stop_number": 3,
+   "stop_id": "milan-fire-barn-jail",
+   "title": "Old Village Hall, Fire Barn and Single-Cell Jail",
+   "optional": false,
+   "lat": 42.08436,
+   "lng": -83.68189,
+   "trigger_radius_m": 55,
+   "trigger_road": "East Main Street, just west of the County Street branch",
+   "trigger_side": "Fire Barn at the County Street branch",
+   "trigger_direction": "eastbound",
+   "coordinate_note": "road point on East Main near 153 E. Main; placed west of the branch so the route continues onto County Street",
+   "spoken_approach": "You're at the east end of downtown. Just ahead is the Old Village Hall and Fire Barn, where County Street branches off.",
+   "spoken_narration": "After two fires, the village built properly. This building went up in 1897. It was the first building the village put up for its own purposes. The fire department was downstairs. The village offices were upstairs. Over the years it also housed the police department, and a jail made of a single cell. Upstairs, it held the library. The Milan Free Library formally opened here in 1935. Think back to that frozen hand engine, on the December night in 1893. This brick barn was the village's answer to nights like that. Henry Ford touched this building too. He noticed Milan's Model T fire truck, wanted it, and offered a new truck in trade. The village agreed, and the new truck came in 1938. The fire barn served until 1979, and then stood abandoned. It was given to the historical society in 1983, and rededicated after restoration in 2002.",
+   "spoken_bridge_out": "From here, bear right onto County Street, and follow it east. While Main Street was burning and rebuilding, a widow was raising a mansion along this road, with money from a machine that did not exist.",
+   "verification_status": "Confirmed",
+   "verification_detail": "1897 Fire Barn, single-cell jail, and restoration dates are confirmed; the 1935 library opening and Ford fire-truck trade are reported.",
+   "verification_marks_used": [
+    "Confirmed",
+    "Reported"
+   ],
+   "estimated_duration_sec": 88,
+   "estimated_duration_sec_by_part": {
+    "approach": 9,
+    "narration": 63,
+    "bridge_out": 15
+   },
+   "word_count": 206,
+   "sequence_gate": "Play only when this is the next unplayed stop in order (stop 2 finished).",
+   "safety_note": "View from the public road."
+  },
+  {
+   "stop_number": 4,
+   "stop_id": "milan-friend-hack-house",
+   "title": "The Friend-Hack House and the Electric Sugar Fraud",
+   "optional": false,
+   "lat": 42.08434,
+   "lng": -83.67086,
+   "trigger_radius_m": 80,
+   "trigger_road": "County Street, in front of 775 County Street",
+   "trigger_side": "left (north) when eastbound",
+   "trigger_direction": "eastbound",
+   "coordinate_note": "road point on County Street in front of the Friend-Hack House (house pin 42.08475, -83.67086)",
+   "spoken_approach": "The Friend-Hack House is coming up on your left, on County Street. Watch for the sprawling two-story house with verandas.",
+   "spoken_narration": "This is the Friend-Hack House, built in 1888. It has verandas, diagonal boarding in its gables, and the look of a house built to be admired. Its money came from sugar. Or so investors believed. In the mid-1880s, a man calling himself Professor Henry Friend arrived in New York City. He claimed he had invented a way to refine sugar with electricity. In 1884 he founded the Electric Sugar Refining Company, capitalized at one million dollars, and bought a factory in Brooklyn. The stock rose from one hundred dollars a share in 1884, to six hundred twenty-five dollars in 1888. Friend drank heavily, and his health failed. He died on March 10, 1888, the day before the great blizzard struck New York. After his death, his young widow, Olive Friend, and her parents took control of the company. Olive was from Milan. She bought eighty acres from her uncle, William Henry Harrison Hack, known to her as Uncle Henry, and had this house built on the land. For a while after her husband's death, she and her young child lived in the Brooklyn factory. Then she came home to Milan, later in 1888. The other officers of the company grew suspicious. In early 1889 they investigated the factory, and found that the electric process was a complete fraud. There was no machine. Olive Friend and her parents were arrested and taken back to New York. Her father was sentenced to nine years. Olive and her mother were released in late 1889, after being sentenced to time served. Olive came back to this house on County Street. She remarried, moved to Detroit, and sold the house to her uncle. She died in 1902. So the Hack name, which arrived with Bethuel Hack in 1831, ended up on the house that sugar fraud built. In 1980 the house was donated to the Milan Area Historical Society, which runs it as the Hack House Museum.",
+   "spoken_bridge_out": "Keep going east on County Street. Forty years after this house went up, two powerful outsiders came to Milan within a few years of each other. One brought soybeans. You've already passed his mill. The other brought a gallows. County Street becomes Milan-Oakville Road. Stay on it a short way, then turn left onto Sanford Road and head north. At the top, turn left onto Arkona Road.",
+   "verification_status": "Confirmed",
+   "verification_detail": "National Register listing and the Electric Sugar fraud account.",
+   "verification_marks_used": [
+    "Confirmed",
+    "Reported"
+   ],
+   "estimated_duration_sec": 175,
+   "estimated_duration_sec_by_part": {
+    "approach": 9,
+    "narration": 138,
+    "bridge_out": 29
+   },
+   "word_count": 409,
+   "sequence_gate": "Play only when this is the next unplayed stop in order (stop 3 finished).",
+   "safety_note": "View from the public road."
+  },
+  {
+   "stop_number": 5,
+   "stop_id": "milan-fci-federal-farm",
+   "title": "FCI Milan: The Federal Farm and the 1938 Gallows",
+   "optional": false,
+   "lat": 42.09891,
+   "lng": -83.6696,
+   "trigger_radius_m": 150,
+   "trigger_road": "Arkona Road, public road north of FCI Milan",
+   "trigger_side": "left (south) when westbound",
+   "trigger_direction": "westbound",
+   "coordinate_note": "road point on Arkona Road about 280 m north of the prison's north fence; never the prison grounds or its entrance drive",
+   "spoken_approach": "You're on Arkona Road, north of town. Ahead on your left, beyond the fields, is the federal prison. Please stay on Arkona Road, and never turn onto federal prison grounds.",
+   "spoken_narration": "While Ford was rebuilding the mill, the federal government was building something else north of town. Work began in October 1931 on a prison north of Milan. It opened on April 6, 1933, as a Federal Detention Farm. Today it's the Federal Correctional Institution, Milan. From 1933 to 1939, it held women. In the mid-1930s, two women served one-year sentences here for helping their husbands evade the law. Helen Gillis, the wife of Baby Face Nelson. And Evelyn Billie Frechette, the companion of John Dillinger. Then came the hanging. On September 29, 1937, Anthony Chebatoris and Jack Gracey tried to rob the Chemical State Savings Bank in downtown Midland, Michigan, on a day when the bank held the Dow Chemical payroll. The robbery failed. A dentist, Doctor Frank Hardy, fired on the getaway car from his office window. As the robbers fled on foot, Chebatoris shot and mortally wounded Henry Porter, a truck driver from Bay City. Chebatoris mistook Porter's cap and uniform for a police officer's. Hardy killed Gracey. Michigan had abolished the death penalty for murder in 1847. But Chebatoris was tried under the Federal Bank Robbery Act of 1934, which made the killing a federal crime. Governor Frank Murphy asked President Franklin Roosevelt to commute the sentence. Roosevelt refused. At eight minutes past five in the morning, on July 8, 1938, Chebatoris was hanged at the federal prison at Milan. He was pronounced dead thirteen minutes later. He is the only person executed in Michigan since statehood in 1837. His hanging was the only federal execution in Michigan. Keep rolling on Arkona Road. This is a working federal prison, so please don't slow down near the entrance, and never turn onto the grounds.",
+   "spoken_bridge_out": "The thread continues. The hanged man was carried to a cemetery at the northwest edge of town. Continue west on Arkona Road, and follow the road as it curves toward Carpenter Road. Turn right onto Carpenter Road, and head north. Turn left onto Willow Road, and follow it west to North Platt Road. Then turn left, and head south. Marble Park Cemetery will be on your right.",
+   "verification_status": "Confirmed",
+   "verification_detail": "1938 hanging and its status as Michigan's only federal execution are confirmed; the 1933 opening, women held 1933-1939, Gillis and Frechette are reported.",
+   "verification_marks_used": [
+    "Confirmed",
+    "Reported"
+   ],
+   "estimated_duration_sec": 164,
+   "estimated_duration_sec_by_part": {
+    "approach": 13,
+    "narration": 123,
+    "bridge_out": 29
+   },
+   "word_count": 383,
+   "sequence_gate": "Play only when this is the next unplayed stop in order (stop 4 finished).",
+   "safety_note": "Public road pass-by only. Spoken reminder: stay on Arkona Road, never turn onto federal prison grounds."
+  },
+  {
+   "stop_number": 6,
+   "stop_id": "milan-marble-park-cemetery",
+   "title": "Marble Park Cemetery",
+   "optional": false,
+   "lat": 42.0913,
+   "lng": -83.69577,
+   "trigger_radius_m": 90,
+   "trigger_road": "North Platt Road, along the east side of Marble Park Cemetery",
+   "trigger_side": "right (west) when southbound",
+   "trigger_direction": "southbound",
+   "coordinate_note": "road point on Platt Road beside the cemetery (cemetery pin 42.09194, -83.69723 is inside the grounds)",
+   "spoken_approach": "Marble Park Cemetery is coming up on your right, along North Platt Road, at the northwest corner of Milan.",
+   "spoken_narration": "Milan's dead lie in small cemeteries around the town, and two of them close this story. This is Marble Park Cemetery, at the northwest corner of Milan. Local history says the Marble Park Cemetery Association was formed in the spring of 1896, by J. L. Marble. Its Civil War memorial dates from 1887. And here, in July 1938, Anthony Chebatoris was buried, after a Catholic service. The man hanged at the federal prison north of town lies here, among Milan's own pioneers and soldiers. Please enjoy the view from the road. There's no need to stop.",
+   "spoken_bridge_out": "Continue south on Platt Road, out of town. Turn right onto Redman Road, and head west. At the end, follow the cutoff onto Dennison Road, and turn south. Southwest of town, in Milan Township, waits the second cemetery.",
+   "verification_status": "Confirmed",
+   "verification_detail": "1887 memorial and Chebatoris burial are confirmed; the 1896 association date is reported.",
+   "verification_marks_used": [
+    "Confirmed",
+    "Reported"
+   ],
+   "estimated_duration_sec": 66,
+   "estimated_duration_sec_by_part": {
+    "approach": 8,
+    "narration": 41,
+    "bridge_out": 16
+   },
+   "word_count": 153,
+   "sequence_gate": "Play only when this is the next unplayed stop in order (stop 5 finished).",
+   "safety_note": "View from the public road."
+  },
+  {
+   "stop_number": 7,
+   "stop_id": "milan-rice-cemetery",
+   "title": "Rice Cemetery",
+   "optional": false,
+   "lat": 42.05685,
+   "lng": -83.73472,
+   "trigger_radius_m": 120,
+   "trigger_road": "Dennison Road, in front of Rice Cemetery",
+   "trigger_side": "right (west) when southbound",
+   "trigger_direction": "southbound",
+   "coordinate_note": "road point on Dennison Road in front of the cemetery (marker pin 42.05681, -83.73486)",
+   "spoken_approach": "Rice Cemetery is just ahead on Dennison Road, on your right. Watch for the Michigan Historical Marker.",
+   "spoken_narration": "This is Rice Cemetery. Josephus Rice and his wife, Mary Goss Rice, created it in the 1850s. It holds more than thirty Civil War veterans, and several veterans of the War of 1812. One of them was Sergeant Daniel McFall of the 17th Michigan Infantry. He received the Medal of Honor in 1896, for capturing the commander of a Confederate brigade and rescuing a lieutenant at the Battle of Spotsylvania Court House in 1864. After the war, McFall farmed in Milan until his death in 1919. On May 17, 2025, a Michigan Historical Marker was dedicated at this cemetery. The cemetery now belongs to the township. Here the story of Milan's quiet ground comes to rest. Pioneers, soldiers, and a Medal of Honor recipient, in a small country cemetery on Dennison Road.",
+   "spoken_bridge_out": "From here, head back north on Dennison Road, turn right onto Redman Road, and follow it east to Wabash Street. Turn left, and ride north into downtown. If you'd like the optional twilight finale, continue east from downtown on County Street, which becomes Milan-Oakville Road. If not, we'll close the drive when you reach downtown.",
+   "verification_status": "Confirmed",
+   "verification_detail": "Sun Times News, May 18, 2025, on the marker dedication and burials.",
+   "verification_marks_used": [
+    "Confirmed"
+   ],
+   "estimated_duration_sec": 87,
+   "estimated_duration_sec_by_part": {
+    "approach": 7,
+    "narration": 57,
+    "bridge_out": 24
+   },
+   "word_count": 204,
+   "sequence_gate": "Play only when this is the next unplayed stop in order (stop 6 finished).",
+   "safety_note": "View from the public road."
+  }
+ ],
+ "optional_stops": [
+  {
+   "stop_number": 8,
+   "stop_id": "milan-oakville-road-legend",
+   "title": "Milan-Oakville Road: The Spectral Bride",
+   "optional": true,
+   "lat": 42.08448,
+   "lng": -83.664,
+   "trigger_radius_m": 150,
+   "trigger_road": "Milan-Oakville Road, just east of the Sanford Road junction",
+   "trigger_side": "the road itself",
+   "trigger_direction": "eastbound",
+   "coordinate_note": "road point on Milan-Oakville Road",
+   "spoken_approach": "You're heading east out of town on Milan-Oakville Road. This last story is local folklore. It's unverified, and we tell it as a story people tell, not as history.",
+   "spoken_narration": "Now drive east out of town on the old road. East of Milan, Milan-Oakville Road has a ghost story of its own. People say they have heard the sound of a car crash when no other vehicle is on the road. The most common story is of a bride in white, seen walking the road in her wedding gown. Those who stopped say she ran to their vehicle, crying and pleading for help. The legend says that more than a hundred years ago, a newlywed couple in their twenties were killed in a crash on what was then a dirt road. Some say that if you pull over and turn off the engine, you may hear the crash. And that when you drive away, you may see the figure walking down the road. A few accounts place the story on Oakville-Waltz Road instead. We have found no newspaper record, no death record, and no named couple behind the legend. It stays a story the road carries, not history. Please don't stop on the road to listen for anything. Keep driving, keep your eyes ahead, and let the story ride along with you.",
+   "spoken_bridge_out": "When you're ready, turn around safely at a crossroad, and head back west toward Milan. The closing words will come as you return to town.",
+   "verification_status": "Folklore / Legend (Unverified)",
+   "verification_detail": "Bride-in-white legend from a 2019 radio feature; no newspaper record, death record, or named couple found. Labeled unverified aloud in the approach and the tale.",
+   "verification_marks_used": [
+    "Folklore / Legend (Unverified)"
+   ],
+   "estimated_duration_sec": 105,
+   "estimated_duration_sec_by_part": {
+    "approach": 12,
+    "narration": 82,
+    "bridge_out": 11
+   },
+   "word_count": 246,
+   "sequence_gate": "Play only after stop 7 has finished and only if the optional twilight finale is enabled. The route passes this road eastbound on the way from stop 4 to stop 5; it must stay silent then.",
+   "safety_note": "Stay on the public road; no stopping on the roadway or on private land."
+  }
+ ],
+ "outro": {
+  "segment_id": "milan-live-drive-outro",
+  "spoken_text": "And so the road that began as a muddy trail with a toll booth runs out of town, carrying its settlers, its fires, its fraud, its gallows, and its ghost. You've followed Milan from the crossing on the Plank Road, through the ashes on Main Street, past Ford's mill and the sugar mansion, by the federal prison and the quiet cemeteries. Thank you for riding along on Twysted Deeds Live Drive. When you're parked, you might stamp your Twysted Passport, or open the Milan Town Dossier Book for the full story, with sources. From Gussy and Grymm, drive safely. Where the past has a presence.",
+  "estimated_duration_sec": 45,
+  "verification_status": "Confirmed"
+ },
+ "voice": {
+  "engine": "speechSynthesis (same queue as Driving mode)",
+  "match": "Twysted Tales voice: deep English voice when the device has one, otherwise default with pitch 0.7",
+  "rate": 0.92,
+  "pitch_with_deep_voice": 1,
+  "pitch_without_deep_voice": 0.7,
+  "priority": "Tour segments should outrank Twysted Tales radio tales (prio 3) and marker alerts (prio 2), and queue behind a driver reply.",
+  "music": "Optional: duck the Twysted Tales radio music under tour speech through window.__tdTalk, as tales already do.",
+  "do_not_clean": "Do not pass tour text through drive.js clean(); it strips street addresses and would mangle road names used as directions. The tour text contains no house numbers."
+ },
+ "voice_commands": {
+  "repeat": "Replay the current segment.",
+  "skip": "Skip the current segment; the next stop still waits for its own trigger.",
+  "next": "Say the directions to the next stop.",
+  "pause tour": "Pause tour speech.",
+  "end tour": "End the guided tour."
+ },
+ "safety": [
+  "Start the tour while parked. The driver never needs to touch the phone.",
+  "FCI Milan: narrate only from Arkona Road. Never turn onto federal prison grounds or its entrance drive.",
+  "Cemeteries: view from the public road.",
+  "Milan-Oakville Road: keep driving; do not stop on the roadway or on private land.",
+  "Neckel Court is a dead end; the mill is told from Wabash Street."
+ ],
+ "privacy": {
+  "private_residence_excluded": true,
+  "note": "Public landmarks, public roads, and public history only. No private residence is named or located."
+ },
+ "app_builder_wiring": {
+  "current_engine": {
+   "driving_mode": "live/drive.js. Driving mode speaks short proximity alerts built from listing or Archive summaries ('Twysted Deed right here. Name. Want the story?'), then answers voice questions two sentences at a time. It strips street addresses from anything it speaks (clean()).",
+   "tales_radio": "live/tales-live.js. While Driving mode is on, Twysted Tales Radio checks every 2 seconds and plays the nearest untold tale within a speed-scaled radius of 0.18 to 0.7 miles (about 290 to 1,127 m), if the place is ahead or beside the car. It speaks 'Twysted Tales. Title. Body.' at priority 3, rate 0.92. A tale is marked told when it starts, and a queued tale is dropped if it waits more than 90 seconds.",
+   "drive_tales": "public.drive_tales columns: place_ref, place_kind (deed | archive | trail | deed_home), place_name, title, body, approved, source_note, skipped_reason, era_year, tags, audio_url. No coordinates (they come from the place), no order, no tour grouping, no approach or bridge text.",
+   "twisted_trails": "public.twisted_trails is a places table (id, name, category, lat, lon, blurb, status, ...). No tour, order, or spoken-script fields.",
+   "tour_loops": "No guided drive or tour-loop object exists in live/."
+  },
+  "gap": "The current engine cannot play this as a true talking guided tour. It has no tour start welcome, no ordered sequence, no approach cue or departure bridge, no sequence gating, and its tale radius is wide enough that downtown stops 136 to 400 m apart would fire together or out of order. It also drops queued tales after 90 seconds.",
+  "needed": [
+   "Add a Guided Town Drive mode that loads this JSON (static file or a new table), started by one tap while parked.",
+   "Play welcome on start, then for each stop in order: spoken_approach, spoken_narration, spoken_bridge_out, queued back to back.",
+   "Trigger on trigger_radius_m (55 to 150 m), only for the next unplayed stop, optionally honoring trigger_direction.",
+   "Keep the optional stop disarmed until stop 7 is finished and the finale is enabled.",
+   "Do not expire tour segments after 90 seconds; let them finish.",
+   "While a guided tour is running, silence ambient Twysted Tales radio tales, DJ breaks, and ordinary drive alerts so they do not cut into the story.",
+   "Play the outro when the car returns downtown after the last stop, or when the tour is ended while parked.",
+   "Speak tour text without drive.js clean().",
+   "Voice controls: repeat, skip, next, pause tour, end tour."
+  ],
+  "fallback_if_no_guided_mode": "drive_tales_fallback_rows can be staged unapproved for ambient radio, but they would play out of order, without bridges, and the Oakville legend could play on the daytime pass. Not recommended for the road test."
+ }
+}

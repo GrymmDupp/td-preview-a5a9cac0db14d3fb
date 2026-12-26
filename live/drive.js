@@ -219,6 +219,7 @@ if (canTalk) { try { speechSynthesis.addEventListener('voiceschanged', pickVoice
 // prio: 0 = Twysted Deeds listing / Archive alert, 1 = a reply to you, 2 = marker / cemetery alert
 function speak(text, opt) {
   opt = opt || {};
+  if (window.__tdSpokenDriveActive) { try { if (opt.onend) opt.onend(); } catch (e) { /* ignore */ } return; }   // Spoken Live Drive owns the voice
   text = String(text || '').trim(); if (!text) return;
   const it = { text, prio: opt.prio == null ? 1 : opt.prio, listen: !!opt.listen, kind: opt.kind || 'reply', id: opt.id || null,
     tale: !!opt.tale, voice: opt.voice || null, rate: opt.rate || 1, pitch: opt.pitch || 1, play: opt.play || null, onstart: opt.onstart || null, onend: opt.onend || null, expires: opt.expires || 0 };   // Twysted Tales (tale/voice/play/onstart/onend)
