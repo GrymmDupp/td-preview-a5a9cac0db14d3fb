@@ -172,11 +172,12 @@ export const fileUnlocked = (ctx, id) => !!(freeMode() || (ctx && (ctx.adminBypa
 export function listingCard(l, { comments = {}, unlocks = [], compact = false, updates, adminBypass = false } = {}) {
   const n = comments[l.id] || 0, open = freeMode() || adminBypass || unlocks.includes(l.id), upd = updates?.get?.(l.id);
   const shelf = isArchiveShelf(l);
+  const ownerBadge = l.ownerPrivate ? html`<span class="owner-badge" title="Visible only on the Gussy &amp; Grymm account">${l.privateBadge || 'Private · Gussy & Grymm'}</span>` : '';
   return html`<article class="card ${l.tier === 1 ? 't1' : 't2'} ${compact ? 'compact' : ''} ${shelf ? 'in-archive' : ''}" style="--c:${l.layerI.color}">
   <a class="card-media" href="#/l/${encodeURIComponent(l.id)}" aria-label="${l.name}">${photoOrPlate(l)}
     ${isNew(l) ? html`<span class="ribbon">New</span>` : ''}${shelf ? archivePlate(l, 'on-card') : forSaleSeal(l, 'on-card')}</a>
   <div class="card-body">
-    <div class="card-badges">${gradeBadge(l)} ${compact ? newTag(l) : ''} ${updatedTag(upd)} ${layerChip(l)} ${statusPill(l)} ${heritageCrossLink(l)}</div>
+    <div class="card-badges">${ownerBadge}${gradeBadge(l)} ${compact ? newTag(l) : ''} ${updatedTag(upd)} ${layerChip(l)} ${statusPill(l)} ${heritageCrossLink(l)}</div>
     <h3><a href="#/l/${encodeURIComponent(l.id)}">${l.name}</a></h3>
     <div class="card-place">${l.place.replace(/,\s*[A-Z]{2}$/, '')}${l.state ? html`, <a href="#/browse?state=${l.state}">${l.state}</a>` : ''}</div>
     ${shelf ? html`<div class="card-price archived">${l.status === 'Sold' ? html`Sold${l.soldOn ? html` <span class="muted">(${fmtDate(l.soldOn)})</span>` : ''}` : 'Not for sale'}</div>${mediaCredit(l)}${crewLine(l)}` : isArchived(l) ? html`<div class="card-price archived">Last known: ${l.price || 'price not listed'}${l.lastChecked ? html` <span class="muted">(${fmtDate(l.lastChecked)})</span>` : ''}</div><div class="no-sale small">No longer for sale</div>` : html`<div class="card-price">${l.price || 'Price not listed'}</div>`}

@@ -196,3 +196,9 @@ textarea{width:100%;min-height:76px;background:#100c0c;color:var(--bone);border:
 /* Gold points tag on What's Nearby (t446u). Compact; values come from point_values. */
 .pts-tag{display:inline-block;margin:2px 0 0 6px;padding:1px 7px;border:1px solid var(--gold);border-radius:8px;color:var(--gold2);background:#1c1410;font:700 .7rem/1.45 var(--sans);letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
 .item .pts-tag{margin-left:0;margin-top:4px}
+
+/* Owner-only family file badge and plate (only ever rendered when the owner account's RLS-gated row loads). */
+.owner-badge{display:inline-block;padding:.1rem .5rem;border:1px solid #A6894A;border-radius:999px;color:#E5D9C3;background:rgba(110,30,36,.35);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-right:.35rem;white-space:nowrap}
+.owner-hits{margin:1rem 0 1.4rem;padding:.8rem;border:1px solid #2B2621;background:#141417}
+.owner-hits .owner-badge{margin-bottom:.6rem}
+.gr-back{margin:.4rem 0 0}

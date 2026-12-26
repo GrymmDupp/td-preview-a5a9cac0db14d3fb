@@ -335,3 +335,14 @@ button.st-row{font:inherit;color:var(--bone);width:100%}
 :root.rm .town .flake{animation:none;opacity:.35}
 .vp:not(.on){pointer-events:none}
 @media (max-width:700px){.st-arrow.b,.vp .st-arrow.b{top:auto;bottom:calc(env(safe-area-inset-bottom) + 116px);left:10px}.st-who span{white-space:nowrap;font-size:.64rem}}
+
+/* Owner-only family file badge and plate (only ever rendered when the owner account's RLS-gated row loads). */
+.owner-badge{display:inline-block;padding:.1rem .5rem;border:1px solid #A6894A;border-radius:999px;color:#E5D9C3;background:rgba(110,30,36,.35);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-right:.35rem;white-space:nowrap}
+.owner-hits{margin:1rem 0 1.4rem;padding:.8rem;border:1px solid #2B2621;background:#141417}
+.owner-hits .owner-badge{margin-bottom:.6rem}
+.gr-back{margin:.4rem 0 0}
+
+.spine.st-family{border:1px solid #A6894A;box-shadow:0 0 0 .5px #6E1E24, inset 0 0 8px rgba(166,137,74,.35)}
+.st-family-plate{margin:.6rem 0;padding:.35rem;border:1px solid #A6894A;background:#101012}
+.st-family-plate img{display:block;width:100%;height:auto}
+.st-family-plate figcaption{margin-top:.35rem;text-align:center;color:#9B8F7E;font-size:.8rem;font-style:italic}

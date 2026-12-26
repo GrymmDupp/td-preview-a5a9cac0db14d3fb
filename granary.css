@@ -129,3 +129,9 @@ body.granary-page{background:#0C0C0E;color:var(--gr-vellum)}
 .gr-facts dt{color:#5a3d16;font-family:'IM Fell English SC',Georgia,serif}
 .gr-facts dd{margin:0}
 @media (max-width:640px){.gr-facts{grid-template-columns:1fr}}
+
+/* Family plate */
+.gr-plate{max-width:760px;margin:1.2rem auto .6rem;padding:.5rem;border:1px solid var(--gr-timber, #2B2621);background:#101012;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.gr-plate img{display:block;width:100%;height:auto}
+.gr-plate figcaption{padding:.45rem .3rem .1rem;text-align:center;color:var(--gr-ash, #9B8F7E);font-size:.8rem;font-style:italic}
+.gr-plate-book{max-width:100%;margin:.5rem 0;padding:.25rem;box-shadow:none}

@@ -300,6 +300,13 @@ function bookFor(ctx, l, imgs, finis) {
 
 export async function listing(ctx, q, id) {
   const l = ctx.feed.byId.get(id);
+  if (l && l.ownerPrivate && l.ownerRow) {
+    // Owner-only family file: the full granary-theme Book + Scroll, rendered from the RLS-gated row.
+    const { renderGranaryRecord } = await import('../granary-view.js');
+    const { ownerPrivateImage } = await import('../owner-private.js');
+    const img = await ownerPrivateImage(l.id).catch(() => '');
+    return html`<p class="small gr-back"><a href="#/archive">← The Archive</a></p>` + raw(renderGranaryRecord(l.ownerRow, img));
+  }
   if (!l) return html`<div class="empty-state"><h1>Not in the archive</h1><p>This listing isn’t in the current feed. It may have sold and been retired. <a href="#/browse">Browse the listings</a> or <a href="#/archive">visit the Archive</a>.</p></div>`;
   const [comments, samples, fullRaw, counts, reports, cph] = await Promise.all([
     ctx.be.listComments(l.id).catch(() => []),

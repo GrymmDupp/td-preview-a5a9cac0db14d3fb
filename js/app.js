@@ -45,6 +45,7 @@ import { initCommunityPhotos } from './community-photos.js';
 import { watchWatermarks } from './watermark.js';
 import { wirePlacePickers, rememberViewed } from './places.js';
 import * as Passport from './passport.js';
+import { syncOwnerPrivate } from './owner-private.js';
 import { bootPrefs, maybeOpenWelcome, bindPrefsForm, readPrefsForm, savePrefs, onPrefsChange } from './prefs.js';
 
 const ctx = { feed, be: null, me: null, membership: null, unlocks: [], comments: {}, config: CONFIG };
@@ -300,7 +301,7 @@ function signInModal() {
       const r = await ctx.be.signIn(f);
       if (r?.sent) { say('Almost there: we sent a confirmation link to ' + String(f.email).trim() + '. Open it, then sign in here. No email after a minute? Check spam, or resend it below.', true); return; }
       d.close(); authNoticeClear();
-      toast(`Signed in as ${readerLabel(r)}.`); await refreshCtx(); await route(); maybeOpenWelcome(ctx.me, { toast });
+      toast(`Signed in as ${readerLabel(r)}.`); await refreshCtx(); await syncOwnerPrivate(feed).catch(() => {}); await route(); maybeOpenWelcome(ctx.me, { toast });
     } catch (err) { if (err.code === 'email_not_confirmed') say(err.message, true); else toast(err.message); }
   });
 }
@@ -344,7 +345,7 @@ document.addEventListener('click', async (e) => {
     else if ('authMsgDismiss' in ds) { e.preventDefault(); authNoticeClear(); t.closest('.auth-notice')?.remove(); }
     else if ('signin' in ds) { e.preventDefault(); signInModal(); }
     else if ('exportSuggestions' in ds) { const n = await exportSuggestions(ctx); toast(n ? `Downloaded ${n} approved place${n === 1 ? '' : 's'} for research.` : 'Nothing approved yet.'); }
-    else if ('signout' in ds) { await ctx.be.signOut(); await refreshCtx(); route(); }
+    else if ('signout' in ds) { await ctx.be.signOut(); await refreshCtx(); await syncOwnerPrivate(feed).catch(() => {}); route(); }
     else if (ds.researchAuthorize) { e.preventDefault(); t.disabled = true; await ctx.be.authorizeResearch(ds.researchAuthorize, ''); toast(freeMode() ? 'Authorized. The work is queued. There is no deposit or payment step.' : 'Authorized. The basics are queued; the deep dive waits for payment or a deposit.'); route(); }
     else if (ds.researchDecline) { e.preventDefault(); if (!confirm('Decline this research request?')) return; await ctx.be.declineResearch(ds.researchDecline, ''); toast('Declined.'); route(); }
     else if (ds.researchPromote) { e.preventDefault(); if (!confirm('Promote this place to normal visibility? It still needs a normal feed entry to appear on the map and shelves.')) return; await ctx.be.promoteResearchPlace(ds.researchPromote); toast('Promoted. Search-only is off for this place.'); route(); }
@@ -607,6 +608,7 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   const fm = $('#feed-meta'); fm.title = `Feed v${feed.meta.version} · ${feed.meta.count} listings · ${feed.source}`; fm.textContent = feed.source === 'live' ? '' : 'Showing the saved offline copy of the listings.';
   initAnalytics(ctx.be);
   await refreshCtx();
+  await syncOwnerPrivate(feed).catch(() => {});
   // Back from Google (or a reset link): say who is signed in, and send a reset link straight to the new-password card.
   try {
     if (sessionStorage.getItem('td-google-pending')) { sessionStorage.removeItem('td-google-pending'); if (ctx.me) { authNoticeClear(); setTimeout(() => toast('Signed in with Google as ' + readerLabel(ctx.me) + '.'), 600); } }

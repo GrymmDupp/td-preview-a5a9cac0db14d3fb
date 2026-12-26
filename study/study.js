@@ -14,6 +14,8 @@ import { isPrivateHome } from '../js/privacy.js';
 import { startDust, weather, weatherCanvas, ravenSvg, animateRaven, sound, reduced } from './ambient.js';
 import { buildSpots, mountTV } from './tv.js';
 import { townSvg, layout, kindOf } from './town.js';
+import { syncOwnerPrivate, ownerPrivateListings, ownerPrivateImage, OWNER_BADGE } from '../js/owner-private.js';
+import { feed as ownerFeed } from '../js/feed.js';
 
 const $ = (s, r = document) => r.querySelector(s), esc = P.esc;
 const X = (x) => (x / 10.24).toFixed(3) + '%', Y = (y) => (y / 5.76).toFixed(3) + '%';
@@ -152,6 +154,12 @@ function overlays(v) {
         + raven(712, 388, 820, 486) + hs('data-go="shelves"', 388, 445, 582, 528, 'The book on the seat: walk to the shelves') + arrow('b', 'overview', 'Step back');
     case 'shelves': {
       let h = '', row = 0, x = 214; const rows = [[214, 800, 178, 112], [220, 795, 300, 96]]; let shown = 0;
+      for (const o of ownerPrivateListings()) {
+        const ht = 112 * 0.92;
+        h += `<button type="button" class="spine st-family" data-family="${esc(o.id)}" style="left:${X(x)};top:${Y(178 - ht)};width:${X(22)};height:${Y(ht)};--c:#2B2621" aria-label="${esc(o.name)} (${esc(OWNER_BADGE)})" title="${esc(o.name)} · ${esc(OWNER_BADGE)}"><i></i></button>`;
+        x += 24;
+      }
+      if (!books.length && ownerPrivateListings().length) h += `<p class="brass-card" style="${box(380, 214, 640, 262)}">Your family file is on the shelf.</p>`;
       for (const b of books) {
         const R = rows[row]; if (!R) break; const w = 11 + (hash(b.id) % 7), ht = R[3] * (0.62 + ((hash(b.id) >> 5) % 30) / 100);
         if (x + w > R[1]) { row++; if (!rows[row]) break; x = rows[row][0]; }
@@ -159,7 +167,7 @@ function overlays(v) {
         h += `<button type="button" class="spine" data-scroll="${esc(b.id)}" style="left:${X(x)};top:${Y(Q[2] - ht)};width:${X(w)};height:${Y(ht)};--c:${hue}" aria-label="${esc(b.name)}" title="${esc(b.name)}"><i></i></button>`;
         x += w + 1.5; shown++;
       }
-      if (!books.length) h += `<p class="brass-card" style="${box(380, 120, 640, 168)}">The shelves wait for the first Scroll you read.</p>`;
+      if (!books.length && !ownerPrivateListings().length) h += `<p class="brass-card" style="${box(380, 120, 640, 168)}">The shelves wait for the first Scroll you read.</p>`;
       if (books.length > shown) h += `<button type="button" class="brass-tag" data-panel="books" style="${at(742, 276)}">+${books.length - shown} more</button>`;
       const cub = [127, 183, 247, 307, 363, 423, 470, 525, 570, 632, 690, 735, 793, 852];
       ((S && S.deeds) || []).slice(0, 14).forEach((d, i) => { h += `<button type="button" class="dseal" data-deed="${i}" style="${at(cub[i], 382)}" aria-label="${esc(d.sold ? 'A Twysted Deed, since sold' : d.home ? 'A Twysted Deed neighborhood' : P.noAddr(d.name || 'A Twysted Deed'))}">D</button>`; });
@@ -458,7 +466,7 @@ function paintWho() {
 /* ---------------------------------------------------------------- input */
 document.addEventListener('click', async (e) => {
   if (dragged) { e.preventDefault(); e.stopPropagation(); return; }
-  const t = e.target.closest('[data-go],[data-place],[data-pback],[data-leave],[data-panel],[data-act],[data-souv],[data-deed],[data-scroll],[data-item],[data-tab],[data-claim],[data-equip],[data-unequip],[data-preview],[data-endpreview],[data-close],[data-nyx],[data-station],[data-mix],[data-wxpick]');
+  const t = e.target.closest('[data-family],[data-go],[data-place],[data-pback],[data-leave],[data-panel],[data-act],[data-souv],[data-deed],[data-scroll],[data-item],[data-tab],[data-claim],[data-equip],[data-unequip],[data-preview],[data-endpreview],[data-close],[data-nyx],[data-station],[data-mix],[data-wxpick]');
   if (!t) return;
   const d = t.dataset;
   if (d.go) { const r = t.getBoundingClientRect(), pan = document.querySelector('.vp.on .vp-pan').getBoundingClientRect(); go(d.go, `${((r.left + r.width / 2 - pan.left) / pan.width * 100).toFixed(1)}% ${((r.top + r.height / 2 - pan.top) / pan.height * 100).toFixed(1)}%`); return; }
@@ -470,6 +478,7 @@ document.addEventListener('click', async (e) => {
   if (d.souv) { e.preventDefault(); openSouv(d.souv); return; }
   if (d.deed) { openDeed(d.deed); return; }
   if (d.scroll) { openScroll(d.scroll); return; }
+  if (d.family) { openFamily(d.family); return; }
   if (d.item) { const it = ITEMS.find((x) => x.id === d.item); if (it) openCabinet(it.slot); return; }
   if (d.tab) { openCabinet(d.tab); return; }
   if (d.preview) { startPreview(d.preview); return; }
@@ -563,6 +572,20 @@ function openMixer() {
     <p class="pn-note">Every sound is made in your browser, nothing recorded. Records from the gramophone play over it.</p>`, 'mixer');
 }
 
+/* ---------------------------------------------------------------- owner-only family file */
+async function openFamily(id) {
+  const l = ownerPrivateListings().find((o) => o.id === id); if (!l) return;
+  const img = await ownerPrivateImage(id).catch(() => '');
+  const card = l.ownerRow?.card || {};
+  const href = '../#/l/' + encodeURIComponent(id);
+  panel(`<p class="pn-k">${esc(OWNER_BADGE)} · family file</p><h2 id="st-panel-h">${esc(l.name)}</h2>`
+    + (img ? `<figure class="st-family-plate"><img src="${esc(img)}" alt="${esc('Illustration, not a photo: ' + l.name)}"><figcaption>${esc(card.image_caption || 'Illustration, not a photograph')}</figcaption></figure>` : '')
+    + (l.place ? `<p>${esc(l.place)}</p>` : '')
+    + (l.preview?.summary ? `<p>${esc(l.preview.summary)}</p>` : '')
+    + `<p class="pn-acts"><a class="st-btn p" href="${href}">Open the Book &amp; Scroll</a> <a class="st-btn" href="${href}?at=scroll">The Scroll</a> <a class="st-btn" href="../granary.html">Family page</a></p>`
+    + `<p class="pn-note">Kept on this shelf for the Gussy &amp; Grymm account only.</p>`, 'family');
+}
+
 /* ---------------------------------------------------------------- boot */
 let dust = null;
 (async () => {
@@ -582,6 +605,7 @@ let dust = null;
   [PHOTOS, TOWN] = await Promise.all([buildPhotos().catch(() => []), buildTown().catch(() => [])]);
   try { if (sb) { const r = await sb.rpc('twisted_tales_pack'); if (r && r.data && Array.isArray(r.data.tales)) PACK = r.data; } } catch { /* */ }
   if (!PACK) { try { PACK = await (await fetch('../live/twisted-tales.json')).json(); } catch { PACK = { tales: [], tracks: [], stations: [] }; } }
+  await syncOwnerPrivate(ownerFeed).catch(() => {});
   spots = buildSpots(PACK, P.RAW, isPrivateHome);
   render(); preload(cur);
   if (want === 'cabinet') openCabinet('theme');

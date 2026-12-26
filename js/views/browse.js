@@ -5,6 +5,7 @@ import { LAYERS, PRICE_BANDS, STATES, STATUSES, layerInfo, statusInfo, kindLabel
 import { sortListings, isNew, isOpen, feed } from '../feed.js';
 import { hasSoftFilter, prefsSummary, partitionList } from '../prefs.js';
 import { TWYSTED, twystedAdmin, twystedBrowse } from '../twysted.js';
+import { ownerPrivateMatches, ownerPrivateListings, OWNER_BADGE } from '../owner-private.js';
 
 // status param: '' (default) = Active + Pending catalog; 'archive' = Sold, Off market, Stale…;
 // 'all' = everything; 'open' = same as default; any single status name = that status.
@@ -71,6 +72,9 @@ export async function browse(ctx, q) {
   // Search-only researched places (t402u): shown only for an exact name or address match; never part of the lists or counts.
   const qtext = (q.get('q') || '').trim();
   const rpHits = qtext.length >= 5 && ctx.be.researchPlaceLookup ? await ctx.be.researchPlaceLookup(qtext).catch(() => []) : [];
+  // Owner-only family files: a text search also looks on the Archive shelf, where they are kept (owner account only).
+  const ownHits = qtext ? ownerPrivateMatches(qtext).filter((l) => !filtered.includes(l)) : ownerPrivateListings();
+  const ownHtml = ownHits.length ? html`<section class="owner-hits" aria-label="Private family file"><p class="small owner-badge">${OWNER_BADGE} · from the Archive</p><div class="grid">${ownHits.map((l) => listingCard(l, { ...ctx, compact: false }))}</div></section>` : '';
   const rpHtml = rpHits.length ? html`<section class="rf-hit" aria-label="Researched place"><p class="small muted">Exact match, researched place (not part of the collection)</p>
     ${rpHits.map((h) => html`<a class="btn" href="#/l/${encodeURIComponent(h.id)}">${h.name}${h.card?.place ? ' · ' + h.card.place : ''} →</a>`)}</section>` : '';
   return html`<div class="page-head"><h1>Browse</h1><p class="muted">Every house on the market with a past, by state, story and price. The darkest records, the Twysted Deeds, rise to the top. Places that are <b>not for sale</b> are on the other shelf, <a href="#/archive">the Archive</a>${ctx.feed.theArchive?.length ? ` (${ctx.feed.theArchive.length})` : ''}; sold and off-market listings are in <a href="#/archive?at=sold">Once for sale</a>.</p>
@@ -99,6 +103,7 @@ export async function browse(ctx, q) {
     ${shelf(layers, L, q.get('layer'))}
   </form>
   ${hasSoftFilter() ? html`<p class="prefs-banner">Leading with ${prefsSummary()}. <a href="#/account?at=prefs">Change this in Account</a>.</p>` : ''}
+  ${ownHtml}
   ${rpHtml}
   <div class="result-bar" id="results"><strong>${plural(list.length, 'property', 'properties')}</strong>${tucked.length ? html`<span class="muted small"> · ${plural(tucked.length, 'more')} behind Show more</span>` : ''}
     ${active.length ? html`<a class="small" href="#/browse">Clear filters</a>` : ''}

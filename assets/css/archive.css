@@ -168,3 +168,9 @@
 /* t399u: playable album / dossier clips. Native controls, no autoplay. */
 .dz-fig video{width:100%;height:auto;border-radius:3px;display:block;background:#111;max-height:420px}
 .alb-gal video{aspect-ratio:auto;object-fit:contain}
+
+/* Owner-only family file badge and plate (only ever rendered when the owner account's RLS-gated row loads). */
+.owner-badge{display:inline-block;padding:.1rem .5rem;border:1px solid #A6894A;border-radius:999px;color:#E5D9C3;background:rgba(110,30,36,.35);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-right:.35rem;white-space:nowrap}
+.owner-hits{margin:1rem 0 1.4rem;padding:.8rem;border:1px solid #2B2621;background:#141417}
+.owner-hits .owner-badge{margin-bottom:.6rem}
+.gr-back{margin:.4rem 0 0}
